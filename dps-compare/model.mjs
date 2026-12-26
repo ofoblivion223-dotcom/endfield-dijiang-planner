@@ -6,7 +6,7 @@ export const LEVEL_CAP=[20,40,60,80,90];
 export const SKILL_CAP=[1,3,6,9,12]; // 1.7.2 CharBreakStageTable
 export const LEVEL_MIN=[1,20,40,60,80];
 export const copy=x=>JSON.parse(JSON.stringify(x));
-const OP_JP={'Akekuri':'アケクリ','Alesh':'アレッシュ','Antal':'アンタル','Arcane':'オクギ','Arclight':'アークライト','Ardelia':'アルデリア','Argent Flow':'ミンホ','Avywenna':'アイビーエナ','Camille':'カミーユ','Catcher':'キャッチャー','Chen Qianyu':'チェン・センユー','Da Pan':'ダパン','Ember':'エンバー','Endministrator (female)':'管理人（女性）','Endministrator (male)':'管理人（男性）','Estella':'エステーラ','Fluorite':'フローライト','Gilberta':'ギルベルタ','Kay':'ケーちゃん','Laevatain':'レーヴァテイン','Last Rite':'ラストライト','Lifeng':'リーフォン','Liino':'リーノ','Mi Fu':'ミ・フ','Mimino':'ミミノ','Perlica':'ペリカ','Pogranichnik':'ポグラニチニク','Purrchena':'プチエナ','Rossi':'ロッシ','Si':'スー','Snowshine':'スノーシャイン','Tangtang':'タンタン','Typhoeus':'ティフォロス','Wulfgard':'ウルフガード','Xaihi':'ザイヒ','Yvonne':'イヴォンヌ','Zhuang Fangyi':'ゾアン・ファンイ'};
+const OP_JP={'Akekuri':'アケクリ','Alesh':'アレッシュ','Antal':'アンタル','Arcane':'オクギ','Arclight':'アークライト','Ardelia':'アルデリア','Argent Flow':'ミンホ','Avywenna':'アイビーエナ','Camille':'カミーユ','Catcher':'キャッチャー','Chen Qianyu':'チェン・センユー','Da Pan':'ダパン','Ember':'エンバー','Endministrator (female)':'管理人','Endministrator (male)':'管理人','Estella':'エステーラ','Fluorite':'フローライト','Gilberta':'ギルベルタ','Kay':'ケーちゃん','Laevatain':'レーヴァテイン','Last Rite':'ラストライト','Lifeng':'リーフォン','Liino':'リーノ','Mi Fu':'ミ・フ','Mimino':'ミミノ','Perlica':'ペリカ','Pogranichnik':'ポグラニチニク','Purrchena':'プチエナ','Rossi':'ロッシ','Si':'スー','Snowshine':'スノーシャイン','Tangtang':'タンタン','Typhoeus':'ティフォロス','Wulfgard':'ウルフガード','Xaihi':'ザイヒ','Yvonne':'イヴォンヌ','Zhuang Fangyi':'ゾアン・ファンイ'};
 export const jpOp=k=>OP_JP[k]||k;
 export const ATTR_JP={Physical:'物理',Heat:'灼熱',Cryo:'寒冷',Electric:'電磁',Nature:'自然',Aether:'エーテル',Strength:'筋力',Agility:'敏捷',Intellect:'知性',Will:'意志',STR:'筋力',AGL:'敏捷',INT:'知性',WIL:'意志',ATK:'攻撃力',HP:'HP', 'Arts DMG':'アーツダメージ','Physical DMG':'物理ダメージ','Ultimate Gain':'必殺チャージ効率','Critical Rate':'会心率','Critical DMG':'会心ダメージ'};
 export function weaponChoices(bundle,key){
@@ -73,7 +73,11 @@ export function calculate(bundle,preset,rawBuilds){
   const invalid=p.run.result.notPlayed.length||fail.length;
   const caveats=p.damage.notCounted.map(x=>({op:x.operator||'',text:formatMessage(x.message)}));
   const common={caveats,fragile:p.fragile.length,optional:p.skipped.length,seconds:p.run.result.real};
-  if(invalid)return {ok:false,reason:'この育成条件では登録済みの行動表が成立しません。',problems:fail,...common};
+  if(preset.auto){
+   common.actions=p.run.result.frames.map(f=>({op:f.step.actor,kind:f.step.kind,sequence:f.step.sequence??null,time:f.real,sp:f.sp}));
+   common.skips=p.run.result.skipped.map(x=>({op:x.step.actor,kind:x.step.kind,reason:x.reason.code}));
+  }
+  if(invalid)return {ok:false,reason:preset.auto?'この条件では標準行動を有効に試算できません。':'この育成条件では登録済みの行動表が成立しません。',problems:fail,...common};
   if(!(p.run.result.real>0)||!Number.isFinite(p.damage.dps)||!(p.damage.dps>=0))return {ok:false,reason:'DPSを算出できません。'};
   return {ok:true,dps:p.damage.dps,damage:p.damage.total,per:p.damage.byOperator.map(x=>({key:x.key,dps:x.damage/p.run.result.real,damage:x.damage})),...common};
  }catch(e){return {ok:false,reason:'計算エラー：'+(e instanceof Error?e.message:String(e))}};

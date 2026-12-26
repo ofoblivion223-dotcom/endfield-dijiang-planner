@@ -151,3 +151,7 @@
 .dpsSampleBody>div+div{border-left:1px solid var(--line)}
 .dpsSampleBody span{font-size:var(--t-xs);color:var(--muted)}
 .dpsSampleBody strong{font-size:var(--t-sm);font-weight:750;overflow-wrap:anywhere}
+
+/* Site information: clear separation, shared theme tokens. */
+.hubNotice h3{font-size:var(--t-sm);margin-top:var(--s5);font-weight:750}
+.hubNotice p{max-width:75ch;overflow-wrap:anywhere;line-height:1.75}

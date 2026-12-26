@@ -2,44 +2,56 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>源石回路パズル解答ツール | エンドフィールド攻略ツール</title>
+<title>源石回路の修理 解答ツール | エンドフィールド攻略ツール</title>
 <meta name="description" content="源石回路の盤面、ピース、行列の色数を入力して解答を計算します。">
 <script src="../theme.js"></script><link rel="stylesheet" href="../assets/fonts/noto-sans-jp/font.css"><link rel="stylesheet" href="../assets/fonts/ibm-plex-mono/font.css"><link rel="stylesheet" href="../tokens.css"><link rel="stylesheet" href="../shell.css"><link rel="stylesheet" href="style.css">
 </head>
 <body>
-<header class="siteHeader"><div class="shellHeader">
+<header class="siteHeader"><div class="shellHeader portalHeader">
 <a class="siteIdentity siteHomeLink" href="../"><span class="siteMark" aria-hidden="true">E</span><strong>エンドフィールド攻略ツール</strong></a>
-<div class="siteHeaderActions"><a class="siteNavLink" href="../">ツール一覧</a><button type="button" class="themeToggle" id="themeToggle" aria-label="ダークモードに切り替え" title="ダークモードに切り替え"><svg viewBox="0 0 24 24" class="themeMoon" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 14.4A9 9 0 0 1 9.6 3.2a9 9 0 1 0 11.2 11.2Z"/></svg><svg viewBox="0 0 24 24" class="themeSun" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"/></svg><span id="themeLabel">ダーク</span></button></div></div></header>
+<nav class="globalNav" aria-label="メインメニュー">
+<a href="../" >TOP</a>
+<details class="navMenu"><summary class="navCurrent">ツール</summary><div class="navMenuPanel"><a href="../dijiang/">帝江号シフト最適化</a><a href="../dps-compare/">PT火力比較</a><a href="../dps-lab/">詳細DPS計算機</a><a href="../balloon/">空中回収 解答ツール</a><a href="../circuit/" aria-current="page">源石回路の修理 解答ツール</a></div></details>
+<a href="../videos/" >攻略動画</a>
+<details class="navMenu siteInfoMenu"><summary >サイト案内</summary><div class="navMenuPanel"><a href="../about/">サイトについて</a><a href="../editorial-policy/">編集・検証方針</a><a href="../contact/">お問い合わせ</a><a href="../privacy/">プライバシーポリシー</a><a href="../terms/">利用規約・免責事項</a></div></details>
+</nav><div class="siteHeaderActions"><button type="button" class="themeToggle" id="themeToggle" aria-label="ダークモードに切り替え" title="ダークモードに切り替え"><svg viewBox="0 0 24 24" class="themeMoon" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 14.4A9 9 0 0 1 9.6 3.2a9 9 0 1 0 11.2 11.2Z"/></svg><svg viewBox="0 0 24 24" class="themeSun" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"/></svg><span id="themeLabel">ダーク</span></button></div></div></header>
 <main class="toolMain circuitMain">
-<div class="toolTitle"><div><p class="toolCategory">探索 / パズル</p><h1>源石回路パズル解答ツール</h1><p class="toolDescription">盤面・ピース・各行列の色ごとの必要数を入力し、修理パズルの配置を計算します。</p></div></div>
+<div class="toolTitle"><div><p class="toolCategory">探索 / 源石回路</p><h1>源石回路の修理 解答ツール</h1><p class="toolDescription">盤面・ピース・各行列の色ごとの必要数を入力し、源石回路の部品配置を計算します。</p></div></div>
+<section class="quickGuide" aria-label="使い方"><h2>使い方</h2><ol class="quickSteps"><li>盤面・障害物を入力</li><li>端の色別の数字を入力</li><li>手持ちピースを登録</li><li>答えを計算する</li></ol><a href="#methods">計算の根拠・注意点</a></section>
 <section class="circuitPanel screenshotPanel">
  <details><summary>スクリーンショットを参照（任意）</summary><p class="help">画像はブラウザ内で表示するだけで、送信されません。自動読み取りにはまだ対応していません。ゲーム画面を見ながら入力できます。</p><div class="shotActions"><label class="fileButton">画像を選択<input type="file" accept="image/*" id="shotFile"></label><button type="button" id="removeShot" hidden>画像を閉じる</button><span class="help">画像の貼り付けも対応。</span></div><img id="shotPreview" alt="入力したゲーム画面" hidden></details>
 </section>
 <div class="circuitWorkspace">
 <section class="circuitPanel" aria-labelledby="boardHeading">
- <div class="panelHeading"><div><h2 id="boardHeading">1. 盤面と必要数</h2><p>ゲームの格子を同じ向きで入力します。</p></div><div class="smallActions"><button id="example" type="button">入力例</button><button id="reset" type="button">初期化</button></div></div>
+ <div class="panelHeading"><div><h2 id="boardHeading">1. 盤面を設定</h2><p>ゲーム画面と同じ行数・列数・色数を指定します。</p></div><div class="smallActions"><button id="example" type="button">入力例</button><button id="reset" type="button">初期化</button></div></div>
  <div class="dimensionControls"><label>行数<select id="rows"></select></label><label>列数<select id="cols"></select></label><label>色数<select id="colors"><option value="1">1色</option><option value="2">2色</option><option value="3">3色</option><option value="4">4色</option></select></label></div>
- <div class="paintControls"><div class="paintModes" role="group" aria-label="盤面編集モード"><button type="button" data-mode="obstacle" aria-pressed="true">障害物</button><button type="button" data-mode="fixed" aria-pressed="false">固定色</button><button type="button" data-mode="erase" aria-pressed="false">消去</button></div><label id="fixedPicker" hidden>固定色 <select id="fixedColor"></select></label></div>
- <p class="help" id="boardHelp">右側に各行（1、2…）、下側に各列（A、B…）の必要数を入力します。表示されない色は0。固定ブロックも含めます。盤面が大きい場合は横にスクロールしてください。</p>
+ <div class="paintControls"><div class="paintModes" role="group" aria-label="盤面編集モード" aria-describedby="paintHint"><button type="button" data-mode="obstacle" aria-pressed="true">障害物</button><button type="button" data-mode="fixed" aria-pressed="false">固定色</button><button type="button" data-mode="erase" aria-pressed="false">消去</button></div><label id="fixedPicker" hidden>固定色 <select id="fixedColor"></select></label></div>
+ <p class="help paintHint" id="paintHint" aria-live="polite">ピースを置けないマスを押して × を設定します。もう一度押すと空きマスに戻ります。</p>
+ <div class="boardLegend inputLegend" aria-label="盤面の凡例"><span><i class="legendObstacle"></i>×＝置けないマス</span><span><i class="legendBlank"></i>空白＝空きマス</span><span><i class="legendFixed"></i>固＋色名＝固定ブロック</span></div>
+ <h3 class="inputSubheading" id="clueHeading">2. 行・列の必要数を入力</h3>
+ <p class="help" id="boardHelp">ゲーム画面の各行（横方向）の数字は右側の表、各列（縦方向）の数字は下側の表へ、色を合わせて入力します。指定のない色は0。固定ブロックも含めた数を入力してください。盤面が大きい場合は横にスクロールできます。</p>
  <div class="gridScroll" tabindex="0" role="region" aria-label="盤面と行・列の必要数">
   <div class="boardReqLayout"><div id="board" class="circuitBoard" role="group" aria-label="入力盤面"></div><table id="rowTable" class="alignedReq" aria-label="行の必要数"></table><table id="colTable" class="alignedReq" aria-label="列の必要数"></table></div>
  </div>
  <p id="boardStatus" class="inputNotice" role="status"></p>
- <div class="boardLegend"><span><i class="legendObstacle"></i>障害物</span><span><i class="legendBlank"></i>空きマス</span><span><i class="legendFixed"></i>固定ブロック</span></div>
  
 </section>
 <section class="circuitPanel" aria-labelledby="pieceHeading">
- <div class="panelHeading"><div><h2 id="pieceHeading">2. ピースを追加</h2><p>形・色・個数を登録します。</p></div></div>
+ <div class="panelHeading"><div><h2 id="pieceHeading">3. ピースを登録</h2><p>ゲーム内のピースの形・色・個数を登録します。</p></div></div>
+ <p class="help"><strong>ゲームに表示されている向きのまま入力してください。</strong> 「回転あり」にチェックすると自動で回転して解答を探します。反転はしません。</p>
  <div class="pieceControls"><label>色<select id="pieceColor"></select></label><label>個数<input type="number" id="pieceQty" value="1" min="1" max="25" step="1"></label><label class="rotateLabel"><input id="rotatePiece" type="checkbox" checked>回転あり</label></div>
  <div class="presetBar" role="group" aria-label="基本のピース"><button type="button" data-preset="one">1マス</button><button type="button" data-preset="two">2マス</button><button type="button" data-preset="i3">I3</button><button type="button" data-preset="l3">L3</button><button type="button" data-preset="square">四角</button><button type="button" data-preset="t">T</button><button type="button" data-preset="l4">L4</button><button type="button" data-preset="s">S</button></div>
  <div class="shapeEditor"><div class="pieceDesigner" id="pieceDesigner" aria-label="ピース形状を指定"></div><p class="help">マスを押して自由な形状を作れます。</p></div>
  <div class="pieceActions"><button id="clearShape" type="button">形状を消去</button><button type="button" id="cancelEdit" hidden>編集を中止</button><button class="primary" id="addPiece" type="button">ピースを追加</button></div>
  <p id="pieceStatus" class="help" role="status"></p><p id="pieceCheck" class="inputNotice" role="status"></p>
- <h3 class="reqHeading">登録したピース <span id="pieceCount"></span></h3><div id="pieceList" class="pieceList"></div>
+ <h3 class="reqHeading">登録したピース <span id="pieceCount"></span></h3><p class="help">P1、P2…は登録したピースの番号です。解答の盤面にも表示されます。</p><div id="pieceList" class="pieceList"></div>
 </section></div>
-<section class="circuitPanel solvePanel" id="checkPanel"><div class="panelHeading"><div><h2>3. 解答を計算</h2><p>行合計・列合計・固定＋ピースの数が一致しているか確認します。</p></div></div><div class="tableWrap"><table id="summaryTable" aria-label="色ごとの数の検算"></table></div></section>
-<section class="circuitPanel answerPanel" id="answer" aria-labelledby="answerHeading" hidden><div class="panelHeading"><div><h2 id="answerHeading">解答</h2><p id="answerStatus" role="status"></p></div><button type="button" id="copy">配置をコピー</button></div><div class="answerBody"><div class="gridScroll"><div id="answerBoard" class="circuitBoard" aria-hidden="true"></div></div><div><h3>ピースの配置</h3><p class="help">盤面のP番号と一覧を照合します。回転は入力した形から時計回り。</p><div id="placementList" class="pieceList"></div><details class="coordinateDetails"><summary>座標ごとの解答（テキスト）</summary><ul id="answerCoordinates"></ul></details><p id="copyStatus" class="help" role="status"></p></div></div></section>
-<section class="circuitPanel rules"><h2>計算の根拠・注意点</h2><p>すべてのピースを障害物・固定ブロックに重ならないよう配置し、各行・列の色の合計を一致させます。ピースの回転は可、反転は含めません。探索の制限は12秒。未発見と解なしは区別します。</p><p>参考：<a href="https://github.com/SihenZhang/ak-endfield-puzzle" target="_blank" rel="noopener">ak-endfield-puzzle（MIT）</a>、<a href="https://github.com/SihenZhang/ak-endfield-puzzle-api" target="_blank" rel="noopener">公開APIのデータモデル</a>、<a href="https://gamewith.jp/akendfield/545862" target="_blank" rel="noopener">Deltaロボットの修理ルール</a>。本ページは独立したブラウザ内求解器です。スクショ自動認識は未対応、実機未照合。</p></section>
-</main><footer class="siteFooter">アークナイツ：エンドフィールド 非公式ファンツール</footer>
+<section class="circuitPanel solvePanel" id="checkPanel"><div class="panelHeading"><div><h2>4. 解答を計算</h2><p>色ごとに行合計・列合計・固定＋ピースの数が一致していることを確認し、画面下の「答えを計算する」を押します。</p></div></div><div class="tableWrap"><table id="summaryTable" aria-label="色ごとの数の検算"></table></div></section>
+<section class="circuitPanel answerPanel" id="answer" aria-labelledby="answerHeading" hidden><div class="panelHeading"><div><h2 id="answerHeading">解答</h2><p id="answerStatus" role="status"></p></div><button type="button" id="copy">配置をコピー</button></div><div class="answerBody"><div class="gridScroll"><div id="answerBoard" class="circuitBoard" aria-hidden="true"></div></div><div><h3>ピースの配置</h3><p class="help">P1、P2…は登録したピースの番号です。盤面の色・形・位置を一覧と照合し、表示された向きのまま配置してください。回転角は入力した形から時計回りです。</p><div id="placementList" class="pieceList"></div><details class="coordinateDetails"><summary>座標ごとの解答（テキスト）</summary><ul id="answerCoordinates"></ul></details><p id="copyStatus" class="help" role="status"></p></div></div></section>
+<section class="circuitPanel rules" id="methods"><h2>計算の根拠・注意点</h2><p>すべてのピースを障害物・固定ブロックに重ならないよう配置し、各行・列の色の合計を一致させます。ピースの回転は可、反転は含めません。探索の制限は12秒。未発見と解なしは区別します。</p><p>参考：<a href="https://github.com/SihenZhang/ak-endfield-puzzle" target="_blank" rel="noopener">ak-endfield-puzzle（MIT）</a>、<a href="https://github.com/SihenZhang/ak-endfield-puzzle-api" target="_blank" rel="noopener">公開APIのデータモデル</a>、<a href="https://gamewith.jp/akendfield/545862" target="_blank" rel="noopener">Deltaロボットの修理ルール</a>。本ページは独立したブラウザ内求解器です。スクショ自動認識は未対応、実機未照合。</p></section>
+</main><footer class="siteFooter portalFooter">
+<div class="footerBrand"><a class="siteHomeLink" href="../"><strong>エンドフィールド攻略ツール</strong></a><p>アークナイツ：エンドフィールドの非公式ファンサイトです。</p><p>ゲーム素材の権利は各権利者に帰属します。</p></div>
+<div><h2>コンテンツ</h2><nav aria-label="フッター コンテンツ"><a href="../">ツール一覧</a><a href="../videos/">攻略・検証動画</a></nav></div>
+<div><h2>サイト情報</h2><nav aria-label="フッター サイト情報"><a href="../about/">サイトについて</a><a href="../editorial-policy/">編集・検証方針</a><a href="../contact/">お問い合わせ</a><a href="../privacy/">プライバシーポリシー</a><a href="../terms/">利用規約・免責事項</a></nav></div></footer>
 <div class="circuitRunBar"><div class="circuitRunInner"><div class="circuitRunMeta"><a href="#checkPanel">検算を表示</a><p id="status" class="solveStatus" role="status">盤面とピースを入力してください。</p></div><button type="button" id="cancel" hidden>計算を中止</button><button class="primary" type="button" id="solve">答えを計算する</button></div></div>
 <noscript><p>JavaScriptを有効にしてください。</p></noscript><script src="solver.js"></script><script src="app.js"></script></body></html>

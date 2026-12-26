@@ -111,3 +111,9 @@ html{scroll-padding-bottom:calc(var(--circuit-run-height,6rem) + var(--s3))}
  body{padding-bottom:calc(var(--circuit-run-height,8rem) + var(--s3))}
  html{scroll-padding-bottom:calc(var(--circuit-run-height,8rem) + var(--s3))}
 }
+
+/* Steps and legends remain near the editable grid. */
+.paintControls{margin-bottom:var(--s2)}
+.paintHint{margin:0 0 var(--s2);line-height:1.55}
+.inputLegend{margin:var(--s2) 0 var(--s3);font-size:var(--t-sm);gap:var(--s1) var(--s3)}
+.inputSubheading{font-size:var(--t-md);font-weight:800;margin:var(--s3) 0 var(--s1);border-top:1px solid var(--line);padding-top:var(--s3)}

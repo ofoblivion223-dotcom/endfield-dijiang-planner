@@ -42,3 +42,11 @@
 @media(max-width:600px){.paintBar button{font-size:var(--t-sm);padding:var(--s1) var(--s2)}.boardActions button{min-height:var(--touch-h);font-size:var(--t-sm)}}
 
 @media(max-width:840px){.boardStatus{display:block;margin-top:var(--s2);padding:var(--s2)}}
+
+/* First-use guidance stays close to the corresponding controls. */
+.paintHint{margin:0 0 var(--s2);line-height:1.55}
+.paintBar{margin-bottom:var(--s2)}
+.inputLegend{margin:var(--s2) 0 var(--s2);font-size:var(--t-sm);gap:var(--s1) var(--s3)}
+.manualCheck{border-top:var(--border) solid var(--line);margin-top:var(--s4);padding-top:var(--s3)}
+.manualCheck h3{font-size:var(--t-sm)}
+.manualCheck button{width:100%;margin-top:var(--s2)}

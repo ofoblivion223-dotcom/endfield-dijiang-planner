@@ -34,7 +34,14 @@ function drawBoard(target,grid=null){
   }
  }
 }
-function modeUI(){for(const b of document.querySelectorAll("[data-mode]"))b.setAttribute("aria-pressed",String(b.dataset.mode===mode));$("fixedPicker").hidden=mode!=="fixed";}
+function modeUI(){for(const b of document.querySelectorAll("[data-mode]"))b.setAttribute("aria-pressed",String(b.dataset.mode===mode));$("fixedPicker").hidden=mode!=="fixed";
+ const hints={
+  obstacle:"ピースを置けないマスを押して × を設定します。もう一度押すと空きマスに戻ります。",
+  fixed:"最初から色が入っているブロックの色を選んでマスを押します。同じ色でもう一度押すと空きマスに戻ります。",
+  erase:"マスを押して、障害物や固定ブロックを空きマスに戻します。"
+ };
+ $("paintHint").textContent=hints[mode];
+}
 for(const b of document.querySelectorAll("[data-mode]"))b.onclick=()=>{mode=b.dataset.mode;modeUI();};
 function buildReq(id,rows,isRow){
  const table=$(id);table.replaceChildren();const h=el("tr");let corner=el("th",isRow?"行":"色");corner.scope="col";h.append(corner);
@@ -119,7 +126,7 @@ function showResult(r){
  const host=$("placementList");host.replaceChildren();for(const p of r.placements){const card=el("div",undefined,"pieceCard"),info=el("div",undefined,"pieceInfo");info.append(el("strong",p.label+"・"+colorName(p.color)),el("span","開始 "+letters[p.col]+(p.row+1)+" / 時計回り "+p.angle+"°"));card.append(miniShape(p.shape,p.color),info);host.append(card);}if(!r.placements.length)host.append(el("p","固定ブロックだけで条件を満たしています。","help"));
  $("copyStatus").textContent="";$("answer").scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"start"});
 }
-$("solve").onclick=()=>{invalidate("探索中（最大12秒）…");let config=JSON.parse(JSON.stringify(state));if(summary().length){report("盤面と必要数の赤枠・メッセージを確認してください。",true);const invalid=document.querySelector(".reqInvalid");invalid?.focus();return;}try{CircuitSolver.prepare(config)}catch(e){report(e.message,true);return;}$("solve").disabled=true;$("cancel").hidden=false;worker=new Worker("worker.js");worker.onmessage=({data:r})=>{stop();if(r.status==="found"){report("条件を満たす解が見つかりました。");showResult(r);}else if(r.status==="timeout")report("時間内に解が見つかりませんでした。解なしとは断定できません。",true);else report(r.message||"指定した条件では解がありません。",true);};worker.onerror=()=>{stop();report("計算に失敗しました。",true);};worker.postMessage({config,ms:12000});};
+$("solve").onclick=()=>{invalidate("探索中（最大12秒）…");let config=JSON.parse(JSON.stringify(state));if(summary().length){report("盤面と必要数の赤枠・メッセージを確認してください。",true);const invalid=document.querySelector(".reqInvalid");invalid?.focus();return;}try{CircuitSolver.prepare(config)}catch(e){report(e.message,true);return;}$("solve").disabled=true;$("cancel").hidden=false;worker=new Worker("worker.js");worker.onmessage=({data:r})=>{stop();if(r.status==="found"){report("条件を満たす解が見つかりました。");showResult(r);}else if(r.status==="timeout")report("時間内に解が見つかりませんでした。解なしとは断定できません。",true);else if(r.status==="invalid")report("入力条件を確認してください。 "+(r.message||""),true);else if(r.status==="none")report((r.message||"指定した条件では解がありません。")+" 行・列の数字、障害物（×）、固定色、ピースの形と個数を確認してください。",true);else report("計算結果を取得できませんでした。再試行してください。",true);};worker.onerror=()=>{stop();report("計算に失敗しました。",true);};worker.postMessage({config,ms:12000});};
 $("cancel").onclick=()=>{stop();report("計算を中止しました。");};
 $("copy").onclick=async()=>{if(!result)return;const text=result.placements.map(p=>p.label+" "+colorName(p.color)+" "+letters[p.col]+(p.row+1)+" 時計回り"+p.angle+"°").join("\n");try{await navigator.clipboard.writeText(text);$("copyStatus").textContent="コピーしました。";}catch(e){const t=el("textarea");t.value=text;document.body.append(t);t.select();$("copyStatus").textContent=document.execCommand("copy")?"コピーしました。":"コピーできませんでした。";t.remove();}};
 function showShot(file){if(!file||!file.type.startsWith("image/"))return;if(shotUrl)URL.revokeObjectURL(shotUrl);shotUrl=URL.createObjectURL(file);$("shotPreview").src=shotUrl;$("shotPreview").hidden=false;$("removeShot").hidden=false;$("shotPreview").closest("details").open=true;}

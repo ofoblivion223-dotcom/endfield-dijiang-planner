@@ -10,10 +10,10 @@ function normalize(raw) {
   const fixed=[0,0,0,0,0,0],candidate=[];let sx=0,sy=0,actualFixed=0;
   for(let i=0;i<25;i++){const v=board[i],x=i%5-CENTER,y=Math.floor(i/5)-CENTER;if(v===0)candidate.push({i,x,y});if(v>0){fixed[v-1]++;actualFixed+=v;sx+=v*x;sy+=v*y;}}
   const remaining=stock.map((v,i)=>raw.includesFixed?v-fixed[i]:v);
-  if(remaining.some(v=>v<0))throw Error("固定済みの気球が全体個数を超えています。");
+  if(remaining.some(v=>v<0))throw Error("固定済みの風船が全体個数を超えています。");
   const n=remaining.reduce((a,b)=>a+b,0);
-  if(n>candidate.length)throw Error("残りの気球が、配置できるマスより多くなっています。");
-  if(n+fixed.reduce((a,b)=>a+b,0)===0)throw Error("気球の個数を入力してください。");
+  if(n>candidate.length)throw Error("残りの風船が、配置できるマスより多くなっています。");
+  if(n+fixed.reduce((a,b)=>a+b,0)===0)throw Error("風船の個数を入力してください。");
   const total=actualFixed+remaining.reduce((sum,v,i)=>sum+v*(i+1),0);
   if(raw.minLift!==""&&raw.minLift!=null){const v=Number(raw.minLift);if(!Number.isFinite(v)||!Number.isInteger(v)||v<0)throw Error("必要浮力は0以上の整数にしてください。");
     if(total<v)throw Error("浮力の合計が必要浮力に届いていません。");}
@@ -66,7 +66,7 @@ function validate(raw,layout){
   }
   const remaining=p.remaining.map((v,i)=>v-used[i]);
   const valid=remaining.every(x=>x===0)&&x===0&&y===0;
-  return {valid,x,y,total,remaining,message:valid?"すべての気球を使用し、上下左右のバランスが取れています。":remaining.some(x=>x<0)?"気球の使用数が在庫を超えています。":remaining.some(x=>x>0)?"まだ使用していない気球があります。":"上下左右のバランスが取れていません。"};
+  return {valid,x,y,total,remaining,message:valid?"すべての風船を使用し、上下左右のバランスが取れています。":remaining.some(x=>x<0)?"風船の使用数が在庫を超えています。":remaining.some(x=>x>0)?"まだ使用していない風船があります。":"上下左右のバランスが取れていません。"};
 }
 const api={normalize,solve,validate};
 if(typeof module!=="undefined"&&module.exports)module.exports=api;else root.BalloonSolver=api;

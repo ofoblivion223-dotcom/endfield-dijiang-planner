@@ -1,0 +1,523 @@
+{
+  "source": "Ver1.7装備一覧.txt（2026-12-26提供）",
+  "templates": [
+    {
+      "id": "t1",
+      "op": "Kay",
+      "label": "Ver1.7 テンプレ",
+      "provisional": false,
+      "gear": [
+        "Frontiers HVY Gauntlets",
+        "Frontiers HVY Steel Plate",
+        "Frontiers Composite RHA",
+        "Rift Trekker Silver Blade"
+      ],
+      "minLevel": 70,
+      "sourceLine": 1
+    },
+    {
+      "id": "t2",
+      "op": "Mimino",
+      "label": "Ver1.7 テンプレ",
+      "provisional": true,
+      "gear": [
+        "AIC Fieldwork Wraps",
+        "Eternal Xiranite Light Armor",
+        "Eternal Xiranite Bracing Slab",
+        "Eternal Xiranite Bracing Slab"
+      ],
+      "minLevel": 70,
+      "sourceLine": 2
+    },
+    {
+      "id": "t3",
+      "op": "Argent Flow",
+      "label": "Ver1.7 テンプレ",
+      "provisional": false,
+      "gear": [
+        "Pulser Labs Light Gauntlets",
+        "Pulser Labs Light Armor",
+        "Pulser Labs Armor Slab",
+        "LYNX Slab"
+      ],
+      "minLevel": 70,
+      "sourceLine": 3
+    },
+    {
+      "id": "t4",
+      "op": "Si",
+      "label": "Ver1.7 テンプレ",
+      "provisional": false,
+      "gear": [
+        "Type 50 Yinglung Hands PPE",
+        "Type 50 Yinglung Soft Armor",
+        "Type 50 Yinglung Beacon",
+        "LYNX Slab"
+      ],
+      "minLevel": 70,
+      "sourceLine": 4
+    },
+    {
+      "id": "t5",
+      "op": "Typhoeus",
+      "label": "Ver1.7 テンプレ",
+      "provisional": false,
+      "gear": [
+        "Deep Rampart Gauntlets",
+        "Deep Rampart Armor",
+        "Deep Rampart Comms",
+        "LYNX Slab"
+      ],
+      "minLevel": 70,
+      "sourceLine": 5
+    },
+    {
+      "id": "t6",
+      "op": "Purrchena",
+      "label": "Ver1.7 テンプレ",
+      "provisional": false,
+      "gear": [
+        "LYNX Gauntlets",
+        "Eternal Xiranite Light Armor",
+        "Eternal Xiranite Heavy Slab",
+        "Eternal Xiranite Heavy Slab"
+      ],
+      "minLevel": 70,
+      "sourceLine": 6
+    },
+    {
+      "id": "t7",
+      "op": "Arcane",
+      "label": "知性型",
+      "provisional": false,
+      "gear": [
+        "Deepsink Gloves",
+        "Tide Fall Light Armor T1",
+        "Turbid Cutting Torch",
+        "Eternal Xiranite Bracing Slab"
+      ],
+      "minLevel": 70,
+      "sourceLine": 7
+    },
+    {
+      "id": "t8",
+      "op": "Arcane",
+      "label": "意志型",
+      "provisional": false,
+      "gear": [
+        "Eternal Xiranite Wraps",
+        "Eternal Xiranite Light Armor",
+        "Eternal Xiranite Bracing Slab",
+        "Eternal Xiranite Bracing Slab"
+      ],
+      "minLevel": 70,
+      "sourceLine": 8
+    },
+    {
+      "id": "t9",
+      "op": "Liino",
+      "label": "Ver1.7 テンプレ",
+      "provisional": false,
+      "gear": [
+        "LYNX Gauntlets",
+        "Eternal Xiranite Light Armor",
+        "LYNX Slab",
+        "LYNX Slab"
+      ],
+      "minLevel": 70,
+      "sourceLine": 9
+    },
+    {
+      "id": "t10",
+      "op": "Mi Fu",
+      "label": "Ver1.7 テンプレ",
+      "provisional": false,
+      "gear": [
+        "Grizzled Edge Gauntlets",
+        "Grizzled Edge Armor",
+        "Grizzled Edge Push Knife",
+        "Grizzled Edge Push Knife"
+      ],
+      "minLevel": 70,
+      "sourceLine": 10
+    },
+    {
+      "id": "t11",
+      "op": "Zhuang Fangyi",
+      "label": "Ver1.7 テンプレ",
+      "provisional": false,
+      "gear": [
+        "Xiranflow Gloves",
+        "Xiranflow Light Armor",
+        "Xiranflow Baton",
+        "LYNX Slab"
+      ],
+      "minLevel": 70,
+      "sourceLine": 11
+    },
+    {
+      "id": "t12",
+      "op": "Camille",
+      "label": "Ver1.7 テンプレ",
+      "provisional": false,
+      "gear": [
+        "Frontiers Fiber Gloves T1",
+        "Frontiers Protection Suit",
+        "Frontiers Extra O2 Tube",
+        "Rift Trekker Silver Blade"
+      ],
+      "minLevel": 70,
+      "sourceLine": 12
+    },
+    {
+      "id": "t13",
+      "op": "Rossi",
+      "label": "Ver1.7 テンプレ",
+      "provisional": false,
+      "gear": [
+        "Redeemer Gloves",
+        "MI Security Armor T1",
+        "MI Security Scope T1",
+        "MI Security Scope T1"
+      ],
+      "minLevel": 70,
+      "sourceLine": 13
+    },
+    {
+      "id": "t14",
+      "op": "Gilberta",
+      "label": "Ver1.7 テンプレ",
+      "provisional": false,
+      "gear": [
+        "Eternal Xiranite Wraps",
+        "Eternal Xiranite Light Armor",
+        "Eternal Xiranite Auxiliary Arm",
+        "Eternal Xiranite Auxiliary Arm"
+      ],
+      "minLevel": 70,
+      "sourceLine": 14
+    },
+    {
+      "id": "t15",
+      "op": "Tangtang",
+      "label": "Ver1.7 テンプレ",
+      "provisional": false,
+      "gear": [
+        "Qingbo Gauntlets",
+        "Qingbo Heavy Armor",
+        "Qingbo Positioning Kit",
+        "Qingbo Positioning Kit"
+      ],
+      "minLevel": 70,
+      "sourceLine": 15
+    },
+    {
+      "id": "t16",
+      "op": "Yvonne",
+      "label": "Ver1.7 テンプレ",
+      "provisional": false,
+      "gear": [
+        "MI Security Hands PPE",
+        "MI Security Overalls",
+        "MI Security Toolkit",
+        "MI Security Toolkit"
+      ],
+      "minLevel": 70,
+      "sourceLine": 16
+    },
+    {
+      "id": "t17",
+      "op": "Laevatain",
+      "label": "Ver1.7 テンプレ",
+      "provisional": false,
+      "gear": [
+        "Hot Work Gauntlets",
+        "Redeemer Armor",
+        "Hot Work Pyrometer",
+        "Hot Work Pyrometer"
+      ],
+      "minLevel": 70,
+      "sourceLine": 17
+    },
+    {
+      "id": "t18",
+      "op": "Perlica",
+      "label": "Ver1.7 テンプレ",
+      "provisional": false,
+      "gear": [
+        "Qingbo Gloves",
+        "Redeemer Armor",
+        "Qingbo Cask",
+        "Qingbo Cask"
+      ],
+      "minLevel": 70,
+      "sourceLine": 18
+    },
+    {
+      "id": "t19",
+      "op": "Arclight",
+      "label": "Ver1.7 テンプレ",
+      "provisional": false,
+      "gear": [
+        "Frontiers Fiber Gloves T1",
+        "Redeemer Armor",
+        "Frontiers Extra O2 Tube T1",
+        "Frontiers Extra O2 Tube T1"
+      ],
+      "minLevel": 70,
+      "sourceLine": 19
+    },
+    {
+      "id": "t20",
+      "op": "Xaihi",
+      "label": "Ver1.7 テンプレ",
+      "provisional": false,
+      "gear": [
+        "Rift Trekker Gloves",
+        "Redeemer Armor",
+        "Frontiers Extra O2 Tube T1",
+        "Frontiers Extra O2 Tube T1"
+      ],
+      "minLevel": 70,
+      "sourceLine": 20
+    },
+    {
+      "id": "t21",
+      "op": "Last Rite",
+      "label": "Ver1.7 テンプレ",
+      "provisional": false,
+      "gear": [
+        "Tide Surge Gauntlets",
+        "Wave Swell Heavy Armor",
+        "Hanging River O2 Tube",
+        "Hanging River O2 Tube"
+      ],
+      "minLevel": 70,
+      "sourceLine": 21
+    },
+    {
+      "id": "t22",
+      "op": "Ember",
+      "label": "Ver1.7 テンプレ",
+      "provisional": false,
+      "gear": [
+        "LYNX Gauntlets",
+        "Rift Trekker Light Armor",
+        "LYNX Connector T1",
+        "LYNX Aegis Injector"
+      ],
+      "minLevel": 70,
+      "sourceLine": 22
+    },
+    {
+      "id": "t23",
+      "op": "Wulfgard",
+      "label": "Ver1.7 テンプレ",
+      "provisional": false,
+      "gear": [
+        "Qingbo Gauntlets",
+        "Qingbo Heavy Armor",
+        "Qingbo Bamboo Cutter",
+        "Rift Trekker Silver Blade"
+      ],
+      "minLevel": 70,
+      "sourceLine": 23
+    },
+    {
+      "id": "t24",
+      "op": "Akekuri",
+      "label": "Ver1.7 テンプレ",
+      "provisional": false,
+      "gear": [
+        "Frontiers Fiber Gloves T1",
+        "Frontiers Protection Suit",
+        "Frontiers Extra O2 Tube T1",
+        "Redeemer Seal"
+      ],
+      "minLevel": 70,
+      "sourceLine": 24
+    },
+    {
+      "id": "t25",
+      "op": "Ardelia",
+      "label": "Ver1.7 テンプレ",
+      "provisional": false,
+      "gear": [
+        "Eternal Xiranite Wraps",
+        "Eternal Xiranite Light Armor",
+        "Eternal Xiranite Bracing Slab",
+        "Eternal Xiranite Auxiliary Arm"
+      ],
+      "minLevel": 70,
+      "sourceLine": 25
+    },
+    {
+      "id": "t26",
+      "op": "Pogranichnik",
+      "label": "Ver1.7 テンプレ",
+      "provisional": false,
+      "gear": [
+        "Type 50 Yinglung Gloves T1",
+        "Eternal Xiranite Light Armor",
+        "Type 50 Yinglung Knife",
+        "Type 50 Yinglung Knife"
+      ],
+      "minLevel": 70,
+      "sourceLine": 26
+    },
+    {
+      "id": "t27",
+      "op": "Lifeng",
+      "label": "Ver1.7 テンプレ",
+      "provisional": false,
+      "gear": [
+        "Swordmancer TAC Gauntlets",
+        "Swordmancer Heavy Armor",
+        "Swordmancer Flint",
+        "Swordmancer Flint"
+      ],
+      "minLevel": 70,
+      "sourceLine": 27
+    },
+    {
+      "id": "t28",
+      "op": "Endministrator (female)",
+      "label": "Ver1.7 テンプレ",
+      "provisional": false,
+      "gear": [
+        "Grizzled Edge Gauntlets T1",
+        "Grizzled Edge Armor T1",
+        "Grizzled Edge Push Knife T1",
+        "Grizzled Edge Push Knife T1"
+      ],
+      "minLevel": 70,
+      "sourceLine": 28
+    },
+    {
+      "id": "t29",
+      "op": "Chen Qianyu",
+      "label": "Ver1.7 テンプレ",
+      "provisional": false,
+      "gear": [
+        "Swordmancer TAC Gauntlets",
+        "Swordmancer Heavy Armor T1",
+        "Swordmancer Dagger",
+        "Swordmancer Dagger"
+      ],
+      "minLevel": 70,
+      "sourceLine": 29
+    },
+    {
+      "id": "t30",
+      "op": "Da Pan",
+      "label": "Ver1.7 テンプレ",
+      "provisional": false,
+      "gear": [
+        "Æthertech Gloves",
+        "Rift Trekker Heavy Armor",
+        "Æthertech Stabilizer",
+        "Æthertech Stabilizer"
+      ],
+      "minLevel": 70,
+      "sourceLine": 30
+    },
+    {
+      "id": "t31",
+      "op": "Estella",
+      "label": "Ver1.7 テンプレ",
+      "provisional": false,
+      "gear": [
+        "Frontiers Fiber Gloves",
+        "Type 50 Yinglung Heavy Armor",
+        "Type 50 Yinglung Radar",
+        "Type 50 Yinglung Radar"
+      ],
+      "minLevel": 70,
+      "sourceLine": 31
+    },
+    {
+      "id": "t32",
+      "op": "Avywenna",
+      "label": "Ver1.7 テンプレ",
+      "provisional": false,
+      "gear": [
+        "Rift Trekker Hands",
+        "Bonekrusha Poncho T1",
+        "Bonekrusha Figurine",
+        "Bonekrusha Figurine"
+      ],
+      "minLevel": 70,
+      "sourceLine": 32
+    },
+    {
+      "id": "t33",
+      "op": "Snowshine",
+      "label": "Ver1.7 テンプレ",
+      "provisional": false,
+      "gear": [
+        "Eternal Xiranite Gloves T1",
+        "Rift Trekker Light Armor",
+        "Eternal Xiranite Auxiliary Arm",
+        "Eternal Xiranite Auxiliary Arm"
+      ],
+      "minLevel": 70,
+      "sourceLine": 33
+    },
+    {
+      "id": "t34",
+      "op": "Antal",
+      "label": "Ver1.7 テンプレ",
+      "provisional": false,
+      "gear": [
+        "Eternal Xiranite Gloves",
+        "Redeemer Armor",
+        "Eternal Xiranite Heavy Slab",
+        "Eternal Xiranite Heavy Slab"
+      ],
+      "minLevel": 70,
+      "sourceLine": 34
+    },
+    {
+      "id": "t35",
+      "op": "Catcher",
+      "label": "Ver1.7 テンプレ",
+      "provisional": false,
+      "gear": [
+        "LYNX Gloves",
+        "Eternal Xiranite Light Armor",
+        "Eternal Xiranite Heavy Slab",
+        "Eternal Xiranite Heavy Slab"
+      ],
+      "minLevel": 70,
+      "sourceLine": 35
+    },
+    {
+      "id": "t36",
+      "op": "Alesh",
+      "label": "Ver1.7 テンプレ",
+      "provisional": false,
+      "gear": [
+        "Frontiers Fiber Gloves T1",
+        "Redeemer Armor",
+        "Frontiers Extra O2 Tube T1",
+        "Frontiers Extra O2 Tube T1"
+      ],
+      "minLevel": 70,
+      "sourceLine": 36
+    },
+    {
+      "id": "t37",
+      "op": "Fluorite",
+      "label": "Ver1.7 テンプレ",
+      "provisional": false,
+      "gear": [
+        "Qingbo Gauntlets",
+        "Qingbo Heavy Armor",
+        "Qingbo Bamboo Cutter",
+        "Rift Trekker Silver Blade"
+      ],
+      "minLevel": 70,
+      "sourceLine": 37
+    }
+  ]
+}

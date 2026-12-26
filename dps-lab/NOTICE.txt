@@ -43,3 +43,23 @@ Datafield comparison has been performed in this integration.
 Tracking disabled; Enka import available on original website only.
 Manual JSON import/export, .rot formats and local save identifiers unchanged.
 Runtime dependency notices are in DEPENDENCIES-LICENSES.txt.
+
+Japanese terminology update (2026-12-26):
+- Potential names confirmed by matching character ID and rank in
+  AKE 1.7.2 CharacterPotentialTable and original translation IDs:
+  https://data.akedata.wiki/public/1.7.2/12286495-6/TableCfg/CharacterPotentialTable.json
+- Japanese names / weapon effects / labels:
+  https://data.akedata.wiki/public/1.7.2/12286495-6/TableCfg/I18nTextTable_JP.json
+- Official character names: https://endfield.gryphline.com/ja-jp/operator
+- Laevatain's Twilight (ラグナロク) confirmed in official update notice:
+  https://endfield.gryphline.com/ja-jp/news/0751
+- Mimino (not yet present in the 1.7.2 CharacterTable snapshot) names
+  cross-checked against public secondary sources:
+  https://endline.app/operators/op-mimino
+  https://wiki.kanotype.net/ja/ミミノ(アークナイツ：エンドフィールド)
+  https://yuanaruru.com/endfield-wiki/ja/community/mimino/
+- Source-specific English names/descriptions remain in original form where
+  equality with Japanese game data has not been established. Game ID,
+  calculation data and engine are unchanged.
+- Introductory workflow and calculation conditions added; linked to the
+  separate PT comparison tool for easier build comparisons.

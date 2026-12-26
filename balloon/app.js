@@ -40,8 +40,8 @@ function drawBoard(host,layout,editable){
       const i=5*y+x,b=state.board[i],v=layout[i];
       let cls="cell",main="",small="",desc="";
       if(b===-1){cls+=" blocked";main="×";desc="配置不可";}
-      else if(b>0){cls+=" fixed";main=String(b);small="固定";desc="固定気球 "+b;}
-      else if(v>0){cls+=editable?" manual":" solution";main=String(v);small=editable?"手動":"配置";desc=(editable?"手動気球 ":"置く気球 ")+v;}
+      else if(b>0){cls+=" fixed";main=String(b);small="固定";desc="固定風船 "+b;}
+      else if(v>0){cls+=editable?" manual":" solution";main=String(v);small=editable?"手動":"配置";desc=(editable?"手動風船 ":"置く風船 ")+v;}
       else{cls+=" available";main="○";desc="配置可能";}
       if(i===12)cls+=" centerCell";
       const cell=el(editable?"button":"div",undefined,cls);
@@ -75,6 +75,12 @@ function buildStock(){
 function modeUI(){
  for(const b of document.querySelectorAll("[data-mode]"))b.setAttribute("aria-pressed",String(b.dataset.mode===mode));
  $("valuePicker").hidden=mode==="toggle";
+ const hints={
+  toggle:"マスを押すたびに ×（配置不可）と ○（配置可）が切り替わります。固定・手動のマスも上書きされます。",
+  fixed:"ゲームで最初から置かれている風船の数字を選んで、そのマスを押します。同じ数字でもう一度押すと配置可に戻ります。",
+  manual:"自分の配置を試すモードです。数字を選び、○のマスを押して置く・消すを切り替えます。"
+ };
+ $("paintHint").textContent=hints[mode];
 }
 for(const b of document.querySelectorAll("[data-mode]"))b.addEventListener("click",()=>{mode=b.dataset.mode;modeUI();});
 function syncInputs(){$("includesFixed").checked=state.includesFixed;$("minLift").value=state.minLift;$("solveMode").value=state.solveMode;buildStock();modeUI();render();}
@@ -83,7 +89,7 @@ $("minLift").oninput=()=>{if(state.minLift===$("minLift").value)return;record();
 $("solveMode").onchange=()=>{if(state.solveMode===$("solveMode").value)return;record();state.solveMode=$("solveMode").value;clearAnswer("探索方法を変更しました。新しい条件で答えを計算してください。");save();};
 $("enableAll").onclick=()=>{if(!state.board.includes(-1))return;record();state.board=state.board.map(v=>v===-1?0:v);clearAnswer("全マスを配置可にしました。固定・手動配置はそのままです。");render();save();};
 $("disableAll").onclick=()=>{if(!state.board.some(v=>v!==-1)&&!state.manual.some(Boolean))return;
- if(!confirmReplace("全マスを配置不可にします。固定気球・手動配置も消去します。よろしいですか？"))return;
+ if(!confirmReplace("全マスを配置不可にします。固定風船・手動配置も消去します。よろしいですか？"))return;
  record();state.board=Array(25).fill(-1);state.manual=Array(25).fill(0);clearAnswer("全マスを配置不可にしました。");render();save();};
 $("clearPaint").onclick=()=>{if(!state.manual.some(Boolean))return;
  if(!confirmReplace("手動配置をすべて消去します。よろしいですか？"))return;
@@ -97,8 +103,8 @@ function replaceInputs(next,message,prompt){
  state=next;mode="toggle";$("paintValue").value="1";syncInputs();clearAnswer(message);save();
 }
 $("example").onclick=()=>{const next=initial();for(const i of [2,10,12,14,22])next.board[i]=0;next.stock[1]=2;
- replaceInputs(next,"入力例です。浮力2の気球2個で、左右または上下を釣り合わせます。","現在の盤面・気球の個数・設定を入力例に置き換えます。よろしいですか？");};
-$("reset").onclick=()=>replaceInputs(initial(),"すべての入力を初期化しました。","現在の盤面・気球の個数・設定をすべて初期化します。よろしいですか？");
+ replaceInputs(next,"入力例です。浮力2の風船2個で、左右または上下を釣り合わせます。","現在の盤面・風船の個数・設定を入力例に置き換えます。よろしいですか？");};
+$("reset").onclick=()=>replaceInputs(initial(),"すべての入力を初期化しました。","現在の盤面・風船の個数・設定をすべて初期化します。よろしいですか？");
 $("undo").onclick=()=>{
  if(!history.length)return;const previous=history.pop();state=previous.state;mode=previous.mode;$("paintValue").value=previous.paintValue;
  syncInputs();clearAnswer("1つ前の入力に戻しました。答えを再計算できます。");updateUndo();save();
@@ -129,8 +135,8 @@ function showAnswer(){
  drawBoard($("answerBoard"),layout,false);$("copyStatus").textContent="";
  const placed=[],fixed=[];
  for(let i=0;i<25;i++){if(state.board[i]>0)fixed.push(coordinate(i)+"： "+state.board[i]);else if(state.board[i]===0&&layout[i]>0)placed.push(coordinate(i)+"： "+layout[i]);}
- $("placementText").textContent="新しく配置する気球： "+(placed.join("、")||"なし");
- $("fixedText").textContent="固定気球： "+(fixed.join("、")||"なし");
+ $("placementText").textContent="新しく配置する風船： "+(placed.join("、")||"なし");
+ $("fixedText").textContent="固定風船： "+(fixed.join("、")||"なし");
 }
 $("solve").onclick=()=>{
  clearAnswer("探索中（最大8秒）…");let cfg=config();

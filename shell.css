@@ -94,3 +94,41 @@ input,select,button{font-size:var(--t-sm)}
   .siteIdentity strong{line-height:1.35;font-size:.8125rem}
   .toolMain{padding:var(--s4) var(--s3)}
 }
+
+/* First-use guidance: concise instructions close to the actual inputs. */
+.quickGuide{display:flex;align-items:flex-start;flex-wrap:wrap;gap:var(--s2) var(--s4);padding:var(--s3) var(--s4);margin:0 0 var(--s4);border:var(--border) solid var(--line);background:var(--panel);font-size:var(--t-sm);line-height:1.65;min-width:0}
+.quickGuide h2{font-size:var(--t-sm);font-weight:750;margin:0;white-space:nowrap}
+.quickGuide .quickSteps{display:flex;flex:1 1 20rem;flex-wrap:wrap;gap:var(--s1) var(--s6);list-style-position:inside;padding:0;margin:0;color:var(--text)}
+.quickGuide .quickSteps li{max-width:100%;padding:0;margin:0}
+.quickGuide .quickSteps li::marker{font-family:var(--numeric-font);font-weight:700}
+.quickGuide a{color:var(--link);text-decoration:underline;text-underline-offset:2px;font-weight:650;overflow-wrap:anywhere}
+.quickGuide p{margin:0;min-width:0}
+.quickGuide button.linkish{padding:0;min-height:auto;text-decoration:underline}
+@media(max-width:600px){.quickGuide{padding:var(--s3);gap:var(--s1) var(--s2)}.quickGuide .quickSteps{flex-direction:column;gap:var(--s1);flex-basis:100%}.quickGuide a{min-height:0}}
+.quickGuide .guideTitle,.quickGuide .guideNote{flex:1 1 100%}
+.quickGuide .guideTitle{display:flex;justify-content:space-between;align-items:baseline;gap:var(--s2) var(--s4);flex-wrap:wrap}
+
+/* Site-wide portal navigation and information links (C2 palette). */
+.portalHeader{gap:20px;justify-content:flex-start;position:relative}
+.portalHeader .siteIdentity{flex:0 1 auto}
+.portalHeader .siteHeaderActions{margin-left:auto}
+.globalNav{display:flex;gap:4px;align-items:center;flex-wrap:wrap;font-size:14px}
+.globalNav>a,.globalNav summary{display:flex;gap:8px;align-items:center;min-height:44px;padding:8px 12px;color:var(--text);font-weight:700;text-decoration:none;border-bottom:3px solid transparent;white-space:nowrap}
+.globalNav>a:hover,.globalNav summary:hover{background:var(--surface)}
+.globalNav [aria-current=page],.globalNav .navCurrent{border-bottom-color:var(--accent-outline)}
+.navMenu{position:relative}
+.navMenu summary{cursor:pointer;list-style:none}
+.navMenu summary::-webkit-details-marker{display:none}
+.navMenu summary::after{content:"";width:6px;height:6px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(45deg);margin-bottom:4px}
+.navMenu[open] summary::after{transform:rotate(225deg);margin-bottom:0}
+.navMenuPanel{position:absolute;z-index:100;top:100%;left:0;min-width:220px;background:var(--panel);border:1px solid var(--line);padding:5px;box-shadow:0 8px 18px rgb(0 0 0 / .10)}
+.navMenuPanel a{display:block;padding:9px 10px;color:var(--text);font-size:14px;text-decoration:none;font-weight:600}
+.navMenuPanel a:hover,.navMenuPanel a[aria-current=page]{background:var(--surface);border-bottom:0}
+.portalFooter{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr) minmax(0,1fr);gap:20px 38px;max-width:90rem;padding:24px;align-items:start;border-top:1px solid var(--line);font-size:14px}
+.portalFooter h2,.portalFooter strong{font-size:15px;font-weight:750;color:var(--text)}
+.portalFooter p{margin-top:7px;font-size:13px}
+.portalFooter nav{display:grid;gap:5px;margin-top:8px}
+.portalFooter nav a{color:var(--text);text-decoration:none;min-height:26px;line-height:1.5}
+.portalFooter nav a:hover{text-decoration:underline}
+@media(max-width:850px){.portalHeader{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px}.portalHeader .siteHeaderActions{grid-row:1;grid-column:2}.globalNav{grid-row:2;grid-column:1/-1;gap:3px}.globalNav>a,.globalNav summary{padding:6px 10px}.portalFooter{grid-template-columns:1fr 1fr}.footerBrand{grid-column:1/-1}.siteInfoMenu .navMenuPanel{left:auto;right:0}}
+@media(max-width:450px){.portalHeader{padding:8px 12px 0}.globalNav{gap:0;justify-content:space-between;flex-wrap:nowrap}.globalNav>a,.globalNav summary{padding:6px 7px;font-size:13px}.portalFooter{padding:18px 12px;gap:16px}.portalFooter nav a{min-height:36px;font-size:13px}.navMenuPanel{min-width:202px}}

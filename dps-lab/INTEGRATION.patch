@@ -104,7 +104,7 @@ index 5cb8eb1..cc95cce 100644
 +</body>
  </html>
 diff --git a/app/src/About.tsx b/app/src/About.tsx
-index 7429039..ddaaf85 100644
+index 7429039..39b32ad 100644
 --- a/app/src/About.tsx
 +++ b/app/src/About.tsx
 @@ -9,16 +9,16 @@
@@ -128,9 +128,30 @@ index 7429039..ddaaf85 100644
  /** A plain link, not Ko-fi's overlay widget: no third-party script on the page. */
  export const KOFI = 'https://ko-fi.com/andresbench';
  const COMMIT = typeof __BUILD_COMMIT__ === 'string' ? __BUILD_COMMIT__ : '';
-@@ -81,12 +81,12 @@ export function About({ bundle }: { bundle: Bundle }): JSX.Element {
+@@ -29,9 +29,16 @@ export function About({ bundle }: { bundle: Bundle }): JSX.Element {
+   const lang = useLang((state) => state.lang);
+   return (
+     <article className="about">
+-      <h2>{t.about.title}</h2>
++      <h2>計算の根拠・注意点</h2>
++      <p>設定したキャラのステータス、武器・装備の効果、技を入力した順番、敵の防御・耐性をもとに戦闘時間とダメージを計算します。最適な編成や技順を自動で選ぶツールではありません。</p>
++      <ul className="methodList">
++        <li><b>計算条件：</b>選択した敵、設定した育成・装備と技順、開始SPと必殺チャージなど行動表の設定を使用。会心は期待値、PT DPSは全キャラの総ダメージ÷経過時間（待ち時間を含む）です。</li>
++        <li><b>行動成立：</b>連携技の発動条件、戦技ポイント（SP）、必殺チャージを確認します。「発動できない行動を除外する」を有効にすると成立しない技はダメージにも時間にも含みません。警告・未計上項目を結果とあわせて確認してください。</li>
++        <li><b>精度：</b>原作者の計算エンジン・ゲーム資料と実測に基づく理論値です。一部の効果、アニメーション時間、発動条件には未確認の仮定があります。Datafield掲載DPSや実戦の数値を保証するものではありません。</li>
++        <li><b>ゲーム名称：</b>公式ゲームデータの日本語名称を同一テキストIDで照合しています。日本語未照合の名称や原典の説明文は英語のまま表示します。</li>
++      </ul>
+       <p className="hint">{t.site.alphaTitle}</p>
+-      <p>{t.about.what}</p>
++      <p>設定と行動表はこのブラウザに保存されます。必要に応じてファイルを書き出してください。</p>
+       <p>
+         {t.about.guide}{' '}
+         <a href={GUIDE[lang]}>
+@@ -80,13 +87,14 @@ export function About({ bundle }: { bundle: Bundle }): JSX.Element {
+       </p>
        <p className="hint">{t.footer.snapshot(bundle.source.pages, bundle.source.maxRevid, bundle.generatedAt.slice(0, 10))}</p>
        <p>{t.about.datamine}</p>
++      <p>日本語名称の照合：<a href="https://data.akedata.wiki/public/1.7.2/12286495-6/TableCfg/I18nTextTable_JP.json" target="_blank" rel="noreferrer">AKE公開ゲームデータ 1.7.2（日本語）</a>。</p>
        <p>
 -        {t.about.enka}{' '}
 +        Enka.Networkからの連携は原作者のサイトで利用可能です。{' '}
@@ -143,7 +164,7 @@ index 7429039..ddaaf85 100644
        <p className="hint">
          {t.about.assets} {t.about.unofficial}
        </p>
-@@ -111,30 +111,3 @@ export function About({ bundle }: { bundle: Bundle }): JSX.Element {
+@@ -111,30 +119,3 @@ export function About({ bundle }: { bundle: Bundle }): JSX.Element {
    );
  }
  
@@ -175,7 +196,7 @@ index 7429039..ddaaf85 100644
 -  );
 -}
 diff --git a/app/src/App.tsx b/app/src/App.tsx
-index adb7f47..6f69bc4 100644
+index adb7f47..720241d 100644
 --- a/app/src/App.tsx
 +++ b/app/src/App.tsx
 @@ -17,10 +17,9 @@ import BuildEditor from './BuildEditor.js';
@@ -230,7 +251,7 @@ index adb7f47..6f69bc4 100644
    return frame(
      <>
 -      <p className="lead">{t.roster.tagline}</p>
-+      <p className="lead">{t.roster.tagline}</p><p className="hint">確認済みの日本語名を表示しています。日本語名や効果原文の照合ができない項目は、英語表記のまま残しています。</p>
++      <p className="lead">キャラを選択して詳細条件を設定します。</p><p className="hint">確認済みの日本語名を表示しています。日本語名や効果説明を照合できない項目は原文（英語）です。</p>
  
        <div className="controls">
          <input
@@ -246,7 +267,7 @@ index adb7f47..6f69bc4 100644
        <section className="grid">
          {operators.map((operator) => (
 diff --git a/app/src/BuildEditor.tsx b/app/src/BuildEditor.tsx
-index 6d5689a..1dc6524 100644
+index 6d5689a..542949c 100644
 --- a/app/src/BuildEditor.tsx
 +++ b/app/src/BuildEditor.tsx
 @@ -37,7 +37,7 @@ import { describeApply, explainEffect } from './explain.js';
@@ -290,7 +311,7 @@ index 6d5689a..1dc6524 100644
            return (
              <tr key={component.key}>
 -              <td>{component.key}</td>
-+              <td>{displayLabel(component.tag ?? component.key)}{component.key.match(/\s*\[[^\]]+\]$/)?.[0] ?? ""}</td>
++              <td>{displayLabel(component.key)}</td>
                <td>
                  <select
                    value={column ?? ''}
@@ -312,6 +333,15 @@ index 6d5689a..1dc6524 100644
          {piece && maxTier > 0 && (
            <label className="slot__tier">
              {t.editor.tier}
+@@ -583,7 +583,7 @@ export default function BuildEditor({
+             />
+           </label>
+           {build.weaponKey && bundle.weapons[build.weaponKey] && (
+-            <WeaponColumns build={build} bundle={bundle} onChange={change} />
++            <><h4 className="panel__sub">武器効果レベル</h4><p className="hint">基質や武器の潜在などを含む、各武器効果の表示レベルを指定してください。</p><WeaponColumns build={build} bundle={bundle} onChange={change} /></>
+           )}
+         </section>
+ 
 @@ -689,7 +689,7 @@ export default function BuildEditor({
                .sort((a, b) => a.class.localeCompare(b.class) || a.name.localeCompare(b.name))
                .map((enemy) => (
@@ -384,19 +414,29 @@ index 05add36..2c719b2 100644
                <td>{format(row.b, 'int')}</td>
                <Delta a={row.a} b={row.b} />
 diff --git a/app/src/Chrome.tsx b/app/src/Chrome.tsx
-index c5d5e91..a79616e 100644
+index c5d5e91..f2db9c1 100644
 --- a/app/src/Chrome.tsx
 +++ b/app/src/Chrome.tsx
-@@ -6,7 +6,7 @@
+@@ -6,8 +6,8 @@
  import type { Bundle } from '@engine/index.js';
  
  import logo from '../assets/logo.svg?raw';
 -import { AGENTS_GUIDE, ENDMIN_GUIDE, KOFI, LanguageSwitch } from './About.js';
-+import { AGENTS_GUIDE, ENDMIN_GUIDE, KOFI } from './About.js';
- import { useLang, useT } from './i18n/index.js';
+-import { useLang, useT } from './i18n/index.js';
++import { KOFI } from './About.js';
++import { useT } from './i18n/index.js';
  
  export type Screen = 'roster' | 'track' | 'about';
-@@ -34,11 +34,11 @@ export function SiteHeader({ screen, onNavigate }: { screen: Screen; onNavigate:
+ 
+@@ -21,7 +21,6 @@ const LOGO = logo.replace(/<style>[\s\S]*?<\/style>/, '');
+ 
+ export function SiteHeader({ screen, onNavigate }: { screen: Screen; onNavigate: (screen: Screen) => void }): JSX.Element {
+   const t = useT();
+-  const lang = useLang((state) => state.lang);
+   return (
+     <header className="site">
+       <a
+@@ -34,21 +33,27 @@ export function SiteHeader({ screen, onNavigate }: { screen: Screen; onNavigate:
        >
          {/* Inline, so the app's colours paint it whatever the system theme is. */}
          <span className="site__logo" aria-hidden="true" dangerouslySetInnerHTML={{ __html: LOGO }} />
@@ -408,9 +448,33 @@ index c5d5e91..a79616e 100644
 -        <span className="site__tag">{t.site.tag}</span>
 +        <span className="site__tag">Andre’s Bench</span>
        </a>
++      <section className="quickGuide labGuide" aria-labelledby="labGuideTitle">
++        <div className="guideTitle">
++          <h2 id="labGuideTitle">使い方</h2>
++          <div className="guideLinks">
++            <a href="#about" onClick={(event) => { event.preventDefault(); onNavigate('about'); }}>計算の根拠・注意点</a>
++          </div>
++        </div>
++        <p className="guideNote">武器や育成を変えたときの火力差を簡単に調べるなら <a href="../dps-compare/">PT火力比較</a> へ。ここでは技を使う順番や敵の条件を細かく設定し、ダメージを検証できます。</p>
++        <ol className="quickSteps">
++          <li><a href="#" onClick={(event) => { event.preventDefault(); onNavigate('roster'); }}>キャラ・装備・育成を設定</a></li>
++          <li><a href="#track" onClick={(event) => { event.preventDefault(); onNavigate('track'); }}>行動表にPTと技を登録</a></li>
++          <li>PT DPSと行動成立を確認</li>
++        </ol>
++      </section>
        <nav className="site__nav" aria-label={t.site.navLabel}>
-         {/* Not a screen of the app: a page of its own (built by seo.ts), so a plain link. */}
-@@ -60,7 +60,7 @@ export function SiteHeader({ screen, onNavigate }: { screen: Screen; onNavigate:
+-        {/* Not a screen of the app: a page of its own (built by seo.ts), so a plain link. */}
+-        <a className="chip" href={ENDMIN_GUIDE[lang]}>
+-          {t.site.nav.guides}
+-        </a>
+-        {/* The page on using the calculator from an AI assistant: the track is hard to learn, and this is the way around it. */}
+-        <a className="chip" href={AGENTS_GUIDE[lang]}>
+-          {t.site.nav.agents}
+-        </a>
+         {SECTIONS.map((section) => (
+           <button
+             key={section}
+@@ -60,7 +65,7 @@ export function SiteHeader({ screen, onNavigate }: { screen: Screen; onNavigate:
              {t.site.nav[section]}
            </button>
          ))}
@@ -419,7 +483,7 @@ index c5d5e91..a79616e 100644
        </nav>
      </header>
    );
-@@ -74,6 +74,10 @@ export function SiteFooter({ bundle, onAbout }: { bundle: Bundle; onAbout: () =>
+@@ -74,6 +79,10 @@ export function SiteFooter({ bundle, onAbout }: { bundle: Bundle; onAbout: () =>
          {t.footer.snapshot(bundle.source.pages, bundle.source.maxRevid, bundle.generatedAt.slice(0, 10))}
        </div>
        <div className="foot__src foot__links">
@@ -488,7 +552,7 @@ index 188a2b7..6ff5a47 100644
                  ))}
              </optgroup>
 diff --git a/app/src/TrackCanvas.tsx b/app/src/TrackCanvas.tsx
-index 3f8fcfa..d733d7a 100644
+index 3f8fcfa..58b27e6 100644
 --- a/app/src/TrackCanvas.tsx
 +++ b/app/src/TrackCanvas.tsx
 @@ -23,6 +23,7 @@ import { explainFrame, explainSp, explainTerm } from './explain.js';
@@ -499,6 +563,24 @@ index 3f8fcfa..d733d7a 100644
  import { say } from './messages.js';
  import { frameAt, type StackSeries, type TrackView } from './track.js';
  import { compact, type BuffMarker, type StepDamage, type TrackDamage } from './trackDamage.js';
+@@ -464,7 +465,7 @@ export function TrackCanvas({
+                   .filter((ghost) => ghost.key === lane.key && ghost.at <= view.length)
+                   .map((ghost) => (
+                     <Info
+-                      key={`ghost-${ghost.kind}-${ghost.after}`}
++                      key={`ghost-${displayAction(ghost.kind)}-${ghost.after}`}
+                       content={
+                         <InfoBody
+                           title={
+@@ -502,7 +503,7 @@ export function TrackCanvas({
+                           borderColor: ELEMENT_COLOR[lane.element] ?? '#888',
+                         }}
+                       >
+-                        {ghost.kind}
++                        {displayAction(ghost.kind)}
+                       </div>
+                     </Info>
+                   ))}
 @@ -517,7 +518,7 @@ export function TrackCanvas({
                        <InfoBody
                          title={(refused ? t.notPlayedTitle : t.skippedTitle)(
@@ -535,6 +617,15 @@ index 3f8fcfa..d733d7a 100644
              {part.stacks ? t.timesStacks(part.stacks) : ''}: {compact(part.damage)}
            </li>
          ))}
+@@ -838,7 +839,7 @@ export function TrackPanels({ bundle, view, cursor }: { bundle: Bundle; view: Tr
+                 <td>{tt.common.step}</td>
+                 <td>
+                   {current.step.actor ? opName(bundle, current.step.actor) : current.step.actorRaw} ·{' '}
+-                  {t.actionLabel[current.step.kind] ?? current.step.kind}
++                  {t.actionLabel[current.step.kind] ?? displayAction(current.step.kind)}
+                 </td>
+               </tr>
+               <tr>
 diff --git a/app/src/analytics.ts b/app/src/analytics.ts
 index f9cb4ca..1f0f101 100644
 --- a/app/src/analytics.ts
@@ -784,7 +875,7 @@ index 96f50ba..c58f08e 100644
 +export function currentLang(): Lang { return 'en'; }
  export type { Strings };
 diff --git a/app/src/i18n/names.ts b/app/src/i18n/names.ts
-index 358b2c7..d46dae0 100644
+index 358b2c7..5702724 100644
 --- a/app/src/i18n/names.ts
 +++ b/app/src/i18n/names.ts
 @@ -1,74 +1,10 @@
@@ -929,7 +1020,7 @@ index 358b2c7..d46dae0 100644
 +export function opName(bundle: Bundle,key: string): string {return JAPANESE.operator(key,bundle.operators[key]?.name ?? key);}
 +export function jpText(text: string): string {return get('text',text);}
 +/** Display labels only; original tokens are still used for .rot exports and simulation. */
-+const labels: Record<string,string> = {Gloves:'グローブ',Armor:'防具',Kit:'アクセサリー',Attack:'攻撃力',AttributeBonus:'能力値補正', 'Ultimate Gain':'必殺チャージ効率',HP:'HP', 'Critical Rate':'会心率','Arts Intensity':'アーツ強度', 'Main Attribute':'主能力', 'Secondary Attribute':'副能力', 'Staggered':'ブレイク状態', 'Vulnerable':'クラッシュ', 'Stagger':'ブレイク', 'Link':'リンク','Confirmed':'確認済み','Inferred':'推定','Unknown':'不明'};
++const labels: Record<string,string> = {Gloves:'腕',Armor:'胴',Kit:'アクセサリー',Attack:'攻撃力',AttributeBonus:'能力値補正', 'Ultimate Gain':'必殺チャージの回復効率',HP:'HP', 'Critical Rate':'会心率','Arts Intensity':'アーツ強度', 'Main Attribute':'メイン能力', 'Secondary Attribute':'サブ能力', 'Staggered':'ブレイク状態', 'Vulnerable':'クラッシュ', 'Stagger':'ブレイク', 'Link':'リンク','Confirmed':'確認済み','Inferred':'推定','Unknown':'不明'};
 +export function displayLabel(label: string):string {
 +  return labels[label] ?? JP_NAMES.term?.[label] ?? JP_NAMES.text?.[label] ?? label;
  }
@@ -938,7 +1029,7 @@ index 358b2c7..d46dae0 100644
 -export function opName(bundle: Bundle, key: string): string {
 -  return currentNames().operator(key, bundle.operators[key]?.name ?? key);
 +export function displayAction(token: string):string {
-+  const map:Record<string,string> = {BA:'通常',FS:'重攻撃',FIN:'終撃',DIVE:'落下攻撃',BS:'戦技',CS:'連携技',ULT:'必殺技',WAIT:'待機',DODGE:'回避'};
++  const map:Record<string,string> = {BA:'通常攻撃',FS:'重攻撃',FIN:'終撃',DIVE:'落下攻撃',BS:'戦技',CS:'連携技',ULT:'必殺技',WAIT:'待機',DODGE:'回避'};
 +  return token.replace(/^(BA|FS|FIN|DIVE|BS|CS|ULT|WAIT|DODGE)/,m=>map[m]??m);
  }
 diff --git a/app/src/messages.ts b/app/src/messages.ts
@@ -969,7 +1060,7 @@ index 4a2618e..22adaed 100644
 +  return formatMessage(message, {name:key=>names.operator(key,bundle.operators[key]?.name ?? key)}, JA_MESSAGES);
  }
 diff --git a/app/src/styles.css b/app/src/styles.css
-index 89e3815..38fffae 100644
+index 89e3815..fcc8762 100644
 --- a/app/src/styles.css
 +++ b/app/src/styles.css
 @@ -1,12 +1,4 @@
@@ -1629,7 +1720,7 @@ index 89e3815..38fffae 100644
  .infocard__sub { margin-top: 6px; font-size: 10px; text-transform: uppercase; letter-spacing: .05em; color: var(--dim); }
  
  /* Buffs under the playhead, left of the ribbon */
-@@ -671,17 +663,118 @@ input[type=text] {
+@@ -671,17 +663,126 @@ input[type=text] {
  .buffs__empty { font-size: 10px; color: var(--dim); }
  .buff {
    position: relative; display: inline-flex; width: 24px; height: 24px; border-radius: 5px;
@@ -1751,6 +1842,121 @@ index 89e3815..38fffae 100644
 +input[type=range], input[type=checkbox],input[type=radio]{accent-color:var(--accent)}
 +@media(max-width:820px){.editor__grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,335px),1fr))}}
 +@media(max-width:600px){.editor__grid{grid-template-columns:minmax(0,1fr)}.stats td{padding:var(--s1)}.effects__list li{grid-template-columns:minmax(6em,1fr) minmax(0,1.2fr) auto;gap:var(--s1)}}
++
++/* Compact instructions; the shared quickGuide defines the site-wide palette and step layout. */
++.labGuide{flex:1 1 100%;width:100%;min-width:0;margin:0}
++.labGuide .guideNote{line-height:1.6;margin:var(--s2) 0}
++.labGuide .guideNote a{font-weight:750;text-decoration:underline}
++.labGuide .quickSteps{margin-top:var(--s2)}
++.methodList{padding-left:1.4em;margin:var(--s3) 0 var(--s4)}
++.methodList li{margin-bottom:var(--s2);overflow-wrap:anywhere}
+diff --git a/app/src/trackDamage.ts b/app/src/trackDamage.ts
+index 985d364..629dc84 100644
+--- a/app/src/trackDamage.ts
++++ b/app/src/trackDamage.ts
+@@ -17,7 +17,7 @@ import {
+ 
+ import { currentT } from './i18n/index.js';
+ import { say } from './messages.js';
+-import { opName } from './i18n/names.js';
++import { opName, currentNames, displayLabel } from './i18n/names.js';
+ import type { TrackView } from './track.js';
+ 
+ export interface StepDamage {
+@@ -100,29 +100,29 @@ export function trackDamage(
+ 
+ /** 12345 → "12.3k", for tight spaces. */
+ export function compact(value: number): string {
+-  if (value >= 1e6) return `${(value / 1e6).toFixed(2)}M`;
+-  if (value >= 1e3) return `${(value / 1e3).toFixed(1)}k`;
++  if (value >= 1e6) return `${(value / 10000).toFixed(1)}万`;
++  if (value >= 1e3) return Math.round(value).toLocaleString('ja-JP');
+   return value.toFixed(0);
+ }
+ 
+ /** How a stat reads in a tooltip: «Physical DMG», «ATK», «Arts Intensity». */
+ const STAT_LABEL: Record<string, string> = {
+-  atk_pct: 'ATK',
+-  atk_flat: 'ATK',
+-  dmg_bonus: 'DMG',
+-  dmg_taken: 'DMG Taken',
+-  susceptibility: 'Susceptibility',
+-  amp: 'Amp',
+-  arts_intensity: 'Arts Intensity',
+-  crit_rate: 'Crit Rate',
+-  crit_dmg: 'Crit DMG',
++  atk_pct: '攻撃力',
++  atk_flat: '攻撃力',
++  dmg_bonus: 'ダメージUP',
++  dmg_taken: '被ダメージ',
++  susceptibility: '脆弱',
++  amp: '増幅',
++  arts_intensity: 'アーツ強度',
++  crit_rate: '会心率',
++  crit_dmg: '会心ダメージ',
+   hp_pct: 'HP',
+   hp_flat: 'HP',
+-  ult_gain_eff: 'Ultimate Gain',
+-  stagger_eff: 'Stagger Efficiency',
+-  treatment: 'Treatment',
+-  dmg_reduction: 'DMG Reduction',
+-  res_ignore: 'RES shred',
++  ult_gain_eff: '必殺チャージの回復効率',
++  stagger_eff: 'ブレイク効率',
++  treatment: '回復量',
++  dmg_reduction: 'ダメージ軽減',
++  res_ignore: '耐性低下',
+ };
+ 
+ /** "Physical DMG +8 %": the line itself, without names. */
+@@ -130,8 +130,8 @@ function describeLine(buff: ActiveBuff): string {
+   const { apply } = buff;
+   const value = apply.value * buff.stacks * buff.scale;
+   const amount = apply.unit === 'frac' ? `${(value * 100).toFixed(1).replace(/\.0$/, '')} %` : value.toFixed(0);
+-  const stat = apply.stat === 'attr' ? (apply.attribute ?? 'attribute') : (STAT_LABEL[apply.stat] ?? apply.stat.replace(/_/g, ' '));
+-  const what = [apply.element, apply.skillType, stat].filter(Boolean).join(' ');
++  const stat = apply.stat === 'attr' ? displayLabel(apply.attribute ?? '能力値') : (STAT_LABEL[apply.stat] ?? apply.stat.replace(/_/g, ' '));
++  const what = [apply.element, apply.skillType, stat].filter((value):value is string=>typeof value === 'string').map(displayLabel).join(' ');
+   return `${what} +${amount}`;
+ }
+ 
+@@ -176,7 +176,7 @@ function toMarkers(bundle: Bundle, buildOf: (key: string) => Build, standing: Ac
+     if (!marker) {
+       marker = {
+         id,
+-        name: apply.name ?? effect.item ?? effect.source.name,
++        name: effectName(buff),
+         icon: buffIcon(bundle, buildOf, buff),
+         side,
+         kind: currentT().notes.kind[effect.source.kind] ?? effect.source.kind,
+@@ -209,10 +209,26 @@ function toMarkers(bundle: Bundle, buildOf: (key: string) => Build, standing: Ac
+   return [...groups.values()].map(({ seen: _seen, ...marker }) => marker);
+ }
+ 
++/** Display-only localized source names. Engine effect IDs and labels stay unchanged. */
++function effectName(buff: ActiveBuff): string {
++  const {effect,apply}=buff;
++  const n=currentNames();
++  if(apply.name) return displayLabel(apply.name);
++  const name=effect.item??effect.source.name;
++  switch(effect.source.kind){
++    case 'weapon': return n.weapon(name,name);
++    case 'gear-set': return n.set(name,name);
++    case 'talent': return n.talent(name);
++    case 'potential': return n.potential(name);
++    case 'skill': return n.skill(name);
++    default: return n.term(name);
++  }
++}
++
+ /** "Frontiers +16 % DMG (Camille)" — for the step tooltip. */
+ function describeBuff(bundle: Bundle, buff: ActiveBuff): string {
+   const { effect, apply } = buff;
+-  const name = apply.name ?? effect.item ?? effect.source.name;
++  const name = effectName(buff);
+   const value = apply.value * buff.stacks * buff.scale;
+   const stacks = buff.stacks > 1 ? ` ×${buff.stacks}` : '';
+   const from = opName(bundle, buff.source);
 diff --git a/app/vite.config.ts b/app/vite.config.ts
 index 56e1059..406c3be 100644
 --- a/app/vite.config.ts
@@ -1777,10 +1983,10 @@ index 56e1059..406c3be 100644
        // The engine is linked as source, not as a built package: one copy of
 diff --git a/app/src/i18n/ja-names.ts b/app/src/i18n/ja-names.ts
 new file mode 100644
-index 0000000..87e7954
+index 0000000..527e256
 --- /dev/null
 +++ b/app/src/i18n/ja-names.ts
-@@ -0,0 +1,1424 @@
+@@ -0,0 +1,1608 @@
 +export const JP_NAMES = {
 +  "operator": {
 +    "Akekuri": "アケクリ",
@@ -2034,7 +2240,16 @@ index 0000000..87e7954
 +    "Combative: Virtuous Gain": "巧技・美徳収益",
 +    "Infliction: Wedge of Civilization": "付術・文明楔",
 +    "Infliction: White Night Nova": "付術・白夜新星",
-+    "Infliction: Wilderness Cluster": "付術・荒廃集積"
++    "Infliction: Wilderness Cluster": "付術・荒廃集積",
++    "Twilight": "ラグナロク",
++    "Cooldown": "クールダウン",
++    "Distributed DoS": "DDoS",
++    "CQB Tactics": "近距離戦術",
++    "Counter-Assault Tactic": "突撃戦術",
++    "Concentrating Fusillade": "集中連射",
++    "Direct LoS Firing": "照準射撃",
++    "Area Marking": "エリアマーキング",
++    "Area Clearance": "エリア掃討"
 +  },
 +  "talent": {
 +    "Skirmisher": "遊刃",
@@ -2111,7 +2326,10 @@ index 0000000..87e7954
 +    "Barrage of Technology": "ハイテクバースト",
 +    "Freezing Point": "氷点",
 +    "Force of Nature": "天地造化",
-+    "Ordained by Heaven": "承天之佑"
++    "Ordained by Heaven": "承天之佑",
++    "Outfitting": "装備適正",
++    "Pre-Ops Mobilization": "作戦ブリーフィング",
++    "Expertise Honing": "改造エキスパート"
 +  },
 +  "potential": {
 +    "Positive Feedback": "ポジティブなFB",
@@ -2284,7 +2502,16 @@ index 0000000..87e7954
 +    "Acuity of Fine Details": "通元識微",
 +    "Sense and Response": "一感一応",
 +    "Absolute Composure": "千定万定",
-+    "Storm of Transformation": "風雲一変"
++    "Storm of Transformation": "風雲一変",
++    "Arts Talent": "与えられしアーツの才覚",
++    "The Guide": "誘導者",
++    "???": "？？？",
++    "Lone Wolf": "独狼",
++    "Armament Prep": "武装整備",
++    "Military Training": "軍事訓練",
++    "Parametric Correction": "パラメーター調整",
++    "Artillery Scheduling": "火力配分",
++    "Continuous Suppression": "徹底制圧"
 +  },
 +  "weapon": {
 +    "Aggeloslayer": "アンゲロス・スレイヤー",
@@ -2692,7 +2919,13 @@ index 0000000..87e7954
 +    "Tide Surge": "満潮",
 +    "Type 50 Yinglung": "50式応龍",
 +    "Xiranflow": "壌流",
-+    "Æthertech": "軽量超域"
++    "Æthertech": "軽量超域",
++    "Basic": "簡易単品装備",
++    "Miner α": "鉱山α型単品装備",
++    "Miner β": "鉱山β型単品装備",
++    "Miner γ": "鉱山γ型単品装備",
++    "Redeemer": "救国",
++    "Rift Trekker": "渡淵"
 +  },
 +  "enemy": {
 +    "Acid Originium Slug": "酸液オリジムシ",
@@ -2787,7 +3020,9 @@ index 0000000..87e7954
 +    "YSTF Elite Blightshade": "応龍精鋭先鋒の蝕影",
 +    "YSTF Glaiver Blightshade": "応龍突撃兵の蝕影",
 +    "YSTF Vanguard Blightshade": "応龍先鋒の蝕影",
-+    "Æthillu": "イーサルー"
++    "Æthillu": "イーサルー",
++    "Marble Aggelomoirai (palecore)": "白亜・アンゲロミラ（palecore）",
++    "Marble Aggelomoirai (palesent)": "白亜・アンゲロミラ（palesent）"
 +  },
 +  "term": {
 +    "Heat Infliction": "灼熱付着",
@@ -2839,7 +3074,7 @@ index 0000000..87e7954
 +    "Heat DMG": "灼熱ダメージUP",
 +    "Flow": "流回",
 +    "Detonate": "噴発",
-+    "HP": "HPアップ",
++    "HP": "HP",
 +    "Infliction": "付術",
 +    "Electric DMG": "電磁ダメージUP",
 +    "Pursuit": "追襲",
@@ -2947,7 +3182,45 @@ index 0000000..87e7954
 +    "unknown": "不明",
 +    "manual": "手動",
 +    "default": "初期値",
-+    "SP Recovery": "SP回復"
++    "SP Recovery": "SP回復",
++    "Potential": "潜在",
++    "Main Attribute": "メイン能力",
++    "Secondary Attribute": "サブ能力",
++    "Gloves": "腕",
++    "Armor": "胴",
++    "Kit": "アクセサリー",
++    "Greatsword": "大剣",
++    "Vulnerability": "クラッシュ",
++    "Cooldown": "クールタイム",
++    "Weakness": "弱体化",
++    "Weaken": "弱体化",
++    "Combustion": "燃焼",
++    "Solidification": "凍結",
++    "Electrification": "感電",
++    "Corrosion": "腐食",
++    "Realspace Stasis": "空間静止",
++    "Amp": "増幅",
++    "Arts Amp": "アーツ増幅",
++    "Electric Amp": "電磁増幅",
++    "Heat Amp": "灼熱増幅",
++    "Electric Susceptibility": "電磁脆弱",
++    "Heat Susceptibility": "灼熱脆弱",
++    "Physical Susceptibility": "物理脆弱",
++    "Crit Rate": "会心率",
++    "Crit DMG": "会心ダメージ",
++    "Ultimate Gain": "必殺チャージの回復効率",
++    "SP Return": "SP返還量",
++    "Slow": "スロー効果",
++    "Treatment Increase per Agility": "敏捷1ごとの回復値UP",
++    "During Ultimate: BATK SEQ 1 Multiplier": "必殺技期間中1段目倍率",
++    "During Ultimate: BATK SEQ 2 Multiplier": "必殺技期間中2段目倍率",
++    "Combustion Duration (s)": "燃焼持続時間（秒）",
++    "Additional ATK DMG Multiplier": "追加攻撃ダメージ倍率",
++    "Base Physical Amp": "基礎物理増幅",
++    "Base Physical Susceptibility": "基礎物理脆弱",
++    "Base Protection": "基礎加護",
++    "Max Susceptibility from Will": "意志による脆弱効果上限",
++    "Susceptibility Increase per Will": "意志1ごとの脆弱効果UP"
 +  },
 +  "text": {
 +    "BATK SEQ 1 Multiplier": "通常攻撃1段目ダメージ倍率",
@@ -3202,12 +3475,129 @@ index 0000000..87e7954
 +    "During Ultimate: Bonus DMG Multiplier per Status Level of Electrification Consumed": "必殺技期間中感電消費1段階ごとの追加ダメージ倍率",
 +    "Additional Ultimate Energy per Infliction Stack": "付着消費1段階ごとの必殺チャージ追加回復量",
 +    "During Ultimate: DMG Multiplier": "必殺技期間中のダメージ倍率",
-+    "During Ultimate: BATK SEQ 3 Multiplier": "必殺技期間中通常攻撃3段目倍率"
++    "During Ultimate: BATK SEQ 3 Multiplier": "必殺技期間中通常攻撃3段目倍率",
++    "Will [S]": "意志UP・小",
++    "Arts DMG [S]": "アーツダメージUP・小",
++    "Suppression: Emergency Boost": "圧制・応急強化",
++    "Strength [L]": "筋力UP・大",
++    "ATK [L]": "攻撃力UP・大",
++    "Combative: Amaranthine Cleave": "巧技・赤断",
++    "Strength [M]": "筋力UP・中",
++    "Arts Intensity [M]": "アーツ強度UP・中",
++    "Brutality: Lands of Yore": "残虐・千秋の旧土",
++    "Intellect [L]": "知性UP・大",
++    "Critical Rate [L]": "会心率UP・大",
++    "Fracture: Artzy Exaggeration": "切骨・芸術暴論",
++    "Agility [M]": "敏捷UP・中",
++    "Physical DMG [M]": "物理ダメージUP・中",
++    "Twilight: Imposing Peak": "夜幕・高山仰止",
++    "Agility [L]": "敏捷UP・大",
++    "ULT Efficiency [L]": "必殺技効率UP・大",
++    "Efficacy: Fuel for the Torch": "効率・灯火燃焼",
++    "Will [L]": "意志UP・大",
++    "Treatment Efficiency [L]": "回復効率UP・大",
++    "Medicant: Shimmering Curtain": "治癒・閃耀の幕",
++    "Heat DMG [L]": "灼熱ダメージUP・大",
++    "Flow: Absolver of Guilt": "流回・汲罪",
++    "Detonate: Brigand's Bane": "噴発・平賊の仇",
++    "ULT Efficiency [M]": "必殺技効率UP・中",
++    "Brutality: Cemented Fury": "残虐・憤怒接合",
++    "HP [L]": "HPアップ・大",
++    "Medicant: Blight Fervor": "治癒・侵蝕性狂熱",
++    "Main Attribute [L]": "メイン能力UP・大",
++    "Arts DMG [L]": "アーツダメージUP・大",
++    "Infliction: Vicious Purge": "付術・残酷粛清",
++    "Will [M]": "意志UP・中",
++    "Electric DMG [M]": "電磁ダメージUP・中",
++    "Suppression: Concentric Circles": "圧制・同心円",
++    "Electric DMG [L]": "電磁ダメージUP・大",
++    "Detonate: Complexed Advantage": "噴発・集約効率",
++    "Main Attribute [S]": "メイン能力UP・小",
++    "Assault: Armament Prep": "強攻・武装整備",
++    "Pursuit: Duty Fulfilled": "追襲・使命遂行",
++    "Treatment Efficiency [M]": "回復効率UP・中",
++    "Medicant: Sweetness and Dreams": "治癒・甘さと夢",
++    "Arts Intensity [L]": "アーツ強度UP・大",
++    "Detonate: Imposing Champion": "噴発・勝者威圧",
++    "Infliction: Tidal Murmurs": "付術・潮汐の囁き",
++    "Physical DMG [L]": "物理ダメージUP・大",
++    "Brutality: Disciplinarian": "残虐・規則遵守",
++    "Suppression: Stacked Hew": "圧制・多層切断",
++    "Assault: Vision for Tomorrow": "強攻・明日への祈り",
++    "Cryo DMG [M]": "寒冷ダメージUP・中",
++    "Suppression: Fin Chaser's Intent": "圧制・鱗獣追い",
++    "HP [M]": "HPアップ・中",
++    "Medicant: Glory of Knighthood": "治癒・騎士の栄光",
++    "Efficacy: Overlapping Flickers": "効率・重なる微光",
++    "ATK [S]": "攻撃力UP・小",
++    "Twilight: Blazing Wail": "夜幕・咆哮する烈火",
++    "Efficacy: Mincing Therapy": "効率・切断療法",
++    "Intellect [M]": "知性UP・中",
++    "Inspiring: Back to the Broken City": "昂揚・残城崩壊",
++    "Medicant: Redemption of Faith": "治癒・信仰救済",
++    "Twilight: Lingering Glow": "夜幕・消えぬ輝き",
++    "Pursuit: Great Hero": "追襲・大英雄",
++    "Infliction: Long Time Wish": "付術・長願",
++    "Cryo DMG [L]": "寒冷ダメージUP・大",
++    "Suppression: Olden Moon": "圧制・在りし日の皓月",
++    "Intellect [S]": "知性UP・小",
++    "Inspiring: Start of a Saga": "昂揚・遠路の始まり",
++    "Strength [S]": "筋力UP・小",
++    "Suppression: Astrophysics": "圧制・宇宙空間物理学",
++    "Efficacy: Dabbles of Ink": "効率・墨筆の彩り",
++    "Efficacy: Feedback Loop": "効率・回環",
++    "Detonate: Bonechilling": "噴発・切骨の寒さ",
++    "Suppression: Streaming Blitz": "圧制・流電",
++    "Efficacy: Secret History": "効率・秘史",
++    "Pursuit: Unending Cycle": "追襲・生々流転",
++    "Infliction: Coursing Stars": "付術・星流る荒野",
++    "Fracture: Gnashing Wolves": "切骨・噛みつく群狼",
++    "Inspiring: Mortise-and-Tenon Analysis": "昂揚・接続分析法",
++    "Efficacy: Weight of Mountain": "効率・山河在り",
++    "Infliction: Lone and Distant Sail": "付術・遠影孤帆",
++    "Flow: Reincarnation": "流回・輪廻",
++    "Pursuit: Transcendent Arts": "追襲・アーツ昇華",
++    "ATK [M]": "攻撃力UP・中",
++    "Flow: Unbridled Edge": "流回・自由奔放",
++    "Efficacy: Tenacious Will": "効率・忍耐力",
++    "Infliction: Conquest of Icy Peaks": "付術・氷山を越えて",
++    "Detonate: Rapid Strike": "噴発・速攻",
++    "Twilight: Humiliation": "夜幕・屈辱",
++    "Nature DMG [L]": "自然ダメージUP・大",
++    "Suppression: Tillite Etchings": "圧制・モレーン蝕痕",
++    "Arts DMG [M]": "アーツダメージUP・中",
++    "Infliction: Road Home for All Life": "付術・衆生の帰路",
++    "Agility [S]": "敏捷UP・小",
++    "Suppression: Layered Suffering": "圧制・多重苦",
++    "Physical DMG [S]": "物理ダメージUP・小",
++    "HP [S]": "HPアップ・小",
++    "Crusher: Honed into Legion": "破砕・鍛錬の兵",
++    "Detonate: Skybreaker": "噴発・スカイブレイカー",
++    "Twilight: Azure Clouds": "夜幕・青雲",
++    "Heat DMG [M]": "灼熱ダメージUP・中",
++    "Pursuit: Aid from the Past": "追襲・往時の援助",
++    "Detonate: Seeker of the Esoteric": "噴発・鉤玄探求",
++    "Twilight: Lustrous Pyre": "夜幕・灯火の煌き",
++    "Assault: Total Support": "強攻・全般支援",
++    "Detonate: Dawn of the Long Night": "噴発・長夜の暁",
++    "Crusher: Princely Deterrence": "破砕・君主威圧",
++    "Combative: Anthem of Cinder": "巧技・残火の余韻",
++    "Flow: Sweetening Function": "流回・あまいエネルギー",
++    "Flow: Thermal Release": "流回・高熱解放",
++    "Medicant: Eye of Talos": "治癒・タロスの目",
++    "Infliction: Sincere Interrogation": "付術・全力追及",
++    "Detonate: Debilitating Assault": "噴発・堅陣破り",
++    "Detonate: Hunter Instinct": "噴発・狩人の本能",
++    "Infliction: Covetous Buildup": "付術・欲望堆積",
++    "Combative: Virtuous Gain": "巧技・美徳収益",
++    "Infliction: Wedge of Civilization": "付術・文明楔",
++    "Infliction: White Night Nova": "付術・白夜新星",
++    "Infliction: Wilderness Cluster": "付術・荒廃集積"
 +  }
 +} as unknown as Record<string, Record<string,string>>;
 diff --git a/app/src/i18n/ja.ts b/app/src/i18n/ja.ts
 new file mode 100644
-index 0000000..7c1c4ae
+index 0000000..3660fa5
 --- /dev/null
 +++ b/app/src/i18n/ja.ts
 @@ -0,0 +1,44 @@
@@ -3216,7 +3606,7 @@ index 0000000..7c1c4ae
 +export const ja: Strings = {
 +  locale: 'ja-JP',
 +  common: {
-+    back: 'キャラクター一覧に戻る', loading: '読み込み中…', copy: 'コピー', cancel: 'キャンセル', save: '保存', rename: '名前を変更', delete: '削除', all: 'すべて', onlyMine: '所持のみ', allOperators: '全キャラクター', none: 'なし', empty: '未設定', level: 'レベル', elite: '昇進', potential: '潜在覚醒', potentialRank: rank => `潜在${rank}`, eliteRank: tier => tier ? `昇進${'ⅠⅡⅢⅣ'[tier-1] ?? tier}` : '未昇進', weapon: '武器', gear: '装備', skills: 'スキル', skillLevels: 'スキルレベル', main: '主能力', sub: '副能力', step: '行動', variant: '構成', title: '名前', seconds: value => `${value.toFixed(1)} 秒`, slot: slot => `枠 ${String(slot).padStart(2,'0')}`, stacks: count => `${count} 層`, andMore: count => ` ほか ${count} 件`,
++    back: 'キャラクター一覧に戻る', loading: '読み込み中…', copy: 'コピー', cancel: 'キャンセル', save: '保存', rename: '名前を変更', delete: '削除', all: 'すべて', onlyMine: '所持のみ', allOperators: '全キャラクター', none: 'なし', empty: '未設定', level: 'レベル', elite: '昇進', potential: '潜在', potentialRank: rank => `潜在${rank}`, eliteRank: tier => tier ? `昇進${'ⅠⅡⅢⅣ'[tier-1] ?? tier}` : '未昇進', weapon: '武器', gear: '装備', skills: 'スキル', skillLevels: 'スキルレベル', main: 'メイン能力', sub: 'サブ能力', step: '行動', variant: '構成', title: '名前', seconds: value => `${value.toFixed(1)} 秒`, slot: slot => `枠 ${String(slot).padStart(2,'0')}`, stacks: count => `${count} 段階`, andMore: count => ` ほか ${count} 件`,
 +  },
 +  language: {label: '言語', en: '日本語', ru: '日本語'},
 +  provenance: {profile:'ゲーム内データ', manual:'手動設定', default:'初期値'},
@@ -3228,13 +3618,13 @@ index 0000000..7c1c4ae
 +  site:{tag:'詳細DPS計算機',alpha:'試験版',alphaTitle:'試験版です。計算結果や保存形式が変わる場合があります。問題は出典ページのGitHubから報告できます。',navLabel:'ツール内ナビゲーション',nav:{guides:'攻略ガイド（原文）',agents:'AI連携（原文）',roster:'キャラクター',track:'行動表・PT DPS',about:'計算の根拠'}},
 +  footer:{counts:c=>`キャラ ${c.operators} 枠 ／ 武器 ${c.weapons} 種 ／ 装備 ${c.gear} 種（${c.sets} セット）／ 敵 ${c.enemies} 種 ／ 戦闘仕様 ${c.mechanics} 件`,roster:count=>`所持 ${count} 人`,snapshot:(pages,revid,date)=>`Wiki ${pages} ページ・最終リビジョン ${revid ?? '—'} ／ ビルド ${date}`,about:'出典・計算の根拠',support:'原作者を支援（Ko-fi）'},
 +  about:{
-+    title:'詳細DPS計算機について',what:'アークナイツ：エンドフィールドの詳細ダメージ計算と行動表シミュレーターです。構成・行動表はブラウザに保存されます。必要に応じてファイルを書き出してください。',honesty:'計算値はゲーム資料・実測・仮定の区別を明示します。モデル化されていない効果も計算結果のそばに表示します。',guide:'原作者による使い方の解説（英語）：',guideLink:'Andre’s Bench ガイド',endminGuide:'管理人の解説（英語）：',endminGuideLink:'管理人ガイド',agents:'AIアシスタントから行動表を書き、検証する手順（英語）：',agentsLink:'AI連携ガイド',measured:'ゲーム内実測と照合した方法、許容誤差、検証資料（原文）：',madeTitle:'計算機の開発について',made:'原作者がAIと協力して作成した計算エンジンを使用しています。ゲームデータ・Wiki・実測に基づく計算であり、一部には未測定の仮定があります。',wrong:'計算に誤りがある場合は原作者へ報告してください：',issues:'GitHubの課題一覧',dataTitle:'ゲームデータ',data:(wiki,license)=>`${wiki} のゲームデータ（${license}）を解析し、単位と注釈を整理しています。`,datamine:'アニメーションフレームと重攻撃SP回復はクライアントデータ（rmxlinux/EndfieldData）に基づきます。',enka:'Enka.Network連携は原作者のサイトで利用できます。',stats:'この統合版は外部アクセス解析を使用しません。',assets:'ゲーム名称・画像・アイコンはGRYPHLINE / Hypergryphに帰属します。',unofficial:'非公式のファンツールです。GRYPHLINE / Hypergryphとの提携はありません。',codeTitle:'ソースコード',code:'コードはMITライセンスで公開されています。',build:commit=>`原作者ビルド ${commit}`,dev:'開発版',supportTitle:'原作者の活動を支援',support:'原作者を支援する場合はこちらからご利用いただけます。',
++    title:'詳細DPS計算機について',what:'アークナイツ：エンドフィールドの詳細ダメージ計算と行動表シミュレーターです。構成・行動表はブラウザに保存されます。必要に応じてファイルを書き出してください。',honesty:'計算値はゲーム資料・実測・仮定の区別を明示します。未計上の効果も計算結果のそばに表示します。',guide:'原作者による使い方の解説（英語）：',guideLink:'Andre’s Bench ガイド',endminGuide:'管理人の解説（英語）：',endminGuideLink:'管理人ガイド',agents:'AIアシスタントから行動表を書き、検証する手順（英語）：',agentsLink:'AI連携ガイド',measured:'ゲーム内実測と照合した方法、許容誤差、検証資料（原文）：',madeTitle:'計算機の開発について',made:'原作者がAIと協力して作成した計算エンジンを使用しています。ゲームデータ・Wiki・実測に基づく計算であり、一部には未測定の仮定があります。',wrong:'計算に誤りがある場合は原作者へ報告してください：',issues:'GitHubの課題一覧',dataTitle:'ゲームデータ',data:(wiki,license)=>`${wiki} のゲームデータ（${license}）を解析し、単位と注釈を整理しています。`,datamine:'アニメーションフレームと重攻撃SP回復はクライアントデータ（rmxlinux/EndfieldData）に基づきます。',enka:'Enka.Network連携は原作者のサイトで利用できます。',stats:'この統合版は外部アクセス解析を使用しません。',assets:'ゲーム名称・画像・アイコンはGRYPHLINE / Hypergryphに帰属します。',unofficial:'非公式のファンツールです。GRYPHLINE / Hypergryphとの提携はありません。',codeTitle:'ソースコード',code:'コードはMITライセンスで公開されています。',build:commit=>`原作者ビルド ${commit}`,dev:'開発版',supportTitle:'原作者の活動を支援',support:'原作者を支援する場合はこちらからご利用いただけます。',
 +  },
 +  editor:{
-+    notFound:'キャラクターが見つかりません。',operator:'キャラクター',skillShort:{basic:'通常攻撃',battle:'戦技',combo:'連携技',ultimate:'必殺技'},skillsHint:'基礎能力値はレベルに応じて変動します。昇進段階は素質の解放にも影響します。',skillsOrigin:'スキルレベル',weapon:'武器',gear:'装備',tier:'段階',foreign:'対象外',foreignTitle:'主能力値の異なる装備',bonusActive:'セット効果発動中',stats:'ステータス',attack:'攻撃力',notCounted:'計算対象外',artsIntensityNote:'物理異常・アーツ異常のダメージに適用',critDmg:value=>`会心ダメージ ${value.toFixed(0)}%`,columnByHand:'手動設定',columnFrom:(via,cost,confidence)=>`${via}・コスト ${cost ?? '?'}・${confidence}`,columnUnknown:'基質データがないため未適用',dummy:'敵の設定',dummyPlain:'仮想敵：防御力100・耐性なし',staggered:'ブレイク状態（+30%）',countCrit:'会心を考慮',resistNote:'ゲーム内の耐性評価をもとに復元し、クライアントデータと照合しています。',damage:'攻撃ごとのダメージ',headSkill:'スキル',headInstance:'攻撃・効果',headMultiplier:'倍率',headDamage:'ダメージ',headConfidence:'根拠',breakdown:'内訳',hitsUnknown:'ヒット数不明',perHit:'以下は1ヒット当たりのダメージ',needs:terms=>`（条件：${terms.join(' または ')}）`,unaccounted:'以下は計算値に含まれていません：',
++    notFound:'キャラクターが見つかりません。',operator:'キャラクター',skillShort:{basic:'通常攻撃',battle:'戦技',combo:'連携技',ultimate:'必殺技'},skillsHint:'基礎能力値はレベルに応じて変動します。昇進段階は素質の解放にも影響します。',skillsOrigin:'スキルレベル',weapon:'武器',gear:'装備',tier:'段階',foreign:'対象外',foreignTitle:'メイン能力値の異なる装備',bonusActive:'セット効果発動中',stats:'ステータス',attack:'攻撃力',notCounted:'計算対象外',artsIntensityNote:'物理異常・アーツ異常のダメージに適用',critDmg:value=>`会心ダメージ ${value.toFixed(0)}%`,columnByHand:'手動設定',columnFrom:(via,cost,confidence)=>`${via}・コスト ${cost ?? '?'}・${confidence}`,columnUnknown:'基質データがないため未適用',dummy:'敵の設定',dummyPlain:'仮想敵：防御力100・耐性なし',staggered:'ブレイク状態（+30%）',countCrit:'会心を考慮',resistNote:'ゲーム内の耐性評価をもとに復元し、クライアントデータと照合しています。',damage:'攻撃ごとのダメージ',headSkill:'スキル',headInstance:'攻撃・効果',headMultiplier:'倍率',headDamage:'ダメージ',headConfidence:'根拠',breakdown:'内訳',hitsUnknown:'ヒット数不明',perHit:'以下は1ヒット当たりのダメージ',needs:terms=>`（条件：${terms.join(' または ')}）`,unaccounted:'以下は計算値に含まれていません：',
 +  },
 +  effects:{
-+    title:'効果・発動条件',missing:name=>`${name} の効果データが未整備です。武器・装備の効果は含みますが、素質と潜在覚醒は含みません。`,stale:count=>`${count} 件のWiki記述が解析後に更新されています。効果定義を再確認してください。`,inSheet:'ステータスに適用済み',tweaks:'スキル・リソースへの効果',triggered:'発動条件：仮定の重ね掛け数',trigger:'発動条件',asControlled:'操作中のキャラクターとして',off:'無効',on:'有効',times:count=>`${count}回`,assumption:'発動済みと仮定した効果です。ここで有効にした効果のみ以下の数値に反映します。',team:'味方への効果',notWearer:'（本人を除く）',teamHint:'参照表示です。行動表では味方への効果として適用します。',unmodeled:'モデル化されていない効果',
++    title:'効果・発動条件',missing:name=>`${name} の効果データが未整備です。武器・装備の効果は含みますが、素質と潜在は含みません。`,stale:count=>`${count} 件のWiki記述が解析後に更新されています。効果定義を再確認してください。`,inSheet:'ステータスに適用済み',tweaks:'スキル・SP・必殺チャージへの効果',triggered:'発動条件：発動した効果の段階数',trigger:'発動条件',asControlled:'操作中のキャラクターとして',off:'無効',on:'有効',times:count=>`${count}回`,assumption:'発動済みと仮定した効果です。ここで有効にした効果のみ以下の数値に反映します。',team:'味方への効果',notWearer:'（本人を除く）',teamHint:'参照表示です。行動表では味方への効果として適用します。',unmodeled:'未計上の効果',
 +  },
 +  variants:{
 +    showcase:'ゲーム内構成',default:'初期構成',showcaseTitle:'ゲーム内から取り込んだ読み取り専用構成です。編集すると新しい構成が作られます。',namePlaceholder:'例：基質663',newName:'新しい名前',nameLabel:'構成名',saveNew:'別構成として保存',forAi:'AI用に構成をコピー',forAiTitle:'武器・装備・育成条件を含む現在の設定をコピーします。',forAiCopied:'構成をコピーしました。AIへの入力に使用できます。',forAiFailed:error=>`コピーできませんでした：${error}`,edited:'編集済み',imported:'読み込み済み',numbered:index=>`構成 ${index}`,custom:'カスタム',customNumbered:index=>`カスタム ${index}`,confirmDelete:name=>`構成「${name}」を削除しますか？元に戻せません。`,compare:'構成を比較',compareHint:'上部の「別構成として保存」で2つ以上の構成を作成すると比較できます。',against:'比較対象',difference:'差分',new:'新規',noWeapon:'武器なし',noSet:'セットなし',perInstance:crit=>`攻撃ごとのダメージ（${crit?'会心あり':'非会心'}・下部の敵設定に準拠）`,sameDummy:'同じ敵・発動条件で比較しています。武器や装備固有の効果は、それを持つ構成だけに適用されます。',
@@ -3244,20 +3634,20 @@ index 0000000..7c1c4ae
 +  },
 +  strip:{hint:'行動表へドラッグ、または選択すると空き枠に追加',editedHere:'ブラウザで編集した構成',fromShowcase:'Enkaプロフィールの構成',assumed:fields=>`仮定の設定：${fields}`,piecesNoSet:'セット効果のない装備',weaponLevel:(name,level)=>`${name} Lv${level}`},
 +  track:{
-+    title:'行動表・PT DPS',rotationLabel:'行動表',variantLabel:'構成',enemyLabel:'敵',files:'サンプル行動表（読み取り専用）',drafts:'ブラウザに保存した行動表',noVariant:'構成なし',dummy:'仮想敵：ブレイクゲージなし',dummyMeter:(enemyClass,meter)=>`仮想敵：${enemyClass}のブレイクゲージ（${meter}）`,dummyGroup:'仮想敵',enemyGroup:'敵一覧',newDraft:'行動表を新規作成',duplicate:'複製',deleteDraft:'行動表を削除',zoom:'表示倍率',length:(length,waited)=>`${length.toFixed(1)} 秒（待機 ${waited.toFixed(1)} 秒）`,damageLine:(total,dps)=>`総ダメージ ${total} ／ DPS ${dps}`,noRotations:'行動表がありません。新規作成するか、下部に.rot形式のテキストを貼り付けてください。共有リンクからも開けます。',actions:'行動を追加',stagesHint:'ミ・フの戦技やロッシの連携技など、段階ごとに操作とコストが分かれる技があります。リーフォンやポグラニチニクの連続ヒットは一回の操作として扱います。',addCycle:'次のサイクルを追加',nextCycle:cycle=>`次の行動はサイクル ${cycle}`,stepsTitle:'行動順（入力順）',stepsEmpty:'PTを選択し、追加したい攻撃・行動を押してください。選択した行動の直後または末尾に追加されます。',cycle:cycle=>`サイクル ${cycle}`,dodge:'回避',dodgeTitle:'ジャスト回避：SP +7。自然回復は0.5秒停止し、所要時間は約1秒と推定。',pause:'待機',pauseTitle:'何もせず時間が経過します。SP回復・効果時間が進行します。待機時間を指定してください。',pauseSeconds:'秒数',ultimatesCharged:'必殺技がチャージ済みで開始',ultimatesChargedHint:'戦闘開始時に全員が必殺技を1回使える状態にします。',unlimitedSp:'SP制限なし',unlimitedSpHint:'SP待ちを無視して行動順を検討します。SP消費による必殺チャージは発生します。',strict:'発動できない行動を除外する',strictHint:'チャージ不足や連携条件未達の行動は再生せず、ダメージ・効果・SP・時間に含めません。問題として残ります。無効の場合は警告を表示しつつ実行します。（.rot形式では refused: skip）',optional:'任意（~）',uncertain:'未確定（?）',perfect:'ジャストタイミング（!）',notePlaceholder:'メモ（[ ]内に記録）',comboPriority:'連携技の優先順位',priorityCustom:'指定順',priorityDefault:'初期値：PT順',priorityHint:'同じ時刻に連携条件を満たした場合のみ適用します。',priorityReset:'PT順に戻す',priorityNeedsTwo:'PTに2人以上必要です。',rotation:'行動表',noVariantPlaceholder:'構成なし',team:'PT（第1枠から順に）',removeMember:'関連する行動も削除',addOperator:'キャラを追加',teamEmpty:'4枠まで選択できます。キャラをドラッグするか、一覧から選択します。',teamHint:'枠順は同時発動する連携技の優先順位や、スーなどの第1枠を参照する効果に影響します。行動表の名前部分をドラッグして入れ替えます。',replace:(name,steps)=>`${name} を入れ替えますか？関連する ${steps} 件の行動も削除します。`,readOnly:'サンプル行動表です。PTを変更するか複製すると編集できます。',export:'書き出し',exportHint:'.rot形式のテキストをコピー・保存できます。共有リンクを開いた人は自分の行動表として編集できます。',download:'.rotをダウンロード',copyLink:'共有リンクをコピー',linkCopied:'リンクをコピーしました。',linkFailed:error=>`リンクのコピーに失敗しました：${error}`,forAi:'AI用にコピー',forAiTitle:'行動表・リンク・各キャラの構成をまとめてコピーします。',forAiCopied:'AI用の行動表と構成をコピーしました。',forAiFailed:error=>`コピーに失敗しました：${error}`,import:'読み込み',importHint:'.rot形式のテキストを貼り付けるかファイルを読み込みます。構成ごとにブラウザに保存します。',importAgents:'AIから行動表を書く場合の説明：',importAgentsLink:'設定方法（原文）',importPlaceholder:'title: …\nteam: Lifeng, Chen Qianyu, Pogranichnik, Endministrator\n\nLifeng: BS > CS',importButton:'読み込む',importFile:'ファイル選択',importedTitle:'読み込み済み行動表',imported:count=>`${count} 件の行動表を読み込みました。`,importWarnings:problems=>`一部読み込み不能：${problems}`,importFailed:problems=>`読み込みできませんでした：${problems}`,roundTripOk:'書き出し・再読み込みで全行動が一致しました。',roundTripLost:problems=>`再読み込み時に差異があります：${problems}`,
++    title:'行動表・PT DPS',rotationLabel:'行動表',variantLabel:'構成',enemyLabel:'敵',files:'サンプル行動表（読み取り専用）',drafts:'ブラウザに保存した行動表',noVariant:'構成なし',dummy:'仮想敵：ブレイクゲージなし',dummyMeter:(enemyClass,meter)=>`仮想敵：${enemyClass}のブレイクゲージ（${meter}）`,dummyGroup:'仮想敵',enemyGroup:'敵一覧',newDraft:'行動表を新規作成',duplicate:'複製',deleteDraft:'行動表を削除',zoom:'表示倍率',length:(length,waited)=>`${length.toFixed(1)} 秒（待機 ${waited.toFixed(1)} 秒）`,damageLine:(total,dps)=>`総ダメージ ${total} ／ DPS ${dps}`,noRotations:'行動表がありません。新規作成するか、下部に.rot形式のテキストを貼り付けてください。共有リンクからも開けます。',actions:'行動を追加',stagesHint:'ミ・フの戦技やロッシの連携技など、段階ごとに操作とコストが分かれる技があります。リーフォンやポグラニチニクの連続ヒットは一回の操作として扱います。',addCycle:'次のサイクルを追加',nextCycle:cycle=>`次の行動はサイクル ${cycle}`,stepsTitle:'行動順（入力順）',stepsEmpty:'PTを選択し、追加したい攻撃・行動を押してください。選択した行動の直後または末尾に追加されます。',cycle:cycle=>`サイクル ${cycle}`,dodge:'回避',dodgeTitle:'ジャスト回避：SP +7。自然回復は0.5秒停止し、所要時間は約1秒と推定。',pause:'待機',pauseTitle:'何もせず時間が経過します。SP回復・効果時間が進行します。待機時間を指定してください。',pauseSeconds:'秒数',ultimatesCharged:'必殺技がチャージ済みで開始',ultimatesChargedHint:'戦闘開始時に全員が必殺技を1回使える状態にします。',unlimitedSp:'SP制限なし',unlimitedSpHint:'SP待ちを無視して行動順を検討します。SP消費による必殺チャージは発生します。',strict:'発動できない行動を除外する',strictHint:'チャージ不足や連携条件未達の行動は再生せず、ダメージ・効果・SP・時間に含めません。問題として残ります。無効の場合は警告を表示しつつ実行します。（.rot形式では refused: skip）',optional:'任意（~）',uncertain:'未確定（?）',perfect:'ジャストタイミング（!）',notePlaceholder:'メモ（[ ]内に記録）',comboPriority:'連携技の優先順位',priorityCustom:'指定順',priorityDefault:'初期値：PT順',priorityHint:'同じ時刻に連携条件を満たした場合のみ適用します。',priorityReset:'PT順に戻す',priorityNeedsTwo:'PTに2人以上必要です。',rotation:'行動表',noVariantPlaceholder:'構成なし',team:'PT（第1枠から順に）',removeMember:'関連する行動も削除',addOperator:'キャラを追加',teamEmpty:'4枠まで選択できます。キャラをドラッグするか、一覧から選択します。',teamHint:'枠順は同時発動する連携技の優先順位や、スーなどの第1枠を参照する効果に影響します。行動表の名前部分をドラッグして入れ替えます。',replace:(name,steps)=>`${name} を入れ替えますか？関連する ${steps} 件の行動も削除します。`,readOnly:'サンプル行動表です。PTを変更するか複製すると編集できます。',export:'書き出し',exportHint:'.rot形式のテキストをコピー・保存できます。共有リンクを開いた人は自分の行動表として編集できます。',download:'.rotをダウンロード',copyLink:'共有リンクをコピー',linkCopied:'リンクをコピーしました。',linkFailed:error=>`リンクのコピーに失敗しました：${error}`,forAi:'AI用にコピー',forAiTitle:'行動表・リンク・各キャラの構成をまとめてコピーします。',forAiCopied:'AI用の行動表と構成をコピーしました。',forAiFailed:error=>`コピーに失敗しました：${error}`,import:'読み込み',importHint:'.rot形式のテキストを貼り付けるかファイルを読み込みます。構成ごとにブラウザに保存します。.rot形式の内部コマンドは英語表記（BA＝通常攻撃、BS＝戦技、CS＝連携技、ULT＝必殺技）です。',importAgents:'AIから行動表を書く場合の説明：',importAgentsLink:'設定方法（原文）',importPlaceholder:'title: …\nteam: Lifeng, Chen Qianyu, Pogranichnik, Endministrator\n\nLifeng: BS > CS',importButton:'読み込む',importFile:'ファイル選択',importedTitle:'読み込み済み行動表',imported:count=>`${count} 件の行動表を読み込みました。`,importWarnings:problems=>`一部読み込み不能：${problems}`,importFailed:problems=>`読み込みできませんでした：${problems}`,roundTripOk:'書き出し・再読み込みで全行動が一致しました。',roundTripLost:problems=>`再読み込み時に差異があります：${problems}`,
 +  },
 +  canvas:{
-+    trackLabel:'行動タイムライン。左右キーで行動間を移動、Shift併用で0.1秒移動。',rulerTitle:'ドラッグで時刻を移動。矢印キーで行動間を移動。',stackTitle:(label,value,from)=>`${label}：${value}層（${from.toFixed(1)}秒から）`,consumedTitle:count=>`${count} 層を消費（異常レベル${count}）`,vulnerableCounter:'最大4層。消費した層数が異常レベルです。',inflictionCounter:'属性ごとに最大4層のアーツ付着',position:slot=>`PT ${String(slot).padStart(2,'0')} 枠`,positionDrag:slot=>`PT ${String(slot).padStart(2,'0')} 枠。他の枠へドラッグして交換。`,ghostTitle:name=>`${name}：連携技発動可能`,ghostKind:'行動表に未入力',ghostText:(openedBy,at)=>`${openedBy} で連携条件が成立。クールダウンは ${at.toFixed(1)} 秒で終了。発動可能時間内に入力されていません。`,ghostClick:after=>`押すと行動 ${after} の後に追加します。`,ghostOpenedBy:(actor,action,step)=>`${actor} ${action}（行動 ${step}）`,strikeGhostTitle:name=>`${name}：重攻撃`,strikeGhostText:step=>`行動 ${step} の通常攻撃は重攻撃まで届いていません。重攻撃のSP回復・連携条件は発生しません。`,ultCharge:(energy,cost)=>`必殺チャージ ${energy} / ${cost}`,comboCooldown:left=>left>0?`連携技クールダウン残り ${left.toFixed(1)} 秒`:'連携技発動可能',controlStart:(name,chosen)=>`${name} を戦闘開始時に操作します${chosen?'':'（最初に攻撃したキャラを選択）'}。攻撃・回避や操作切替を伴うスキルで操作キャラが変わります。`,controlPick:name=>`戦闘開始時に ${name} を操作します。`,controlReset:'もう一度押すと、最初に攻撃したキャラを自動選択します。',controlSpan:(name,from,to)=>`${name} を ${from.toFixed(1)}〜${to.toFixed(1)} 秒に操作`,dropHere:'ここにキャラを配置',spLabel:sp=>`SP ${sp.toFixed(0)} / 300`,buffsEmpty:'効果なし',onTarget:'敵への効果',team:'味方',buffFrom:source=>`発生源：${source}`,buffOnTarget:'敵に付与',buffOn:who=>`${who} に付与`,buffStacks:count=>`・${count} 層`,buffUntil:until=>`・${until.toFixed(1)} 秒まで`,buffWhile:'・条件成立中',expected:'期待ダメージ',timesStacks:count=>`× ${count} 層`,withBuffs:'効果込み',damage:'ダメージ',total:'総ダメージ',perSecond:'DPS',by:t=>`${t.toFixed(1)} 秒まで`,expectedHint:'期待ダメージは非会心ダメージ×（1＋会心率×会心ダメージ増分）です。選択した敵、各キャラの表示構成を参照します。',notCounted:count=>`計算対象外（${count} 件）`,refusedDamage:(damage,share,steps)=>`うち ${damage}（${share.toFixed(0)}%）は発動不能な ${steps} 件の行動によるものです。下部の行動成立チェックを確認してください。`,at:t=>`${t.toFixed(1)} 秒時点`,stagger:'ブレイク',staggered:'ブレイク状態',ultEnergy:who=>`必殺チャージ・${who}`,nothingYet:'まだ行動がありません。',health:'行動成立チェック',emptyRotation:'行動表が空です。',noProblems:'問題なし：連携条件・SP・必殺チャージが成立しています。',problem:(step,text)=>`行動 ${step}：${text}`,skippedHead:count=>`スキップされた任意行動（${count} 件）`,skippedTitle:(name,action)=>`${name}：${action} を省略`,skippedKind:'任意行動・未発動',skippedText:'任意（~）に指定され、発動条件を満たさなかったため省略。ダメージ、SP、必殺チャージ、時間に含まれません。',notPlayedTitle:(name,action)=>`${name}：${action} 未発動`,notPlayedKind:'発動不能',notPlayedText:'発動条件を満たさないため実行していません。ダメージ、効果、SP、必殺チャージ、時間に含まれません。行動表を修正するか任意（~）に設定してください。',robust:'行動時間を半分・2倍にしても成立判定は変わりません。',fragile:(count,keys)=>`行動時間の変更で ${count} 件の判定が変わります：${keys}。実測による確認が必要です。`,waited:(waited,length)=>`${length.toFixed(1)} 秒中 ${waited.toFixed(1)} 秒はクールダウン・SP自然回復の待ち時間です。`,actionLabel:{BA:'通常攻撃',FS:'重攻撃',FIN:'終撃',DIVE:'落下攻撃',BS:'戦技',CS:'連携技',ULT:'必殺技'},
++    trackLabel:'行動タイムライン。左右キーで行動間を移動、Shift併用で0.1秒移動。',rulerTitle:'ドラッグで時刻を移動。矢印キーで行動間を移動。',stackTitle:(label,value,from)=>`${label}：${value}段階（${from.toFixed(1)}秒から）`,consumedTitle:count=>`${count} 段階を消費（異常段階${count}）`,vulnerableCounter:'最大4段階。消費した段階数が異常段階です。',inflictionCounter:'属性ごとに最大4段階のアーツ付着',position:slot=>`PT ${String(slot).padStart(2,'0')} 枠`,positionDrag:slot=>`PT ${String(slot).padStart(2,'0')} 枠。他の枠へドラッグして交換。`,ghostTitle:name=>`${name}：連携技発動可能`,ghostKind:'行動表に未入力',ghostText:(openedBy,at)=>`${openedBy} で連携条件が成立。クールタイムは ${at.toFixed(1)} 秒で終了。発動可能時間内に入力されていません。`,ghostClick:after=>`押すと行動 ${after} の後に追加します。`,ghostOpenedBy:(actor,action,step)=>`${actor} ${action}（行動 ${step}）`,strikeGhostTitle:name=>`${name}：重攻撃`,strikeGhostText:step=>`行動 ${step} の通常攻撃は重攻撃まで届いていません。重攻撃のSP回復・連携条件は発生しません。`,ultCharge:(energy,cost)=>`必殺チャージ ${energy} / ${cost}`,comboCooldown:left=>left>0?`連携技クールタイム残り ${left.toFixed(1)} 秒`:'連携技発動可能',controlStart:(name,chosen)=>`${name} を戦闘開始時に操作します${chosen?'':'（最初に攻撃したキャラを選択）'}。攻撃・回避や操作切替を伴うスキルで操作キャラが変わります。`,controlPick:name=>`戦闘開始時に ${name} を操作します。`,controlReset:'もう一度押すと、最初に攻撃したキャラを自動選択します。',controlSpan:(name,from,to)=>`${name} を ${from.toFixed(1)}〜${to.toFixed(1)} 秒に操作`,dropHere:'ここにキャラを配置',spLabel:sp=>`SP ${sp.toFixed(0)} / 300`,buffsEmpty:'効果なし',onTarget:'敵への効果',team:'味方',buffFrom:source=>`発生源：${source}`,buffOnTarget:'敵に付与',buffOn:who=>`${who} に付与`,buffStacks:count=>`・${count} 段階`,buffUntil:until=>`・${until.toFixed(1)} 秒まで`,buffWhile:'・条件成立中',expected:'期待ダメージ',timesStacks:count=>`× ${count} 段階`,withBuffs:'効果込み',damage:'ダメージ',total:'総ダメージ',perSecond:'DPS',by:t=>`${t.toFixed(1)} 秒まで`,expectedHint:'期待ダメージは非会心ダメージ×（1＋会心率×会心ダメージ増分）です。選択した敵、各キャラの表示構成を参照します。',notCounted:count=>`計算対象外（${count} 件）`,refusedDamage:(damage,share,steps)=>`うち ${damage}（${share.toFixed(0)}%）は発動不能な ${steps} 件の行動によるものです。下部の行動の発動条件を確認してください。`,at:t=>`${t.toFixed(1)} 秒時点`,stagger:'ブレイク',staggered:'ブレイク状態',ultEnergy:who=>`必殺チャージ・${who}`,nothingYet:'まだ行動がありません。',health:'行動の発動条件',emptyRotation:'行動表が空です。',noProblems:'問題なし：連携条件・SP・必殺チャージが成立しています。',problem:(step,text)=>`行動 ${step}：${text}`,skippedHead:count=>`スキップされた任意行動（${count} 件）`,skippedTitle:(name,action)=>`${name}：${action} を省略`,skippedKind:'任意行動・未発動',skippedText:'任意（~）に指定され、発動条件を満たさなかったため省略。ダメージ、SP、必殺チャージ、時間に含まれません。',notPlayedTitle:(name,action)=>`${name}：${action} 未発動`,notPlayedKind:'発動不能',notPlayedText:'発動条件を満たさないため実行していません。ダメージ、効果、SP、必殺チャージ、時間に含まれません。行動表を修正するか任意（~）に設定してください。',robust:'行動時間を半分・2倍にしても成立判定は変わりません。',fragile:(count,keys)=>`行動時間の変更で ${count} 件の判定が変わります：${keys}。実測による確認が必要です。`,waited:(waited,length)=>`${length.toFixed(1)} 秒中 ${waited.toFixed(1)} 秒はクールタイム・SP自然回復の待ち時間です。`,actionLabel:{BA:'通常攻撃',FS:'重攻撃',FIN:'終撃',DIVE:'落下攻撃',BS:'戦技',CS:'連携技',ULT:'必殺技'},
 +  },
-+  notes:{linkSpent:(count,bonus)=>`リンク ×${count}：ダメージ +${Math.round(bonus*100)}%`,teammatesShare:percent=>`味方には ${percent}% 適用`,onTarget:'・敵に適用',kind:{talent:'素質',potential:'潜在覚醒',weapon:'武器','gear-set':'セット効果',status:'異常状態',skill:'スキル'}},
-+  factor:{attack:'攻撃力',skillMultiplier:'スキル倍率',dmgBonus:'ダメージ上昇',crit:'会心',amp:'増幅',staggered:'敵ブレイク状態',finisher:'終撃倍率',link:'リンク',weaken:'衰弱',susceptibility:'脆弱',dmgTaken:'被ダメージ増加',dmgReduction:'ダメージ軽減',protect:'加護',defense:'敵防御力',resistance:'敵耐性',multiplicative:'乗算効果',level:'隠しレベル補正',artsIntensity:'アーツ強度'},
++  notes:{linkSpent:(count,bonus)=>`リンク ×${count}：ダメージ +${Math.round(bonus*100)}%`,teammatesShare:percent=>`味方には ${percent}% 適用`,onTarget:'・敵に適用',kind:{talent:'素質',potential:'潜在',weapon:'武器','gear-set':'セット効果',status:'異常状態',skill:'スキル'}},
++  factor:{attack:'攻撃力',skillMultiplier:'スキル倍率',dmgBonus:'ダメージ上昇',crit:'会心',amp:'増幅',staggered:'敵ブレイク状態',finisher:'終撃倍率',link:'リンク',weaken:'弱体化',susceptibility:'脆弱',dmgTaken:'被ダメージ増加',dmgReduction:'ダメージ軽減',protect:'加護',defense:'敵防御力',resistance:'敵耐性',multiplicative:'乗算効果',level:'隠しレベル補正',artsIntensity:'アーツ強度'},
 +  explain:{
-+    behaviour:{umbrella:'状態の分類。該当する状態で発動条件を満たす。',buildsVulnerable:'クラッシュの層を追加（最大4層）',consumesVulnerable:'クラッシュの層をすべて消費。消費数が異常レベル。',infliction:'敵に累積（同属性で最大4層）',consumesInfliction:'アーツ付着を消費',other:'効果時間のある敵への効果'},revid:revid=>`Wikiリビジョン ${revid}`,appliedBy:'付与元：',notModelled:what=>`モデル対象外：${what}`,stale:'解析後にWikiが更新されており、効果定義が古い可能性があります。',confidence:(level,evidence)=>`根拠：${level}${evidence?'・'+evidence:''}`,skillKind:(type,level)=>`${type}・Lv${level}`,at:t=>`${t.toFixed(1)} 秒`,openedBy:what=>`発動条件：${what}`,applies:what=>`付与：${what}`,cooldownCut:what=>`枠のクールダウン短縮：${what}`,teamSlot:what=>`PT枠：${what}`,priority:what=>`連携技優先順位：${what}`,spBars:bars=>`${bars.toFixed(2)} / 3 ゲージ`,sp:'SPはPT共有、上限300で自然回復します。通常、戦技は100（1ゲージ）を消費します。',spRegen:'SPは毎秒8回復と仮定。Wikiと重攻撃のクライアント値が一致していますが、フレーム単位の測定が必要です。',apply:{vsStaggered:'ブレイク状態の敵',perPoint:attributes=>` ${attributes} 1につき`,upTo:max=>`・最大${max}層`,for:seconds=>`・${seconds} 秒継続`,needs:terms=>`・敵に ${terms} が必要`,boost:(factor,terms)=>`・発動時に敵が ${terms} なら×${factor}`,or:' または '},stat:{attr:'能力値',atk_pct:'攻撃力％（PercentBonuses）',atk_attr_factor:'能力値1点当たり攻撃力（AttributeBonus）',atk_flat:'固定攻撃力（FixedBonus）',hp_pct:'HP％',crit_rate:'会心率',crit_dmg:'会心ダメージ',dmg_bonus:'ダメージ上昇（加算グループ）',arts_intensity:'アーツ強度',amp:'アーツ増幅',susceptibility:'敵脆弱',dmg_taken:'敵被ダメージ増加',dmg_reduction:'ダメージ軽減',weaken:'衰弱',protect:'加護',def_shred:'防御力低下',res_ignore:'耐性無視',base_multiplier:'基礎ダメージ倍率',skill_multiplier:'スキル固有倍率',stagger_flat:'ブレイク値',stagger_eff:'ブレイク効率',ult_gain_eff:'必殺チャージ効率',sp_return:'SP回復',sp_return_mult:'SP回復倍率',ult_energy:'必殺チャージ',sp_cost:'SP消費',cooldown_flat:'クールダウン（秒）',cooldown_pct:'クールダウン（割合）',ult_cost_pct:'必殺チャージ消費'},
++    behaviour:{umbrella:'状態の分類。該当する状態で発動条件を満たす。',buildsVulnerable:'クラッシュの段階を追加（最大4段階）',consumesVulnerable:'クラッシュの段階をすべて消費。消費数が異常段階。',infliction:'敵に累積（同属性で最大4段階）',consumesInfliction:'アーツ付着を消費',other:'効果時間のある敵への効果'},revid:revid=>`Wikiリビジョン ${revid}`,appliedBy:'付与元：',notModelled:what=>`計算対象外：${what}`,stale:'解析後にWikiが更新されており、効果定義が古い可能性があります。',confidence:(level,evidence)=>`根拠：${level}${evidence?'・'+evidence:''}`,skillKind:(type,level)=>`${type}・Lv${level}`,at:t=>`${t.toFixed(1)} 秒`,openedBy:what=>`発動条件：${what}`,applies:what=>`付与：${what}`,cooldownCut:what=>`枠のクールタイム短縮：${what}`,teamSlot:what=>`PT枠：${what}`,priority:what=>`連携技優先順位：${what}`,spBars:bars=>`${bars.toFixed(2)} / 3 ゲージ`,sp:'SPはPT共有、上限300で自然回復します。通常、戦技は100（1ゲージ）を消費します。',spRegen:'SPは毎秒8回復と仮定。Wikiと重攻撃のクライアント値が一致していますが、フレーム単位の測定が必要です。',apply:{vsStaggered:'ブレイク状態の敵',perPoint:attributes=>` ${attributes} 1につき`,upTo:max=>`・最大${max}段階`,for:seconds=>`・${seconds} 秒継続`,needs:terms=>`・敵に ${terms} が必要`,boost:(factor,terms)=>`・発動時に敵が ${terms} なら×${factor}`,or:' または '},stat:{attr:'能力値',atk_pct:'攻撃力％（PercentBonuses）',atk_attr_factor:'能力値1点当たり攻撃力（AttributeBonus）',atk_flat:'固定攻撃力（FixedBonus）',hp_pct:'HP％',crit_rate:'会心率',crit_dmg:'会心ダメージ',dmg_bonus:'ダメージ上昇（加算グループ）',arts_intensity:'アーツ強度',amp:'アーツ増幅',susceptibility:'敵脆弱',dmg_taken:'敵被ダメージ増加',dmg_reduction:'ダメージ軽減',weaken:'弱体化',protect:'加護',def_shred:'防御力低下',res_ignore:'耐性無視',base_multiplier:'基礎ダメージ倍率',skill_multiplier:'スキル固有倍率',stagger_flat:'ブレイク値',stagger_eff:'ブレイク効率',ult_gain_eff:'必殺チャージの回復効率',sp_return:'SP回復',sp_return_mult:'SP回復倍率',ult_energy:'必殺チャージ',sp_cost:'SP消費',cooldown_flat:'クールタイム（秒）',cooldown_pct:'クールタイム（割合）',ult_cost_pct:'必殺チャージ消費'},
 +  },
 +};
 diff --git a/app/src/i18n/messages.ja.ts b/app/src/i18n/messages.ja.ts
 new file mode 100644
-index 0000000..2caed85
+index 0000000..4845ab5
 --- /dev/null
 +++ b/app/src/i18n/messages.ja.ts
 @@ -0,0 +1,172 @@
@@ -3282,8 +3672,8 @@ index 0000000..2caed85
 +  triggerOutOfStance:(m,c)=>`${n(m.stance)} 中のみ発動。現在 ${c.name(m.operator)} は条件を満たしていません`,
 +  comboOutOfOrder:(m,c)=>`${c.name(m.other)} の連携技（行動${m.otherStep}）と同時に発動条件成立。${c.name(m.operator)} が優先されます。行動順または優先順位を変更してください`,
 +  comboExpired:m=>`発動条件成立から ${m.seconds.toFixed(1)} 秒後に入力。受付時間 ${m.ready} 秒を超過しています`,
-+  comboTriggerOnCooldown:m=>`クールダウン終了の ${m.seconds.toFixed(1)} 秒前に連携条件が成立したため発動できません`,
-+  comboNoNewTrigger:m=>`${m.readyAt.toFixed(1)} 秒でクールダウン終了後、新規 ${n(m.term)} がありません。直近（行動${m.step}、${m.at.toFixed(1)}秒）は${m.step===m.usedBy?'前回の連携技自体で発生':`行動${m.usedBy}で消費済み`}`,
++  comboTriggerOnCooldown:m=>`クールタイム終了の ${m.seconds.toFixed(1)} 秒前に連携条件が成立したため発動できません`,
++  comboNoNewTrigger:m=>`${m.readyAt.toFixed(1)} 秒でクールタイム終了後、新規 ${n(m.term)} がありません。直近（行動${m.step}、${m.at.toFixed(1)}秒）は${m.step===m.usedBy?'前回の連携技自体で発生':`行動${m.usedBy}で消費済み`}`,
 +  finisherNoMeter:()=> '終撃には敵のブレイク状態が必要です。ブレイクゲージのある敵を選択してください',
 +  deviceMissing:m=>`敵に ${n(m.name)} がありません。先に付与後、異常を発動してください`,
 +  deviceStanding:m=>`敵に ${n(m.name)} が付与済み。この操作は追加設置ではなく起爆になります`,
@@ -3291,21 +3681,21 @@ index 0000000..2caed85
 +  finisherNotStaggered:m=>`終撃には敵のブレイク状態が必要です：${m.stagger.toFixed(0)} / ${m.meter}`,
 +  stepSkippedOptional:(m,c)=>`行動${m.step}（任意）を省略：${formatMessage(m.reason,c,JA_MESSAGES)}`,
 +  spShort:m=>`SP不足：必要 ${m.needs}／現在 ${Math.floor(m.has)}`,
-+  comboNotReady:m=>`連携技クールダウン残り ${m.seconds.toFixed(1)} 秒`,
++  comboNotReady:m=>`連携技クールタイム残り ${m.seconds.toFixed(1)} 秒`,
 +  skippedWithCast:m=>`未実行の行動${m.step}から続く行動です`,
 +  notPlayed:(m,c)=>`未実行：${m.reasons.map(reason=>formatMessage(reason,c,JA_MESSAGES)).join('；')}`,
 +  secondPhase:m=>`${n(m.to)} の第2段階（チャージ消費なし）`,
 +  inflictionExpired:m=>`${n(m.element)}付着が失効しました`,
 +  spEnough:()=> 'SP充足',spWaiting:()=> 'SP回復待ち',energyCharged:()=> 'チャージ済み',energyNotCharged:()=> 'チャージ不足',
 +  cooldownCutEmptySlot:m=>`${slot(m.slot)} が空です`,
-+  cooldownCut:(m,c)=>`${c.name(m.operator)}（${slot(m.slot)}）の連携技クールダウン −${m.seconds} 秒：${m.was.toFixed(1)} → ${m.now.toFixed(1)} 秒`,
-+  cooldownCutWasted:(m,c)=>`${c.name(m.operator)}（${slot(m.slot)}）の連携技はクールダウン中ではないため、${m.seconds}秒短縮は未適用`,
++  cooldownCut:(m,c)=>`${c.name(m.operator)}（${slot(m.slot)}）の連携技クールタイム −${m.seconds} 秒：${m.was.toFixed(1)} → ${m.now.toFixed(1)} 秒`,
++  cooldownCutWasted:(m,c)=>`${c.name(m.operator)}（${slot(m.slot)}）の連携技はクールタイム中ではないため、${m.seconds}秒短縮は未適用`,
 +  cooldownReady:()=> '発動可能',
-+  comboOnCooldown:m=>`クールダウン待ち：${m.seconds.toFixed(1)}秒`,
++  comboOnCooldown:m=>`クールタイム待ち：${m.seconds.toFixed(1)}秒`,
 +  comboSlowsWorld:m=>`連携技中は本人以外が ${m.seconds.toFixed(2)} 秒停止`,
 +  comboWentDark:m=>`入力の ${(m.seconds-m.ready).toFixed(1)} 秒前に発動受付終了`,
 +  triggerNotOpen:()=> '発動条件未成立',
-+  triggerUnread:m=>m.own?`未確認の発動条件：${n(m.own)} はモデル対象外`:'未確認の発動条件：モデルがこの事象を検知できません',
++  triggerUnread:m=>m.own?`未確認の発動条件：${n(m.own)} は計算対象外`:'未確認の発動条件：モデルがこの事象を検知できません',
 +  triggerOpenedBy:(m,c)=>m.by.map(hit=>`${n(hit.term)}${hit.absorbedBy?`を${c.name(hit.absorbedBy)}が吸収`:''}（行動${hit.step}）`).join('、'),
 +  priorityOutOfOrder:()=> '優先順位と不一致',
 +  priorityInOrder:m=>`行動${m.after} の後に発動（優先順位一致）`,
@@ -3324,12 +3714,12 @@ index 0000000..2caed85
 +  enhancedBasicCast:m=>`${sn(m.move)}：必殺技の連撃を通常攻撃ダメージとして扱う`,
 +  duringUltimateCast:m=>`${sn(m.ultimate)} 中の戦技：必殺技中の攻撃を適用`,
 +  ownStacksShort:m=>`${n(m.term)} が ${m.have}/${m.need}：追加攻撃なし`,
-+  ownStacksSpent:m=>`${n(m.term)} ${m.spent}層を消費して追加攻撃${m.energy>0?`、必殺チャージ +${+m.energy.toFixed(1)}`:''}`,
-+  ownStacksGained:(m,c)=>`${c.name(m.operator)}：${n(m.term)} ${m.count}層`,
-+  ownStacksAbsorbed:(m,c)=>`${c.name(m.operator)} が ${n(m.term)} ${m.absorbed} 層を吸収（${currentNames().talent(m.talent)}）`,
++  ownStacksSpent:m=>`${n(m.term)} ${m.spent}段階を消費して追加攻撃${m.energy>0?`、必殺チャージ +${+m.energy.toFixed(1)}`:''}`,
++  ownStacksGained:(m,c)=>`${c.name(m.operator)}：${n(m.term)} ${m.count}段階`,
++  ownStacksAbsorbed:(m,c)=>`${c.name(m.operator)} が ${n(m.term)} ${m.absorbed} 段階を吸収（${currentNames().talent(m.talent)}）`,
 +  goneBeforeStrike:m=>`${n(m.term)} は${m.until.toFixed(1)}秒で終了し、最後の攻撃までに失効（消費なし）`,
 +  strikeAfter:m=>`${currentNames().talent(m.talent)}：次の通常攻撃が重攻撃になる（1ヒット）`,
-+  echoed:m=>m.elements.length?`敵に既にある ${m.elements.map(e=>n(e)+'付着').join('、')} を再付与`:`再付与なし：敵に対象属性付着が${m.min>1?`${m.min}層以上`:''}ない`,
++  echoed:m=>m.elements.length?`敵に既にある ${m.elements.map(e=>n(e)+'付着').join('、')} を再付与`:`再付与なし：敵に対象属性付着が${m.min>1?`${m.min}段階以上`:''}ない`,
 +  devicePlanted:m=>`敵に ${n(m.name)} を付着${until(m.until)}`,
 +  deviceSetOff:m=>`行動${m.step}の ${n(m.name)} を起爆：${m.seconds.toFixed(1)}秒後に爆発`,
 +  detonated:m=>`行動${m.step}の ${n(m.name)} を起爆：強化された爆発が発生`,
@@ -3341,9 +3731,9 @@ index 0000000..2caed85
 +  slotKeep:m=>`${n(m.term)}：${slot(m.slot)} は ${n(m.element)} ではない`,
 +  shatter:()=> '凍結を消費 → 粉砕',
 +  statusLevel:m=>String(m.level),
-+  reaction:m=>`${n(m.element)}＋${n(m.standing)} ${m.consumed}層 → ${n(m.reaction)}（異常Lv${m.consumed}）`,
-+  burst:m=>`${n(m.element)}アーツ爆発（${m.stack}層）`,
-+  reactionForced:m=>`${n(m.term)} を直接付与（層消費なし、異常LvⅠ）`,
++  reaction:m=>`${n(m.element)}＋${n(m.standing)} ${m.consumed}段階 → ${n(m.reaction)}（異常段階${m.consumed}）`,
++  burst:m=>`${n(m.element)}アーツ爆発（${m.stack}段階）`,
++  reactionForced:m=>`${n(m.term)} を直接付与（段階消費なし、異常段階Ⅰ）`,
 +  consumed:m=>`消費：${m.items.map(item=>n(item.term)+(item.count!=null?`×${item.count}`:'')).join('、')}`,
 +  deferred:m=>`次の重攻撃${m.window!=null?`（${m.window}秒以内）`:''}に付与`,
 +  delivers:(m,c)=>`${c.name(m.operator)} の ${sn(m.skill)} が今回の重攻撃で発生`,
@@ -3354,23 +3744,23 @@ index 0000000..2caed85
 +  waitsForComboHit:(m,c)=>`${c.name(m.operator)} の連携技命中待ち ${m.seconds.toFixed(2)}秒`,
 +  applies:m=>list(m.terms),debuffActive:m=>`有効${until(m.until)}`,
 +  spRecovered:m=>`SP +${m.sp} 回復`,
-+  spRecoveredFor:(m,c)=>`${c.name(m.operator)} の ${sn(m.skill)} の命中による層消費でSP +${m.sp}`,
++  spRecoveredFor:(m,c)=>`${c.name(m.operator)} の ${sn(m.skill)} の命中による段階消費でSP +${m.sp}`,
 +  spReturned:m=>`${n(m.term)} 消費によりSP +${m.sp}`,
 +  effectEnergy:(m,c)=>`${c.name(m.operator)}：${sn(m.source)} により必殺チャージ +${+m.energy.toFixed(1)}`,
 +  stagesAreHits:m=>`一回の操作：段階${m.written}は同じ発動内のヒットとして処理`,
-+  movesByStacks:m=>`${m.stacks}層消費により ${m.moves} 回攻撃${m.enhanced?'（最後は強化）':''}`,
-+  linkSpent:m=>`リンクを ${m.count} 層消費：ダメージ +${Math.round(m.bonus*100)}%`,
++  movesByStacks:m=>`${m.stacks}段階消費により ${m.moves} 回攻撃${m.enhanced?'（最後は強化）':''}`,
++  linkSpent:m=>`リンクを ${m.count} 段階消費：ダメージ +${Math.round(m.bonus*100)}%`,
 +  crystalsShattered:(m,c)=>`${m.owner===m.by?'自身':c.name(m.owner)} の源石結晶を粉砕`,
 +  perfectDodge:m=>`ジャスト回避：SP +${m.sp}、自然回復 ${m.pause}秒停止`,
 +  skillWindow:m=>`${m.seconds.toFixed(2)}秒後に次の行動が可能（クライアントフレーム${m.measured?'・動画検証済み':''}）`,
 +  cutsceneRegen:m=>`必殺技演出中、SP自然回復が ${m.seconds.toFixed(2)}秒停止`,
-+  markStacks:m=>`${n(m.mark)}：敵に${m.stacks}層`,
-+  vulnerableAdded:m=>`クラッシュ +${m.count}：敵に${m.stacks}層`,
-+  vulnerableInstead:m=>`${n(m.term)} を異常なしの敵に使用：代わりにクラッシュ1層を付与`,
-+  perfectTiming:m=>`ジャストタイミング：クラッシュ +${m.count}、敵に${m.stacks}層`,
-+  notPerfect:m=>`「!」指定なし：クラッシュ追加${m.count}層なし`,
++  markStacks:m=>`${n(m.mark)}：敵に${m.stacks}段階`,
++  vulnerableAdded:m=>`クラッシュ +${m.count}：敵に${m.stacks}段階`,
++  vulnerableInstead:m=>`${n(m.term)} を異常なしの敵に使用：代わりにクラッシュ1段階を付与`,
++  perfectTiming:m=>`ジャストタイミング：クラッシュ +${m.count}、敵に${m.stacks}段階`,
++  notPerfect:m=>`「!」指定なし：クラッシュ追加${m.count}段階なし`,
 +  nothingInflicted:m=>`消費可能なアーツ付着なし：${list(m.terms)} 不発`,
-+  markDetonated:m=>`${n(m.mark)} 起爆：${m.stacks}層・異常効果 ×${m.boost}`,
++  markDetonated:m=>`${n(m.mark)} 起爆：${m.stacks}段階・異常効果 ×${m.boost}`,
 +  pause:m=>`待機 ${m.seconds}秒`,
 +  rotUnparsed:m=>`${m.line}行目：読み取り不能「${m.token}」`,
 +  rotNoActor:m=>`${m.line}行目：行動のキャラクターが不明「${m.token}」`,
@@ -3410,10 +3800,10 @@ index 0000000..2caed85
 +  buffAssumed:m=>`${sn(m.effect)}：「${m.condition}」を成立と仮定。仮想敵からの攻撃は発生しません`,
 +  buffNoDuration:m=>`${sn(m.effect)}：効果時間不明のため行動表終了まで継続と仮定`,
 +  buffCritUntracked:m=>`${sn(m.effect)}：会心発動依存の累積効果は未追跡`,
-+  buffCritExpected:m=>`${sn(m.effect)}：会心発動の累積は期待値で計算。各ヒットで会心率を加算し整数到達ごとに1層`,
++  buffCritExpected:m=>`${sn(m.effect)}：会心発動の累積は期待値で計算。各ヒットで会心率を加算し整数到達ごとに1段階`,
 +  buffNeverOnDummy:m=>`${sn(m.effect)}：「${m.trigger}」は仮想敵では発生しません`,
 +  buffTriggerUntracked:m=>`${sn(m.effect)}：発動条件「${m.trigger}」は未追跡`,
-+  noLayout:(m,c)=>`${c.name(m.operator)} の素質と潜在覚醒（素質${m.talents}件）の効果定義が未整備`,
++  noLayout:(m,c)=>`${c.name(m.operator)} の素質と潜在（素質${m.talents}件）の効果定義が未整備`,
 +  unmodeled:m=>`${m.where}：${m.text}`,
 +  staleLayout:m=>`${sn(m.effect)}：Wiki更新後の効果定義を要確認`,
 +  weaponNoLayout:m=>`${currentNames().weapon(m.weapon,m.weapon)}（${n(m.component)}）の効果定義が未整備`,
@@ -3425,7 +3815,7 @@ index 0000000..2caed85
 +  trackHitGuess:(m,c)=>`${c.name(m.operator)} の ${sn(m.skill)}：Wikiの攻撃段数とクライアントのヒット数が異なるため、全行のダメージを最終ヒット時刻に配置`,
 +  trackStatusSnapshot:()=> '異常デバフは発動時点のアーツ強度を使用。毎ヒット再計算の有無は未確認（実測 #46）。',
 +  trackStaggerAtStart:()=> '敵ブレイクによる+30%はヒット単位で判定。ブレイク値が付くヒットが不明な場合、その行動自体には適用せず次の行動から適用（実測 #45）。',
-+  trackGrantSnapshot:()=> '脆弱・増幅の値は付与時点の意志・知性・クラッシュ層を参照します。ザイヒの結晶は攻撃したキャラがHP最大と仮定（実測 #50）。',
++  trackGrantSnapshot:()=> '脆弱・増幅の値は付与時点の意志・知性・クラッシュ段階を参照します。ザイヒの結晶は攻撃したキャラがHP最大と仮定（実測 #50）。',
 +  trackGrantUncounted:(m,c)=>`付与されたが計算対象外：${m.rows.map(row=>`${c.name(row.operator)}：${n(row.term)}（${row.reason==='chance'?'確率依存':'特定キャラ・条件依存'}）`).join('；')}`,
 +  trackNoLayout:(m,c)=>`${c.name(m.operator)}：効果定義が未整備のため行動表で素質効果なし`,
 +  trackConditional:(m,c)=>`条件付き攻撃：${rowList(m.rows,c)}`,

@@ -1,0 +1,3560 @@
+[
+  {
+    "category": "weapon",
+    "key": "Aggeloslayer",
+    "name": "アンゲロス・スレイヤー",
+    "path": "icons/weapon-0f69bba0c5f8.webp",
+    "source": "https://endfieldtools.dev/assets/images/endfield/itemicon/wpn_lance_0008.png",
+    "source_page": "https://endfieldtools.dev/weapons/aggeloslayer/",
+    "rights": "EndfieldTools掲載。ゲーム素材 © GRYPHLINE。紹介・プレイ共有の動画は公式ガイドラインの条件付き。素材そのものの再配布許諾は未確認。",
+    "original_sha256": "c18cab219c029f1cbcdf8427ba7431a7bd8ffcc470d87d87478a7f4aabe46a8b"
+  },
+  {
+    "category": "weapon",
+    "key": "Amaranthine Tassel",
+    "name": "赤纓",
+    "path": "icons/weapon-dec26c9969d9.webp",
+    "source": "https://endfieldtools.dev/assets/images/endfield/itemiconbig/wpn_claym_0017.png",
+    "source_page": "https://endfieldtools.dev/weapons/amaranthine-tassel/",
+    "rights": "EndfieldTools掲載。ゲーム素材 © GRYPHLINE。紹介・プレイ共有の動画は公式ガイドラインの条件付き。素材そのものの再配布許諾は未確認。",
+    "original_sha256": "1293f49b4d1f22200e20979fbf7d115fe8c7970337be62123f2cf730278c0d96"
+  },
+  {
+    "category": "weapon",
+    "key": "Ancient Canal",
+    "name": "千古恒常",
+    "path": "icons/weapon-65a8e00b3a99.webp",
+    "source": "https://endfieldtools.dev/assets/images/endfield/itemiconbig/wpn_claym_0014.png",
+    "source_page": "https://endfieldtools.dev/weapons/ancient-canal/",
+    "rights": "EndfieldTools掲載。ゲーム素材 © GRYPHLINE。紹介・プレイ共有の動画は公式ガイドラインの条件付き。素材そのものの再配布許諾は未確認。",
+    "original_sha256": "11d46a3ae1c80ea5c12e425704130dab154d7517b7f8e94f15eb1924be6e9425"
+  },
+  {
+    "category": "weapon",
+    "key": "Artzy Tyrannical",
+    "name": "芸術の独裁者",
+    "path": "icons/weapon-e2b34eb719cf.webp",
+    "source": "https://endfieldtools.dev/assets/images/endfield/itemiconbig/wpn_pistol_0010.png",
+    "source_page": "https://endfieldtools.dev/weapons/artzy-tyrannical/",
+    "rights": "EndfieldTools掲載。ゲーム素材 © GRYPHLINE。紹介・プレイ共有の動画は公式ガイドラインの条件付き。素材そのものの再配布許諾は未確認。",
+    "original_sha256": "85534d6bb806a4dc90622adad97404617049aa502a280f0e996a430a7f5e7a5a"
+  },
+  {
+    "category": "weapon",
+    "key": "Aspirant",
+    "name": "仰止",
+    "path": "icons/weapon-f9e591246eba.webp",
+    "source": "https://endfieldtools.dev/assets/images/endfield/itemiconbig/wpn_sword_0015.png",
+    "source_page": "https://endfieldtools.dev/weapons/aspirant/",
+    "rights": "EndfieldTools掲載。ゲーム素材 © GRYPHLINE。紹介・プレイ共有の動画は公式ガイドラインの条件付き。素材そのものの再配布許諾は未確認。",
+    "original_sha256": "d044066960e013033ddfa52574dca3566b2204d764357715c4dce01e0751bb72"
+  },
+  {
+    "category": "weapon",
+    "key": "Beacon of Duty",
+    "name": "灯火の使命",
+    "path": "icons/weapon-5a27edcb5876.webp",
+    "source": "https://endfieldtools.dev/assets/images/endfield/itemiconbig/wpn_lance_0007.png",
+    "source_page": "https://endfieldtools.dev/weapons/beacon-of-duty/",
+    "rights": "EndfieldTools掲載。ゲーム素材 © GRYPHLINE。紹介・プレイ共有の動画は公式ガイドラインの条件付き。素材そのものの再配布許諾は未確認。",
+    "original_sha256": "2c5005efced3de9c46c5cd7a867bbd6d0ee1bf807a2e893cf302627e5f1ccf95"
+  },
+  {
+    "category": "weapon",
+    "key": "Bedazzling Night Debut",
+    "name": "プリズムナイトデビュー",
+    "path": "icons/weapon-fa94ac2d2a7e.webp",
+    "source": "https://endfieldtools.dev/assets/images/endfield/itemiconbig/wpn_lance_0014.png",
+    "source_page": "https://endfieldtools.dev/weapons/bedazzling-night-debut/",
+    "rights": "EndfieldTools掲載。ゲーム素材 © GRYPHLINE。紹介・プレイ共有の動画は公式ガイドラインの条件付き。素材そのものの再配布許諾は未確認。",
+    "original_sha256": "c4e83c888a35ae2004858a6d23c624e736abbd5cedf87509a36e5932484faadd"
+  },
+  {
+    "category": "weapon",
+    "key": "Blessing of Lustrous Carmine",
+    "name": "カーマインヴェール",
+    "path": "icons/weapon-afd9377912d9.webp",
+    "source": "https://endfieldtools.dev/assets/images/endfield/itemiconbig/wpn_lance_0015.png",
+    "source_page": "https://endfieldtools.dev/weapons/blessing-of-lustrous-carmine/",
+    "rights": "EndfieldTools掲載。ゲーム素材 © GRYPHLINE。紹介・プレイ共有の動画は公式ガイドラインの条件付き。素材そのものの再配布許諾は未確認。",
+    "original_sha256": "0a03ecd4fec64917642e748ac40318d463990e1fd007c26efd398dfa5998c086"
+  },
+  {
+    "category": "weapon",
+    "key": "Brigand's Calling",
+    "name": "落草",
+    "path": "icons/weapon-a6af9d823299.webp",
+    "source": "https://endfieldtools.dev/assets/images/endfield/itemiconbig/wpn_pistol_0011.png",
+    "source_page": "https://endfieldtools.dev/weapons/brigand-s-calling/",
+    "rights": "EndfieldTools掲載。ゲーム素材 © GRYPHLINE。紹介・プレイ共有の動画は公式ガイドラインの条件付き。素材そのものの再配布許諾は未確認。",
+    "original_sha256": "5a5489859dcee059535bd3b24b627733640d7e2692ee46b82113f209ed5b0931"
+  },
+  {
+    "category": "weapon",
+    "key": "Chimeric Justice",
+    "name": "正義嵌合",
+    "path": "icons/weapon-af53d1dc166c.webp",
+    "source": "https://endfieldtools.dev/assets/images/endfield/itemiconbig/wpn_lance_0004.png",
+    "source_page": "https://endfieldtools.dev/weapons/chimeric-justice/",
+    "rights": "EndfieldTools掲載。ゲーム素材 © GRYPHLINE。紹介・プレイ共有の動画は公式ガイドラインの条件付き。素材そのものの再配布許諾は未確認。",
+    "original_sha256": "117f3925e17bf71cec30cb349a8b30c40ffd9567613335c16dec5566bb3b3275"
+  },
+  {
+    "category": "weapon",
+    "key": "Chivalric Virtues",
+    "name": "騎士精神",
+    "path": "icons/weapon-78fd5b910dc1.webp",
+    "source": "https://endfieldtools.dev/assets/images/endfield/itemiconbig/wpn_funnel_0008.png",
+    "source_page": "https://endfieldtools.dev/weapons/chivalric-virtues/",
+    "rights": "EndfieldTools掲載。ゲーム素材 © GRYPHLINE。紹介・プレイ共有の動画は公式ガイドラインの条件付き。素材そのものの再配布許諾は未確認。",
+    "original_sha256": "c2679a397b7e3256a62a3307a28dc31cf5abd9dbbcadc94722d327f8bf1cd682"
+  },
+  {
+    "category": "weapon",
+    "key": "Clannibal",
+    "name": "同類共食",
+    "path": "icons/weapon-270e5c4e5536.webp",
+    "source": "https://endfieldtools.dev/assets/images/endfield/itemiconbig/wpn_pistol_0009.png",
+    "source_page": "https://endfieldtools.dev/weapons/clannibal/",
+    "rights": "EndfieldTools掲載。ゲーム素材 © GRYPHLINE。紹介・プレイ共有の動画は公式ガイドラインの条件付き。素材そのものの再配布許諾は未確認。",
+    "original_sha256": "bf7a96990614ff04b076dc352db102d27c64d7e19ce4e45305ac5a71e1397936"
+  },
+  {
+    "category": "weapon",
+    "key": "Cohesive Traction",
+    "name": "求心の槍",
+    "path": "icons/weapon-7e1585ea6b4e.webp",
+    "source": "https://endfieldtools.dev/assets/images/endfield/itemiconbig/wpn_lance_0006.png",
+    "source_page": "https://endfieldtools.dev/weapons/cohesive-traction/",
+    "rights": "EndfieldTools掲載。ゲーム素材 © GRYPHLINE。紹介・プレイ共有の動画は公式ガイドラインの条件付き。素材そのものの再配布許諾は未確認。",
+    "original_sha256": "d751f803210056f01116cf8d6334935d32ec05b7cca5ae5bec308e6f6d066d49"
+  },
+  {
+    "category": "weapon",
+    "key": "Complexed Industry",
+    "name": "複合工業",
+    "path": "icons/weapon-055f65a0ad44.webp",
+    "source": "https://endfieldtools.dev/assets/images/endfield/itemiconbig/wpn_sword_0024.png",
+    "source_page": "https://endfieldtools.dev/weapons/complexed-industry/",
+    "rights": "EndfieldTools掲載。ゲーム素材 © GRYPHLINE。紹介・プレイ共有の動画は公式ガイドラインの条件付き。素材そのものの再配布許諾は未確認。",
+    "original_sha256": "8943f076a01ea012a4117c29c183145b497b943b60ed1b3d664d33e6ce383dc3"
+  },
+  {
+    "category": "weapon",
+    "key": "Darhoff 7",
+    "name": "ダルホフ7",
+    "path": "icons/weapon-a355c7fc0a24.webp",
+    "source": "https://endfieldtools.dev/assets/images/endfield/itemicon/wpn_claym_0010.png",
+    "source_page": "https://endfieldtools.dev/weapons/darhoff-7/",
+    "rights": "EndfieldTools掲載。ゲーム素材 © GRYPHLINE。紹介・プレイ共有の動画は公式ガイドラインの条件付き。素材そのものの再配布許諾は未確認。",
+    "original_sha256": "ba5bb9544eae16278027d3dc284498d37d022bbd3e72ac86980127e3d6a8db94"
+  },
+  {
+    "category": "weapon",
+    "key": "Delivery Guaranteed",
+    "name": "使命必達",
+    "path": "icons/weapon-384622fb4f8f.webp",
+    "source": "https://endfieldtools.dev/assets/images/endfield/itemiconbig/wpn_funnel_0011.png",
+    "source_page": "https://endfieldtools.dev/weapons/delivery-guaranteed/",
+    "rights": "EndfieldTools掲載。ゲーム素材 © GRYPHLINE。紹介・プレイ共有の動画は公式ガイドラインの条件付き。素材そのものの再配布許諾は未確認。",
+    "original_sha256": "c02886c2a3fdde5500deb180b28afd242529f763c8950f270289310b9e2b546c"
+  },
+  {
+    "category": "weapon",
+    "key": "Dessert Moment",
+    "name": "スイーツタイム",
+    "path": "icons/weapon-ffae67722181.webp",
+    "source": "https://endfieldtools.dev/assets/images/endfield/itemiconbig/wpn_sword_0023.png",
+    "source_page": "https://endfieldtools.dev/weapons/dessert-moment/",
+    "rights": "EndfieldTools掲載。ゲーム素材 © GRYPHLINE。紹介・プレイ共有の動画は公式ガイドラインの条件付き。素材そのものの再配布許諾は未確認。",
+    "original_sha256": "571a41218b3e784f89074437958fb054cca0d56d4464f62a46742ae4342b8ebf"
+  },
+  {
+    "category": "weapon",
+    "key": "Detonation Unit",
+    "name": "破壊ユニット",
+    "path": "icons/weapon-75bf58de1858.webp",
+    "source": "https://endfieldtools.dev/assets/images/endfield/itemiconbig/wpn_funnel_0010.png",
+    "source_page": "https://endfieldtools.dev/weapons/detonation-unit/",
+    "rights": "EndfieldTools掲載。ゲーム素材 © GRYPHLINE。紹介・プレイ共有の動画は公式ガイドラインの条件付き。素材そのものの再配布許諾は未確認。",
+    "original_sha256": "4847a599dfd04f620207a1c4becbf69f9850cd1302ada80c4f5a3d4bc243b27b"
+  },
+  {
+    "category": "weapon",
+    "key": "Dreams of the Starry Beach",
+    "name": "蒼星の囁き",
+    "path": "icons/weapon-ded1a86f6ca1.webp",
+    "source": "https://endfieldtools.dev/assets/images/endfield/itemiconbig/wpn_funnel_0013.png",
+    "source_page": "https://endfieldtools.dev/weapons/dreams-of-the-starry-beach/",
+    "rights": "EndfieldTools掲載。ゲーム素材 © GRYPHLINE。紹介・プレイ共有の動画は公式ガイドラインの条件付き。素材そのものの再配布許諾は未確認。",
+    "original_sha256": "746d72c2e3307a1464812218f0255ac46391067de916d8947c7a3e176c81bc8a"
+  },
+  {
+    "category": "weapon",
+    "key": "Eminent Repute",
+    "name": "輝かしき名声",
+    "path": "icons/weapon-66e224c26517.webp",
+    "source": "https://endfieldtools.dev/assets/images/endfield/itemiconbig/wpn_sword_0013.png",
+    "source_page": "https://endfieldtools.dev/weapons/eminent-repute/",
+    "rights": "EndfieldTools掲載。ゲーム素材 © GRYPHLINE。紹介・プレイ共有の動画は公式ガイドラインの条件付き。素材そのものの再配布許諾は未確認。",
+    "original_sha256": "84fc69067378ac33c86d15b37257767acda090ea785e3b5da01871b37e2276b7"
+  },
+  {
+    "category": "weapon",
+    "key": "Exemplar",
+    "name": "鑑",
+    "path": "icons/weapon-551e873b177b.webp",
+    "source": "https://endfieldtools.dev/assets/images/endfield/itemiconbig/wpn_claym_0004.png",
+    "source_page": "https://endfieldtools.dev/weapons/exemplar/",
+    "rights": "EndfieldTools掲載。ゲーム素材 © GRYPHLINE。紹介・プレイ共有の動画は公式ガイドラインの条件付き。素材そのものの再配布許諾は未確認。",
+    "original_sha256": "e3b2b45758293946fbbfae61e74dc11d08b7d58fe156aa707e440ed4e6a31ac3"
+  },
+  {
+    "category": "weapon",
+    "key": "Farsight",
+    "name": "ファーサイト",
+    "path": "icons/weapon-83da3de99258.webp",
+    "source": "https://endfieldtools.dev/assets/images/endfield/itemiconbig/wpn_sword_0026.png",
+    "source_page": "https://endfieldtools.dev/weapons/farsight/",
+    "rights": "EndfieldTools掲載。ゲーム素材 © GRYPHLINE。紹介・プレイ共有の動画は公式ガイドラインの条件付き。素材そのものの再配布許諾は未確認。",
+    "original_sha256": "03ae960bdcd71eb926a3b9adcf0525f7b9eb04e38bb03e93e711a558b08d18be"
+  },
+  {
+    "category": "weapon",
+    "key": "Finchaser 3.0",
+    "name": "フィンチェイサー3.0",
+    "path": "icons/weapon-c58777b46733.webp",
+    "source": "https://endfieldtools.dev/assets/images/endfield/itemiconbig/wpn_sword_0020.png",
+    "source_page": "https://endfieldtools.dev/weapons/finchaser-3-0/",
+    "rights": "EndfieldTools掲載。ゲーム素材 © GRYPHLINE。紹介・プレイ共有の動画は公式ガイドラインの条件付き。素材そのものの再配布許諾は未確認。",
+    "original_sha256": "31f4bcbb6b9e847e513f7b320bdfe14097e7eec1c01fa667fb6c1763b693eaa5"
+  },
+  {
+    "category": "weapon",
+    "key": "Finishing Call",
+    "name": "最期の声",
+    "path": "icons/weapon-0ae2e9252321.webp",
+    "source": "https://endfieldtools.dev/assets/images/endfield/itemiconbig/wpn_claym_0012.png",
+    "source_page": "https://endfieldtools.dev/weapons/finishing-call/",
+    "rights": "EndfieldTools掲載。ゲーム素材 © GRYPHLINE。紹介・プレイ共有の動画は公式ガイドラインの条件付き。素材そのものの再配布許諾は未確認。",
+    "original_sha256": "edb5f26e56fb8b162b5d19408b3c3b128747f4d4366f4f85ddfb2648f3de58b9"
+  },
+  {
+    "category": "weapon",
+    "key": "Flickers in the Mist",
+    "name": "朧光",
+    "path": "icons/weapon-e1f4f747b03f.webp",
+    "source": "https://endfieldtools.dev/assets/images/endfield/itemiconbig/wpn_funnel_0017.png",
+    "source_page": "https://endfieldtools.dev/weapons/flickers-in-the-mist/",
+    "rights": "EndfieldTools掲載。ゲーム素材 © GRYPHLINE。紹介・プレイ共有の動画は公式ガイドラインの条件付き。素材そのものの再配布許諾は未確認。",
+    "original_sha256": "8daebe5cd5883d2de0ff1b97538b618b54a2a79b59530200eec18e80eaa3b925"
+  },
+  {
+    "category": "weapon",
+    "key": "Fluorescent Roc",
+    "name": "蛍光雷羽",
+    "path": "icons/weapon-ceb56de40481.webp",
+    "source": "https://endfieldtools.dev/assets/images/endfield/itemicon/wpn_funnel_0003.png",
+    "source_page": "https://endfieldtools.dev/weapons/fluorescent-roc/",
+    "rights": "EndfieldTools掲載。ゲーム素材 © GRYPHLINE。紹介・プレイ共有の動画は公式ガイドラインの条件付き。素材そのものの再配布許諾は未確認。",
+    "original_sha256": "f83315250b650b78bd1b64645beb9dbf158903385abe415abaf1a627a5473cb5"
+  },
+  {
+    "category": "weapon",
+    "key": "Forgeborn Scathe",
+    "name": "フレイムフォージ",
+    "path": "icons/weapon-fc7fca127c3d.webp",
+    "source": "https://endfieldtools.dev/assets/images/endfield/itemiconbig/wpn_sword_0006.png",
+    "source_page": "https://endfieldtools.dev/weapons/forgeborn-scathe/",
+    "rights": "EndfieldTools掲載。ゲーム素材 © GRYPHLINE。紹介・プレイ共有の動画は公式ガイドラインの条件付き。素材そのものの再配布許諾は未確認。",
+    "original_sha256": "f4274522ad4748493566de74283aa3a24246b8140bae2ec724856005e8a67dad"
+  },
+  {
+    "category": "weapon",
+    "key": "Former Finery",
+    "name": "昔日の逸品",
+    "path": "icons/weapon-cc41f1ada158.webp",
+    "source": "https://endfieldtools.dev/assets/images/endfield/itemiconbig/wpn_claym_0006.png",
+    "source_page": "https://endfieldtools.dev/weapons/former-finery/",
+    "rights": "EndfieldTools掲載。ゲーム素材 © GRYPHLINE。紹介・プレイ共有の動画は公式ガイドラインの条件付き。素材そのものの再配布許諾は未確認。",
+    "original_sha256": "d3de40c422e363bae5e31678d749292dcf475236cc67627da0d70f145e840afb"
+  },
+  {
+    "category": "weapon",
+    "key": "Fortmaker",
+    "name": "堅城鋳造者",
+    "path": "icons/weapon-6d17b9d72ae3.webp",
+    "source": "https://endfieldtools.dev/assets/images/endfield/itemiconbig/wpn_sword_0007.png",
+    "source_page": "https://endfieldtools.dev/weapons/fortmaker/",
+    "rights": "EndfieldTools掲載。ゲーム素材 © GRYPHLINE。紹介・プレイ共有の動画は公式ガイドラインの条件付き。素材そのものの再配布許諾は未確認。",
+    "original_sha256": "a27fa32d4e9bca0c6b05d1eb2ce393c50a090f8ad50b41513fbbd5529a8dd92a"
+  },
+  {
+    "category": "weapon",
+    "key": "Freedom to Proselytize",
+    "name": "布教の自由",
+    "path": "icons/weapon-e56444b8bf36.webp",
+    "source": "https://endfieldtools.dev/assets/images/endfield/itemiconbig/wpn_funnel_0012.png",
+    "source_page": "https://endfieldtools.dev/weapons/freedom-to-proselytize/",
+    "rights": "EndfieldTools掲載。ゲーム素材 © GRYPHLINE。紹介・プレイ共有の動画は公式ガイドラインの条件付き。素材そのものの再配布許諾は未確認。",
+    "original_sha256": "b83d45165838faecd6e0d034ed22ac62416685b552397213c6eb1dff487fe005"
+  },
+  {
+    "category": "weapon",
+    "key": "Glorious Memory",
+    "name": "栄光の記憶",
+    "path": "icons/weapon-970b25c4ff87.webp",
+    "source": "https://endfieldtools.dev/assets/images/endfield/itemiconbig/wpn_sword_0017.png",
+    "source_page": "https://endfieldtools.dev/weapons/glorious-memory/",
+    "rights": "EndfieldTools掲載。ゲーム素材 © GRYPHLINE。紹介・プレイ共有の動画は公式ガイドラインの条件付き。素材そのものの再配布許諾は未確認。",
+    "original_sha256": "c2b4946fafa97fea91d9a0348b3e743c7a0f42f55aa3fd92a63c9fcd245aee3c"
+  },
+  {
+    "category": "weapon",
+    "key": "Golden Age",
+    "name": "黄金時代",
+    "path": "icons/weapon-5a217fa348ad.webp",
+    "source": "https://endfieldtools.dev/assets/images/endfield/itemiconbig/wpn_lance_0016.png",
+    "source_page": "https://endfieldtools.dev/weapons/golden-age/",
+    "rights": "EndfieldTools掲載。ゲーム素材 © GRYPHLINE。紹介・プレイ共有の動画は公式ガイドラインの条件付き。素材そのものの再配布許諾は未確認。",
+    "original_sha256": "cb20702408b7d249f20f6a396a3bf3a0da946088bd9c6c358a6f7027a7d5fcef"
+  },
+  {
+    "category": "weapon",
+    "key": "Grand Vision",
+    "name": "大願",
+    "path": "icons/weapon-2ec6a8e465e1.webp",
+    "source": "https://endfieldtools.dev/assets/images/endfield/itemiconbig/wpn_sword_0021.png",
+    "source_page": "https://endfieldtools.dev/weapons/grand-vision/",
+    "rights": "EndfieldTools掲載。ゲーム素材 © GRYPHLINE。紹介・プレイ共有の動画は公式ガイドラインの条件付き。素材そのものの再配布許諾は未確認。",
+    "original_sha256": "e2ed22a5c25c0ef1a6e6d15a7555f4577a525061d6b1e39b5933fd68f8eaa1f0"
+  },
+  {
+    "category": "weapon",
+    "key": "Home Longing",
+    "name": "望郷",
+    "path": "icons/weapon-77c0110b580a.webp",
+    "source": "https://endfieldtools.dev/assets/images/endfield/itemiconbig/wpn_pistol_0007.png",
+    "source_page": "https://endfieldtools.dev/weapons/home-longing/",
+    "rights": "EndfieldTools掲載。ゲーム素材 © GRYPHLINE。紹介・プレイ共有の動画は公式ガイドラインの条件付き。素材そのものの再配布許諾は未確認。",
+    "original_sha256": "384624aa95d559dec5d7fd2cdea14a7cff6553d3f090c432c3107c534aa5e3bd"
+  },
+  {
+    "category": "weapon",
+    "key": "Howling Guard",
+    "name": "ロアーガード",
+    "path": "icons/weapon-32cf5e91ff85.webp",
+    "source": "https://endfieldtools.dev/assets/images/endfield/itemicon/wpn_pistol_0002.png",
+    "source_page": "https://endfieldtools.dev/weapons/howling-guard/",
+    "rights": "EndfieldTools掲載。ゲーム素材 © GRYPHLINE。紹介・プレイ共有の動画は公式ガイドラインの条件付き。素材そのものの再配布許諾は未確認。",
+    "original_sha256": "59ade24496d7fa9426321cea4e7b78603876af235fe255a05b0a3ad9a9c18923"
+  },
+  {
+    "category": "weapon",
+    "key": "Hypernova Auto",
+    "name": "オート・ハイパーノヴァ",
+    "path": "icons/weapon-ade7db9639ec.webp",
+    "source": "https://endfieldtools.dev/assets/images/endfield/itemiconbig/wpn_funnel_0001.png",
+    "source_page": "https://endfieldtools.dev/weapons/hypernova-auto/",
+    "rights": "EndfieldTools掲載。ゲーム素材 © GRYPHLINE。紹介・プレイ共有の動画は公式ガイドラインの条件付き。素材そのものの再配布許諾は未確認。",
+    "original_sha256": "e0685102a54e720260d1712745cdd9dc5fac78771e08a78d63a159f4bb7e1c34"
+  },
+  {
+    "category": "weapon",
+    "key": "Industry 0.1",
+    "name": "工業零点一",
+    "path": "icons/weapon-efdf143b0e13.webp",
+    "source": "https://endfieldtools.dev/assets/images/endfield/itemiconbig/wpn_claym_0003.png",
+    "source_page": "https://endfieldtools.dev/weapons/industry-0-1/",
+    "rights": "EndfieldTools掲載。ゲーム素材 © GRYPHLINE。紹介・プレイ共有の動画は公式ガイドラインの条件付き。素材そのものの再配布許諾は未確認。",
+    "original_sha256": "a6e2bb6216d48f61cfcea08ce69b0aa238b24224d4abc51685f76d40575ba868"
+  },
+  {
+    "category": "weapon",
+    "key": "JET",
+    "name": "J.E.T.",
+    "path": "icons/weapon-5c6fc40332c3.webp",
+    "source": "https://endfieldtools.dev/assets/images/endfield/itemiconbig/wpn_lance_0011.png",
+    "source_page": "https://endfieldtools.dev/weapons/jet/",
+    "rights": "EndfieldTools掲載。ゲーム素材 © GRYPHLINE。紹介・プレイ共有の動画は公式ガイドラインの条件付き。素材そのものの再配布許諾は未確認。",
+    "original_sha256": "38e3e22e849885859e07f5a8255edf7c7ec0f6d54447db24bfbf0edce25a9ee6"
+  },
+  {
+    "category": "weapon",
+    "key": "Jade Vessel",
+    "name": "玉中身",
+    "path": "icons/weapon-a6fecdd191aa.webp",
+    "source": "https://endfieldtools.dev/assets/images/endfield/itemiconbig/wpn_claym_0018.png",
+    "source_page": "https://endfieldtools.dev/weapons/jade-vessel/",
+    "rights": "EndfieldTools掲載。ゲーム素材 © GRYPHLINE。紹介・プレイ共有の動画は公式ガイドラインの条件付き。素材そのものの再配布許諾は未確認。",
+    "original_sha256": "1c7f9227a5d05b7f397620e890c6f1d7f7704d1215a4d64bfe1eaaa0ea063867"
+  },
+  {
+    "category": "weapon",
+    "key": "Jiminy 12",
+    "name": "ジミニ12",
+    "path": "icons/weapon-d73e33260cdb.webp",
+    "source": "https://endfieldtools.dev/assets/images/endfield/itemicon/wpn_funnel_0002.png",
+    "source_page": "https://endfieldtools.dev/weapons/jiminy-12/",
+    "rights": "EndfieldTools掲載。ゲーム素材 © GRYPHLINE。紹介・プレイ共有の動画は公式ガイドラインの条件付き。素材そのものの再配布許諾は未確認。",
+    "original_sha256": "3a97f7d542728cf629dbf54aea56d8ba4ab9d8c3180ed82718a05cfd67300138"
+  },
+  {
+    "category": "weapon",
+    "key": "Junction Point",
+    "name": "連結点",
+    "path": "icons/weapon-71f2b093ea23.webp",
+    "source": "https://endfieldtools.dev/assets/images/endfield/itemiconbig/wpn_funnel_0018.png",
+    "source_page": "https://endfieldtools.dev/weapons/junction-point/",
+    "rights": "EndfieldTools掲載。ゲーム素材 © GRYPHLINE。紹介・プレイ共有の動画は公式ガイドラインの条件付き。素材そのものの再配布許諾は未確認。",
+    "original_sha256": "f8832febe214425d7ffa6ccb5b1d893951508b893d47888158cccc6547334bf1"
+  },
+  {
+    "category": "weapon",
+    "key": "Khravengger",
+    "name": "クラヴェンガー",
+    "path": "icons/weapon-2f873afe8c03.webp",
+    "source": "https://endfieldtools.dev/assets/images/endfield/itemiconbig/wpn_claym_0013.png",
+    "source_page": "https://endfieldtools.dev/weapons/khravengger/",
+    "rights": "EndfieldTools掲載。ゲーム素材 © GRYPHLINE。紹介・プレイ共有の動画は公式ガイドラインの条件付き。素材そのものの再配布許諾は未確認。",
+    "original_sha256": "71f332c65013c0f32c37bda946de61cabdd9b6151c6c772a591dfac40bba3c69"
+  },
+  {
+    "category": "weapon",
+    "key": "Lone Barge",
+    "name": "孤舟",
+    "path": "icons/weapon-de6d4d91bba2.webp",
+    "source": "https://endfieldtools.dev/assets/images/endfield/itemiconbig/wpn_funnel_0015.png",
+    "source_page": "https://endfieldtools.dev/weapons/lone-barge/",
+    "rights": "EndfieldTools掲載。ゲーム素材 © GRYPHLINE。紹介・プレイ共有の動画は公式ガイドラインの条件付き。素材そのものの再配布許諾は未確認。",
+    "original_sha256": "30f16e25a45dc8bbe9d7d10ac114b619fd7dd1b2a9a6dfd18b3995bb7c8cc42c"
+  },
+  {
+    "category": "weapon",
+    "key": "Long Heritage",
+    "name": "悠久の継承",
+    "path": "icons/weapon-7c1eac25e60f.webp",
+    "source": "https://endfieldtools.dev/assets/images/endfield/itemiconbig/wpn_claym_0019.png",
+    "source_page": "https://endfieldtools.dev/weapons/long-heritage/",
+    "rights": "EndfieldTools掲載。ゲーム素材 © GRYPHLINE。紹介・プレイ共有の動画は公式ガイドラインの条件付き。素材そのものの再配布許諾は未確認。",
+    "original_sha256": "cc01590b15a83b8948705636f8ca03673490cda88946799bd039d5143e1e6e69"
+  },
+  {
+    "category": "weapon",
+    "key": "Long Road",
+    "name": "長路",
+    "path": "icons/weapon-611045264169.webp",
+    "source": "https://endfieldtools.dev/assets/images/endfield/itemicon/wpn_pistol_0003.png",
+    "source_page": "https://endfieldtools.dev/weapons/long-road/",
+    "rights": "EndfieldTools掲載。ゲーム素材 © GRYPHLINE。紹介・プレイ共有の動画は公式ガイドラインの条件付き。素材そのものの再配布許諾は未確認。",
+    "original_sha256": "f7bca8b94a708b21d916a64d5ca73d5346e8b80f057caac25b31c31cc079dedd"
+  },
+  {
+    "category": "weapon",
+    "key": "Lunar Calling",
+    "name": "問月",
+    "path": "icons/weapon-c105479a9b3c.webp",
+    "source": "https://endfieldtools.dev/assets/images/endfield/itemiconbig/wpn_sword_0025.png",
+    "source_page": "https://endfieldtools.dev/weapons/lunar-calling/",
+    "rights": "EndfieldTools掲載。ゲーム素材 © GRYPHLINE。紹介・プレイ共有の動画は公式ガイドラインの条件付き。素材そのものの再配布許諾は未確認。",
+    "original_sha256": "e5e9d81fdcab1938b8f84fcec7d29d4600d0826043532cdaaacbd9b700852f08"
+  },
+  {
+    "category": "weapon",
+    "key": "Lupine Scarlet",
+    "name": "狼緋",
+    "path": "icons/weapon-a769cf5b5e96.webp",
+    "source": "https://endfieldtools.dev/assets/images/endfield/itemiconbig/wpn_sword_0022.png",
+    "source_page": "https://endfieldtools.dev/weapons/lupine-scarlet/",
+    "rights": "EndfieldTools掲載。ゲーム素材 © GRYPHLINE。紹介・プレイ共有の動画は公式ガイドラインの条件付き。素材そのものの再配布許諾は未確認。",
+    "original_sha256": "1c40260764f9952a91334d8d8510ef6d172a3bf2488f7cc5935b3e4dcd86fdfe"
+  },
+  {
+    "category": "weapon",
+    "key": "Monaihe",
+    "name": "術無",
+    "path": "icons/weapon-4933ef48d040.webp",
+    "source": "https://endfieldtools.dev/assets/images/endfield/itemiconbig/wpn_funnel_0007.png",
+    "source_page": "https://endfieldtools.dev/weapons/monaihe/",
+    "rights": "EndfieldTools掲載。ゲーム素材 © GRYPHLINE。紹介・プレイ共有の動画は公式ガイドラインの条件付き。素材そのものの再配布許諾は未確認。",
+    "original_sha256": "f05b2e3586a9a1a881865b0a89844967d0a52913ff750077557bc422f018e017"
+  },
+  {
+    "category": "weapon",
+    "key": "Mountain Bearer",
+    "name": "負山",
+    "path": "icons/weapon-34b4ff138c2e.webp",
+    "source": "https://endfieldtools.dev/assets/images/endfield/itemiconbig/wpn_lance_0012.png",
+    "source_page": "https://endfieldtools.dev/weapons/mountain-bearer/",
+    "rights": "EndfieldTools掲載。ゲーム素材 © GRYPHLINE。紹介・プレイ共有の動画は公式ガイドラインの条件付き。素材そのものの再配布許諾は未確認。",
+    "original_sha256": "d8993b8ee40fc3b27424ad3423212dfd662c72a24c05d74193bdd89e9e315470"
+  },
+  {
+    "category": "weapon",
+    "key": "Navigator",
+    "name": "ナビゲーター",
+    "path": "icons/weapon-565540f07b96.webp",
+    "source": "https://endfieldtools.dev/assets/images/endfield/itemiconbig/wpn_pistol_0005.png",
+    "source_page": "https://endfieldtools.dev/weapons/navigator/",
+    "rights": "EndfieldTools掲載。ゲーム素材 © GRYPHLINE。紹介・プレイ共有の動画は公式ガイドラインの条件付き。素材そのものの再配布許諾は未確認。",
+    "original_sha256": "27537d035bb40b9323ee69f88562532feaabfab448776c9f5ddc7d0ad13360ba"
+  },
+  {
+    "category": "weapon",
+    "key": "Never Rest",
+    "name": "不知帰",
+    "path": "icons/weapon-081b8cb0974a.webp",
+    "source": "https://endfieldtools.dev/assets/images/endfield/itemiconbig/wpn_sword_0016.png",
+    "source_page": "https://endfieldtools.dev/weapons/never-rest/",
+    "rights": "EndfieldTools掲載。ゲーム素材 © GRYPHLINE。紹介・プレイ共有の動画は公式ガイドラインの条件付き。素材そのものの再配布許諾は未確認。",
+    "original_sha256": "9f9a123b78d82f0f25d1c3b25dd0dee6f0c77264b5a801512fd3556558c546c7"
+  },
+  {
+    "category": "weapon",
+    "key": "OBJ Arts Identifier",
+    "name": "O.B.J.術識",
+    "path": "icons/weapon-a58f3bd48c75.webp",
+    "source": "https://endfieldtools.dev/assets/images/endfield/itemiconbig/wpn_funnel_0014.png",
+    "source_page": "https://endfieldtools.dev/weapons/obj-arts-identifier/",
+    "rights": "EndfieldTools掲載。ゲーム素材 © GRYPHLINE。紹介・プレイ共有の動画は公式ガイドラインの条件付き。素材そのものの再配布許諾は未確認。",
+    "original_sha256": "68f42937e53d130b008a7a5a7ed5e5f239aa9f43b853c2ff1084a58a67b92d3c"
+  },
+  {
+    "category": "weapon",
+    "key": "OBJ Edge of Lightness",
+    "name": "O.B.J.軽刃",
+    "path": "icons/weapon-ac6d8afa255e.webp",
+    "source": "https://endfieldtools.dev/assets/images/endfield/itemiconbig/wpn_sword_0019.png",
+    "source_page": "https://endfieldtools.dev/weapons/obj-edge-of-lightness/",
+    "rights": "EndfieldTools掲載。ゲーム素材 © GRYPHLINE。紹介・プレイ共有の動画は公式ガイドラインの条件付き。素材そのものの再配布許諾は未確認。",
+    "original_sha256": "535fd3d356ee7c861794fc6b8bceaaa230c4bef3adfeb49e187058d9327c45f8"
+  },
+  {
+    "category": "weapon",
+    "key": "OBJ Heavy Burden",
+    "name": "O.B.J.重責",
+    "path": "icons/weapon-ebaca8ae189f.webp",
+    "source": "https://endfieldtools.dev/assets/images/endfield/itemiconbig/wpn_claym_0015.png",
+    "source_page": "https://endfieldtools.dev/weapons/obj-heavy-burden/",
+    "rights": "EndfieldTools掲載。ゲーム素材 © GRYPHLINE。紹介・プレイ共有の動画は公式ガイドラインの条件付き。素材そのものの再配布許諾は未確認。",
+    "original_sha256": "4700c2755d245ef445f1fd300065fbee3e6c438a8e1f430ef80d8734c606a8cb"
+  },
+  {
+    "category": "weapon",
+    "key": "OBJ Razorhorn",
+    "name": "O.B.J.鋭矛",
+    "path": "icons/weapon-4c3ce486a819.webp",
+    "source": "https://endfieldtools.dev/assets/images/endfield/itemiconbig/wpn_lance_0013.png",
+    "source_page": "https://endfieldtools.dev/weapons/obj-razorhorn/",
+    "rights": "EndfieldTools掲載。ゲーム素材 © GRYPHLINE。紹介・プレイ共有の動画は公式ガイドラインの条件付き。素材そのものの再配布許諾は未確認。",
+    "original_sha256": "be5cabcbc40a490696c3953f5ac917314a3653e07ebef7a8141298b1c2306917"
+  },
+  {
+    "category": "weapon",
+    "key": "OBJ Velocitous",
+    "name": "O.B.J.迅速",
+    "path": "icons/weapon-8f4a8da8c48f.webp",
+    "source": "https://endfieldtools.dev/assets/images/endfield/itemiconbig/wpn_pistol_0012.png",
+    "source_page": "https://endfieldtools.dev/weapons/obj-velocitous/",
+    "rights": "EndfieldTools掲載。ゲーム素材 © GRYPHLINE。紹介・プレイ共有の動画は公式ガイドラインの条件付き。素材そのものの再配布許諾は未確認。",
+    "original_sha256": "ced6eede0055b9032c065cf209809c4157798894700dbb860888563cbae92a50"
+  },
+  {
+    "category": "weapon",
+    "key": "Oblivion",
+    "name": "遺忘",
+    "path": "icons/weapon-d46bea47eaf1.webp",
+    "source": "https://endfieldtools.dev/assets/images/endfield/itemiconbig/wpn_funnel_0009.png",
+    "source_page": "https://endfieldtools.dev/weapons/oblivion/",
+    "rights": "EndfieldTools掲載。ゲーム素材 © GRYPHLINE。紹介・プレイ共有の動画は公式ガイドラインの条件付き。素材そのものの再配布許諾は未確認。",
+    "original_sha256": "391e448abf4f6eda2d2721b1bab9ebfd252f09993c3fe83fb4a95cacc1abb346"
+  },
+  {
+    "category": "weapon",
+    "key": "Opero 77",
+    "name": "オッペロ77",
+    "path": "icons/weapon-5fb92bd36360.webp",
+    "source": "https://endfieldtools.dev/assets/images/endfield/itemicon/wpn_lance_0009.png",
+    "source_page": "https://endfieldtools.dev/weapons/opero-77/",
+    "rights": "EndfieldTools掲載。ゲーム素材 © GRYPHLINE。紹介・プレイ共有の動画は公式ガイドラインの条件付き。素材そのものの再配布許諾は未確認。",
+    "original_sha256": "3a19079c35d629e9e48b0602e8ce02a00a7e5b039e73c3a1ab5967cd8a601ba3"
+  },
+  {
+    "category": "weapon",
+    "key": "Opus: Etch Figure",
+    "name": "作品：蝕跡",
+    "path": "icons/weapon-dba3b30e10ea.webp",
+    "source": "https://endfieldtools.dev/assets/images/endfield/itemiconbig/wpn_funnel_0006.png",
+    "source_page": "https://endfieldtools.dev/weapons/opus-etch-figure/",
+    "rights": "EndfieldTools掲載。ゲーム素材 © GRYPHLINE。紹介・プレイ共有の動画は公式ガイドラインの条件付き。素材そのものの再配布許諾は未確認。",
+    "original_sha256": "007dfe64badfb8b8d9e762e1d41481a9058566aa35043b11bfde0c066a7e8b62"
+  },
+  {
+    "category": "weapon",
+    "key": "Opus: The Living",
+    "name": "作品：衆生",
+    "path": "icons/weapon-7b3fd2bf4d97.webp",
+    "source": "https://endfieldtools.dev/assets/images/endfield/itemiconbig/wpn_pistol_0006.png",
+    "source_page": "https://endfieldtools.dev/weapons/opus-the-living/",
+    "rights": "EndfieldTools掲載。ゲーム素材 © GRYPHLINE。紹介・プレイ共有の動画は公式ガイドラインの条件付き。素材そのものの再配布許諾は未確認。",
+    "original_sha256": "cac6325d434fb2757ccb4faa29e8eb75d9225a2dcd68fbe42d1e3fe93510dabe"
+  },
+  {
+    "category": "weapon",
+    "key": "Pathfinder's Beacon",
+    "name": "開拓者の道標",
+    "path": "icons/weapon-ecdb895780d8.webp",
+    "source": "https://endfieldtools.dev/assets/images/endfield/itemicon/wpn_lance_0003.png",
+    "source_page": "https://endfieldtools.dev/weapons/pathfinder-s-beacon/",
+    "rights": "EndfieldTools掲載。ゲーム素材 © GRYPHLINE。紹介・プレイ共有の動画は公式ガイドラインの条件付き。素材そのものの再配布許諾は未確認。",
+    "original_sha256": "83333035c259c684cb270ba3d94b959d4eafe048a5fa15c901705df668b652f3"
+  },
+  {
+    "category": "weapon",
+    "key": "Peco 5",
+    "name": "ペッコ5",
+    "path": "icons/weapon-e44793f658d1.webp",
+    "source": "https://endfieldtools.dev/assets/images/endfield/itemicon/wpn_pistol_0001.png",
+    "source_page": "https://endfieldtools.dev/weapons/peco-5/",
+    "rights": "EndfieldTools掲載。ゲーム素材 © GRYPHLINE。紹介・プレイ共有の動画は公式ガイドラインの条件付き。素材そのものの再配布許諾は未確認。",
+    "original_sha256": "1609d78710fa6f96ee6979dd3f1cae7946a8f24f1ba09e435ae6742f68138134"
+  },
+  {
+    "category": "weapon",
+    "key": "Phantom Pain",
+    "name": "ファントムペイン",
+    "path": "icons/weapon-d95aa75e998f.webp",
+    "source": "https://endfieldtools.dev/assets/images/endfield/itemiconbig/wpn_claym_0016.png",
+    "source_page": "https://endfieldtools.dev/weapons/phantom-pain/",
+    "rights": "EndfieldTools掲載。ゲーム素材 © GRYPHLINE。紹介・プレイ共有の動画は公式ガイドラインの条件付き。素材そのものの再配布許諾は未確認。",
+    "original_sha256": "5ca08638ad0545cebd98fd0cdbe3e606c85137212bd3d209ea950c95a3a56e81"
+  },
+  {
+    "category": "weapon",
+    "key": "Prominent Edge",
+    "name": "顕鋒",
+    "path": "icons/weapon-bc1b3f7ad267.webp",
+    "source": "https://endfieldtools.dev/assets/images/endfield/itemicon/wpn_sword_0008.png",
+    "source_page": "https://endfieldtools.dev/weapons/prominent-edge/",
+    "rights": "EndfieldTools掲載。ゲーム素材 © GRYPHLINE。紹介・プレイ共有の動画は公式ガイドラインの条件付き。素材そのものの再配布許諾は未確認。",
+    "original_sha256": "a2cde2bdf5f5510a4cae98efa9b4e6b170baa26fd35f4c39fc27c0fdb4093215"
+  },
+  {
+    "category": "weapon",
+    "key": "Quencher",
+    "name": "鍛冶師",
+    "path": "icons/weapon-fd0edd6f88f1.webp",
+    "source": "https://endfieldtools.dev/assets/images/endfield/itemiconbig/wpn_claym_0009.png",
+    "source_page": "https://endfieldtools.dev/weapons/quencher/",
+    "rights": "EndfieldTools掲載。ゲーム素材 © GRYPHLINE。紹介・プレイ共有の動画は公式ガイドラインの条件付き。素材そのものの再配布許諾は未確認。",
+    "original_sha256": "0c634dc6f33fd849bb170ac8978085f34cbb837d0fece56ec85e2cb3d5851ed9"
+  },
+  {
+    "category": "weapon",
+    "key": "Raid Comet",
+    "name": "アサルトメテオ",
+    "path": "icons/weapon-6440d4626a62.webp",
+    "source": "https://endfieldtools.dev/assets/images/endfield/itemiconbig/wpn_lance_0018.png",
+    "source_page": "https://endfieldtools.dev/weapons/raid-comet/",
+    "rights": "EndfieldTools掲載。ゲーム素材 © GRYPHLINE。紹介・プレイ共有の動画は公式ガイドラインの条件付き。素材そのものの再配布許諾は未確認。",
+    "original_sha256": "ea3a0e1631409956159e2d8ca637bd1e9e6496ffd9774b4ff678adc30f1a0754"
+  },
+  {
+    "category": "weapon",
+    "key": "Rapid Ascent",
+    "name": "フーヤオ",
+    "path": "icons/weapon-e25c98bf9830.webp",
+    "source": "https://endfieldtools.dev/assets/images/endfield/itemiconbig/wpn_sword_0011.png",
+    "source_page": "https://endfieldtools.dev/weapons/rapid-ascent/",
+    "rights": "EndfieldTools掲載。ゲーム素材 © GRYPHLINE。紹介・プレイ共有の動画は公式ガイドラインの条件付き。素材そのものの再配布許諾は未確認。",
+    "original_sha256": "f2e5a95d397d50365a8be1e65d2e0a9411b05e132dcfe42020c975329057c7ce"
+  },
+  {
+    "category": "weapon",
+    "key": "Rational Farewell",
+    "name": "合理的決別",
+    "path": "icons/weapon-d02d04e8dbf2.webp",
+    "source": "https://endfieldtools.dev/assets/images/endfield/itemiconbig/wpn_pistol_0004.png",
+    "source_page": "https://endfieldtools.dev/weapons/rational-farewell/",
+    "rights": "EndfieldTools掲載。ゲーム素材 © GRYPHLINE。紹介・プレイ共有の動画は公式ガイドラインの条件付き。素材そのものの再配布許諾は未確認。",
+    "original_sha256": "0665c87410cd976f15b22539bab375fcb0f2ab3cb7e062ff41c7039d2b199728"
+  },
+  {
+    "category": "weapon",
+    "key": "Seeker of Dark Lung",
+    "name": "探龍",
+    "path": "icons/weapon-4ea12010e8ee.webp",
+    "source": "https://endfieldtools.dev/assets/images/endfield/itemiconbig/wpn_claym_0011.png",
+    "source_page": "https://endfieldtools.dev/weapons/seeker-of-dark-lung/",
+    "rights": "EndfieldTools掲載。ゲーム素材 © GRYPHLINE。紹介・プレイ共有の動画は公式ガイドラインの条件付き。素材そのものの再配布許諾は未確認。",
+    "original_sha256": "3fce5b232af140fa65027ad43091feedee1ff0dae935a3dd1686375aa8ffbfa5"
+  },
+  {
+    "category": "weapon",
+    "key": "Stanza of Memorials",
+    "name": "弔いの詩",
+    "path": "icons/weapon-e1858590173a.webp",
+    "source": "https://endfieldtools.dev/assets/images/endfield/itemiconbig/wpn_funnel_0005.png",
+    "source_page": "https://endfieldtools.dev/weapons/stanza-of-memorials/",
+    "rights": "EndfieldTools掲載。ゲーム素材 © GRYPHLINE。紹介・プレイ共有の動画は公式ガイドラインの条件付き。素材そのものの再配布許諾は未確認。",
+    "original_sha256": "bc0c79ff9ac0cc88ebeec006865b70efda3266d89a775b1e9071c627cfe7c477"
+  },
+  {
+    "category": "weapon",
+    "key": "Suffering's End",
+    "name": "苦難の果",
+    "path": "icons/weapon-1390c14d8990.webp",
+    "source": "https://endfieldtools.dev/assets/images/endfield/itemiconbig/wpn_funnel_0020.png",
+    "source_page": "https://endfieldtools.dev/weapons/suffering-s-end/",
+    "rights": "EndfieldTools掲載。ゲーム素材 © GRYPHLINE。紹介・プレイ共有の動画は公式ガイドラインの条件付き。素材そのものの再配布許諾は未確認。",
+    "original_sha256": "fb4d56833d541ba2ee9e88fbf7b4818596fab1ebe2250b8f6d8d4d96a5a85b9c"
+  },
+  {
+    "category": "weapon",
+    "key": "Sundered Prince",
+    "name": "破砕君主",
+    "path": "icons/weapon-3706873861e1.webp",
+    "source": "https://endfieldtools.dev/assets/images/endfield/itemiconbig/wpn_claym_0008.png",
+    "source_page": "https://endfieldtools.dev/weapons/sundered-prince/",
+    "rights": "EndfieldTools掲載。ゲーム素材 © GRYPHLINE。紹介・プレイ共有の動画は公式ガイドラインの条件付き。素材そのものの再配布許諾は未確認。",
+    "original_sha256": "5d134839eef45cbdd470f060f7b4b7baabbaffd422d959b0041c43a46df33404"
+  },
+  {
+    "category": "weapon",
+    "key": "Sundering Steel",
+    "name": "鋼鉄余音",
+    "path": "icons/weapon-2bd5b2b62022.webp",
+    "source": "https://endfieldtools.dev/assets/images/endfield/itemiconbig/wpn_sword_0005.png",
+    "source_page": "https://endfieldtools.dev/weapons/sundering-steel/",
+    "rights": "EndfieldTools掲載。ゲーム素材 © GRYPHLINE。紹介・プレイ共有の動画は公式ガイドラインの条件付き。素材そのものの再配布許諾は未確認。",
+    "original_sha256": "9f2306d6b5f62bb52586f7978b719a9fb0dbc19b4869dc63d01cc37c66cf44b9"
+  },
+  {
+    "category": "weapon",
+    "key": "Sweet Deal",
+    "name": "スウィートディール",
+    "path": "icons/weapon-fdf57f49ca1f.webp",
+    "source": "https://endfieldtools.dev/assets/images/endfield/itemiconbig/wpn_lance_0017.png",
+    "source_page": "https://endfieldtools.dev/weapons/sweet-deal/",
+    "rights": "EndfieldTools掲載。ゲーム素材 © GRYPHLINE。紹介・プレイ共有の動画は公式ガイドラインの条件付き。素材そのものの再配布許諾は未確認。",
+    "original_sha256": "29ae55dce97d6b62262390c9f6254832c77cef25ab726d4a5242c0c0bef9da13"
+  },
+  {
+    "category": "weapon",
+    "key": "Tarr 11",
+    "name": "タール11",
+    "path": "icons/weapon-fc24306555b0.webp",
+    "source": "https://endfieldtools.dev/assets/images/endfield/itemicon/wpn_sword_0003.png",
+    "source_page": "https://endfieldtools.dev/weapons/tarr-11/",
+    "rights": "EndfieldTools掲載。ゲーム素材 © GRYPHLINE。紹介・プレイ共有の動画は公式ガイドラインの条件付き。素材そのものの再配布許諾は未確認。",
+    "original_sha256": "6b81e3f0b00bc63f873d30e65d65dfe6a5993a08a2f632d36d56c9d6c285d9c0"
+  },
+  {
+    "category": "weapon",
+    "key": "Thermite Cutter",
+    "name": "テルミット・カッター",
+    "path": "icons/weapon-46c7a46b7e60.webp",
+    "source": "https://endfieldtools.dev/assets/images/endfield/itemiconbig/wpn_sword_0012.png",
+    "source_page": "https://endfieldtools.dev/weapons/thermite-cutter/",
+    "rights": "EndfieldTools掲載。ゲーム素材 © GRYPHLINE。紹介・プレイ共有の動画は公式ガイドラインの条件付き。素材そのものの再配布許諾は未確認。",
+    "original_sha256": "82cd778162a83397ac988bdcc3fabe8ebf7204110ac8f59bbd3547ab781f224f"
+  },
+  {
+    "category": "weapon",
+    "key": "Thunderberge",
+    "name": "大雷斑",
+    "path": "icons/weapon-ffa34bfad42d.webp",
+    "source": "https://endfieldtools.dev/assets/images/endfield/itemiconbig/wpn_claym_0007.png",
+    "source_page": "https://endfieldtools.dev/weapons/thunderberge/",
+    "rights": "EndfieldTools掲載。ゲーム素材 © GRYPHLINE。紹介・プレイ共有の動画は公式ガイドラインの条件付き。素材そのものの再配布許諾は未確認。",
+    "original_sha256": "d65972b002cf2fbc33366bd8009256a84966d7aee29fb62be418bd8b2d981c7b"
+  },
+  {
+    "category": "weapon",
+    "key": "Twelve Questions",
+    "name": "十二問",
+    "path": "icons/weapon-8c0922b03198.webp",
+    "source": "https://endfieldtools.dev/assets/images/endfield/itemiconbig/wpn_sword_0018.png",
+    "source_page": "https://endfieldtools.dev/weapons/twelve-questions/",
+    "rights": "EndfieldTools掲載。ゲーム素材 © GRYPHLINE。紹介・プレイ共有の動画は公式ガイドラインの条件付き。素材そのものの再配布許諾は未確認。",
+    "original_sha256": "06e6f2bada80d9de6f9a107e5d00490e9dbcc9aa856f05f28555968eeaa813fc"
+  },
+  {
+    "category": "weapon",
+    "key": "Type 42: Solemn Phalanx",
+    "name": "四二式・粛陣",
+    "path": "icons/weapon-e5cd408bd352.webp",
+    "source": "https://endfieldtools.dev/assets/images/endfield/itemiconbig/wpn_funnel_0016.png",
+    "source_page": "https://endfieldtools.dev/weapons/type-42-solemn-phalanx/",
+    "rights": "EndfieldTools掲載。ゲーム素材 © GRYPHLINE。紹介・プレイ共有の動画は公式ガイドラインの条件付き。素材そのものの再配布許諾は未確認。",
+    "original_sha256": "0cdade65dfbe28471caaec4b339b56dc79254a43d8f703b16582fd35b9a27811"
+  },
+  {
+    "category": "weapon",
+    "key": "Umbra of Frigid Eventide",
+    "name": "寒夜の影",
+    "path": "icons/weapon-94b00494d1c0.webp",
+    "source": "https://endfieldtools.dev/assets/images/endfield/itemiconbig/wpn_funnel_0019.png",
+    "source_page": "https://endfieldtools.dev/weapons/umbra-of-frigid-eventide/",
+    "rights": "EndfieldTools掲載。ゲーム素材 © GRYPHLINE。紹介・プレイ共有の動画は公式ガイドラインの条件付き。素材そのものの再配布許諾は未確認。",
+    "original_sha256": "f7a587f5b7c2fc364d711eef53ca642ec08be3181403582fcd4dced184317cdc"
+  },
+  {
+    "category": "weapon",
+    "key": "Umbral Torch",
+    "name": "ダークトーチ",
+    "path": "icons/weapon-3f086d17166e.webp",
+    "source": "https://endfieldtools.dev/assets/images/endfield/itemiconbig/wpn_sword_0010.png",
+    "source_page": "https://endfieldtools.dev/weapons/umbral-torch/",
+    "rights": "EndfieldTools掲載。ゲーム素材 © GRYPHLINE。紹介・プレイ共有の動画は公式ガイドラインの条件付き。素材そのものの再配布許諾は未確認。",
+    "original_sha256": "8b9edd17db203e67b15c4ac4bba63fc1db5b09a6ee41d9f17e92e89406a62a64"
+  },
+  {
+    "category": "weapon",
+    "key": "Valiant",
+    "name": "勇猛",
+    "path": "icons/weapon-fc2ded91a6e5.webp",
+    "source": "https://endfieldtools.dev/assets/images/endfield/itemiconbig/wpn_lance_0010.png",
+    "source_page": "https://endfieldtools.dev/weapons/valiant/",
+    "rights": "EndfieldTools掲載。ゲーム素材 © GRYPHLINE。紹介・プレイ共有の動画は公式ガイドラインの条件付き。素材そのものの再配布許諾は未確認。",
+    "original_sha256": "18ff2050afb2ae2d5278e3cf08c0aabdad7f88d5203fc76f443620b9eabaccab"
+  },
+  {
+    "category": "weapon",
+    "key": "Wave Tide",
+    "name": "潮流",
+    "path": "icons/weapon-8ad756eb35f6.webp",
+    "source": "https://endfieldtools.dev/assets/images/endfield/itemicon/wpn_sword_0009.png",
+    "source_page": "https://endfieldtools.dev/weapons/wave-tide/",
+    "rights": "EndfieldTools掲載。ゲーム素材 © GRYPHLINE。紹介・プレイ共有の動画は公式ガイドラインの条件付き。素材そのものの再配布許諾は未確認。",
+    "original_sha256": "20e431a3e86a86dc576f3d0f985727706d5649c97f8b678509823b75396fa314"
+  },
+  {
+    "category": "weapon",
+    "key": "Wedge",
+    "name": "楔",
+    "path": "icons/weapon-7447e0c8019c.webp",
+    "source": "https://endfieldtools.dev/assets/images/endfield/itemiconbig/wpn_pistol_0008.png",
+    "source_page": "https://endfieldtools.dev/weapons/wedge/",
+    "rights": "EndfieldTools掲載。ゲーム素材 © GRYPHLINE。紹介・プレイ共有の動画は公式ガイドラインの条件付き。素材そのものの再配布許諾は未確認。",
+    "original_sha256": "7448abaa132307bf3dc6e7a4988a94e3f2ab9cca8bfc8793261869947146300a"
+  },
+  {
+    "category": "weapon",
+    "key": "White Night Nova",
+    "name": "白夜新星",
+    "path": "icons/weapon-b1a05e5f69cf.webp",
+    "source": "https://endfieldtools.dev/assets/images/endfield/itemiconbig/wpn_sword_0014.png",
+    "source_page": "https://endfieldtools.dev/weapons/white-night-nova/",
+    "rights": "EndfieldTools掲載。ゲーム素材 © GRYPHLINE。紹介・プレイ共有の動画は公式ガイドラインの条件付き。素材そのものの再配布許諾は未確認。",
+    "original_sha256": "c632ecb7567552852e681e005fd9120954e9a14d24b7f290394dff6716409ab4"
+  },
+  {
+    "category": "weapon",
+    "key": "Wild Wanderer",
+    "name": "荒野迷走",
+    "path": "icons/weapon-cad0cb62f9c0.webp",
+    "source": "https://endfieldtools.dev/assets/images/endfield/itemiconbig/wpn_funnel_0004.png",
+    "source_page": "https://endfieldtools.dev/weapons/wild-wanderer/",
+    "rights": "EndfieldTools掲載。ゲーム素材 © GRYPHLINE。紹介・プレイ共有の動画は公式ガイドラインの条件付き。素材そのものの再配布許諾は未確認。",
+    "original_sha256": "1952e8fe71612ceaee4db995bf4f5fa6167d3fd7a5e4a90c45fd351da828398e"
+  },
+  {
+    "category": "gear",
+    "key": "AIC Alloy Plate",
+    "name": "集成合金板",
+    "path": "icons/gear-655a7a896b2a.webp",
+    "source": "https://endfieldtools.dev/assets/images/endfield/itemicon/item_equip_t1_suit_stragi01_edc_02.png",
+    "source_page": "https://endfieldtools.dev/equipment/sets/aic-heavy/",
+    "rights": "EndfieldTools掲載。ゲーム素材 © GRYPHLINE。紹介・プレイ共有の動画は公式ガイドラインの条件付き。素材そのものの再配布許諾は未確認。",
+    "original_sha256": "c24261076081ba969e27a40db2fe4c35b45a80492714976db44ace4ead4e5b7d"
+  },
+  {
+    "category": "gear",
+    "key": "AIC Ceramic Plate",
+    "name": "集成セラミック板",
+    "path": "icons/gear-d539e84f2744.webp",
+    "source": "https://endfieldtools.dev/assets/images/endfield/itemicon/item_equip_t1_suit_wisdwill01_edc_02.png",
+    "source_page": "https://endfieldtools.dev/equipment/sets/aic-light/",
+    "rights": "EndfieldTools掲載。ゲーム素材 © GRYPHLINE。紹介・プレイ共有の動画は公式ガイドラインの条件付き。素材そのものの再配布許諾は未確認。",
+    "original_sha256": "f199caf3e8c1a483d1567f0e79cfaef9c17c7aeae83e5578da7f68a8e61fff1a"
+  },
+  {
+    "category": "gear",
+    "key": "AIC Fieldwork Armor",
+    "name": "集成訓練防具",
+    "path": "icons/gear-0f57c6317591.webp",
+    "source": "https://endfieldtools.dev/assets/images/endfield/itemicon/item_equip_t4_parts_wuling00_body_01.png",
+    "source_page": "https://endfieldtools.dev/equipment/sets/aic-fieldwork/",
+    "rights": "EndfieldTools掲載。ゲーム素材 © GRYPHLINE。紹介・プレイ共有の動画は公式ガイドラインの条件付き。素材そのものの再配布許諾は未確認。",
+    "original_sha256": "4be537ef341ad3cdbe2ba42be50a3a8434fdcb702fe1f4051bd1526389cef17f"
+  },
+  {
+    "category": "gear",
+    "key": "AIC Fieldwork Assault Armor",
+    "name": "集成訓練強襲防具",
+    "path": "icons/gear-94134167846f.webp",
+    "source": "https://endfieldtools.dev/assets/images/endfield/itemicon/item_equip_t4_parts_wuling00_body_04.png",
+    "source_page": "https://endfieldtools.dev/equipment/sets/aic-fieldwork/",
+    "rights": "EndfieldTools掲載。ゲーム素材 © GRYPHLINE。紹介・プレイ共有の動画は公式ガイドラインの条件付き。素材そのものの再配布許諾は未確認。",
+    "original_sha256": "812d2da1b29006ed8d007666f06c240b919c27bea833e30f016da897706b7a79"
+  },
+  {
+    "category": "gear",
+    "key": "AIC Fieldwork Assault Gloves",
+    "name": "集成訓練強襲プロテクター",
+    "path": "icons/gear-419eeea53d16.webp",
+    "source": "https://endfieldtools.dev/assets/images/endfield/itemicon/item_equip_t4_parts_wuling00_hand_04.png",
+    "source_page": "https://endfieldtools.dev/equipment/sets/aic-fieldwork/",
+    "rights": "EndfieldTools掲載。ゲーム素材 © GRYPHLINE。紹介・プレイ共有の動画は公式ガイドラインの条件付き。素材そのものの再配布許諾は未確認。",
+    "original_sha256": "3aa9b397e157fd2aa54ab657df99214f808ce6ce2af5c1f41e48cf48f70922a2"
+  },
+  {
+    "category": "gear",
+    "key": "AIC Fieldwork Assault Push Knife",
+    "name": "集成訓練強襲ナイフ",
+    "path": "icons/gear-effe23c324e6.webp",
+    "source": "https://endfieldtools.dev/assets/images/endfield/itemicon/item_equip_t4_parts_wuling00_edc_04.png",
+    "source_page": "https://endfieldtools.dev/equipment/sets/aic-fieldwork/",
+    "rights": "EndfieldTools掲載。ゲーム素材 © GRYPHLINE。紹介・プレイ共有の動画は公式ガイドラインの条件付き。素材そのものの再配布許諾は未確認。",
+    "original_sha256": "21ebea9da27c2c3cb8f71b01bd128a96109045e2aff711815285247a3e15b48c"
+  },
+  {
+    "category": "gear",
+    "key": "AIC Fieldwork CQB Armor",
+    "name": "集成訓練剣術防具",
+    "path": "icons/gear-be81cf623ff7.webp",
+    "source": "https://endfieldtools.dev/assets/images/endfield/itemicon/item_equip_t4_parts_wuling00_body_06.png",
+    "source_page": "https://endfieldtools.dev/equipment/sets/aic-fieldwork/",
+    "rights": "EndfieldTools掲載。ゲーム素材 © GRYPHLINE。紹介・プレイ共有の動画は公式ガイドラインの条件付き。素材そのものの再配布許諾は未確認。",
+    "original_sha256": "357f2d27f0cbdbc6dc2ed4cd889ab5ffbb3451928595ac38940589298ee55562"
+  },
+  {
+    "category": "gear",
+    "key": "AIC Fieldwork CQB Gloves",
+    "name": "集成訓練剣術プロテクター",
+    "path": "icons/gear-10dfc5ace9e3.webp",
+    "source": "https://endfieldtools.dev/assets/images/endfield/itemicon/item_equip_t4_parts_wuling00_hand_06.png",
+    "source_page": "https://endfieldtools.dev/equipment/sets/aic-fieldwork/",
+    "rights": "EndfieldTools掲載。ゲーム素材 © GRYPHLINE。紹介・プレイ共有の動画は公式ガイドラインの条件付き。素材そのものの再配布許諾は未確認。",
+    "original_sha256": "35454bc5ec610ab5a7765844a888e56ddee20b30e167345b055473f99598e4bf"
+  },
+  {
+    "category": "gear",
+    "key": "AIC Fieldwork CQB Hacksaw",
+    "name": "集成訓練剣術チェーンソー",
+    "path": "icons/gear-4b45276ea949.webp",
+    "source": "https://endfieldtools.dev/assets/images/endfield/itemicon/item_equip_t4_parts_wuling00_edc_06.png",
+    "source_page": "https://endfieldtools.dev/equipment/sets/aic-fieldwork/",
+    "rights": "EndfieldTools掲載。ゲーム素材 © GRYPHLINE。紹介・プレイ共有の動画は公式ガイドラインの条件付き。素材そのものの再配布許諾は未確認。",
+    "original_sha256": "cdb020698feb00efa3926d654612e3d1ad456e345891da77effeaf6ecd67bbd8"
+  },
+  {
+    "category": "gear",
+    "key": "AIC Fieldwork Ember",
+    "name": "集成訓練火種石",
+    "path": "icons/gear-0f6f67aab9b2.webp",
+    "source": "https://endfieldtools.dev/assets/images/endfield/itemicon/item_equip_t4_parts_wuling00_edc_02.png",
+    "source_page": "https://endfieldtools.dev/equipment/sets/aic-fieldwork/",
+    "rights": "EndfieldTools掲載。ゲーム素材 © GRYPHLINE。紹介・プレイ共有の動画は公式ガイドラインの条件付き。素材そのものの再配布許諾は未確認。",
+    "original_sha256": "259d7a7a27b1f848ac804664fdd626a93cf55bff56c264511021be9b9f804ee0"
+  },
+  {
+    "category": "gear",
+    "key": "AIC Fieldwork Flashlight",
+    "name": "集成訓練ライト",
+    "path": "icons/gear-62eb3a1c0161.webp",
+    "source": "https://endfieldtools.dev/assets/images/endfield/itemicon/item_equip_t4_parts_wuling00_edc_03.png",
+    "source_page": "https://endfieldtools.dev/equipment/sets/aic-fieldwork/",
+    "rights": "EndfieldTools掲載。ゲーム素材 © GRYPHLINE。紹介・プレイ共有の動画は公式ガイドラインの条件付き。素材そのものの再配布許諾は未確認。",
+    "original_sha256": "cef820c6e557596e81913204c9f126d3f76779697b7585251b97e27d8af9c067"
+  },
+  {
+    "category": "gear",
+    "key": "AIC Fieldwork Gloves",
+    "name": "集成訓練グローブ",
+    "path": "icons/gear-b603d5778f0f.webp",
+    "source": "https://endfieldtools.dev/assets/images/endfield/itemicon/item_equip_t4_parts_wuling00_hand_01.png",
+    "source_page": "https://endfieldtools.dev/equipment/sets/aic-fieldwork/",
+    "rights": "EndfieldTools掲載。ゲーム素材 © GRYPHLINE。紹介・プレイ共有の動画は公式ガイドラインの条件付き。素材そのものの再配布許諾は未確認。",
+    "original_sha256": "db100e3674b06395ee8ec7955604580c3cfceb18bb4d7b9562ce53505907e8d9"
+  },
+  {
+    "category": "gear",
+    "key": "AIC Fieldwork Hands",
+    "name": "集成訓練プロテクター",
+    "path": "icons/gear-ef0cc6a1d565.webp",
+    "source": "https://endfieldtools.dev/assets/images/endfield/itemicon/item_equip_t4_parts_wuling00_hand_02.png",
+    "source_page": "https://endfieldtools.dev/equipment/sets/aic-fieldwork/",
+    "rights": "EndfieldTools掲載。ゲーム素材 © GRYPHLINE。紹介・プレイ共有の動画は公式ガイドラインの条件付き。素材そのものの再配布許諾は未確認。",
+    "original_sha256": "ff7ab8090e6a75f486553a6569685ef8c7445fba75c4250721fd09fe62d7d3c6"
+  },
+  {
+    "category": "gear",
+    "key": "AIC Fieldwork Machete",
+    "name": "集成訓練多機能ナイフ",
+    "path": "icons/gear-b917bb64a6b0.webp",
+    "source": "https://endfieldtools.dev/assets/images/endfield/itemicon/item_equip_t4_parts_wuling00_edc_01.png",
+    "source_page": "https://endfieldtools.dev/equipment/sets/aic-fieldwork/",
+    "rights": "EndfieldTools掲載。ゲーム素材 © GRYPHLINE。紹介・プレイ共有の動画は公式ガイドラインの条件付き。素材そのものの再配布許諾は未確認。",
+    "original_sha256": "1a2bb8b216c77a5552d327f95315b2a5d24b86bea03d0219dfbae85849fb35ea"
+  },
+  {
+    "category": "gear",
+    "key": "AIC Fieldwork Mecha-Armor",
+    "name": "集成訓練重装防具",
+    "path": "icons/gear-aefefbeb1934.webp",
+    "source": "https://endfieldtools.dev/assets/images/endfield/itemicon/item_equip_t4_parts_wuling00_body_07.png",
+    "source_page": "https://endfieldtools.dev/equipment/sets/aic-fieldwork/",
+    "rights": "EndfieldTools掲載。ゲーム素材 © GRYPHLINE。紹介・プレイ共有の動画は公式ガイドラインの条件付き。素材そのものの再配布許諾は未確認。",
+    "original_sha256": "ca05707cdde317f36f63a99849faf818de8f53fe3508b0218b285229fcab04f3"
+  },
+  {
+    "category": "gear",
+    "key": "AIC Fieldwork Mecha-Gloves",
+    "name": "集成訓練重装プロテクター",
+    "path": "icons/gear-096bcaab9673.webp",
+    "source": "https://endfieldtools.dev/assets/images/endfield/itemicon/item_equip_t4_parts_wuling00_hand_07.png",
+    "source_page": "https://endfieldtools.dev/equipment/sets/aic-fieldwork/",
+    "rights": "EndfieldTools掲載。ゲーム素材 © GRYPHLINE。紹介・プレイ共有の動画は公式ガイドラインの条件付き。素材そのものの再配布許諾は未確認。",
+    "original_sha256": "efaffbc093e2be1d4cc0b4dacd1eaea397cea85f183b14c04b1e4236affc8dc9"
+  },
+  {
+    "category": "gear",
+    "key": "AIC Fieldwork Mecha-Slab",
+    "name": "集成訓練重装鋼板",
+    "path": "icons/gear-58d1e58c2519.webp",
+    "source": "https://endfieldtools.dev/assets/images/endfield/itemicon/item_equip_t4_parts_wuling00_edc_07.png",
+    "source_page": "https://endfieldtools.dev/equipment/sets/aic-fieldwork/",
+    "rights": "EndfieldTools掲載。ゲーム素材 © GRYPHLINE。紹介・プレイ共有の動画は公式ガイドラインの条件付き。素材そのものの再配布許諾は未確認。",
+    "original_sha256": "719b52de2f15520f92db16ceab4f66de1160bb8a91db6fd1f9f8d84c7491c435"
+  },
+  {
+    "category": "gear",
+    "key": "AIC Fieldwork Medic Armor",
+    "name": "集成訓練医療防具",
+    "path": "icons/gear-99a329e4c621.webp",
+    "source": "https://endfieldtools.dev/assets/images/endfield/itemicon/item_equip_t4_parts_wuling00_body_05.png",
+    "source_page": "https://endfieldtools.dev/equipment/sets/aic-fieldwork/",
+    "rights": "EndfieldTools掲載。ゲーム素材 © GRYPHLINE。紹介・プレイ共有の動画は公式ガイドラインの条件付き。素材そのものの再配布許諾は未確認。",
+    "original_sha256": "02b5518c988ba56153664eb3b40e9bf2c2f03c9d65d23067615ac9a7867254e9"
+  },
+  {
+    "category": "gear",
+    "key": "AIC Fieldwork Medic Gloves",
+    "name": "集成訓練医療プロテクター",
+    "path": "icons/gear-591f7902f3fe.webp",
+    "source": "https://endfieldtools.dev/assets/images/endfield/itemicon/item_equip_t4_parts_wuling00_hand_05.png",
+    "source_page": "https://endfieldtools.dev/equipment/sets/aic-fieldwork/",
+    "rights": "EndfieldTools掲載。ゲーム素材 © GRYPHLINE。紹介・プレイ共有の動画は公式ガイドラインの条件付き。素材そのものの再配布許諾は未確認。",
+    "original_sha256": "58164334ac28010446aaf5453ff567e7539e500963cdd7245cb14f532a256d1c"
+  },
+  {
+    "category": "gear",
+    "key": "AIC Fieldwork Plate",
+    "name": "集成訓練鋼製防具",
+    "path": "icons/gear-bbb71c13074d.webp",
+    "source": "https://endfieldtools.dev/assets/images/endfield/itemicon/item_equip_t4_parts_wuling00_body_02.png",
+    "source_page": "https://endfieldtools.dev/equipment/sets/aic-fieldwork/",
+    "rights": "EndfieldTools掲載。ゲーム素材 © GRYPHLINE。紹介・プレイ共有の動画は公式ガイドラインの条件付き。素材そのものの再配布許諾は未確認。",
+    "original_sha256": "95ee1303d9a83ea63de91a714a83a92ebaec4aceaba9772c19dc99ed62e3853c"
+  },
+  {
+    "category": "gear",
+    "key": "AIC Fieldwork Power Bank",
+    "name": "集成訓練電力プラグ",
+    "path": "icons/gear-213ad12c1edd.webp",
+    "source": "https://endfieldtools.dev/assets/images/endfield/itemicon/item_equip_t4_parts_wuling00_edc_05.png",
+    "source_page": "https://endfieldtools.dev/equipment/sets/aic-fieldwork/",
+    "rights": "EndfieldTools掲載。ゲーム素材 © GRYPHLINE。紹介・プレイ共有の動画は公式ガイドラインの条件付き。素材そのものの再配布許諾は未確認。",
+    "original_sha256": "e986565f6f3f803754107ae9d0e47b81a0da081620e113c856abae0141637681"
+  },
+  {
+    "category": "gear",
+    "key": "AIC Fieldwork Vest",
+    "name": "集成訓練ベスト",
+    "path": "icons/gear-d2c4057397b5.webp",
+    "source": "https://endfieldtools.dev/assets/images/endfield/itemicon/item_equip_t4_parts_wuling00_body_03.png",
+    "source_page": "https://endfieldtools.dev/equipment/sets/aic-fieldwork/",
+    "rights": "EndfieldTools掲載。ゲーム素材 © GRYPHLINE。紹介・プレイ共有の動画は公式ガイドラインの条件付き。素材そのものの再配布許諾は未確認。",
+    "original_sha256": "7455b3c218fa2b75ce073f332651954292702cf601a2d3dcd3893067725e4dd2"
+  },
+  {
+    "category": "gear",
+    "key": "AIC Fieldwork Wraps",
+    "name": "集成訓練サポーター",
+    "path": "icons/gear-74f450842b0c.webp",
+    "source": "https://endfieldtools.dev/assets/images/endfield/itemicon/item_equip_t4_parts_wuling00_hand_03.png",
+    "source_page": "https://endfieldtools.dev/equipment/sets/aic-fieldwork/",
+    "rights": "EndfieldTools掲載。ゲーム素材 © GRYPHLINE。紹介・プレイ共有の動画は公式ガイドラインの条件付き。素材そのものの再配布許諾は未確認。",
+    "original_sha256": "d79879607f1605257e4a04f5fc8318cb7f6692da930e390a41aa3b9c08f398d2"
+  },
+  {
+    "category": "gear",
+    "key": "AIC Gauntlets",
+    "name": "集成ガントレット",
+    "path": "icons/gear-78d5cff80267.webp",
+    "source": "https://endfieldtools.dev/assets/images/endfield/itemicon/item_equip_t1_suit_stragi01_hand_01.png",
+    "source_page": "https://endfieldtools.dev/equipment/sets/aic-heavy/",
+    "rights": "EndfieldTools掲載。ゲーム素材 © GRYPHLINE。紹介・プレイ共有の動画は公式ガイドラインの条件付き。素材そのものの再配布許諾は未確認。",
+    "original_sha256": "ad728f9408349cf2654e964e6f63d2934a91c566f817f9fa904faec31ffa4838"
+  },
+  {
+    "category": "gear",
+    "key": "AIC Heavy Armor",
+    "name": "集成重防具",
+    "path": "icons/gear-18ac215a6357.webp",
+    "source": "https://endfieldtools.dev/assets/images/endfield/itemicon/item_equip_t1_suit_stragi01_body_01.png",
+    "source_page": "https://endfieldtools.dev/equipment/sets/aic-heavy/",
+    "rights": "EndfieldTools掲載。ゲーム素材 © GRYPHLINE。紹介・プレイ共有の動画は公式ガイドラインの条件付き。素材そのものの再配布許諾は未確認。",
+    "original_sha256": "57b9e4f62a6b4bd0a9ceea1fce56d6c0ebc6f042e59f38c9a615bfd44bac9c8c"
+  },
+  {
+    "category": "gear",
+    "key": "AIC Heavy Plate",
+    "name": "集成重量防護板",
+    "path": "icons/gear-3934bd881a82.webp",
+    "source": "https://endfieldtools.dev/assets/images/endfield/itemicon/item_equip_t1_suit_stragi01_edc_01.png",
+    "source_page": "https://endfieldtools.dev/equipment/sets/aic-heavy/",
+    "rights": "EndfieldTools掲載。ゲーム素材 © GRYPHLINE。紹介・プレイ共有の動画は公式ガイドラインの条件付き。素材そのものの再配布許諾は未確認。",
+    "original_sha256": "55c1f8b63fd5722851587fd4f23498fde8eccd7f521903ba291eeae6eb0d9877"
+  },
+  {
+    "category": "gear",
+    "key": "AIC Light Armor",
+    "name": "集成軽防具",
+    "path": "icons/gear-7b5ee9ba0016.webp",
+    "source": "https://endfieldtools.dev/assets/images/endfield/itemicon/item_equip_t1_suit_wisdwill01_body_01.png",
+    "source_page": "https://endfieldtools.dev/equipment/sets/aic-light/",
+    "rights": "EndfieldTools掲載。ゲーム素材 © GRYPHLINE。紹介・プレイ共有の動画は公式ガイドラインの条件付き。素材そのものの再配布許諾は未確認。",
+    "original_sha256": "1a678c1f1b50b49d412c3158b73d4e6180ca207891dd22a1cdc38df05ed9a76b"
+  },
+  {
+    "category": "gear",
+    "key": "AIC Light Plate",
+    "name": "集成軽量防護板",
+    "path": "icons/gear-cfe9de49efda.webp",
+    "source": "https://endfieldtools.dev/assets/images/endfield/itemicon/item_equip_t1_suit_wisdwill01_edc_01.png",
+    "source_page": "https://endfieldtools.dev/equipment/sets/aic-light/",
+    "rights": "EndfieldTools掲載。ゲーム素材 © GRYPHLINE。紹介・プレイ共有の動画は公式ガイドラインの条件付き。素材そのものの再配布許諾は未確認。",
+    "original_sha256": "52984e1f1f8a8aaef4e9c7c9688e30fcb402a184f4fd7a567d2757fc620046c3"
+  },
+  {
+    "category": "gear",
+    "key": "AIC Tactical Gloves",
+    "name": "集成戦闘用グローブ",
+    "path": "icons/gear-256bb33936c7.webp",
+    "source": "https://endfieldtools.dev/assets/images/endfield/itemicon/item_equip_t1_suit_wisdwill01_hand_01.png",
+    "source_page": "https://endfieldtools.dev/equipment/sets/aic-light/",
+    "rights": "EndfieldTools掲載。ゲーム素材 © GRYPHLINE。紹介・プレイ共有の動画は公式ガイドラインの条件付き。素材そのものの再配布許諾は未確認。",
+    "original_sha256": "514a47e05ddf9372beaa30477e104d6e04b15007f11c57ab8302e146cc9771aa"
+  },
+  {
+    "category": "gear",
+    "key": "Aburrey Auditory Chip",
+    "name": "アブリー聴覚チップ",
+    "path": "icons/gear-5a2021a5f2b9.webp",
+    "source": "https://endfieldtools.dev/assets/images/endfield/itemicon/item_equip_t3_suit_atk01_edc_02.png",
+    "source_page": "https://endfieldtools.dev/equipment/sets/aburrey-s-legacy/",
+    "rights": "EndfieldTools掲載。ゲーム素材 © GRYPHLINE。紹介・プレイ共有の動画は公式ガイドラインの条件付き。素材そのものの再配布許諾は未確認。",
+    "original_sha256": "4fd461a747a0d8a8a88c493129fa2e8ac76ef2625557ef0633acf5481d6686f1"
+  },
+  {
+    "category": "gear",
+    "key": "Aburrey Flashlight",
+    "name": "アブリーライト",
+    "path": "icons/gear-401faeee7387.webp",
+    "source": "https://endfieldtools.dev/assets/images/endfield/itemicon/item_equip_t3_suit_atk01_edc_04.png",
+    "source_page": "https://endfieldtools.dev/equipment/sets/aburrey-s-legacy/",
+    "rights": "EndfieldTools掲載。ゲーム素材 © GRYPHLINE。紹介・プレイ共有の動画は公式ガイドラインの条件付き。素材そのものの再配布許諾は未確認。",
+    "original_sha256": "cc20957444854c1b9cb2a569202dad841ed1c563623e8ebf534074ee2eb187eb"
+  },
+  {
+    "category": "gear",
+    "key": "Aburrey Gauntlets",
+    "name": "アブリーガントレット",
+    "path": "icons/gear-902b31ebf086.webp",
+    "source": "https://endfieldtools.dev/assets/images/endfield/itemicon/item_equip_t3_suit_atk01_hand_01.png",
+    "source_page": "https://endfieldtools.dev/equipment/sets/aburrey-s-legacy/",
+    "rights": "EndfieldTools掲載。ゲーム素材 © GRYPHLINE。紹介・プレイ共有の動画は公式ガイドラインの条件付き。素材そのものの再配布許諾は未確認。",
+    "original_sha256": "ce6bdec08c433498467f12e4f5acf76a582b1fcd693fa1576fc2d4c61aaea60a"
+  },
+  {
+    "category": "gear",
+    "key": "Aburrey Heavy Armor",
+    "name": "アブリー重防具",
+    "path": "icons/gear-ce5fa28b7ad0.webp",
+    "source": "https://endfieldtools.dev/assets/images/endfield/itemicon/item_equip_t3_suit_atk01_body_01.png",
+    "source_page": "https://endfieldtools.dev/equipment/sets/aburrey-s-legacy/",
+    "rights": "EndfieldTools掲載。ゲーム素材 © GRYPHLINE。紹介・プレイ共有の動画は公式ガイドラインの条件付き。素材そのものの再配布許諾は未確認。",
+    "original_sha256": "5bf5a50b63e51df5009931b09f4046da4f82a93d8b944354bc57cd32c56a6639"
+  },
+  {
+    "category": "gear",
+    "key": "Aburrey Heavy Armor T1",
+    "name": "アブリー重防具Ⅰ",
+    "path": "icons/gear-e05b79debcc1.webp",
+    "source": "https://endfieldtools.dev/assets/images/endfield/itemicon/item_equip_t3_suit_atk01_body_02.png",
+    "source_page": "https://endfieldtools.dev/equipment/sets/aburrey-s-legacy/",
+    "rights": "EndfieldTools掲載。ゲーム素材 © GRYPHLINE。紹介・プレイ共有の動画は公式ガイドラインの条件付き。素材そのものの再配布許諾は未確認。",
+    "original_sha256": "3c25b39efa90e96d501eb0ce465a9961b739e5482f058a6a593b346f3e1dcaab"
+  },
+  {
+    "category": "gear",
+    "key": "Aburrey Light Armor",
+    "name": "アブリー軽防具",
+    "path": "icons/gear-ed8513639827.webp",
+    "source": "https://endfieldtools.dev/assets/images/endfield/itemicon/item_equip_t3_suit_atk01_body_03.png",
+    "source_page": "https://endfieldtools.dev/equipment/sets/aburrey-s-legacy/",
+    "rights": "EndfieldTools掲載。ゲーム素材 © GRYPHLINE。紹介・プレイ共有の動画は公式ガイドラインの条件付き。素材そのものの再配布許諾は未確認。",
+    "original_sha256": "690eb273447e463d96cb56146514520284b42c2ac2385fbf3d455181e053d649"
+  },
+  {
+    "category": "gear",
+    "key": "Aburrey Sensor Chip",
+    "name": "アブリーセンサーチップ",
+    "path": "icons/gear-2461f44eede6.webp",
+    "source": "https://endfieldtools.dev/assets/images/endfield/itemicon/item_equip_t3_suit_atk01_edc_05.png",
+    "source_page": "https://endfieldtools.dev/equipment/sets/aburrey-s-legacy/",
+    "rights": "EndfieldTools掲載。ゲーム素材 © GRYPHLINE。紹介・プレイ共有の動画は公式ガイドラインの条件付き。素材そのものの再配布許諾は未確認。",
+    "original_sha256": "42f5ee75fcc3cd5eb7955d1d6dfc3219efb530304344c394200654097721700b"
+  },
+  {
+    "category": "gear",
+    "key": "Aburrey UV Lamp",
+    "name": "アブリーUVランプ",
+    "path": "icons/gear-af4a4e99f841.webp",
+    "source": "https://endfieldtools.dev/assets/images/endfield/itemicon/item_equip_t3_suit_atk01_edc_01.png",
+    "source_page": "https://endfieldtools.dev/equipment/sets/aburrey-s-legacy/",
+    "rights": "EndfieldTools掲載。ゲーム素材 © GRYPHLINE。紹介・プレイ共有の動画は公式ガイドラインの条件付き。素材そのものの再配布許諾は未確認。",
+    "original_sha256": "0cb44bc2d09c351229420a0a2b1729abe297c71baaf4e58825f7766b65170b00"
+  },
+  {
+    "category": "gear",
+    "key": "Armored MSGR Flashlight",
+    "name": "重装トランスポーターライト",
+    "path": "icons/gear-3d110c1dc6cb.webp",
+    "source": "https://endfieldtools.dev/assets/images/endfield/itemicon/item_equip_t2_suit_str01_edc_02.png",
+    "source_page": "https://endfieldtools.dev/equipment/sets/armored-msgr/",
+    "rights": "EndfieldTools掲載。ゲーム素材 © GRYPHLINE。紹介・プレイ共有の動画は公式ガイドラインの条件付き。素材そのものの再配布許諾は未確認。",
+    "original_sha256": "8228f766b03e6ff51bc1539448fbc62b2d993c10fb99c105b0fd426c8a26ce79"
+  },
+  {
+    "category": "gear",
+    "key": "Armored MSGR Flashlight T1",
+    "name": "重装トランスポーターライトⅠ",
+    "path": "icons/gear-7d18311c2e98.webp",
+    "source": "https://endfieldtools.dev/assets/images/endfield/itemicon/item_equip_t3_suit_str01_edc_02.png",
+    "source_page": "https://endfieldtools.dev/equipment/sets/armored-msgr/",
+    "rights": "EndfieldTools掲載。ゲーム素材 © GRYPHLINE。紹介・プレイ共有の動画は公式ガイドラインの条件付き。素材そのものの再配布許諾は未確認。",
+    "original_sha256": "b8e1b304617a1d8eb233830e1892fbec5003721672f77d0df85ee93c5fe448d1"
+  },
+  {
+    "category": "gear",
+    "key": "Armored MSGR Gloves",
+    "name": "重装トランスポーターグローブ",
+    "path": "icons/gear-eabdc426d659.webp",
+    "source": "https://endfieldtools.dev/assets/images/endfield/itemicon/item_equip_t2_suit_str01_hand_01.png",
+    "source_page": "https://endfieldtools.dev/equipment/sets/armored-msgr/",
+    "rights": "EndfieldTools掲載。ゲーム素材 © GRYPHLINE。紹介・プレイ共有の動画は公式ガイドラインの条件付き。素材そのものの再配布許諾は未確認。",
+    "original_sha256": "316278b1521c9d29b2f404650e9ce14f98316715097215a1ace2577cb8dbac87"
+  },
+  {
+    "category": "gear",
+    "key": "Armored MSGR Gloves T1",
+    "name": "重装トランスポーターグローブⅠ",
+    "path": "icons/gear-b90f34f992d8.webp",
+    "source": "https://endfieldtools.dev/assets/images/endfield/itemicon/item_equip_t3_suit_str01_hand_01.png",
+    "source_page": "https://endfieldtools.dev/equipment/sets/armored-msgr/",
+    "rights": "EndfieldTools掲載。ゲーム素材 © GRYPHLINE。紹介・プレイ共有の動画は公式ガイドラインの条件付き。素材そのものの再配布許諾は未確認。",
+    "original_sha256": "aa0b22d123d4f0e8c284f802d5c31ef87a7c90d3f57a8e9f8bd88fbc1dde5b58"
+  },
+  {
+    "category": "gear",
+    "key": "Armored MSGR Gyro",
+    "name": "重装トランスポーターのスピナー",
+    "path": "icons/gear-532a42361906.webp",
+    "source": "https://endfieldtools.dev/assets/images/endfield/itemicon/item_equip_t2_suit_str01_edc_01.png",
+    "source_page": "https://endfieldtools.dev/equipment/sets/armored-msgr/",
+    "rights": "EndfieldTools掲載。ゲーム素材 © GRYPHLINE。紹介・プレイ共有の動画は公式ガイドラインの条件付き。素材そのものの再配布許諾は未確認。",
+    "original_sha256": "0f0eac3d10a487bf96caa184910839009aa5cfe0e8b2a1bbae330efa1f34bdf9"
+  },
+  {
+    "category": "gear",
+    "key": "Armored MSGR Gyro T1",
+    "name": "重装トランスポーターのスピナーⅠ",
+    "path": "icons/gear-4672a9702d84.webp",
+    "source": "https://endfieldtools.dev/assets/images/endfield/itemicon/item_equip_t3_suit_str01_edc_01.png",
+    "source_page": "https://endfieldtools.dev/equipment/sets/armored-msgr/",
+    "rights": "EndfieldTools掲載。ゲーム素材 © GRYPHLINE。紹介・プレイ共有の動画は公式ガイドラインの条件付き。素材そのものの再配布許諾は未確認。",
+    "original_sha256": "8bd9255f595bf81577712b95205128c42968b055f5603e16936a8452129802c4"
+  },
+  {
+    "category": "gear",
+    "key": "Armored MSGR Jacket",
+    "name": "重装トランスポータージャケット",
+    "path": "icons/gear-6613bd368733.webp",
+    "source": "https://endfieldtools.dev/assets/images/endfield/itemicon/item_equip_t2_suit_str01_body_01.png",
+    "source_page": "https://endfieldtools.dev/equipment/sets/armored-msgr/",
+    "rights": "EndfieldTools掲載。ゲーム素材 © GRYPHLINE。紹介・プレイ共有の動画は公式ガイドラインの条件付き。素材そのものの再配布許諾は未確認。",
+    "original_sha256": "904a64a154c686871ef6dc525e8d85591b469d40c81fd33dd55a5f05f392d7ca"
+  },
+  {
+    "category": "gear",
+    "key": "Armored MSGR Jacket T1",
+    "name": "重装トランスポータージャケットⅠ",
+    "path": "icons/gear-9891150f6a8f.webp",
+    "source": "https://endfieldtools.dev/assets/images/endfield/itemicon/item_equip_t3_suit_str01_body_01.png",
+    "source_page": "https://endfieldtools.dev/equipment/sets/armored-msgr/",
+    "rights": "EndfieldTools掲載。ゲーム素材 © GRYPHLINE。紹介・プレイ共有の動画は公式ガイドラインの条件付き。素材そのものの再配布許諾は未確認。",
+    "original_sha256": "842b4579d95005db46ae348928992a4768d70483894b23c2fd3e5f8312a6a565"
+  },
+  {
+    "category": "gear",
+    "key": "Basic Armor",
+    "name": "簡易防具",
+    "path": "icons/gear-59f217c15c88.webp",
+    "source": "https://endfieldtools.dev/assets/images/endfield/itemicon/item_equip_t0_parts_tundra01_body_01.png",
+    "source_page": "https://endfieldtools.dev/equipment/",
+    "rights": "EndfieldTools掲載。ゲーム素材 © GRYPHLINE。紹介・プレイ共有の動画は公式ガイドラインの条件付き。素材そのものの再配布許諾は未確認。",
+    "original_sha256": "e68c39b8e3316415d14e5c7ca5210233a1c7333332c1b76501b77c748399f470"
+  },
+  {
+    "category": "gear",
+    "key": "Basic Gauntlets",
+    "name": "簡易ガントレット",
+    "path": "icons/gear-d6c872100f1e.webp",
+    "source": "https://endfieldtools.dev/assets/images/endfield/itemicon/item_equip_t0_parts_tundra01_hand_01.png",
+    "source_page": "https://endfieldtools.dev/equipment/",
+    "rights": "EndfieldTools掲載。ゲーム素材 © GRYPHLINE。紹介・プレイ共有の動画は公式ガイドラインの条件付き。素材そのものの再配布許諾は未確認。",
+    "original_sha256": "691310d130ff62e2dc147ef220d477ddf3c6209c0957a52c89cc55a7ac457549"
+  },
+  {
+    "category": "gear",
+    "key": "Basic Gloves",
+    "name": "簡易プロテクター",
+    "path": "icons/gear-25f59bb8dfc7.webp",
+    "source": "https://endfieldtools.dev/assets/images/endfield/itemicon/item_equip_t0_parts_tundra01_hand_02.png",
+    "source_page": "https://endfieldtools.dev/equipment/",
+    "rights": "EndfieldTools掲載。ゲーム素材 © GRYPHLINE。紹介・プレイ共有の動画は公式ガイドラインの条件付き。素材そのものの再配布許諾は未確認。",
+    "original_sha256": "f0e1179eb12bd9685a3b0c430a8ce2bd6195e077e7be89b21c74893d4d888ea0"
+  },
+  {
+    "category": "gear",
+    "key": "Basic PPE",
+    "name": "簡易防護服",
+    "path": "icons/gear-01eab05591d2.webp",
+    "source": "https://endfieldtools.dev/assets/images/endfield/itemicon/item_equip_t0_parts_tundra01_body_02.png",
+    "source_page": "https://endfieldtools.dev/equipment/",
+    "rights": "EndfieldTools掲載。ゲーム素材 © GRYPHLINE。紹介・プレイ共有の動画は公式ガイドラインの条件付き。素材そのものの再配布許諾は未確認。",
+    "original_sha256": "f19ee9ba19b88eeda394169148de2581b15d64d18d115838e3f2623cb10d7ef8"
+  },
+  {
+    "category": "gear",
+    "key": "Bonekrusha Figurine",
+    "name": "骨砕の小像",
+    "path": "icons/gear-f64923700e07.webp",
+    "source": "https://endfieldtools.dev/assets/images/endfield/itemicon/item_equip_t4_suit_attri01_edc_06.png",
+    "source_page": "https://endfieldtools.dev/equipment/sets/bonekrusha/",
+    "rights": "EndfieldTools掲載。ゲーム素材 © GRYPHLINE。紹介・プレイ共有の動画は公式ガイドラインの条件付き。素材そのものの再配布許諾は未確認。",
+    "original_sha256": "56198c0eb94429db2de9650f5a3e24b7793b6ef4c4f015286cda2ca7be0c95be"
+  },
+  {
+    "category": "gear",
+    "key": "Bonekrusha Figurine T2",
+    "name": "骨砕の小像Ⅱ",
+    "path": "icons/gear-ed752a4c0c6a.webp",
+    "source": "https://endfieldtools.dev/assets/images/endfield/itemicon/item_equip_t4_suit_attri01_edc_02.png",
+    "source_page": "https://endfieldtools.dev/equipment/sets/bonekrusha/",
+    "rights": "EndfieldTools掲載。ゲーム素材 © GRYPHLINE。紹介・プレイ共有の動画は公式ガイドラインの条件付き。素材そのものの再配布許諾は未確認。",
+    "original_sha256": "1fb0306ed65ecddc8324fd08293be112650f16112e4da526fb444a2214b353ae"
+  },
+  {
+    "category": "gear",
+    "key": "Bonekrusha Gloves",
+    "name": "骨砕のガントレット",
+    "path": "icons/gear-9ab331fb14ca.webp",
+    "source": "https://endfieldtools.dev/assets/images/endfield/itemicon/item_equip_t4_suit_attri01_hand_03.png",
+    "source_page": "https://endfieldtools.dev/equipment/sets/bonekrusha/",
+    "rights": "EndfieldTools掲載。ゲーム素材 © GRYPHLINE。紹介・プレイ共有の動画は公式ガイドラインの条件付き。素材そのものの再配布許諾は未確認。",
+    "original_sha256": "065a0098eab753c679d38ea69d41f2121ced6e07105528a8f7fcc5f9490abe2d"
+  },
+  {
+    "category": "gear",
+    "key": "Bonekrusha Heavy Armor",
+    "name": "骨砕の重防具",
+    "path": "icons/gear-9fbba1b6ad64.webp",
+    "source": "https://endfieldtools.dev/assets/images/endfield/itemicon/item_equip_t4_suit_attri01_body_01.png",
+    "source_page": "https://endfieldtools.dev/equipment/sets/bonekrusha/",
+    "rights": "EndfieldTools掲載。ゲーム素材 © GRYPHLINE。紹介・プレイ共有の動画は公式ガイドラインの条件付き。素材そのものの再配布許諾は未確認。",
+    "original_sha256": "e8e4559d787c2fedecdf5288a4d70f27276c45355ddd1ec00cf4fc8ab1328fdf"
+  },
+  {
+    "category": "gear",
+    "key": "Bonekrusha Heavy Armor T2",
+    "name": "骨砕の重防具Ⅱ",
+    "path": "icons/gear-f36e17953f98.webp",
+    "source": "https://endfieldtools.dev/assets/images/endfield/itemicon/item_equip_t4_suit_attri01_body_05.png",
+    "source_page": "https://endfieldtools.dev/equipment/sets/bonekrusha/",
+    "rights": "EndfieldTools掲載。ゲーム素材 © GRYPHLINE。紹介・プレイ共有の動画は公式ガイドラインの条件付き。素材そのものの再配布許諾は未確認。",
+    "original_sha256": "c329023c6b8cb9a170c3dac5462ace8cf8106974d239b852674e713dd88579eb"
+  },
+  {
+    "category": "gear",
+    "key": "Bonekrusha Mask",
+    "name": "骨砕のマスク",
+    "path": "icons/gear-ba124724b071.webp",
+    "source": "https://endfieldtools.dev/assets/images/endfield/itemicon/item_equip_t4_suit_attri01_edc_04.png",
+    "source_page": "https://endfieldtools.dev/equipment/sets/bonekrusha/",
+    "rights": "EndfieldTools掲載。ゲーム素材 © GRYPHLINE。紹介・プレイ共有の動画は公式ガイドラインの条件付き。素材そのものの再配布許諾は未確認。",
+    "original_sha256": "6689df0c5f502e870ba273cbba155fd66b57e19884399480d869a8ab2f5282b0"
+  },
+  {
+    "category": "gear",
+    "key": "Bonekrusha Mask T2",
+    "name": "骨砕のマスクⅡ",
+    "path": "icons/gear-f11177e0e6f8.webp",
+    "source": "https://endfieldtools.dev/assets/images/endfield/itemicon/item_equip_t4_suit_attri01_edc_07.png",
+    "source_page": "https://endfieldtools.dev/equipment/sets/bonekrusha/",
+    "rights": "EndfieldTools掲載。ゲーム素材 © GRYPHLINE。紹介・プレイ共有の動画は公式ガイドラインの条件付き。素材そのものの再配布許諾は未確認。",
+    "original_sha256": "0be8e4dc460ecc5d671c51c3c8838ac25bce430cc2d879d1c281e59be3793a87"
+  },
+  {
+    "category": "gear",
+    "key": "Bonekrusha Poncho",
+    "name": "骨砕のマント",
+    "path": "icons/gear-123967a5ad04.webp",
+    "source": "https://endfieldtools.dev/assets/images/endfield/itemicon/item_equip_t4_suit_attri01_body_04.png",
+    "source_page": "https://endfieldtools.dev/equipment/sets/bonekrusha/",
+    "rights": "EndfieldTools掲載。ゲーム素材 © GRYPHLINE。紹介・プレイ共有の動画は公式ガイドラインの条件付き。素材そのものの再配布許諾は未確認。",
+    "original_sha256": "1003418c0e0071b2964690a4049b0a93b74ffcc81db56f7aa962e3fc4ef0898a"
+  },
+  {
+    "category": "gear",
+    "key": "Bonekrusha Wristband",
+    "name": "骨砕のグローブ",
+    "path": "icons/gear-421f2f102656.webp",
+    "source": "https://endfieldtools.dev/assets/images/endfield/itemicon/item_equip_t4_suit_attri01_hand_01.png",
+    "source_page": "https://endfieldtools.dev/equipment/sets/bonekrusha/",
+    "rights": "EndfieldTools掲載。ゲーム素材 © GRYPHLINE。紹介・プレイ共有の動画は公式ガイドラインの条件付き。素材そのものの再配布許諾は未確認。",
+    "original_sha256": "df676f885e67a333a97e7120e47b195b64e323146a0c288219e93bcb18a08853"
+  },
+  {
+    "category": "gear",
+    "key": "Catastrophe Filter",
+    "name": "天災防護フィルター",
+    "path": "icons/gear-429aa60017f2.webp",
+    "source": "https://endfieldtools.dev/assets/images/endfield/itemicon/item_equip_t3_suit_usp01_edc_03.png",
+    "source_page": "https://endfieldtools.dev/equipment/sets/catastrophe/",
+    "rights": "EndfieldTools掲載。ゲーム素材 © GRYPHLINE。紹介・プレイ共有の動画は公式ガイドラインの条件付き。素材そのものの再配布許諾は未確認。",
+    "original_sha256": "11fc37fcf9c215df9cb42135040cade27d41ed5b4a06212c37172fbdbcb743fb"
+  },
+  {
+    "category": "gear",
+    "key": "Catastrophe Gauze Cartridge",
+    "name": "天災防護カートリッジ",
+    "path": "icons/gear-c405c617ce3b.webp",
+    "source": "https://endfieldtools.dev/assets/images/endfield/itemicon/item_equip_t3_suit_usp01_edc_02.png",
+    "source_page": "https://endfieldtools.dev/equipment/sets/catastrophe/",
+    "rights": "EndfieldTools掲載。ゲーム素材 © GRYPHLINE。紹介・プレイ共有の動画は公式ガイドラインの条件付き。素材そのものの再配布許諾は未確認。",
+    "original_sha256": "2c7c07172ad5b3d857f39a0a015af5fb091f63f56aa89d33e11ebbf4ab6b5e32"
+  },
+  {
+    "category": "gear",
+    "key": "Catastrophe Gloves",
+    "name": "天災防護グローブ",
+    "path": "icons/gear-735fc20d2197.webp",
+    "source": "https://endfieldtools.dev/assets/images/endfield/itemicon/item_equip_t3_suit_usp01_hand_01.png",
+    "source_page": "https://endfieldtools.dev/equipment/sets/catastrophe/",
+    "rights": "EndfieldTools掲載。ゲーム素材 © GRYPHLINE。紹介・プレイ共有の動画は公式ガイドラインの条件付き。素材そのものの再配布許諾は未確認。",
+    "original_sha256": "28d7cfeb13f5e7f5300d6a9692a53619695b1d98e19247232a117068aea61132"
+  },
+  {
+    "category": "gear",
+    "key": "Catastrophe Heavy Armor",
+    "name": "天災防護重防具",
+    "path": "icons/gear-1378fc03804f.webp",
+    "source": "https://endfieldtools.dev/assets/images/endfield/itemicon/item_equip_t3_suit_usp01_body_01.png",
+    "source_page": "https://endfieldtools.dev/equipment/sets/catastrophe/",
+    "rights": "EndfieldTools掲載。ゲーム素材 © GRYPHLINE。紹介・プレイ共有の動画は公式ガイドラインの条件付き。素材そのものの再配布許諾は未確認。",
+    "original_sha256": "728704568b3692d7dcd7c098196b2d71a02e190922709fe54c7922a8a3d07279"
+  },
+  {
+    "category": "gear",
+    "key": "Deep Rampart Armor",
+    "name": "天険防具",
+    "path": "icons/gear-db032262b804.webp",
+    "source": "https://endfieldtools.dev/assets/images/endfield/itemicon/item_equip_t4_suit_spellburst_body_01.png",
+    "source_page": "https://endfieldtools.dev/equipment/sets/deep-rampart/",
+    "rights": "EndfieldTools掲載。ゲーム素材 © GRYPHLINE。紹介・プレイ共有の動画は公式ガイドラインの条件付き。素材そのものの再配布許諾は未確認。",
+    "original_sha256": "07cd79d3da5bfc245f458cfa739517bdd5ef2467e0d167edb3c096efbc51ada5"
+  },
+  {
+    "category": "gear",
+    "key": "Deep Rampart Comms",
+    "name": "天険通信機",
+    "path": "icons/gear-14e5c90e5be4.webp",
+    "source": "https://endfieldtools.dev/assets/images/endfield/itemicon/item_equip_t4_suit_spellburst_edc_01.png",
+    "source_page": "https://endfieldtools.dev/equipment/sets/deep-rampart/",
+    "rights": "EndfieldTools掲載。ゲーム素材 © GRYPHLINE。紹介・プレイ共有の動画は公式ガイドラインの条件付き。素材そのものの再配布許諾は未確認。",
+    "original_sha256": "7b01b0b4a478ba3f7a8754d451dcf3850ebd5ea8f07a9a6f0fa969e7ff8b589d"
+  },
+  {
+    "category": "gear",
+    "key": "Deep Rampart Gauntlets",
+    "name": "天険ガントレット",
+    "path": "icons/gear-b6ba4f61f605.webp",
+    "source": "https://endfieldtools.dev/assets/images/endfield/itemicon/item_equip_t4_suit_spellburst_hand_01.png",
+    "source_page": "https://endfieldtools.dev/equipment/sets/deep-rampart/",
+    "rights": "EndfieldTools掲載。ゲーム素材 © GRYPHLINE。紹介・プレイ共有の動画は公式ガイドラインの条件付き。素材そのものの再配布許諾は未確認。",
+    "original_sha256": "4b3b4e3f3d285b4c298017fb4f084ef64a28a31122bd5f990b0c9dd776347732"
+  },
+  {
+    "category": "gear",
+    "key": "Deepsink Gloves",
+    "name": "沈水グローブ",
+    "path": "icons/gear-cc5093ebd83c.webp",
+    "source": "https://endfieldtools.dev/assets/images/endfield/itemicon/item_equip_t4_suit_burst01_hand_02.png",
+    "source_page": "https://endfieldtools.dev/equipment/sets/tide-surge/",
+    "rights": "EndfieldTools掲載。ゲーム素材 © GRYPHLINE。紹介・プレイ共有の動画は公式ガイドラインの条件付き。素材そのものの再配布許諾は未確認。",
+    "original_sha256": "cec1188f7058e2d9ad5ef0a75019e696b597a2683459f18e6632445c6ef787ca"
+  },
+  {
+    "category": "gear",
+    "key": "Emergency Comm",
+    "name": "応急通信機",
+    "path": "icons/gear-f20a8f6fa2ea.webp",
+    "source": "https://endfieldtools.dev/assets/images/endfield/itemicon/item_equip_t1_parts_tundra01_edc_01.png",
+    "source_page": "https://endfieldtools.dev/equipment/",
+    "rights": "EndfieldTools掲載。ゲーム素材 © GRYPHLINE。紹介・プレイ共有の動画は公式ガイドラインの条件付き。素材そのものの再配布許諾は未確認。",
+    "original_sha256": "b24d93a41a4e156b7b6af2fce7e3e0fd89fd9724439adf38d7e575ec021fda70"
+  },
+  {
+    "category": "gear",
+    "key": "Emergency Compression Core",
+    "name": "応急圧縮装置",
+    "path": "icons/gear-3ff6ae05040c.webp",
+    "source": "https://endfieldtools.dev/assets/images/endfield/itemicon/item_equip_t1_parts_tundra01_edc_02.png",
+    "source_page": "https://endfieldtools.dev/equipment/",
+    "rights": "EndfieldTools掲載。ゲーム素材 © GRYPHLINE。紹介・プレイ共有の動画は公式ガイドラインの条件付き。素材そのものの再配布許諾は未確認。",
+    "original_sha256": "6c1ffc4a4b4b1835cd57608a073ec36617b40eb9ed24d4ada11cd65cca29376f"
+  },
+  {
+    "category": "gear",
+    "key": "Eternal Xiranite Armor",
+    "name": "流転マント",
+    "path": "icons/gear-be7c02a2663e.webp",
+    "source": "https://endfieldtools.dev/assets/images/endfield/itemicon/item_equip_t4_suit_usp02_body_01.png",
+    "source_page": "https://endfieldtools.dev/equipment/sets/eternal-xiranite/",
+    "rights": "EndfieldTools掲載。ゲーム素材 © GRYPHLINE。紹介・プレイ共有の動画は公式ガイドラインの条件付き。素材そのものの再配布許諾は未確認。",
+    "original_sha256": "d1b424131383cc1589f9b7b984c5731ad83199a20d51702ef1be05e89ce9f072"
+  },
+  {
+    "category": "gear",
+    "key": "Eternal Xiranite Auxiliary Arm",
+    "name": "流転ロボットアーム",
+    "path": "icons/gear-da192ee39088.webp",
+    "source": "https://endfieldtools.dev/assets/images/endfield/itemicon/item_equip_t4_suit_usp02_edc_03.png",
+    "source_page": "https://endfieldtools.dev/equipment/sets/eternal-xiranite/",
+    "rights": "EndfieldTools掲載。ゲーム素材 © GRYPHLINE。紹介・プレイ共有の動画は公式ガイドラインの条件付き。素材そのものの再配布許諾は未確認。",
+    "original_sha256": "1cd14da2e15a1c7ce81361b681e4e89e2339328e013687924473dc99837a2650"
+  },
+  {
+    "category": "gear",
+    "key": "Eternal Xiranite Bracing Slab",
+    "name": "流転補強板",
+    "path": "icons/gear-3e48be13666a.webp",
+    "source": "https://endfieldtools.dev/assets/images/endfield/itemicon/item_equip_t4_suit_usp02_edc_04.png",
+    "source_page": "https://endfieldtools.dev/equipment/sets/eternal-xiranite/",
+    "rights": "EndfieldTools掲載。ゲーム素材 © GRYPHLINE。紹介・プレイ共有の動画は公式ガイドラインの条件付き。素材そのものの再配布許諾は未確認。",
+    "original_sha256": "9ad94164f7af03f6da7716b740392286b9839e05395f5e3a0b33e61f7e440d79"
+  },
+  {
+    "category": "gear",
+    "key": "Eternal Xiranite Bracing Slab T1",
+    "name": "流転補強板Ⅰ",
+    "path": "icons/gear-50a7749ae937.webp",
+    "source": "https://endfieldtools.dev/assets/images/endfield/itemicon/item_equip_t4_suit_usp02_edc_05.png",
+    "source_page": "https://endfieldtools.dev/equipment/sets/eternal-xiranite/",
+    "rights": "EndfieldTools掲載。ゲーム素材 © GRYPHLINE。紹介・プレイ共有の動画は公式ガイドラインの条件付き。素材そのものの再配布許諾は未確認。",
+    "original_sha256": "7b6b3c9488c12f2b2de48f4b610b103ce239657ee66d094c6311c0535eb7f1e5"
+  },
+  {
+    "category": "gear",
+    "key": "Eternal Xiranite Channeling Gloves",
+    "name": "流転伝導プロテクター",
+    "path": "icons/gear-ad2b22b61eca.webp",
+    "source": "https://endfieldtools.dev/assets/images/endfield/itemicon/item_equip_t4_suit_usp02_hand_05.png",
+    "source_page": "https://endfieldtools.dev/equipment/sets/eternal-xiranite/",
+    "rights": "EndfieldTools掲載。ゲーム素材 © GRYPHLINE。紹介・プレイ共有の動画は公式ガイドラインの条件付き。素材そのものの再配布許諾は未確認。",
+    "original_sha256": "b6a327d44f3078dce7aa76d81fb053c5aaaf53ad2c26eed4c2b2e2f80d00cdf4"
+  },
+  {
+    "category": "gear",
+    "key": "Eternal Xiranite Gloves",
+    "name": "流転ガントレット",
+    "path": "icons/gear-ad9ff96d37e3.webp",
+    "source": "https://endfieldtools.dev/assets/images/endfield/itemicon/item_equip_t4_suit_usp02_hand_01.png",
+    "source_page": "https://endfieldtools.dev/equipment/sets/eternal-xiranite/",
+    "rights": "EndfieldTools掲載。ゲーム素材 © GRYPHLINE。紹介・プレイ共有の動画は公式ガイドラインの条件付き。素材そのものの再配布許諾は未確認。",
+    "original_sha256": "dec51d4720e3196e9f0827f43897c7133e2babf2bb7df7971dea33d41523b065"
+  },
+  {
+    "category": "gear",
+    "key": "Eternal Xiranite HVY Gauntlets",
+    "name": "流転ヘビーガントレット",
+    "path": "icons/gear-07fc535a36b4.webp",
+    "source": "https://endfieldtools.dev/assets/images/endfield/itemicon/item_equip_t4_suit_usp02_hand_06.png",
+    "source_page": "https://endfieldtools.dev/equipment/sets/eternal-xiranite/",
+    "rights": "EndfieldTools掲載。ゲーム素材 © GRYPHLINE。紹介・プレイ共有の動画は公式ガイドラインの条件付き。素材そのものの再配布許諾は未確認。",
+    "original_sha256": "5a87adde720dae4fb058399d3375420f0da0c157cf638b0a550c79d54d528431"
+  },
+  {
+    "category": "gear",
+    "key": "Eternal Xiranite Hands",
+    "name": "流転グローブ",
+    "path": "icons/gear-2d6a58c5c1be.webp",
+    "source": "https://endfieldtools.dev/assets/images/endfield/itemicon/item_equip_t4_suit_usp02_hand_04.png",
+    "source_page": "https://endfieldtools.dev/equipment/sets/eternal-xiranite/",
+    "rights": "EndfieldTools掲載。ゲーム素材 © GRYPHLINE。紹介・プレイ共有の動画は公式ガイドラインの条件付き。素材そのものの再配布許諾は未確認。",
+    "original_sha256": "62f59fb950d007ea388052d2a750551ac291d024fd1a3dfb8fb852076064ee69"
+  },
+  {
+    "category": "gear",
+    "key": "Eternal Xiranite Heavy Slab",
+    "name": "流転重量プレート",
+    "path": "icons/gear-c5192e7205d8.webp",
+    "source": "https://endfieldtools.dev/assets/images/endfield/itemicon/item_equip_t4_suit_usp02_edc_06.png",
+    "source_page": "https://endfieldtools.dev/equipment/sets/eternal-xiranite/",
+    "rights": "EndfieldTools掲載。ゲーム素材 © GRYPHLINE。紹介・プレイ共有の動画は公式ガイドラインの条件付き。素材そのものの再配布許諾は未確認。",
+    "original_sha256": "be97478eae3cf9751db70525bb47ba025010d8e826fe2c29de6cd6a3cc2d5db7"
+  },
+  {
+    "category": "gear",
+    "key": "Eternal Xiranite Light Armor",
+    "name": "流転軽防具",
+    "path": "icons/gear-26cd4370ea4b.webp",
+    "source": "https://endfieldtools.dev/assets/images/endfield/itemicon/item_equip_t4_suit_usp02_body_03.png",
+    "source_page": "https://endfieldtools.dev/equipment/sets/eternal-xiranite/",
+    "rights": "EndfieldTools掲載。ゲーム素材 © GRYPHLINE。紹介・プレイ共有の動画は公式ガイドラインの条件付き。素材そのものの再配布許諾は未確認。",
+    "original_sha256": "07982bf549e0cd75fa53c4e7ddc4996d9b20a7f0cabde7a3d83279a3c77bfbf2"
+  },
+  {
+    "category": "gear",
+    "key": "Eternal Xiranite Light Armor T1",
+    "name": "流転軽防具Ⅰ",
+    "path": "icons/gear-2d16a7cd70c2.webp",
+    "source": "https://endfieldtools.dev/assets/images/endfield/itemicon/item_equip_t4_suit_usp02_body_04.png",
+    "source_page": "https://endfieldtools.dev/equipment/sets/eternal-xiranite/",
+    "rights": "EndfieldTools掲載。ゲーム素材 © GRYPHLINE。紹介・プレイ共有の動画は公式ガイドラインの条件付き。素材そのものの再配布許諾は未確認。",
+    "original_sha256": "79db46fe08c674b0bbdb370f7005a2446670cb3b8400ef6a9cc57ba5847f8ca1"
+  },
+  {
+    "category": "gear",
+    "key": "Eternal Xiranite MOD Armor",
+    "name": "流転改造防具",
+    "path": "icons/gear-02c20bbb8cff.webp",
+    "source": "https://endfieldtools.dev/assets/images/endfield/itemicon/item_equip_t4_suit_usp02_body_06.png",
+    "source_page": "https://endfieldtools.dev/equipment/sets/eternal-xiranite/",
+    "rights": "EndfieldTools掲載。ゲーム素材 © GRYPHLINE。紹介・プレイ共有の動画は公式ガイドラインの条件付き。素材そのものの再配布許諾は未確認。",
+    "original_sha256": "7af8bc080cbd68d15e83b48407a1a0bbea617b3a0cb9c9d63ab41ec65de5ca2e"
+  },
+  {
+    "category": "gear",
+    "key": "Eternal Xiranite Overalls",
+    "name": "流転防護服",
+    "path": "icons/gear-b70994e25e1c.webp",
+    "source": "https://endfieldtools.dev/assets/images/endfield/itemicon/item_equip_t4_suit_usp02_body_05.png",
+    "source_page": "https://endfieldtools.dev/equipment/sets/eternal-xiranite/",
+    "rights": "EndfieldTools掲載。ゲーム素材 © GRYPHLINE。紹介・プレイ共有の動画は公式ガイドラインの条件付き。素材そのものの再配布許諾は未確認。",
+    "original_sha256": "fd9eebadf72a29d6d5768bc0fff2be6112dd377dd12a9bc21aa75178d865b272"
+  },
+  {
+    "category": "gear",
+    "key": "Eternal Xiranite Power Core",
+    "name": "流転蓄電装置",
+    "path": "icons/gear-e771da38454a.webp",
+    "source": "https://endfieldtools.dev/assets/images/endfield/itemicon/item_equip_t4_suit_usp02_edc_01.png",
+    "source_page": "https://endfieldtools.dev/equipment/sets/eternal-xiranite/",
+    "rights": "EndfieldTools掲載。ゲーム素材 © GRYPHLINE。紹介・プレイ共有の動画は公式ガイドラインの条件付き。素材そのものの再配布許諾は未確認。",
+    "original_sha256": "68d2899ca59de127adec3967d05f82719fafeb3ba38390153dac0637d4264529"
+  },
+  {
+    "category": "gear",
+    "key": "Eternal Xiranite Rangefinder",
+    "name": "流転レンジファインダー",
+    "path": "icons/gear-96cd4352b15e.webp",
+    "source": "https://endfieldtools.dev/assets/images/endfield/itemicon/item_equip_t4_suit_usp02_edc_07.png",
+    "source_page": "https://endfieldtools.dev/equipment/sets/eternal-xiranite/",
+    "rights": "EndfieldTools掲載。ゲーム素材 © GRYPHLINE。紹介・プレイ共有の動画は公式ガイドラインの条件付き。素材そのものの再配布許諾は未確認。",
+    "original_sha256": "34b69e3b051ed5e30e557df9b1f26649d535290fddd8bdec347bd22a5de6bdba"
+  },
+  {
+    "category": "gear",
+    "key": "Eternal Xiranite Wraps",
+    "name": "流転ハンドガード",
+    "path": "icons/gear-6fb570a6b0a1.webp",
+    "source": "https://endfieldtools.dev/assets/images/endfield/itemicon/item_equip_t4_suit_usp02_hand_03.png",
+    "source_page": "https://endfieldtools.dev/equipment/sets/eternal-xiranite/",
+    "rights": "EndfieldTools掲載。ゲーム素材 © GRYPHLINE。紹介・プレイ共有の動画は公式ガイドラインの条件付き。素材そのものの再配布許諾は未確認。",
+    "original_sha256": "17758869c50c97a0bd9e0441d7a9e3d3d3ad5150cc5060b73f467632b53e64cc"
+  },
+  {
+    "category": "gear",
+    "key": "Frontiers Analyzer",
+    "name": "パイオニア分析装置",
+    "path": "icons/gear-e09d9893378a.webp",
+    "source": "https://endfieldtools.dev/assets/images/endfield/itemicon/item_equip_t4_suit_atb01_edc_03.png",
+    "source_page": "https://endfieldtools.dev/equipment/sets/frontiers/",
+    "rights": "EndfieldTools掲載。ゲーム素材 © GRYPHLINE。紹介・プレイ共有の動画は公式ガイドラインの条件付き。素材そのものの再配布許諾は未確認。",
+    "original_sha256": "720ab23c9d50435c3040b3c3e3d2f93af878e1069a5925fb146ab5e06db91412"
+  },
+  {
+    "category": "gear",
+    "key": "Frontiers Armor",
+    "name": "パイオニア防具",
+    "path": "icons/gear-1df0d82e0c06.webp",
+    "source": "https://endfieldtools.dev/assets/images/endfield/itemicon/item_equip_t4_suit_atb01_body_01.png",
+    "source_page": "https://endfieldtools.dev/equipment/sets/frontiers/",
+    "rights": "EndfieldTools掲載。ゲーム素材 © GRYPHLINE。紹介・プレイ共有の動画は公式ガイドラインの条件付き。素材そのものの再配布許諾は未確認。",
+    "original_sha256": "370c2d7435168bf637df134e616ff91741d9cc6c79cb3b9bbf33c0e3ef1aed94"
+  },
+  {
+    "category": "gear",
+    "key": "Frontiers Blight RES Gloves",
+    "name": "パイオニア耐蝕グローブ",
+    "path": "icons/gear-bd6b73f3733f.webp",
+    "source": "https://endfieldtools.dev/assets/images/endfield/itemicon/item_equip_t4_suit_atb01_hand_01.png",
+    "source_page": "https://endfieldtools.dev/equipment/sets/frontiers/",
+    "rights": "EndfieldTools掲載。ゲーム素材 © GRYPHLINE。紹介・プレイ共有の動画は公式ガイドラインの条件付き。素材そのものの再配布許諾は未確認。",
+    "original_sha256": "6687bc1778099c7e4ca52e54b040ba40617f151c8b3a53b62fe528a3fd8bb9ee"
+  },
+  {
+    "category": "gear",
+    "key": "Frontiers Comm",
+    "name": "パイオニア通信機",
+    "path": "icons/gear-1029903dc152.webp",
+    "source": "https://endfieldtools.dev/assets/images/endfield/itemicon/item_equip_t4_suit_atb01_edc_01.png",
+    "source_page": "https://endfieldtools.dev/equipment/sets/frontiers/",
+    "rights": "EndfieldTools掲載。ゲーム素材 © GRYPHLINE。紹介・プレイ共有の動画は公式ガイドラインの条件付き。素材そのものの再配布許諾は未確認。",
+    "original_sha256": "54ff44e9231e65e90c76075ef51e4cd65505a688852757623029dc96db384544"
+  },
+  {
+    "category": "gear",
+    "key": "Frontiers Composite RHA",
+    "name": "パイオニア多層鋼板",
+    "path": "icons/gear-f155e5702097.webp",
+    "source": "https://endfieldtools.dev/assets/images/endfield/itemicon/item_equip_t4_suit_atb01_edc_07.png",
+    "source_page": "https://endfieldtools.dev/equipment/sets/frontiers/",
+    "rights": "EndfieldTools掲載。ゲーム素材 © GRYPHLINE。紹介・プレイ共有の動画は公式ガイドラインの条件付き。素材そのものの再配布許諾は未確認。",
+    "original_sha256": "0b78e186c15b3b31d9f5723ec43de74b7f8081f3bd7a965de56d118751300c75"
+  },
+  {
+    "category": "gear",
+    "key": "Frontiers Compressed Slab",
+    "name": "パイオニア積層板",
+    "path": "icons/gear-bbdc45b8e316.webp",
+    "source": "https://endfieldtools.dev/assets/images/endfield/itemicon/item_equip_t4_suit_atb01_edc_08.png",
+    "source_page": "https://endfieldtools.dev/equipment/sets/frontiers/",
+    "rights": "EndfieldTools掲載。ゲーム素材 © GRYPHLINE。紹介・プレイ共有の動画は公式ガイドラインの条件付き。素材そのものの再配布許諾は未確認。",
+    "original_sha256": "772a191573bec0896ab1b8d4a83497a2345c03377190ebdfa0ed8f47dc514ea7"
+  },
+  {
+    "category": "gear",
+    "key": "Frontiers Extra O2 Tube",
+    "name": "パイオニアガス供給強化装置",
+    "path": "icons/gear-c5b1bdb8ada3.webp",
+    "source": "https://endfieldtools.dev/assets/images/endfield/itemicon/item_equip_t4_suit_atb01_edc_04.png",
+    "source_page": "https://endfieldtools.dev/equipment/sets/frontiers/",
+    "rights": "EndfieldTools掲載。ゲーム素材 © GRYPHLINE。紹介・プレイ共有の動画は公式ガイドラインの条件付き。素材そのものの再配布許諾は未確認。",
+    "original_sha256": "6993415734de79c0bf3f36bb430d1026199c5133867366c5b35b1fbc977be367"
+  },
+  {
+    "category": "gear",
+    "key": "Frontiers Extra O2 Tube T1",
+    "name": "パイオニアガス供給強化装置Ⅰ",
+    "path": "icons/gear-e899f88f009c.webp",
+    "source": "https://endfieldtools.dev/assets/images/endfield/itemicon/item_equip_t4_suit_atb01_edc_06.png",
+    "source_page": "https://endfieldtools.dev/equipment/sets/frontiers/",
+    "rights": "EndfieldTools掲載。ゲーム素材 © GRYPHLINE。紹介・プレイ共有の動画は公式ガイドラインの条件付き。素材そのものの再配布許諾は未確認。",
+    "original_sha256": "b440b9f013530791064c7f80e7bddd584ec0a75424b536b39d003aed8b3c1a15"
+  },
+  {
+    "category": "gear",
+    "key": "Frontiers Fiber Gloves",
+    "name": "パイオニア繊維グローブ",
+    "path": "icons/gear-11364094c0a7.webp",
+    "source": "https://endfieldtools.dev/assets/images/endfield/itemicon/item_equip_t4_suit_atb01_hand_02.png",
+    "source_page": "https://endfieldtools.dev/equipment/sets/frontiers/",
+    "rights": "EndfieldTools掲載。ゲーム素材 © GRYPHLINE。紹介・プレイ共有の動画は公式ガイドラインの条件付き。素材そのものの再配布許諾は未確認。",
+    "original_sha256": "32ff1833a87bbbfeb3875eb0a00644a5aa7675924525c30121b7a1d6c6c1a280"
+  },
+  {
+    "category": "gear",
+    "key": "Frontiers Fiber Gloves T1",
+    "name": "パイオニア繊維グローブⅠ",
+    "path": "icons/gear-0d574eaea5b5.webp",
+    "source": "https://endfieldtools.dev/assets/images/endfield/itemicon/item_equip_t4_suit_atb01_hand_03.png",
+    "source_page": "https://endfieldtools.dev/equipment/sets/frontiers/",
+    "rights": "EndfieldTools掲載。ゲーム素材 © GRYPHLINE。紹介・プレイ共有の動画は公式ガイドラインの条件付き。素材そのものの再配布許諾は未確認。",
+    "original_sha256": "a05b70e41dfb155af8c6ad3a10fea076cc0aefb7967c8bbd3ebe464d9488e221"
+  },
+  {
+    "category": "gear",
+    "key": "Frontiers HVY Gauntlets",
+    "name": "パイオニア重量ガントレット",
+    "path": "icons/gear-998656cf3a03.webp",
+    "source": "https://endfieldtools.dev/assets/images/endfield/itemicon/item_equip_t4_suit_atb01_hand_04.png",
+    "source_page": "https://endfieldtools.dev/equipment/sets/frontiers/",
+    "rights": "EndfieldTools掲載。ゲーム素材 © GRYPHLINE。紹介・プレイ共有の動画は公式ガイドラインの条件付き。素材そのものの再配布許諾は未確認。",
+    "original_sha256": "8458b97f2db8b096beabd4ca7fbe23d82e7486c59d80702917a07b3113878bc7"
+  },
+  {
+    "category": "gear",
+    "key": "Frontiers HVY Steel Plate",
+    "name": "パイオニア重量鋼製防具",
+    "path": "icons/gear-c743389d34d4.webp",
+    "source": "https://endfieldtools.dev/assets/images/endfield/itemicon/item_equip_t4_suit_atb01_body_06.png",
+    "source_page": "https://endfieldtools.dev/equipment/sets/frontiers/",
+    "rights": "EndfieldTools掲載。ゲーム素材 © GRYPHLINE。紹介・プレイ共有の動画は公式ガイドラインの条件付き。素材そのものの再配布許諾は未確認。",
+    "original_sha256": "c5e5aa34e78a27aaa2d2b95de76b526abb78e1c13e0aba5fd3f49db7c1322146"
+  },
+  {
+    "category": "gear",
+    "key": "Frontiers LITE Armor",
+    "name": "パイオニア軽量防具",
+    "path": "icons/gear-acef4e70b5c1.webp",
+    "source": "https://endfieldtools.dev/assets/images/endfield/itemicon/item_equip_t4_suit_atb01_body_07.png",
+    "source_page": "https://endfieldtools.dev/equipment/sets/frontiers/",
+    "rights": "EndfieldTools掲載。ゲーム素材 © GRYPHLINE。紹介・プレイ共有の動画は公式ガイドラインの条件付き。素材そのものの再配布許諾は未確認。",
+    "original_sha256": "7545d40f69e7f47ae14dcc90440f4fe0e37933468403520f2f0a6637da623a4b"
+  },
+  {
+    "category": "gear",
+    "key": "Frontiers LITE Gloves",
+    "name": "パイオニア軽量プロテクター",
+    "path": "icons/gear-82348739609d.webp",
+    "source": "https://endfieldtools.dev/assets/images/endfield/itemicon/item_equip_t4_suit_atb01_hand_05.png",
+    "source_page": "https://endfieldtools.dev/equipment/sets/frontiers/",
+    "rights": "EndfieldTools掲載。ゲーム素材 © GRYPHLINE。紹介・プレイ共有の動画は公式ガイドラインの条件付き。素材そのものの再配布許諾は未確認。",
+    "original_sha256": "dd42cdca2e12009adc08205be7be22ff25a4e5960e62bae7b69b132aba6ee08a"
+  },
+  {
+    "category": "gear",
+    "key": "Frontiers O2 Tube",
+    "name": "パイオニアガス供給装置",
+    "path": "icons/gear-6fbfe09905aa.webp",
+    "source": "https://endfieldtools.dev/assets/images/endfield/itemicon/item_equip_t4_suit_atb01_edc_05.png",
+    "source_page": "https://endfieldtools.dev/equipment/sets/frontiers/",
+    "rights": "EndfieldTools掲載。ゲーム素材 © GRYPHLINE。紹介・プレイ共有の動画は公式ガイドラインの条件付き。素材そのものの再配布許諾は未確認。",
+    "original_sha256": "65e8e324d2d8d1d0f7b904d248559f10739e950f9de73f4c69e3ff7cff33c80e"
+  },
+  {
+    "category": "gear",
+    "key": "Frontiers Protection Suit",
+    "name": "パイオニア防護服",
+    "path": "icons/gear-f94ce768645f.webp",
+    "source": "https://endfieldtools.dev/assets/images/endfield/itemicon/item_equip_t4_suit_atb01_body_05.png",
+    "source_page": "https://endfieldtools.dev/equipment/sets/frontiers/",
+    "rights": "EndfieldTools掲載。ゲーム素材 © GRYPHLINE。紹介・プレイ共有の動画は公式ガイドラインの条件付き。素材そのものの再配布許諾は未確認。",
+    "original_sha256": "99fa3aae29b381c698d6e006cedaeb3df14969a6d3cddb997bc0eed4427e661d"
+  },
+  {
+    "category": "gear",
+    "key": "Grizzled Edge Armor",
+    "name": "旧鋒防具",
+    "path": "icons/gear-55db2921559f.webp",
+    "source": "https://endfieldtools.dev/assets/images/endfield/itemicon/item_equip_t4_suit_crush_fracture_body_01.png",
+    "source_page": "https://endfieldtools.dev/equipment/sets/grizzled-edge/",
+    "rights": "EndfieldTools掲載。ゲーム素材 © GRYPHLINE。紹介・プレイ共有の動画は公式ガイドラインの条件付き。素材そのものの再配布許諾は未確認。",
+    "original_sha256": "ec58e755cd222c23025619810c4a6e1b3456c801b76e008678f9da820627baed"
+  },
+  {
+    "category": "gear",
+    "key": "Grizzled Edge Armor T1",
+    "name": "旧鋒防具Ⅰ",
+    "path": "icons/gear-135d0923826a.webp",
+    "source": "https://endfieldtools.dev/assets/images/endfield/itemicon/item_equip_t4_suit_crush_fracture_body_02.png",
+    "source_page": "https://endfieldtools.dev/equipment/sets/grizzled-edge/",
+    "rights": "EndfieldTools掲載。ゲーム素材 © GRYPHLINE。紹介・プレイ共有の動画は公式ガイドラインの条件付き。素材そのものの再配布許諾は未確認。",
+    "original_sha256": "09436dba82d6f937b168c9867359217ab426940287ff95f525c86f49e429dc31"
+  },
+  {
+    "category": "gear",
+    "key": "Grizzled Edge Gauntlets",
+    "name": "旧鋒ガントレット",
+    "path": "icons/gear-9cf6b5fd6946.webp",
+    "source": "https://endfieldtools.dev/assets/images/endfield/itemicon/item_equip_t4_suit_crush_fracture_hand_01.png",
+    "source_page": "https://endfieldtools.dev/equipment/sets/grizzled-edge/",
+    "rights": "EndfieldTools掲載。ゲーム素材 © GRYPHLINE。紹介・プレイ共有の動画は公式ガイドラインの条件付き。素材そのものの再配布許諾は未確認。",
+    "original_sha256": "ffd906c7a6fae1b4415f61848b252732417062d322cbd7a4e70b75b94de9ed7e"
+  },
+  {
+    "category": "gear",
+    "key": "Grizzled Edge Gauntlets T1",
+    "name": "旧鋒ガントレットⅠ",
+    "path": "icons/gear-d268535f89b2.webp",
+    "source": "https://endfieldtools.dev/assets/images/endfield/itemicon/item_equip_t4_suit_crush_fracture_hand_02.png",
+    "source_page": "https://endfieldtools.dev/equipment/sets/grizzled-edge/",
+    "rights": "EndfieldTools掲載。ゲーム素材 © GRYPHLINE。紹介・プレイ共有の動画は公式ガイドラインの条件付き。素材そのものの再配布許諾は未確認。",
+    "original_sha256": "916ba6c3de96df0d38d6dd7d69a28da4579b74ed80d4a59b081796565a510f5b"
+  },
+  {
+    "category": "gear",
+    "key": "Grizzled Edge Push Knife",
+    "name": "旧鋒ナイフ",
+    "path": "icons/gear-622005a025f3.webp",
+    "source": "https://endfieldtools.dev/assets/images/endfield/itemicon/item_equip_t4_suit_crush_fracture_edc_01.png",
+    "source_page": "https://endfieldtools.dev/equipment/sets/grizzled-edge/",
+    "rights": "EndfieldTools掲載。ゲーム素材 © GRYPHLINE。紹介・プレイ共有の動画は公式ガイドラインの条件付き。素材そのものの再配布許諾は未確認。",
+    "original_sha256": "88b0b796a4ffb2490ecd9b1aa558d3cf2a4416fdac25fa6f48813dc884f8efb3"
+  },
+  {
+    "category": "gear",
+    "key": "Grizzled Edge Push Knife T1",
+    "name": "旧鋒ナイフⅠ",
+    "path": "icons/gear-22159ce17647.webp",
+    "source": "https://endfieldtools.dev/assets/images/endfield/itemicon/item_equip_t4_suit_crush_fracture_edc_02.png",
+    "source_page": "https://endfieldtools.dev/equipment/sets/grizzled-edge/",
+    "rights": "EndfieldTools掲載。ゲーム素材 © GRYPHLINE。紹介・プレイ共有の動画は公式ガイドラインの条件付き。素材そのものの再配布許諾は未確認。",
+    "original_sha256": "f64b01e8c7d50bc28e479666c4f2618c8bf00c79326a3f5b79c4ca4c282c1138"
+  },
+  {
+    "category": "gear",
+    "key": "Hanging River O2 Tube",
+    "name": "懸河ガス供給装置",
+    "path": "icons/gear-9f68283779af.webp",
+    "source": "https://endfieldtools.dev/assets/images/endfield/itemicon/item_equip_t4_suit_burst01_edc_01.png",
+    "source_page": "https://endfieldtools.dev/equipment/sets/tide-surge/",
+    "rights": "EndfieldTools掲載。ゲーム素材 © GRYPHLINE。紹介・プレイ共有の動画は公式ガイドラインの条件付き。素材そのものの再配布許諾は未確認。",
+    "original_sha256": "eefafec5314ee824c70bcbe7210a2adb0e8f0a1d93d6749a2ac5cf80acf48be4"
+  },
+  {
+    "category": "gear",
+    "key": "Hot Work Exo-Rig",
+    "name": "火山用補助スーツ",
+    "path": "icons/gear-e5df39e93d4d.webp",
+    "source": "https://endfieldtools.dev/assets/images/endfield/itemiconbig/item_equip_t4_suit_fire_natr01_body_02.png",
+    "source_page": "https://endfieldtools.dev/equipment/sets/hot-work/",
+    "rights": "EndfieldTools掲載。ゲーム素材 © GRYPHLINE。紹介・プレイ共有の動画は公式ガイドラインの条件付き。素材そのものの再配布許諾は未確認。",
+    "original_sha256": "3973d628ba87c022374b60ff10a4d908199fef48ae9fd0b417d59974c7707706"
+  },
+  {
+    "category": "gear",
+    "key": "Hot Work Exoskeleton",
+    "name": "火山用パワードスーツ",
+    "path": "icons/gear-76de97a461bf.webp",
+    "source": "https://endfieldtools.dev/assets/images/endfield/itemiconbig/item_equip_t4_suit_fire_natr01_body_01.png",
+    "source_page": "https://endfieldtools.dev/equipment/sets/hot-work/",
+    "rights": "EndfieldTools掲載。ゲーム素材 © GRYPHLINE。紹介・プレイ共有の動画は公式ガイドラインの条件付き。素材そのものの再配布許諾は未確認。",
+    "original_sha256": "45888f35bacb9560f0b3c289b0ef5e68d436a294d5e4bc0deafb8555c25e96da"
+  },
+  {
+    "category": "gear",
+    "key": "Hot Work Gauntlets",
+    "name": "火山用ガントレット",
+    "path": "icons/gear-fa0f0900bca0.webp",
+    "source": "https://endfieldtools.dev/assets/images/endfield/itemicon/item_equip_t4_suit_fire_natr01_hand_02.png",
+    "source_page": "https://endfieldtools.dev/equipment/sets/hot-work/",
+    "rights": "EndfieldTools掲載。ゲーム素材 © GRYPHLINE。紹介・プレイ共有の動画は公式ガイドラインの条件付き。素材そのものの再配布許諾は未確認。",
+    "original_sha256": "d39538bf43b732b9f21e4e3f6020f76bfed16d0eb07e88468a7de23672e817f4"
+  },
+  {
+    "category": "gear",
+    "key": "Hot Work Gloves",
+    "name": "火山用グローブ",
+    "path": "icons/gear-142fe499ac84.webp",
+    "source": "https://endfieldtools.dev/assets/images/endfield/itemicon/item_equip_t4_suit_fire_natr01_hand_01.png",
+    "source_page": "https://endfieldtools.dev/equipment/sets/hot-work/",
+    "rights": "EndfieldTools掲載。ゲーム素材 © GRYPHLINE。紹介・プレイ共有の動画は公式ガイドラインの条件付き。素材そのものの再配布許諾は未確認。",
+    "original_sha256": "d1b65e2920e80621da138292d1da6554f3b46d4e1e7c3fac50491dcb44d620b9"
+  },
+  {
+    "category": "gear",
+    "key": "Hot Work Hands PPE",
+    "name": "火山用プロテクター",
+    "path": "icons/gear-7048e87ab6e5.webp",
+    "source": "https://endfieldtools.dev/assets/images/endfield/itemicon/item_equip_t4_suit_fire_natr01_hand_04.png",
+    "source_page": "https://endfieldtools.dev/equipment/sets/hot-work/",
+    "rights": "EndfieldTools掲載。ゲーム素材 © GRYPHLINE。紹介・プレイ共有の動画は公式ガイドラインの条件付き。素材そのものの再配布許諾は未確認。",
+    "original_sha256": "6cb50d07759c7e5c6651aea8e7e7aea591af5662eb1323353aa707b3a5abcc77"
+  },
+  {
+    "category": "gear",
+    "key": "Hot Work Insulation Slab",
+    "name": "火山用遮熱板",
+    "path": "icons/gear-df94bdb8545e.webp",
+    "source": "https://endfieldtools.dev/assets/images/endfield/itemicon/item_equip_t4_suit_fire_natr01_edc_04.png",
+    "source_page": "https://endfieldtools.dev/equipment/sets/hot-work/",
+    "rights": "EndfieldTools掲載。ゲーム素材 © GRYPHLINE。紹介・プレイ共有の動画は公式ガイドラインの条件付き。素材そのものの再配布許諾は未確認。",
+    "original_sha256": "40a5dad61a1c8f8cb7cc5e9a849bf20e282da9aac6ba6fe9102ca33ff221352e"
+  },
+  {
+    "category": "gear",
+    "key": "Hot Work Power Bank",
+    "name": "火山用パワーバッテリー",
+    "path": "icons/gear-6f4feaa09649.webp",
+    "source": "https://endfieldtools.dev/assets/images/endfield/itemicon/item_equip_t4_suit_fire_natr01_edc_01.png",
+    "source_page": "https://endfieldtools.dev/equipment/sets/hot-work/",
+    "rights": "EndfieldTools掲載。ゲーム素材 © GRYPHLINE。紹介・プレイ共有の動画は公式ガイドラインの条件付き。素材そのものの再配布許諾は未確認。",
+    "original_sha256": "1dc4265081eaa21acd19b7dd25dba4881c9bc867a5b82a98503ab044c74e4ec8"
+  },
+  {
+    "category": "gear",
+    "key": "Hot Work Power Cartridge",
+    "name": "火山用モバイルバッテリー",
+    "path": "icons/gear-8f52fcc6dd57.webp",
+    "source": "https://endfieldtools.dev/assets/images/endfield/itemicon/item_equip_t4_suit_fire_natr01_edc_03.png",
+    "source_page": "https://endfieldtools.dev/equipment/sets/hot-work/",
+    "rights": "EndfieldTools掲載。ゲーム素材 © GRYPHLINE。紹介・プレイ共有の動画は公式ガイドラインの条件付き。素材そのものの再配布許諾は未確認。",
+    "original_sha256": "9d17a82336b05c83c5c641c0d8d4161853eaba63b62b1a208bf425e21d7ecc81"
+  },
+  {
+    "category": "gear",
+    "key": "Hot Work Pyrometer",
+    "name": "火山用温度測定器",
+    "path": "icons/gear-e969fb83aba1.webp",
+    "source": "https://endfieldtools.dev/assets/images/endfield/itemicon/item_equip_t4_suit_fire_natr01_edc_02.png",
+    "source_page": "https://endfieldtools.dev/equipment/sets/hot-work/",
+    "rights": "EndfieldTools掲載。ゲーム素材 © GRYPHLINE。紹介・プレイ共有の動画は公式ガイドラインの条件付き。素材そのものの再配布許諾は未確認。",
+    "original_sha256": "f9e5c00a58b503410d37a0be55e6435af86f1358ebc6261a2a832be73943db0a"
+  },
+  {
+    "category": "gear",
+    "key": "LYNX Aegis Injector",
+    "name": "生物補助修理針",
+    "path": "icons/gear-7d08aff481d5.webp",
+    "source": "https://endfieldtools.dev/assets/images/endfield/itemicon/item_equip_t4_suit_heal01_edc_04.png",
+    "source_page": "https://endfieldtools.dev/equipment/sets/lynx/",
+    "rights": "EndfieldTools掲載。ゲーム素材 © GRYPHLINE。紹介・プレイ共有の動画は公式ガイドラインの条件付き。素材そのものの再配布許諾は未確認。",
+    "original_sha256": "a1b304b29d8cd52ca3a04ca984cf0558b1edea716718e509aeb9cf06b8007e57"
+  },
+  {
+    "category": "gear",
+    "key": "LYNX Connector",
+    "name": "生物補助コンタクタ",
+    "path": "icons/gear-f53ea05d2428.webp",
+    "source": "https://endfieldtools.dev/assets/images/endfield/itemicon/item_equip_t4_suit_heal01_edc_01.png",
+    "source_page": "https://endfieldtools.dev/equipment/sets/lynx/",
+    "rights": "EndfieldTools掲載。ゲーム素材 © GRYPHLINE。紹介・プレイ共有の動画は公式ガイドラインの条件付き。素材そのものの再配布許諾は未確認。",
+    "original_sha256": "29df161515eb5ae1bd58d58591142a701c8ba0a524cb38f6036dfd5b586d0435"
+  },
+  {
+    "category": "gear",
+    "key": "LYNX Connector T2",
+    "name": "生物補助コンタクタⅡ",
+    "path": "icons/gear-9345994c7a31.webp",
+    "source": "https://endfieldtools.dev/assets/images/endfield/itemicon/item_equip_t4_suit_heal01_edc_02.png",
+    "source_page": "https://endfieldtools.dev/equipment/sets/lynx/",
+    "rights": "EndfieldTools掲載。ゲーム素材 © GRYPHLINE。紹介・プレイ共有の動画は公式ガイドラインの条件付き。素材そのものの再配布許諾は未確認。",
+    "original_sha256": "0c94747efc3efaa00cb875a1926ab7925ad73d2b883f5d72c6ef8cface2e860b"
+  },
+  {
+    "category": "gear",
+    "key": "LYNX Cuirass",
+    "name": "生物補助ベスト",
+    "path": "icons/gear-c49a9c8b3d26.webp",
+    "source": "https://endfieldtools.dev/assets/images/endfield/itemicon/item_equip_t4_suit_heal01_body_02.png",
+    "source_page": "https://endfieldtools.dev/equipment/sets/lynx/",
+    "rights": "EndfieldTools掲載。ゲーム素材 © GRYPHLINE。紹介・プレイ共有の動画は公式ガイドラインの条件付き。素材そのものの再配布許諾は未確認。",
+    "original_sha256": "37cb0f6e76b86d3f3c2271874c067f0ca9abdf29512f7de873ffce5d3560c762"
+  },
+  {
+    "category": "gear",
+    "key": "LYNX Cuirass T1",
+    "name": "生物補助ベストⅠ",
+    "path": "icons/gear-cb1b5709f2da.webp",
+    "source": "https://endfieldtools.dev/assets/images/endfield/itemicon/item_equip_t4_suit_heal01_body_03.png",
+    "source_page": "https://endfieldtools.dev/equipment/sets/lynx/",
+    "rights": "EndfieldTools掲載。ゲーム素材 © GRYPHLINE。紹介・プレイ共有の動画は公式ガイドラインの条件付き。素材そのものの再配布許諾は未確認。",
+    "original_sha256": "c1abe3722b7ccea9cbfd4fecd849135b694fa481433e3c257eb6b22592960353"
+  },
+  {
+    "category": "gear",
+    "key": "LYNX Gauntlets",
+    "name": "生物補助手袋",
+    "path": "icons/gear-d807d62d6d83.webp",
+    "source": "https://endfieldtools.dev/assets/images/endfield/itemicon/item_equip_t4_suit_heal01_hand_02.png",
+    "source_page": "https://endfieldtools.dev/equipment/sets/lynx/",
+    "rights": "EndfieldTools掲載。ゲーム素材 © GRYPHLINE。紹介・プレイ共有の動画は公式ガイドラインの条件付き。素材そのものの再配布許諾は未確認。",
+    "original_sha256": "236e95e4321272d3b5934bf2b578508d828ea3c103ace0f9494dcea8f8bb4d42"
+  },
+  {
+    "category": "gear",
+    "key": "LYNX Gauntlets T1",
+    "name": "生物補助手袋Ⅰ",
+    "path": "icons/gear-1adc77fa2ce7.webp",
+    "source": "https://endfieldtools.dev/assets/images/endfield/itemicon/item_equip_t4_suit_heal01_hand_03.png",
+    "source_page": "https://endfieldtools.dev/equipment/sets/lynx/",
+    "rights": "EndfieldTools掲載。ゲーム素材 © GRYPHLINE。紹介・プレイ共有の動画は公式ガイドラインの条件付き。素材そのものの再配布許諾は未確認。",
+    "original_sha256": "8a76942406106ee23740d86a431f8794c5521715718c15c5ccbddb144cab288c"
+  },
+  {
+    "category": "gear",
+    "key": "LYNX Gloves",
+    "name": "生物補助グローブ",
+    "path": "icons/gear-c4e4edfc51a4.webp",
+    "source": "https://endfieldtools.dev/assets/images/endfield/itemicon/item_equip_t4_suit_heal01_hand_01.png",
+    "source_page": "https://endfieldtools.dev/equipment/sets/lynx/",
+    "rights": "EndfieldTools掲載。ゲーム素材 © GRYPHLINE。紹介・プレイ共有の動画は公式ガイドラインの条件付き。素材そのものの再配布許諾は未確認。",
+    "original_sha256": "8ae02887c114845c8ff63abf5fd440cd2a241cfe791c674052ea655c9e9bfd02"
+  },
+  {
+    "category": "gear",
+    "key": "LYNX Heavy Armor",
+    "name": "生物補助重防具",
+    "path": "icons/gear-15a92e8655d7.webp",
+    "source": "https://endfieldtools.dev/assets/images/endfield/itemicon/item_equip_t4_suit_heal01_body_01.png",
+    "source_page": "https://endfieldtools.dev/equipment/sets/lynx/",
+    "rights": "EndfieldTools掲載。ゲーム素材 © GRYPHLINE。紹介・プレイ共有の動画は公式ガイドラインの条件付き。素材そのものの再配布許諾は未確認。",
+    "original_sha256": "67b888e93edf586c1b4c75de0c41d322c0dd19810ee4f23bcdca89089ed771a1"
+  },
+  {
+    "category": "gear",
+    "key": "LYNX Slab",
+    "name": "生物補助プレート",
+    "path": "icons/gear-7f924be606ce.webp",
+    "source": "https://endfieldtools.dev/assets/images/endfield/itemicon/item_equip_t4_suit_heal01_edc_03.png",
+    "source_page": "https://endfieldtools.dev/equipment/sets/lynx/",
+    "rights": "EndfieldTools掲載。ゲーム素材 © GRYPHLINE。紹介・プレイ共有の動画は公式ガイドラインの条件付き。素材そのものの再配布許諾は未確認。",
+    "original_sha256": "27f3bd9ee1599c0aa0aed93d1e645c53365a39f7901904a50600730d68d61808"
+  },
+  {
+    "category": "gear",
+    "key": "MI Security Armband",
+    "name": "M.I.警備アームバンド",
+    "path": "icons/gear-cdd592e1c77c.webp",
+    "source": "https://endfieldtools.dev/assets/images/endfield/itemicon/item_equip_t4_suit_criti01_edc_01.png",
+    "source_page": "https://endfieldtools.dev/equipment/sets/mi-security/",
+    "rights": "EndfieldTools掲載。ゲーム素材 © GRYPHLINE。紹介・プレイ共有の動画は公式ガイドラインの条件付き。素材そのものの再配布許諾は未確認。",
+    "original_sha256": "6016240eba0d84009535fa38411ec47e0ef0989c703f95b99fe15d2519e4b5ba"
+  },
+  {
+    "category": "gear",
+    "key": "MI Security Armor",
+    "name": "M.I.警備防具",
+    "path": "icons/gear-95d4bb4f578d.webp",
+    "source": "https://endfieldtools.dev/assets/images/endfield/itemicon/item_equip_t4_suit_criti01_body_01.png",
+    "source_page": "https://endfieldtools.dev/equipment/sets/mi-security/",
+    "rights": "EndfieldTools掲載。ゲーム素材 © GRYPHLINE。紹介・プレイ共有の動画は公式ガイドラインの条件付き。素材そのものの再配布許諾は未確認。",
+    "original_sha256": "5e5ee5e9288befbe1273627fac9927c62f9964c1227682245441b2403ed0b8f2"
+  },
+  {
+    "category": "gear",
+    "key": "MI Security Armor T1",
+    "name": "M.I.警備防具Ⅰ",
+    "path": "icons/gear-20c3efaf6dff.webp",
+    "source": "https://endfieldtools.dev/assets/images/endfield/itemicon/item_equip_t4_suit_criti01_body_06.png",
+    "source_page": "https://endfieldtools.dev/equipment/sets/mi-security/",
+    "rights": "EndfieldTools掲載。ゲーム素材 © GRYPHLINE。紹介・プレイ共有の動画は公式ガイドラインの条件付き。素材そのものの再配布許諾は未確認。",
+    "original_sha256": "10716df07bd67c6810f2fca534fe35e08172459477ba1e619e084aff0fa44264"
+  },
+  {
+    "category": "gear",
+    "key": "MI Security Gloves",
+    "name": "M.I.警備グローブ",
+    "path": "icons/gear-4c9955042b63.webp",
+    "source": "https://endfieldtools.dev/assets/images/endfield/itemicon/item_equip_t4_suit_criti01_hand_01.png",
+    "source_page": "https://endfieldtools.dev/equipment/sets/mi-security/",
+    "rights": "EndfieldTools掲載。ゲーム素材 © GRYPHLINE。紹介・プレイ共有の動画は公式ガイドラインの条件付き。素材そのものの再配布許諾は未確認。",
+    "original_sha256": "92b00641452c8cc320cf45f23f5aacac3361abec7012036dafad92f9715a2ee8"
+  },
+  {
+    "category": "gear",
+    "key": "MI Security Gloves T1",
+    "name": "M.I.警備グローブⅠ",
+    "path": "icons/gear-23dad31f2ebb.webp",
+    "source": "https://endfieldtools.dev/assets/images/endfield/itemicon/item_equip_t4_suit_criti01_hand_04.png",
+    "source_page": "https://endfieldtools.dev/equipment/sets/mi-security/",
+    "rights": "EndfieldTools掲載。ゲーム素材 © GRYPHLINE。紹介・プレイ共有の動画は公式ガイドラインの条件付き。素材そのものの再配布許諾は未確認。",
+    "original_sha256": "98df709d4b0ff755a996ba6cc17cae4a048a5b698ab554fc68a6de805280576c"
+  },
+  {
+    "category": "gear",
+    "key": "MI Security Hands PPE",
+    "name": "M.I.警備ブレスレット",
+    "path": "icons/gear-7449ef683c6e.webp",
+    "source": "https://endfieldtools.dev/assets/images/endfield/itemicon/item_equip_t4_suit_criti01_hand_02.png",
+    "source_page": "https://endfieldtools.dev/equipment/sets/mi-security/",
+    "rights": "EndfieldTools掲載。ゲーム素材 © GRYPHLINE。紹介・プレイ共有の動画は公式ガイドラインの条件付き。素材そのものの再配布許諾は未確認。",
+    "original_sha256": "338c1f1a7f869e70ba14e563b71331a860dc2bb3be015a0c28a4f81642379c21"
+  },
+  {
+    "category": "gear",
+    "key": "MI Security Overalls",
+    "name": "M.I.警備マント",
+    "path": "icons/gear-225a604bd841.webp",
+    "source": "https://endfieldtools.dev/assets/images/endfield/itemicon/item_equip_t4_suit_criti01_body_02.png",
+    "source_page": "https://endfieldtools.dev/equipment/sets/mi-security/",
+    "rights": "EndfieldTools掲載。ゲーム素材 © GRYPHLINE。紹介・プレイ共有の動画は公式ガイドラインの条件付き。素材そのものの再配布許諾は未確認。",
+    "original_sha256": "ace44a1f2f64c21677ccca17b6fd80dda48323e030b40be987fb68ca001c1091"
+  },
+  {
+    "category": "gear",
+    "key": "MI Security Push Knife",
+    "name": "M.I.警備ナイフ",
+    "path": "icons/gear-af77364271fb.webp",
+    "source": "https://endfieldtools.dev/assets/images/endfield/itemicon/item_equip_t4_suit_criti01_edc_04.png",
+    "source_page": "https://endfieldtools.dev/equipment/sets/mi-security/",
+    "rights": "EndfieldTools掲載。ゲーム素材 © GRYPHLINE。紹介・プレイ共有の動画は公式ガイドラインの条件付き。素材そのものの再配布許諾は未確認。",
+    "original_sha256": "f22ebff56dfd155650e9b78cc67bfe3282706aa8c88805d3021abe00bd5d4108"
+  },
+  {
+    "category": "gear",
+    "key": "MI Security Scope",
+    "name": "M.I.警備照準器",
+    "path": "icons/gear-ae65bc707432.webp",
+    "source": "https://endfieldtools.dev/assets/images/endfield/itemicon/item_equip_t4_suit_criti01_edc_02.png",
+    "source_page": "https://endfieldtools.dev/equipment/sets/mi-security/",
+    "rights": "EndfieldTools掲載。ゲーム素材 © GRYPHLINE。紹介・プレイ共有の動画は公式ガイドラインの条件付き。素材そのものの再配布許諾は未確認。",
+    "original_sha256": "78924cfdf15440328e94a40d62b58c3aaf2a95062a9bbbe3b6b8a9cdab1ef781"
+  },
+  {
+    "category": "gear",
+    "key": "MI Security Scope T1",
+    "name": "M.I.警備照準器Ⅰ",
+    "path": "icons/gear-c4926365eb96.webp",
+    "source": "https://endfieldtools.dev/assets/images/endfield/itemicon/item_equip_t4_suit_criti01_edc_06.png",
+    "source_page": "https://endfieldtools.dev/equipment/sets/mi-security/",
+    "rights": "EndfieldTools掲載。ゲーム素材 © GRYPHLINE。紹介・プレイ共有の動画は公式ガイドラインの条件付き。素材そのものの再配布許諾は未確認。",
+    "original_sha256": "1cdef001b5a40e33099b1f6100fd7b404e4e12ed2f406b845cd8d47bb89be41c"
+  },
+  {
+    "category": "gear",
+    "key": "MI Security Toolkit",
+    "name": "M.I.警備マルチツール",
+    "path": "icons/gear-75ea8b9f60c8.webp",
+    "source": "https://endfieldtools.dev/assets/images/endfield/itemicon/item_equip_t4_suit_criti01_edc_03.png",
+    "source_page": "https://endfieldtools.dev/equipment/sets/mi-security/",
+    "rights": "EndfieldTools掲載。ゲーム素材 © GRYPHLINE。紹介・プレイ共有の動画は公式ガイドラインの条件付き。素材そのものの再配布許諾は未確認。",
+    "original_sha256": "5723b032a28a1abdcb1984b62065c120b158506580fa5ba7ab07889727a23f8a"
+  },
+  {
+    "category": "gear",
+    "key": "Miner Armor",
+    "name": "鉱山防具",
+    "path": "icons/gear-cfe1f4b9a32b.webp",
+    "source": "https://endfieldtools.dev/assets/images/endfield/itemicon/item_equip_t1_parts_tundra01_body_01.png",
+    "source_page": "https://endfieldtools.dev/equipment/",
+    "rights": "EndfieldTools掲載。ゲーム素材 © GRYPHLINE。紹介・プレイ共有の動画は公式ガイドラインの条件付き。素材そのものの再配布許諾は未確認。",
+    "original_sha256": "d8c39df2dbc1857927d6b547cd0c11a891d5263115e1232f8b220f3a84255bc5"
+  },
+  {
+    "category": "gear",
+    "key": "Miner Armor T1",
+    "name": "鉱山防具Ⅰ",
+    "path": "icons/gear-0d9a1e87a591.webp",
+    "source": "https://endfieldtools.dev/assets/images/endfield/itemicon/item_equip_t3_parts_tundra01_body_01.png",
+    "source_page": "https://endfieldtools.dev/equipment/",
+    "rights": "EndfieldTools掲載。ゲーム素材 © GRYPHLINE。紹介・プレイ共有の動画は公式ガイドラインの条件付き。素材そのものの再配布許諾は未確認。",
+    "original_sha256": "3c58dfa97054870536244fddabd5913a86a443d2a4e485fc087ead452d70a586"
+  },
+  {
+    "category": "gear",
+    "key": "Miner Cleansuit",
+    "name": "鉱山保護服",
+    "path": "icons/gear-acaac29d35fc.webp",
+    "source": "https://endfieldtools.dev/assets/images/endfield/itemicon/item_equip_t1_parts_tundra01_body_06.png",
+    "source_page": "https://endfieldtools.dev/equipment/",
+    "rights": "EndfieldTools掲載。ゲーム素材 © GRYPHLINE。紹介・プレイ共有の動画は公式ガイドラインの条件付き。素材そのものの再配布許諾は未確認。",
+    "original_sha256": "a52d3125d3113211dcd75db92251a111eef2e00d260e035408bb87e306c535b4"
+  },
+  {
+    "category": "gear",
+    "key": "Miner Comm",
+    "name": "鉱山通信機",
+    "path": "icons/gear-a1fd505a1944.webp",
+    "source": "https://endfieldtools.dev/assets/images/endfield/itemicon/item_equip_t2_parts_tundra01_edc_04.png",
+    "source_page": "https://endfieldtools.dev/equipment/",
+    "rights": "EndfieldTools掲載。ゲーム素材 © GRYPHLINE。紹介・プレイ共有の動画は公式ガイドラインの条件付き。素材そのものの再配布許諾は未確認。",
+    "original_sha256": "150d1d5d6bf14e9372e3a9fd75e3b0a0fabb1d6a8d5ddd7873454c7f6ca386ea"
+  },
+  {
+    "category": "gear",
+    "key": "Miner Comm T1",
+    "name": "鉱山通信機Ⅰ",
+    "path": "icons/gear-9a585f62580e.webp",
+    "source": "https://endfieldtools.dev/assets/images/endfield/itemicon/item_equip_t3_parts_tundra01_edc_04.png",
+    "source_page": "https://endfieldtools.dev/equipment/",
+    "rights": "EndfieldTools掲載。ゲーム素材 © GRYPHLINE。紹介・プレイ共有の動画は公式ガイドラインの条件付き。素材そのものの再配布許諾は未確認。",
+    "original_sha256": "70ada9d457489ebfe1eee3793c5a492d68f5da65522561c51899f635372cfd0b"
+  },
+  {
+    "category": "gear",
+    "key": "Miner Compression Core",
+    "name": "鉱山圧縮装置",
+    "path": "icons/gear-2db89e500a7e.webp",
+    "source": "https://endfieldtools.dev/assets/images/endfield/itemicon/item_equip_t2_parts_tundra01_edc_03.png",
+    "source_page": "https://endfieldtools.dev/equipment/",
+    "rights": "EndfieldTools掲載。ゲーム素材 © GRYPHLINE。紹介・プレイ共有の動画は公式ガイドラインの条件付き。素材そのものの再配布許諾は未確認。",
+    "original_sha256": "76ae5c36486e72150e82bfaa39b029656480c5e99afad766d6874f5c2e02d151"
+  },
+  {
+    "category": "gear",
+    "key": "Miner Compression Core T1",
+    "name": "鉱山圧縮装置Ⅰ",
+    "path": "icons/gear-ade041ad1f90.webp",
+    "source": "https://endfieldtools.dev/assets/images/endfield/itemicon/item_equip_t3_parts_tundra01_edc_03.png",
+    "source_page": "https://endfieldtools.dev/equipment/",
+    "rights": "EndfieldTools掲載。ゲーム素材 © GRYPHLINE。紹介・プレイ共有の動画は公式ガイドラインの条件付き。素材そのものの再配布許諾は未確認。",
+    "original_sha256": "e507f57377a37a8141fe6d6cccfedcfe5694ff4c70f131abd908b0a4dea9a270"
+  },
+  {
+    "category": "gear",
+    "key": "Miner Drive Wheel",
+    "name": "鉱山伝動装置",
+    "path": "icons/gear-e6f724750d26.webp",
+    "source": "https://endfieldtools.dev/assets/images/endfield/itemicon/item_equip_t2_parts_tundra01_edc_02.png",
+    "source_page": "https://endfieldtools.dev/equipment/",
+    "rights": "EndfieldTools掲載。ゲーム素材 © GRYPHLINE。紹介・プレイ共有の動画は公式ガイドラインの条件付き。素材そのものの再配布許諾は未確認。",
+    "original_sha256": "58eb2e2d8612726fe20225a17cf89f06ced4171eecbc251739f84029132d0ad9"
+  },
+  {
+    "category": "gear",
+    "key": "Miner Drive Wheel T1",
+    "name": "鉱山伝動装置Ⅰ",
+    "path": "icons/gear-1aefa2075c61.webp",
+    "source": "https://endfieldtools.dev/assets/images/endfield/itemicon/item_equip_t3_parts_tundra01_edc_02.png",
+    "source_page": "https://endfieldtools.dev/equipment/",
+    "rights": "EndfieldTools掲載。ゲーム素材 © GRYPHLINE。紹介・プレイ共有の動画は公式ガイドラインの条件付き。素材そのものの再配布許諾は未確認。",
+    "original_sha256": "bebbee3f7ca629c9c17d7aad00041c18a0d45d85b6fcb11b8a9996295a03c17f"
+  },
+  {
+    "category": "gear",
+    "key": "Miner Fists",
+    "name": "鉱山プロテクター",
+    "path": "icons/gear-15486264252f.webp",
+    "source": "https://endfieldtools.dev/assets/images/endfield/itemicon/item_equip_t1_parts_tundra01_hand_04.png",
+    "source_page": "https://endfieldtools.dev/equipment/",
+    "rights": "EndfieldTools掲載。ゲーム素材 © GRYPHLINE。紹介・プレイ共有の動画は公式ガイドラインの条件付き。素材そのものの再配布許諾は未確認。",
+    "original_sha256": "8d9294a507e0a3bf8b30cbd0929a222dc139f2831ab4d3f6ed3349f3b0596bb6"
+  },
+  {
+    "category": "gear",
+    "key": "Miner Fists T1",
+    "name": "鉱山プロテクターⅠ",
+    "path": "icons/gear-532e59a0f786.webp",
+    "source": "https://endfieldtools.dev/assets/images/endfield/itemicon/item_equip_t3_parts_tundra01_hand_02.png",
+    "source_page": "https://endfieldtools.dev/equipment/",
+    "rights": "EndfieldTools掲載。ゲーム素材 © GRYPHLINE。紹介・プレイ共有の動画は公式ガイドラインの条件付き。素材そのものの再配布許諾は未確認。",
+    "original_sha256": "cad360f676a8c24d07192dafaa94f61cf033434c836d753916ec4e5aee996dff"
+  },
+  {
+    "category": "gear",
+    "key": "Miner Gauntlets",
+    "name": "鉱山ガントレット",
+    "path": "icons/gear-e4718b8987f6.webp",
+    "source": "https://endfieldtools.dev/assets/images/endfield/itemicon/item_equip_t1_parts_tundra01_hand_01.png",
+    "source_page": "https://endfieldtools.dev/equipment/",
+    "rights": "EndfieldTools掲載。ゲーム素材 © GRYPHLINE。紹介・プレイ共有の動画は公式ガイドラインの条件付き。素材そのものの再配布許諾は未確認。",
+    "original_sha256": "eb10796c60c9ac6643ab58564065974d007a2b9c971ea3638b813186ff781711"
+  },
+  {
+    "category": "gear",
+    "key": "Miner Gauntlets T1",
+    "name": "鉱山ガントレットⅠ",
+    "path": "icons/gear-d602d44495a2.webp",
+    "source": "https://endfieldtools.dev/assets/images/endfield/itemicon/item_equip_t2_parts_tundra01_hand_01.png",
+    "source_page": "https://endfieldtools.dev/equipment/",
+    "rights": "EndfieldTools掲載。ゲーム素材 © GRYPHLINE。紹介・プレイ共有の動画は公式ガイドラインの条件付き。素材そのものの再配布許諾は未確認。",
+    "original_sha256": "a5eb64cb590886a2015dac44cb00b5bf0539e730bf9665224b96230903f32fb2"
+  },
+  {
+    "category": "gear",
+    "key": "Miner Gloves",
+    "name": "鉱山作業用グローブ",
+    "path": "icons/gear-6029435e78b9.webp",
+    "source": "https://endfieldtools.dev/assets/images/endfield/itemicon/item_equip_t1_parts_tundra01_hand_03.png",
+    "source_page": "https://endfieldtools.dev/equipment/",
+    "rights": "EndfieldTools掲載。ゲーム素材 © GRYPHLINE。紹介・プレイ共有の動画は公式ガイドラインの条件付き。素材そのものの再配布許諾は未確認。",
+    "original_sha256": "141228feb6e21c1308c1e2f1c8f599e3815de57e95b687b105c2dde521c863d0"
+  },
+  {
+    "category": "gear",
+    "key": "Miner Gloves T1",
+    "name": "鉱山作業用グローブⅠ",
+    "path": "icons/gear-c3a48d7b8bd1.webp",
+    "source": "https://endfieldtools.dev/assets/images/endfield/itemicon/item_equip_t2_parts_tundra01_hand_02.png",
+    "source_page": "https://endfieldtools.dev/equipment/",
+    "rights": "EndfieldTools掲載。ゲーム素材 © GRYPHLINE。紹介・プレイ共有の動画は公式ガイドラインの条件付き。素材そのものの再配布許諾は未確認。",
+    "original_sha256": "79b9c23765e1bcca77b9ed7fbe6c70bba3db79887f87605edc71dd2f60f5cd7f"
+  },
+  {
+    "category": "gear",
+    "key": "Miner Gloves T2",
+    "name": "鉱山作業用グローブⅡ",
+    "path": "icons/gear-671e00d6242f.webp",
+    "source": "https://endfieldtools.dev/assets/images/endfield/itemicon/item_equip_t3_parts_tundra01_hand_01.png",
+    "source_page": "https://endfieldtools.dev/equipment/",
+    "rights": "EndfieldTools掲載。ゲーム素材 © GRYPHLINE。紹介・プレイ共有の動画は公式ガイドラインの条件付き。素材そのものの再配布許諾は未確認。",
+    "original_sha256": "6b998332aefd59c58cb0724fc9f598e7a4126123d7c647d4d12c05b12350cb92"
+  },
+  {
+    "category": "gear",
+    "key": "Miner Overalls",
+    "name": "鉱山防護服",
+    "path": "icons/gear-95b30851d11f.webp",
+    "source": "https://endfieldtools.dev/assets/images/endfield/itemicon/item_equip_t1_parts_tundra01_body_02.png",
+    "source_page": "https://endfieldtools.dev/equipment/",
+    "rights": "EndfieldTools掲載。ゲーム素材 © GRYPHLINE。紹介・プレイ共有の動画は公式ガイドラインの条件付き。素材そのものの再配布許諾は未確認。",
+    "original_sha256": "0597e09cc6aad22603e55eb7b4aee1a94b937218f46d22b4a36528c9fb8c75fc"
+  },
+  {
+    "category": "gear",
+    "key": "Miner Overalls T1",
+    "name": "鉱山防護服Ⅰ",
+    "path": "icons/gear-567cc9efb7dc.webp",
+    "source": "https://endfieldtools.dev/assets/images/endfield/itemicon/item_equip_t3_parts_tundra01_body_02.png",
+    "source_page": "https://endfieldtools.dev/equipment/",
+    "rights": "EndfieldTools掲載。ゲーム素材 © GRYPHLINE。紹介・プレイ共有の動画は公式ガイドラインの条件付き。素材そのものの再配布許諾は未確認。",
+    "original_sha256": "640ddfbd460ed1e2c9653c4271f46c425128c33e9a4f599bbf5bcd18649af106"
+  },
+  {
+    "category": "gear",
+    "key": "Miner Turbine",
+    "name": "鉱山過給機",
+    "path": "icons/gear-3e57c5154036.webp",
+    "source": "https://endfieldtools.dev/assets/images/endfield/itemicon/item_equip_t2_parts_tundra01_edc_01.png",
+    "source_page": "https://endfieldtools.dev/equipment/",
+    "rights": "EndfieldTools掲載。ゲーム素材 © GRYPHLINE。紹介・プレイ共有の動画は公式ガイドラインの条件付き。素材そのものの再配布許諾は未確認。",
+    "original_sha256": "f88f7d9115ba60085878d769c729dfb30716a921f8daa21953da6d48243b76dc"
+  },
+  {
+    "category": "gear",
+    "key": "Miner Turbine T1",
+    "name": "鉱山過給機Ⅰ",
+    "path": "icons/gear-243d485c35e3.webp",
+    "source": "https://endfieldtools.dev/assets/images/endfield/itemicon/item_equip_t3_parts_tundra01_edc_01.png",
+    "source_page": "https://endfieldtools.dev/equipment/",
+    "rights": "EndfieldTools掲載。ゲーム素材 © GRYPHLINE。紹介・プレイ共有の動画は公式ガイドラインの条件付き。素材そのものの再配布許諾は未確認。",
+    "original_sha256": "a9351ade4c28d7715dbab6a46a5d9aa2d914b1c4b357a927af9e3d549e059e33"
+  },
+  {
+    "category": "gear",
+    "key": "Miner Vest",
+    "name": "鉱山軽防具",
+    "path": "icons/gear-6bf026d085e7.webp",
+    "source": "https://endfieldtools.dev/assets/images/endfield/itemicon/item_equip_t1_parts_tundra01_body_05.png",
+    "source_page": "https://endfieldtools.dev/equipment/",
+    "rights": "EndfieldTools掲載。ゲーム素材 © GRYPHLINE。紹介・プレイ共有の動画は公式ガイドラインの条件付き。素材そのものの再配布許諾は未確認。",
+    "original_sha256": "5581b851639fcef918b06d12344c4f812b45e6df90767a9e43bd97070b14314c"
+  },
+  {
+    "category": "gear",
+    "key": "Miner Wrists",
+    "name": "鉱山籠手",
+    "path": "icons/gear-99ada299767b.webp",
+    "source": "https://endfieldtools.dev/assets/images/endfield/itemicon/item_equip_t1_parts_tundra01_hand_02.png",
+    "source_page": "https://endfieldtools.dev/equipment/",
+    "rights": "EndfieldTools掲載。ゲーム素材 © GRYPHLINE。紹介・プレイ共有の動画は公式ガイドラインの条件付き。素材そのものの再配布許諾は未確認。",
+    "original_sha256": "f1d29cdf8fef60cc282bd439ab2d29db6afcc26ec59a10645b19617033c34ae5"
+  },
+  {
+    "category": "gear",
+    "key": "Mordvolt Insulation Battery",
+    "name": "蝕電遮断バッテリー",
+    "path": "icons/gear-352ac29b1320.webp",
+    "source": "https://endfieldtools.dev/assets/images/endfield/itemicon/item_equip_t2_suit_wisd01_edc_03.png",
+    "source_page": "https://endfieldtools.dev/equipment/sets/mordvolt-insulation/",
+    "rights": "EndfieldTools掲載。ゲーム素材 © GRYPHLINE。紹介・プレイ共有の動画は公式ガイドラインの条件付き。素材そのものの再配布許諾は未確認。",
+    "original_sha256": "1c6982f1ff1b7ea3c133344a4803968a5e5d62bf0cd9ff664e360abc89410f93"
+  },
+  {
+    "category": "gear",
+    "key": "Mordvolt Insulation Battery T1",
+    "name": "蝕電遮断バッテリーⅠ",
+    "path": "icons/gear-eb87e8f4424f.webp",
+    "source": "https://endfieldtools.dev/assets/images/endfield/itemicon/item_equip_t3_suit_wisd01_edc_02.png",
+    "source_page": "https://endfieldtools.dev/equipment/sets/mordvolt-insulation/",
+    "rights": "EndfieldTools掲載。ゲーム素材 © GRYPHLINE。紹介・プレイ共有の動画は公式ガイドラインの条件付き。素材そのものの再配布許諾は未確認。",
+    "original_sha256": "ed67b179b577c1b3edf8938fccff4f862aa5b7fa815f553f0306637ef81d7748"
+  },
+  {
+    "category": "gear",
+    "key": "Mordvolt Insulation Gloves",
+    "name": "蝕電遮断グローブ",
+    "path": "icons/gear-5cdcd112c1ab.webp",
+    "source": "https://endfieldtools.dev/assets/images/endfield/itemicon/item_equip_t2_suit_wisd01_hand_01.png",
+    "source_page": "https://endfieldtools.dev/equipment/sets/mordvolt-insulation/",
+    "rights": "EndfieldTools掲載。ゲーム素材 © GRYPHLINE。紹介・プレイ共有の動画は公式ガイドラインの条件付き。素材そのものの再配布許諾は未確認。",
+    "original_sha256": "228989794f71c0445ccca65b3779dd09273b19abfb016e7f388f236c850c1641"
+  },
+  {
+    "category": "gear",
+    "key": "Mordvolt Insulation Gloves T1",
+    "name": "蝕電遮断グローブⅠ",
+    "path": "icons/gear-aa57b65eacb5.webp",
+    "source": "https://endfieldtools.dev/assets/images/endfield/itemicon/item_equip_t3_suit_wisd01_hand_01.png",
+    "source_page": "https://endfieldtools.dev/equipment/sets/mordvolt-insulation/",
+    "rights": "EndfieldTools掲載。ゲーム素材 © GRYPHLINE。紹介・プレイ共有の動画は公式ガイドラインの条件付き。素材そのものの再配布許諾は未確認。",
+    "original_sha256": "0b47b085552a5224e9f403090875c2a6a42d0919b9dcaef6f2087f169e74903f"
+  },
+  {
+    "category": "gear",
+    "key": "Mordvolt Insulation Vest",
+    "name": "蝕電遮断ベスト",
+    "path": "icons/gear-612896bb52f0.webp",
+    "source": "https://endfieldtools.dev/assets/images/endfield/itemicon/item_equip_t2_suit_wisd01_body_01.png",
+    "source_page": "https://endfieldtools.dev/equipment/sets/mordvolt-insulation/",
+    "rights": "EndfieldTools掲載。ゲーム素材 © GRYPHLINE。紹介・プレイ共有の動画は公式ガイドラインの条件付き。素材そのものの再配布許諾は未確認。",
+    "original_sha256": "5ce73d9ce638befd30e101c9030d3d17085b6de50379de0cba26e82186603306"
+  },
+  {
+    "category": "gear",
+    "key": "Mordvolt Insulation Vest T1",
+    "name": "蝕電遮断ベストⅠ",
+    "path": "icons/gear-1978c127dad1.webp",
+    "source": "https://endfieldtools.dev/assets/images/endfield/itemicon/item_equip_t3_suit_wisd01_body_01.png",
+    "source_page": "https://endfieldtools.dev/equipment/sets/mordvolt-insulation/",
+    "rights": "EndfieldTools掲載。ゲーム素材 © GRYPHLINE。紹介・プレイ共有の動画は公式ガイドラインの条件付き。素材そのものの再配布許諾は未確認。",
+    "original_sha256": "9b000b5a3a68226490a993f76e7be2d1b1d18e4555aaf6e631383824afd6c9b5"
+  },
+  {
+    "category": "gear",
+    "key": "Mordvolt Insulation Wrench",
+    "name": "蝕電遮断スパナ",
+    "path": "icons/gear-8a650c2e5663.webp",
+    "source": "https://endfieldtools.dev/assets/images/endfield/itemicon/item_equip_t2_suit_wisd01_edc_01.png",
+    "source_page": "https://endfieldtools.dev/equipment/sets/mordvolt-insulation/",
+    "rights": "EndfieldTools掲載。ゲーム素材 © GRYPHLINE。紹介・プレイ共有の動画は公式ガイドラインの条件付き。素材そのものの再配布許諾は未確認。",
+    "original_sha256": "2ea5f15870690726da6e009ad4f7341ea6ffea3984b1173409241883d88dd8ba"
+  },
+  {
+    "category": "gear",
+    "key": "Mordvolt Insulation Wrench T2",
+    "name": "蝕電遮断スパナⅡ",
+    "path": "icons/gear-8c3aa31f40f5.webp",
+    "source": "https://endfieldtools.dev/assets/images/endfield/itemicon/item_equip_t3_suit_wisd01_edc_01.png",
+    "source_page": "https://endfieldtools.dev/equipment/sets/mordvolt-insulation/",
+    "rights": "EndfieldTools掲載。ゲーム素材 © GRYPHLINE。紹介・プレイ共有の動画は公式ガイドラインの条件付き。素材そのものの再配布許諾は未確認。",
+    "original_sha256": "3b71d6ed993a017e7993096111d230089f665c8bb490fa2adae6b7cf9dad0efc"
+  },
+  {
+    "category": "gear",
+    "key": "Mordvolt Resistant Battery",
+    "name": "蝕電防護バッテリー",
+    "path": "icons/gear-22e5b0e78061.webp",
+    "source": "https://endfieldtools.dev/assets/images/endfield/itemicon/item_equip_t2_suit_will01_edc_02.png",
+    "source_page": "https://endfieldtools.dev/equipment/sets/mordvolt-resistant/",
+    "rights": "EndfieldTools掲載。ゲーム素材 © GRYPHLINE。紹介・プレイ共有の動画は公式ガイドラインの条件付き。素材そのものの再配布許諾は未確認。",
+    "original_sha256": "f456a955e14c88b26b9cca1c24b34afde56c95115549ba6abd8e84b60d0dadd5"
+  },
+  {
+    "category": "gear",
+    "key": "Mordvolt Resistant Battery T1",
+    "name": "蝕電防護バッテリーⅠ",
+    "path": "icons/gear-82ee112f119a.webp",
+    "source": "https://endfieldtools.dev/assets/images/endfield/itemicon/item_equip_t3_suit_will01_edc_01.png",
+    "source_page": "https://endfieldtools.dev/equipment/sets/mordvolt-resistant/",
+    "rights": "EndfieldTools掲載。ゲーム素材 © GRYPHLINE。紹介・プレイ共有の動画は公式ガイドラインの条件付き。素材そのものの再配布許諾は未確認。",
+    "original_sha256": "d3f7f084c57a216cb3326dc7f447940029ede1e929831ff3ae16526ce9496e00"
+  },
+  {
+    "category": "gear",
+    "key": "Mordvolt Resistant Gloves",
+    "name": "蝕電防護グローブ",
+    "path": "icons/gear-cb28601ce8da.webp",
+    "source": "https://endfieldtools.dev/assets/images/endfield/itemicon/item_equip_t2_suit_will01_hand_01.png",
+    "source_page": "https://endfieldtools.dev/equipment/sets/mordvolt-resistant/",
+    "rights": "EndfieldTools掲載。ゲーム素材 © GRYPHLINE。紹介・プレイ共有の動画は公式ガイドラインの条件付き。素材そのものの再配布許諾は未確認。",
+    "original_sha256": "c4d47a321a09b8232b119dfe72b8e742c811b3cb82df3be8ac14d6873aaba7eb"
+  },
+  {
+    "category": "gear",
+    "key": "Mordvolt Resistant Gloves T1",
+    "name": "蝕電防護グローブⅠ",
+    "path": "icons/gear-1145cdb3cc7a.webp",
+    "source": "https://endfieldtools.dev/assets/images/endfield/itemicon/item_equip_t3_suit_will01_hand_01.png",
+    "source_page": "https://endfieldtools.dev/equipment/sets/mordvolt-resistant/",
+    "rights": "EndfieldTools掲載。ゲーム素材 © GRYPHLINE。紹介・プレイ共有の動画は公式ガイドラインの条件付き。素材そのものの再配布許諾は未確認。",
+    "original_sha256": "150d583ecc4134c57fc01649a3f655c5e694b4285ac5ec36f09820a6356efa8c"
+  },
+  {
+    "category": "gear",
+    "key": "Mordvolt Resistant Vest",
+    "name": "蝕電防護ベスト",
+    "path": "icons/gear-60e06cccc2db.webp",
+    "source": "https://endfieldtools.dev/assets/images/endfield/itemicon/item_equip_t2_suit_will01_body_01.png",
+    "source_page": "https://endfieldtools.dev/equipment/sets/mordvolt-resistant/",
+    "rights": "EndfieldTools掲載。ゲーム素材 © GRYPHLINE。紹介・プレイ共有の動画は公式ガイドラインの条件付き。素材そのものの再配布許諾は未確認。",
+    "original_sha256": "62ed06716cea7e313b4f7944c3b18967c9559c16af7931e367649a238110d937"
+  },
+  {
+    "category": "gear",
+    "key": "Mordvolt Resistant Vest T1",
+    "name": "蝕電防護ベストⅠ",
+    "path": "icons/gear-214ea1d58aa8.webp",
+    "source": "https://endfieldtools.dev/assets/images/endfield/itemicon/item_equip_t3_suit_will01_body_01.png",
+    "source_page": "https://endfieldtools.dev/equipment/sets/mordvolt-resistant/",
+    "rights": "EndfieldTools掲載。ゲーム素材 © GRYPHLINE。紹介・プレイ共有の動画は公式ガイドラインの条件付き。素材そのものの再配布許諾は未確認。",
+    "original_sha256": "71baf5af9becb272cdbb4ca5f0593337d575856aed71b9ab3f03e406e82baa48"
+  },
+  {
+    "category": "gear",
+    "key": "Mordvolt Resistant Wrench",
+    "name": "蝕電防護スパナ",
+    "path": "icons/gear-31fb655159dc.webp",
+    "source": "https://endfieldtools.dev/assets/images/endfield/itemicon/item_equip_t2_suit_will01_edc_01.png",
+    "source_page": "https://endfieldtools.dev/equipment/sets/mordvolt-resistant/",
+    "rights": "EndfieldTools掲載。ゲーム素材 © GRYPHLINE。紹介・プレイ共有の動画は公式ガイドラインの条件付き。素材そのものの再配布許諾は未確認。",
+    "original_sha256": "d2f456252004a1add210c8ed31f8d31e5e7ab8562321a511dcce2b85656dd37e"
+  },
+  {
+    "category": "gear",
+    "key": "Mordvolt Resistant Wrench T1",
+    "name": "蝕電防護スパナⅠ",
+    "path": "icons/gear-1b710f8f45d3.webp",
+    "source": "https://endfieldtools.dev/assets/images/endfield/itemicon/item_equip_t3_suit_will01_edc_02.png",
+    "source_page": "https://endfieldtools.dev/equipment/sets/mordvolt-resistant/",
+    "rights": "EndfieldTools掲載。ゲーム素材 © GRYPHLINE。紹介・プレイ共有の動画は公式ガイドラインの条件付き。素材そのものの再配布許諾は未確認。",
+    "original_sha256": "f4df789e8f0b697779a7d752f74d30a9f55665c960ae6346031241f2d3a615a4"
+  },
+  {
+    "category": "gear",
+    "key": "Prototype Heavy Armor",
+    "name": "試作型重防具",
+    "path": "icons/gear-73484d6fe633.webp",
+    "source": "https://endfieldtools.dev/assets/images/endfield/itemicon/item_equip_t1_parts_tundra01_body_03.png",
+    "source_page": "https://endfieldtools.dev/equipment/",
+    "rights": "EndfieldTools掲載。ゲーム素材 © GRYPHLINE。紹介・プレイ共有の動画は公式ガイドラインの条件付き。素材そのものの再配布許諾は未確認。",
+    "original_sha256": "4bafa3bcc1a146c26d93372def000b8402383a7b3cc26a7607dda4476fcf0ace"
+  },
+  {
+    "category": "gear",
+    "key": "Prototype Heavy Armor T1",
+    "name": "試作型重防具Ⅰ",
+    "path": "icons/gear-27674ad8e720.webp",
+    "source": "https://endfieldtools.dev/assets/images/endfield/itemicon/item_equip_t1_parts_tundra01_body_04.png",
+    "source_page": "https://endfieldtools.dev/equipment/",
+    "rights": "EndfieldTools掲載。ゲーム素材 © GRYPHLINE。紹介・プレイ共有の動画は公式ガイドラインの条件付き。素材そのものの再配布許諾は未確認。",
+    "original_sha256": "646d920c187242a1e844f7bdda2decb20ca77ff1a1e47adcd3b823a84dc4c002"
+  },
+  {
+    "category": "gear",
+    "key": "Pulser Labs Armor Slab",
+    "name": "パルス式装甲板",
+    "path": "icons/gear-6228847a6b78.webp",
+    "source": "https://endfieldtools.dev/assets/images/endfield/itemicon/item_equip_t4_suit_pulse_cryst01_edc_04.png",
+    "source_page": "https://endfieldtools.dev/equipment/sets/pulser-labs/",
+    "rights": "EndfieldTools掲載。ゲーム素材 © GRYPHLINE。紹介・プレイ共有の動画は公式ガイドラインの条件付き。素材そのものの再配布許諾は未確認。",
+    "original_sha256": "2d052b022bec68fbc5cc0e39ea23a5e7ba91c0e5d1c180f7e9f4e2271d2d8132"
+  },
+  {
+    "category": "gear",
+    "key": "Pulser Labs Calibrator",
+    "name": "パルス式校正器",
+    "path": "icons/gear-2ad9a0f15192.webp",
+    "source": "https://endfieldtools.dev/assets/images/endfield/itemicon/item_equip_t4_suit_pulse_cryst01_edc_02.png",
+    "source_page": "https://endfieldtools.dev/equipment/sets/pulser-labs/",
+    "rights": "EndfieldTools掲載。ゲーム素材 © GRYPHLINE。紹介・プレイ共有の動画は公式ガイドラインの条件付き。素材そのものの再配布許諾は未確認。",
+    "original_sha256": "b0f677170056044183e23cc6767cdf3e58cfc6942de6bb83e2314c47dd05896c"
+  },
+  {
+    "category": "gear",
+    "key": "Pulser Labs Disruptor Suit",
+    "name": "パルス式妨害服",
+    "path": "icons/gear-ce365a985f17.webp",
+    "source": "https://endfieldtools.dev/assets/images/endfield/itemicon/item_equip_t4_suit_pulse_cryst01_body_01.png",
+    "source_page": "https://endfieldtools.dev/equipment/sets/pulser-labs/",
+    "rights": "EndfieldTools掲載。ゲーム素材 © GRYPHLINE。紹介・プレイ共有の動画は公式ガイドラインの条件付き。素材そのものの再配布許諾は未確認。",
+    "original_sha256": "fc834b43559e4470471ee780c8f471fe698d6d304281e780172a17b8a3e9095e"
+  },
+  {
+    "category": "gear",
+    "key": "Pulser Labs Gloves",
+    "name": "パルス式グローブ",
+    "path": "icons/gear-b01074dd8430.webp",
+    "source": "https://endfieldtools.dev/assets/images/endfield/itemicon/item_equip_t4_suit_pulse_cryst01_hand_01.png",
+    "source_page": "https://endfieldtools.dev/equipment/sets/pulser-labs/",
+    "rights": "EndfieldTools掲載。ゲーム素材 © GRYPHLINE。紹介・プレイ共有の動画は公式ガイドラインの条件付き。素材そのものの再配布許諾は未確認。",
+    "original_sha256": "22373d8cd1ea59ee80e27fe660b3844839965d963c745af118d76e46c3a6f787"
+  },
+  {
+    "category": "gear",
+    "key": "Pulser Labs Invasion Core",
+    "name": "パルス式侵入装置",
+    "path": "icons/gear-8c3bdcdc8ff7.webp",
+    "source": "https://endfieldtools.dev/assets/images/endfield/itemicon/item_equip_t4_suit_pulse_cryst01_edc_03.png",
+    "source_page": "https://endfieldtools.dev/equipment/sets/pulser-labs/",
+    "rights": "EndfieldTools掲載。ゲーム素材 © GRYPHLINE。紹介・プレイ共有の動画は公式ガイドラインの条件付き。素材そのものの再配布許諾は未確認。",
+    "original_sha256": "c43f10ab6dcef7c19f4e7e2aae7d6d68dd0322729d6bacc583bc27293d999f0d"
+  },
+  {
+    "category": "gear",
+    "key": "Pulser Labs Light Armor",
+    "name": "パルス式軽防具",
+    "path": "icons/gear-7aa20a921c29.webp",
+    "source": "https://endfieldtools.dev/assets/images/endfield/itemicon/item_equip_t4_suit_pulse_cryst01_body_02.png",
+    "source_page": "https://endfieldtools.dev/equipment/sets/pulser-labs/",
+    "rights": "EndfieldTools掲載。ゲーム素材 © GRYPHLINE。紹介・プレイ共有の動画は公式ガイドラインの条件付き。素材そのものの再配布許諾は未確認。",
+    "original_sha256": "4032e4a8f4d15ab599dfed34e92957ddf70b04f171569483256faa022624a8ed"
+  },
+  {
+    "category": "gear",
+    "key": "Pulser Labs Light Gauntlets",
+    "name": "パルス式プロテクター",
+    "path": "icons/gear-730b71ef793f.webp",
+    "source": "https://endfieldtools.dev/assets/images/endfield/itemicon/item_equip_t4_suit_pulse_cryst01_hand_02.png",
+    "source_page": "https://endfieldtools.dev/equipment/sets/pulser-labs/",
+    "rights": "EndfieldTools掲載。ゲーム素材 © GRYPHLINE。紹介・プレイ共有の動画は公式ガイドラインの条件付き。素材そのものの再配布許諾は未確認。",
+    "original_sha256": "191dbe21e80f67d4d54cf18c8c69f26331c69fac44fdfe5d6c70b4ec3a0cc3d9"
+  },
+  {
+    "category": "gear",
+    "key": "Pulser Labs Probe",
+    "name": "パルス式探針",
+    "path": "icons/gear-8ece0baeb85c.webp",
+    "source": "https://endfieldtools.dev/assets/images/endfield/itemicon/item_equip_t4_suit_pulse_cryst01_edc_01.png",
+    "source_page": "https://endfieldtools.dev/equipment/sets/pulser-labs/",
+    "rights": "EndfieldTools掲載。ゲーム素材 © GRYPHLINE。紹介・プレイ共有の動画は公式ガイドラインの条件付き。素材そのものの再配布許諾は未確認。",
+    "original_sha256": "d0934024c7c9e99a7bc4f08b3022142fd0f9820453f5635b2c72a462c5c6f59a"
+  },
+  {
+    "category": "gear",
+    "key": "Qingbo Bamboo Cutter",
+    "name": "清波竹製短剣",
+    "path": "icons/gear-77bcf2e0eda7.webp",
+    "source": "https://endfieldtools.dev/assets/images/endfield/itemicon/item_equip_t4_suit_combo_cd01_edc_02.png",
+    "source_page": "https://endfieldtools.dev/equipment/sets/qingbo/",
+    "rights": "EndfieldTools掲載。ゲーム素材 © GRYPHLINE。紹介・プレイ共有の動画は公式ガイドラインの条件付き。素材そのものの再配布許諾は未確認。",
+    "original_sha256": "5c9ebb1696e5662a5ae7c5d081b3e5a34e14c3c619ad283b9f968b1daceecd68"
+  },
+  {
+    "category": "gear",
+    "key": "Qingbo Cask",
+    "name": "清波水筒",
+    "path": "icons/gear-6f16e3fe6452.webp",
+    "source": "https://endfieldtools.dev/assets/images/endfield/itemicon/item_equip_t4_suit_combo_cd01_edc_03.png",
+    "source_page": "https://endfieldtools.dev/equipment/sets/qingbo/",
+    "rights": "EndfieldTools掲載。ゲーム素材 © GRYPHLINE。紹介・プレイ共有の動画は公式ガイドラインの条件付き。素材そのものの再配布許諾は未確認。",
+    "original_sha256": "84a3edd51fdf0edf6be48189011bb75c73b4033338c55040ec7eab9c9054dfdf"
+  },
+  {
+    "category": "gear",
+    "key": "Qingbo Gauntlets",
+    "name": "清波ガントレット",
+    "path": "icons/gear-dd8acb32e11c.webp",
+    "source": "https://endfieldtools.dev/assets/images/endfield/itemicon/item_equip_t4_suit_combo_cd01_hand_01.png",
+    "source_page": "https://endfieldtools.dev/equipment/sets/qingbo/",
+    "rights": "EndfieldTools掲載。ゲーム素材 © GRYPHLINE。紹介・プレイ共有の動画は公式ガイドラインの条件付き。素材そのものの再配布許諾は未確認。",
+    "original_sha256": "5f7bbed7ac2143e53fd1935e4bc49ee9a1ba2a970fc4a8e423b2911f556b9b30"
+  },
+  {
+    "category": "gear",
+    "key": "Qingbo Gloves",
+    "name": "清波プロテクター",
+    "path": "icons/gear-3bab94de927f.webp",
+    "source": "https://endfieldtools.dev/assets/images/endfield/itemicon/item_equip_t4_suit_combo_cd01_hand_02.png",
+    "source_page": "https://endfieldtools.dev/equipment/sets/qingbo/",
+    "rights": "EndfieldTools掲載。ゲーム素材 © GRYPHLINE。紹介・プレイ共有の動画は公式ガイドラインの条件付き。素材そのものの再配布許諾は未確認。",
+    "original_sha256": "167254921be466c91290cfb08743ce3da95f6ad0a552e24f01acb5281e8be1dd"
+  },
+  {
+    "category": "gear",
+    "key": "Qingbo Heavy Armor",
+    "name": "清波重防具",
+    "path": "icons/gear-07087f94ea1c.webp",
+    "source": "https://endfieldtools.dev/assets/images/endfield/itemicon/item_equip_t4_suit_combo_cd01_body_01.png",
+    "source_page": "https://endfieldtools.dev/equipment/sets/qingbo/",
+    "rights": "EndfieldTools掲載。ゲーム素材 © GRYPHLINE。紹介・プレイ共有の動画は公式ガイドラインの条件付き。素材そのものの再配布許諾は未確認。",
+    "original_sha256": "2b4697b2e9fc030f1dc0eb8dcc3d6db38de9489f5ae17ecbdffea01ef780f5aa"
+  },
+  {
+    "category": "gear",
+    "key": "Qingbo Light Armor",
+    "name": "清波軽防具",
+    "path": "icons/gear-cbeecbd69b0f.webp",
+    "source": "https://endfieldtools.dev/assets/images/endfield/itemicon/item_equip_t4_suit_combo_cd01_body_02.png",
+    "source_page": "https://endfieldtools.dev/equipment/sets/qingbo/",
+    "rights": "EndfieldTools掲載。ゲーム素材 © GRYPHLINE。紹介・プレイ共有の動画は公式ガイドラインの条件付き。素材そのものの再配布許諾は未確認。",
+    "original_sha256": "4ab999c4203edd5de7617fada4bbc9418055c6c67dbab7ebd9bb8a30a57849e0"
+  },
+  {
+    "category": "gear",
+    "key": "Qingbo Positioning Kit",
+    "name": "清波探知器具",
+    "path": "icons/gear-a62dcb99c435.webp",
+    "source": "https://endfieldtools.dev/assets/images/endfield/itemicon/item_equip_t4_suit_combo_cd01_edc_01.png",
+    "source_page": "https://endfieldtools.dev/equipment/sets/qingbo/",
+    "rights": "EndfieldTools掲載。ゲーム素材 © GRYPHLINE。紹介・プレイ共有の動画は公式ガイドラインの条件付き。素材そのものの再配布許諾は未確認。",
+    "original_sha256": "7e4e2ab88385f160e2f1dd97dcc23c9bd8464951e57d5a1ffee56d1dec5da053"
+  },
+  {
+    "category": "gear",
+    "key": "Qingbo Positioning Kit T1",
+    "name": "清波探知器具Ⅰ",
+    "path": "icons/gear-613a5665dd16.webp",
+    "source": "https://endfieldtools.dev/assets/images/endfield/itemicon/item_equip_t4_suit_combo_cd01_edc_04.png",
+    "source_page": "https://endfieldtools.dev/equipment/sets/qingbo/",
+    "rights": "EndfieldTools掲載。ゲーム素材 © GRYPHLINE。紹介・プレイ共有の動画は公式ガイドラインの条件付き。素材そのものの再配布許諾は未確認。",
+    "original_sha256": "15d25cb8ee073f5e62ca590f864bf5b4feb36196700f55068beaf6f7521cec3c"
+  },
+  {
+    "category": "gear",
+    "key": "Redeemer Armor",
+    "name": "救国防具",
+    "path": "icons/gear-093aca0a5f7c.webp",
+    "source": "https://endfieldtools.dev/assets/images/endfield/itemicon/item_equip_t4_parts_wuling01_body_02.png",
+    "source_page": "https://endfieldtools.dev/equipment/",
+    "rights": "EndfieldTools掲載。ゲーム素材 © GRYPHLINE。紹介・プレイ共有の動画は公式ガイドラインの条件付き。素材そのものの再配布許諾は未確認。",
+    "original_sha256": "4298281e4ff9023c3a5b351cb6b2d53b8f3d90f2da6712ecab77e68086c8d19b"
+  },
+  {
+    "category": "gear",
+    "key": "Redeemer Gloves",
+    "name": "救国プロテクター",
+    "path": "icons/gear-e82a95ae4170.webp",
+    "source": "https://endfieldtools.dev/assets/images/endfield/itemicon/item_equip_t4_parts_wuling01_hand_01.png",
+    "source_page": "https://endfieldtools.dev/equipment/",
+    "rights": "EndfieldTools掲載。ゲーム素材 © GRYPHLINE。紹介・プレイ共有の動画は公式ガイドラインの条件付き。素材そのものの再配布許諾は未確認。",
+    "original_sha256": "5117019f5ec6fd51492e8980ea8a9f51f5ec8a67d4ce7a766a347f31b1d70e7b"
+  },
+  {
+    "category": "gear",
+    "key": "Redeemer Hands",
+    "name": "救国グローブ",
+    "path": "icons/gear-aa40642b8265.webp",
+    "source": "https://endfieldtools.dev/assets/images/endfield/itemicon/item_equip_t4_parts_wuling01_hand_02.png",
+    "source_page": "https://endfieldtools.dev/equipment/",
+    "rights": "EndfieldTools掲載。ゲーム素材 © GRYPHLINE。紹介・プレイ共有の動画は公式ガイドラインの条件付き。素材そのものの再配布許諾は未確認。",
+    "original_sha256": "6261083c6b2f1657426fec6d01447d65da4e7890ed0af65c0a61ae596ca821c0"
+  },
+  {
+    "category": "gear",
+    "key": "Redeemer Plates",
+    "name": "救国重防具",
+    "path": "icons/gear-08d43456cb9a.webp",
+    "source": "https://endfieldtools.dev/assets/images/endfield/itemicon/item_equip_t4_parts_wuling01_body_01.png",
+    "source_page": "https://endfieldtools.dev/equipment/",
+    "rights": "EndfieldTools掲載。ゲーム素材 © GRYPHLINE。紹介・プレイ共有の動画は公式ガイドラインの条件付き。素材そのものの再配布許諾は未確認。",
+    "original_sha256": "399af11e9a94b55ff1f692d4102a35e65df1d08dc653e0c6aac03fc352c07868"
+  },
+  {
+    "category": "gear",
+    "key": "Redeemer Seal",
+    "name": "救国印章",
+    "path": "icons/gear-ce4b86f534eb.webp",
+    "source": "https://endfieldtools.dev/assets/images/endfield/itemicon/item_equip_t4_parts_wuling01_edc_03.png",
+    "source_page": "https://endfieldtools.dev/equipment/",
+    "rights": "EndfieldTools掲載。ゲーム素材 © GRYPHLINE。紹介・プレイ共有の動画は公式ガイドラインの条件付き。素材そのものの再配布許諾は未確認。",
+    "original_sha256": "ac74c23c8ea740c7efad25694d0cf49d5f8dc1ed786f99cb5fbe39d3153ce96c"
+  },
+  {
+    "category": "gear",
+    "key": "Redeemer Tag T1",
+    "name": "救国識別札Ⅰ",
+    "path": "icons/gear-729324afeeef.webp",
+    "source": "https://endfieldtools.dev/assets/images/endfield/itemicon/item_equip_t4_parts_wuling01_edc_02.png",
+    "source_page": "https://endfieldtools.dev/equipment/",
+    "rights": "EndfieldTools掲載。ゲーム素材 © GRYPHLINE。紹介・プレイ共有の動画は公式ガイドラインの条件付き。素材そのものの再配布許諾は未確認。",
+    "original_sha256": "d17f10c5af319fc18037cde50bcc1849f621ec00c3d213a00aec49385ae0a925"
+  },
+  {
+    "category": "gear",
+    "key": "Rift Trekker Armor Slab",
+    "name": "渡淵装甲板",
+    "path": "icons/gear-a158bd2b53cc.webp",
+    "source": "https://endfieldtools.dev/assets/images/endfield/itemicon/item_equip_t4_parts_wuling02_edc_01.png",
+    "source_page": "https://endfieldtools.dev/equipment/",
+    "rights": "EndfieldTools掲載。ゲーム素材 © GRYPHLINE。紹介・プレイ共有の動画は公式ガイドラインの条件付き。素材そのものの再配布許諾は未確認。",
+    "original_sha256": "c0601a4024ad4d82c9862ef75888b0f952e600fd7d61d5eeaf8f6bf182ce1bdd"
+  },
+  {
+    "category": "gear",
+    "key": "Rift Trekker Gauntlets",
+    "name": "渡淵ガントレット",
+    "path": "icons/gear-180f7a9c4497.webp",
+    "source": "https://endfieldtools.dev/assets/images/endfield/itemicon/item_equip_t4_parts_wuling02_hand_04.png",
+    "source_page": "https://endfieldtools.dev/equipment/",
+    "rights": "EndfieldTools掲載。ゲーム素材 © GRYPHLINE。紹介・プレイ共有の動画は公式ガイドラインの条件付き。素材そのものの再配布許諾は未確認。",
+    "original_sha256": "fec0432fbaf2005a5bd43c3fad44794f60faef49786423dad5a6ad442db058bd"
+  },
+  {
+    "category": "gear",
+    "key": "Rift Trekker Gloves",
+    "name": "渡淵プロテクター",
+    "path": "icons/gear-7e6dc1d6f516.webp",
+    "source": "https://endfieldtools.dev/assets/images/endfield/itemicon/item_equip_t4_parts_wuling02_hand_01.png",
+    "source_page": "https://endfieldtools.dev/equipment/",
+    "rights": "EndfieldTools掲載。ゲーム素材 © GRYPHLINE。紹介・プレイ共有の動画は公式ガイドラインの条件付き。素材そのものの再配布許諾は未確認。",
+    "original_sha256": "2cc03dabdfc7299b41d10039b3335537ec344f8f98c98520563a666699e780a1"
+  },
+  {
+    "category": "gear",
+    "key": "Rift Trekker HVY Gauntlets",
+    "name": "渡淵ヘビーガントレット",
+    "path": "icons/gear-2586eb581bc1.webp",
+    "source": "https://endfieldtools.dev/assets/images/endfield/itemicon/item_equip_t4_parts_wuling02_hand_06.png",
+    "source_page": "https://endfieldtools.dev/equipment/",
+    "rights": "EndfieldTools掲載。ゲーム素材 © GRYPHLINE。紹介・プレイ共有の動画は公式ガイドラインの条件付き。素材そのものの再配布許諾は未確認。",
+    "original_sha256": "dfa7f3fbe85c85182862857e9e6a05dbabd705b6999a7f1fa97b0101720e015e"
+  },
+  {
+    "category": "gear",
+    "key": "Rift Trekker HVY Plate",
+    "name": "渡淵鋼製重防具",
+    "path": "icons/gear-53056bd1c2b9.webp",
+    "source": "https://endfieldtools.dev/assets/images/endfield/itemicon/item_equip_t4_parts_wuling02_body_05.png",
+    "source_page": "https://endfieldtools.dev/equipment/",
+    "rights": "EndfieldTools掲載。ゲーム素材 © GRYPHLINE。紹介・プレイ共有の動画は公式ガイドラインの条件付き。素材そのものの再配布許諾は未確認。",
+    "original_sha256": "7ed244db056e4e4f3c7c81fa6ccfdc88211a35c4dc121a376b9e18f7986c46d5"
+  },
+  {
+    "category": "gear",
+    "key": "Rift Trekker Hands",
+    "name": "渡淵グローブ",
+    "path": "icons/gear-1700bc6b1b5e.webp",
+    "source": "https://endfieldtools.dev/assets/images/endfield/itemicon/item_equip_t4_parts_wuling02_hand_02.png",
+    "source_page": "https://endfieldtools.dev/equipment/",
+    "rights": "EndfieldTools掲載。ゲーム素材 © GRYPHLINE。紹介・プレイ共有の動画は公式ガイドラインの条件付き。素材そのものの再配布許諾は未確認。",
+    "original_sha256": "8e37b2ec64594c56a3dd67e0c639d1a966ffdd1d2a8b2dfdc8c3f5d7ed2ec87d"
+  },
+  {
+    "category": "gear",
+    "key": "Rift Trekker Heavy Armor",
+    "name": "渡淵重防具",
+    "path": "icons/gear-aeb4151c737c.webp",
+    "source": "https://endfieldtools.dev/assets/images/endfield/itemicon/item_equip_t4_parts_wuling02_body_01.png",
+    "source_page": "https://endfieldtools.dev/equipment/",
+    "rights": "EndfieldTools掲載。ゲーム素材 © GRYPHLINE。紹介・プレイ共有の動画は公式ガイドラインの条件付き。素材そのものの再配布許諾は未確認。",
+    "original_sha256": "99dcdabc851ffa6eff98aad1b53e4712607785f3d7ed59fec1248065e1fe4f9a"
+  },
+  {
+    "category": "gear",
+    "key": "Rift Trekker LITE Armor",
+    "name": "渡淵ライトアーマー",
+    "path": "icons/gear-58c24063aa6c.webp",
+    "source": "https://endfieldtools.dev/assets/images/endfield/itemicon/item_equip_t4_parts_wuling02_body_06.png",
+    "source_page": "https://endfieldtools.dev/equipment/",
+    "rights": "EndfieldTools掲載。ゲーム素材 © GRYPHLINE。紹介・プレイ共有の動画は公式ガイドラインの条件付き。素材そのものの再配布許諾は未確認。",
+    "original_sha256": "87e2b61353b645588ab81cb3e74683968fc9d37f5b813d5262e8bf433fadf59b"
+  },
+  {
+    "category": "gear",
+    "key": "Rift Trekker LITE Wraps",
+    "name": "渡淵ライトハンドガード",
+    "path": "icons/gear-8a89578c4a57.webp",
+    "source": "https://endfieldtools.dev/assets/images/endfield/itemicon/item_equip_t4_parts_wuling02_hand_05.png",
+    "source_page": "https://endfieldtools.dev/equipment/",
+    "rights": "EndfieldTools掲載。ゲーム素材 © GRYPHLINE。紹介・プレイ共有の動画は公式ガイドラインの条件付き。素材そのものの再配布許諾は未確認。",
+    "original_sha256": "897a1907208fca6a038a6614c05cb6f5465f4f15073172dff6425c21a18c7eeb"
+  },
+  {
+    "category": "gear",
+    "key": "Rift Trekker Light Armor",
+    "name": "渡淵軽防具",
+    "path": "icons/gear-79d037f02fe4.webp",
+    "source": "https://endfieldtools.dev/assets/images/endfield/itemicon/item_equip_t4_parts_wuling02_body_02.png",
+    "source_page": "https://endfieldtools.dev/equipment/",
+    "rights": "EndfieldTools掲載。ゲーム素材 © GRYPHLINE。紹介・プレイ共有の動画は公式ガイドラインの条件付き。素材そのものの再配布許諾は未確認。",
+    "original_sha256": "89da20895af55e90d41ea5277b4f6d36c77e8c9b3e8463142e9a6b9566fedf27"
+  },
+  {
+    "category": "gear",
+    "key": "Rift Trekker Overalls",
+    "name": "渡淵防護服",
+    "path": "icons/gear-d26dab74ef14.webp",
+    "source": "https://endfieldtools.dev/assets/images/endfield/itemicon/item_equip_t4_parts_wuling02_body_04.png",
+    "source_page": "https://endfieldtools.dev/equipment/",
+    "rights": "EndfieldTools掲載。ゲーム素材 © GRYPHLINE。紹介・プレイ共有の動画は公式ガイドラインの条件付き。素材そのものの再配布許諾は未確認。",
+    "original_sha256": "f2ac1ebb9aaf45ae1d2c5c2fa3706b0da4cb86e8a6f4425710f3939b62187e7c"
+  },
+  {
+    "category": "gear",
+    "key": "Rift Trekker Rock Pick",
+    "name": "渡淵破岩錐",
+    "path": "icons/gear-44d81643e726.webp",
+    "source": "https://endfieldtools.dev/assets/images/endfield/itemicon/item_equip_t4_parts_wuling02_edc_03.png",
+    "source_page": "https://endfieldtools.dev/equipment/",
+    "rights": "EndfieldTools掲載。ゲーム素材 © GRYPHLINE。紹介・プレイ共有の動画は公式ガイドラインの条件付き。素材そのものの再配布許諾は未確認。",
+    "original_sha256": "06d0357f6fef30888a7785efe7bbd45a65fdd4656f1301e223d8095b8a8b4f1e"
+  },
+  {
+    "category": "gear",
+    "key": "Rift Trekker Silver Blade",
+    "name": "渡淵白刃",
+    "path": "icons/gear-074601949aeb.webp",
+    "source": "https://endfieldtools.dev/assets/images/endfield/itemicon/item_equip_t4_parts_wuling02_edc_02.png",
+    "source_page": "https://endfieldtools.dev/equipment/",
+    "rights": "EndfieldTools掲載。ゲーム素材 © GRYPHLINE。紹介・プレイ共有の動画は公式ガイドラインの条件付き。素材そのものの再配布許諾は未確認。",
+    "original_sha256": "7e9d4f55532f8861f2b8659897b5453cc690c8f42edd006a84de03c85a8b5acd"
+  },
+  {
+    "category": "gear",
+    "key": "Rift Trekker Steel Armor",
+    "name": "渡淵鋼製防具",
+    "path": "icons/gear-52662aacd8d3.webp",
+    "source": "https://endfieldtools.dev/assets/images/endfield/itemicon/item_equip_t4_parts_wuling02_body_03.png",
+    "source_page": "https://endfieldtools.dev/equipment/",
+    "rights": "EndfieldTools掲載。ゲーム素材 © GRYPHLINE。紹介・プレイ共有の動画は公式ガイドラインの条件付き。素材そのものの再配布許諾は未確認。",
+    "original_sha256": "1864fd6c4d1851ddc3f682641c1f394f67e4dfa07d55dbaed4dfb70a7dfaa133"
+  },
+  {
+    "category": "gear",
+    "key": "Rift Trekker Wraps",
+    "name": "渡淵ハンドガード",
+    "path": "icons/gear-6ef8bc03d549.webp",
+    "source": "https://endfieldtools.dev/assets/images/endfield/itemicon/item_equip_t4_parts_wuling02_hand_03.png",
+    "source_page": "https://endfieldtools.dev/equipment/",
+    "rights": "EndfieldTools掲載。ゲーム素材 © GRYPHLINE。紹介・プレイ共有の動画は公式ガイドラインの条件付き。素材そのものの再配布許諾は未確認。",
+    "original_sha256": "0306b169a0cf7f45fbca205eca0bab64cc58e090d9a94b82baeeae32d7e38334"
+  },
+  {
+    "category": "gear",
+    "key": "Roving MSGR Fists",
+    "name": "遍歴トランスポーターグローブ",
+    "path": "icons/gear-2a658f5d0a9c.webp",
+    "source": "https://endfieldtools.dev/assets/images/endfield/itemicon/item_equip_t2_suit_agi01_hand_01.png",
+    "source_page": "https://endfieldtools.dev/equipment/sets/roving-msgr/",
+    "rights": "EndfieldTools掲載。ゲーム素材 © GRYPHLINE。紹介・プレイ共有の動画は公式ガイドラインの条件付き。素材そのものの再配布許諾は未確認。",
+    "original_sha256": "ab4c1b1fb19fd53bb857cbca05d01fb20b50d8c0a4a07457e778063878b2920b"
+  },
+  {
+    "category": "gear",
+    "key": "Roving MSGR Fists T1",
+    "name": "遍歴トランスポーターグローブⅠ",
+    "path": "icons/gear-4982a0416a63.webp",
+    "source": "https://endfieldtools.dev/assets/images/endfield/itemicon/item_equip_t3_suit_agi01_hand_01.png",
+    "source_page": "https://endfieldtools.dev/equipment/sets/roving-msgr/",
+    "rights": "EndfieldTools掲載。ゲーム素材 © GRYPHLINE。紹介・プレイ共有の動画は公式ガイドラインの条件付き。素材そのものの再配布許諾は未確認。",
+    "original_sha256": "eb8f1c4facc6236813ff6cade31aa712fa4361fa44e0ea81b08885727d604861"
+  },
+  {
+    "category": "gear",
+    "key": "Roving MSGR Flashlight",
+    "name": "遍歴トランスポーターライト",
+    "path": "icons/gear-dbfac9369ae5.webp",
+    "source": "https://endfieldtools.dev/assets/images/endfield/itemicon/item_equip_t2_suit_agi01_edc_02.png",
+    "source_page": "https://endfieldtools.dev/equipment/sets/roving-msgr/",
+    "rights": "EndfieldTools掲載。ゲーム素材 © GRYPHLINE。紹介・プレイ共有の動画は公式ガイドラインの条件付き。素材そのものの再配布許諾は未確認。",
+    "original_sha256": "35f915f5e0acc5670bd9715a40e15f37a59d33e8c957d6e0b602b25abaa10d7c"
+  },
+  {
+    "category": "gear",
+    "key": "Roving MSGR Flashlight T1",
+    "name": "遍歴トランスポーターライトⅠ",
+    "path": "icons/gear-3eec9d17b36b.webp",
+    "source": "https://endfieldtools.dev/assets/images/endfield/itemicon/item_equip_t3_suit_agi01_edc_01.png",
+    "source_page": "https://endfieldtools.dev/equipment/sets/roving-msgr/",
+    "rights": "EndfieldTools掲載。ゲーム素材 © GRYPHLINE。紹介・プレイ共有の動画は公式ガイドラインの条件付き。素材そのものの再配布許諾は未確認。",
+    "original_sha256": "9128f7c40b63cb5b9c16014437974fc73518ed3cc152470d55686184dcd23157"
+  },
+  {
+    "category": "gear",
+    "key": "Roving MSGR Flashlight T2",
+    "name": "遍歴トランスポーターライトⅡ",
+    "path": "icons/gear-cd1c94c51513.webp",
+    "source": "https://endfieldtools.dev/assets/images/endfield/itemicon/item_equip_t3_suit_agi01_edc_02.png",
+    "source_page": "https://endfieldtools.dev/equipment/sets/roving-msgr/",
+    "rights": "EndfieldTools掲載。ゲーム素材 © GRYPHLINE。紹介・プレイ共有の動画は公式ガイドラインの条件付き。素材そのものの再配布許諾は未確認。",
+    "original_sha256": "0066af060f1f59d81870ff8e382decd12580817c988f2c4832a35c903f06619e"
+  },
+  {
+    "category": "gear",
+    "key": "Roving MSGR Gyro",
+    "name": "遍歴トランスポーターのスピナー",
+    "path": "icons/gear-eabd7ed01177.webp",
+    "source": "https://endfieldtools.dev/assets/images/endfield/itemicon/item_equip_t2_suit_agi01_edc_01.png",
+    "source_page": "https://endfieldtools.dev/equipment/sets/roving-msgr/",
+    "rights": "EndfieldTools掲載。ゲーム素材 © GRYPHLINE。紹介・プレイ共有の動画は公式ガイドラインの条件付き。素材そのものの再配布許諾は未確認。",
+    "original_sha256": "120d6bb9b77a8c723fb057d116a0532471adac73bb8d2fa9feaff26430b52ab6"
+  },
+  {
+    "category": "gear",
+    "key": "Roving MSGR Gyro T1",
+    "name": "遍歴トランスポーターのスピナーⅠ",
+    "path": "icons/gear-673a0dd756fd.webp",
+    "source": "https://endfieldtools.dev/assets/images/endfield/itemicon/item_equip_t3_suit_agi01_edc_03.png",
+    "source_page": "https://endfieldtools.dev/equipment/sets/roving-msgr/",
+    "rights": "EndfieldTools掲載。ゲーム素材 © GRYPHLINE。紹介・プレイ共有の動画は公式ガイドラインの条件付き。素材そのものの再配布許諾は未確認。",
+    "original_sha256": "f83b3e9a2e4023ebddb22057783aa0a289735e16e711d021a6088b950399638d"
+  },
+  {
+    "category": "gear",
+    "key": "Roving MSGR Jacket",
+    "name": "遍歴トランスポータージャケット",
+    "path": "icons/gear-927869622a8b.webp",
+    "source": "https://endfieldtools.dev/assets/images/endfield/itemicon/item_equip_t2_suit_agi01_body_01.png",
+    "source_page": "https://endfieldtools.dev/equipment/sets/roving-msgr/",
+    "rights": "EndfieldTools掲載。ゲーム素材 © GRYPHLINE。紹介・プレイ共有の動画は公式ガイドラインの条件付き。素材そのものの再配布許諾は未確認。",
+    "original_sha256": "a3e6b9eec0ab9e5ec36758484d837b5269f175045927ab57c35870e56043ee2e"
+  },
+  {
+    "category": "gear",
+    "key": "Roving MSGR Jacket T1",
+    "name": "遍歴トランスポータージャケットⅠ",
+    "path": "icons/gear-ac9783fb34ee.webp",
+    "source": "https://endfieldtools.dev/assets/images/endfield/itemicon/item_equip_t3_suit_agi01_body_01.png",
+    "source_page": "https://endfieldtools.dev/equipment/sets/roving-msgr/",
+    "rights": "EndfieldTools掲載。ゲーム素材 © GRYPHLINE。紹介・プレイ共有の動画は公式ガイドラインの条件付き。素材そのものの再配布許諾は未確認。",
+    "original_sha256": "b00e3fa7d02bf28c1fc3a29157f99d1e8340a8c1cb904cb7c47f846af9785c70"
+  },
+  {
+    "category": "gear",
+    "key": "Swordmancer Dagger",
+    "name": "宏山点剣短剣",
+    "path": "icons/gear-53cb0fece820.webp",
+    "source": "https://endfieldtools.dev/assets/images/endfield/itemicon/item_equip_t4_suit_phy01_edc_04.png",
+    "source_page": "https://endfieldtools.dev/equipment/sets/swordmancer/",
+    "rights": "EndfieldTools掲載。ゲーム素材 © GRYPHLINE。紹介・プレイ共有の動画は公式ガイドラインの条件付き。素材そのものの再配布許諾は未確認。",
+    "original_sha256": "cb824416b192e61fa9d3f03b081e3f42d2bf7bda299ac52483d1e5d8ee2a9f3e"
+  },
+  {
+    "category": "gear",
+    "key": "Swordmancer Fiber Armor",
+    "name": "宏山点剣繊維防具",
+    "path": "icons/gear-2a51ec67682f.webp",
+    "source": "https://endfieldtools.dev/assets/images/endfield/itemicon/item_equip_t4_suit_phy01_body_04.png",
+    "source_page": "https://endfieldtools.dev/equipment/sets/swordmancer/",
+    "rights": "EndfieldTools掲載。ゲーム素材 © GRYPHLINE。紹介・プレイ共有の動画は公式ガイドラインの条件付き。素材そのものの再配布許諾は未確認。",
+    "original_sha256": "2342a64ced150fb8c5f6aeb939ad588d0ea52cf632a37cd9643e5b0450eac572"
+  },
+  {
+    "category": "gear",
+    "key": "Swordmancer Flint",
+    "name": "宏山点剣火石",
+    "path": "icons/gear-eec8ae71f506.webp",
+    "source": "https://endfieldtools.dev/assets/images/endfield/itemicon/item_equip_t4_suit_phy01_edc_03.png",
+    "source_page": "https://endfieldtools.dev/equipment/sets/swordmancer/",
+    "rights": "EndfieldTools掲載。ゲーム素材 © GRYPHLINE。紹介・プレイ共有の動画は公式ガイドラインの条件付き。素材そのものの再配布許諾は未確認。",
+    "original_sha256": "1c6e4b93115d8264b3bf04ee8a3eb0ade69de751a1a3131238ff99372c1416ab"
+  },
+  {
+    "category": "gear",
+    "key": "Swordmancer Heavy Armor",
+    "name": "宏山点剣ヘビーアーマー",
+    "path": "icons/gear-cb770ee42bb9.webp",
+    "source": "https://endfieldtools.dev/assets/images/endfield/itemicon/item_equip_t4_suit_phy01_body_02.png",
+    "source_page": "https://endfieldtools.dev/equipment/sets/swordmancer/",
+    "rights": "EndfieldTools掲載。ゲーム素材 © GRYPHLINE。紹介・プレイ共有の動画は公式ガイドラインの条件付き。素材そのものの再配布許諾は未確認。",
+    "original_sha256": "cd4c11f13eca9dd14a1cf6908fe5afe14267f25cbf490f9f942dd3d165717f82"
+  },
+  {
+    "category": "gear",
+    "key": "Swordmancer Heavy Armor T1",
+    "name": "宏山点剣ヘビーアーマーⅠ",
+    "path": "icons/gear-7947208e1521.webp",
+    "source": "https://endfieldtools.dev/assets/images/endfield/itemicon/item_equip_t4_suit_phy01_body_03.png",
+    "source_page": "https://endfieldtools.dev/equipment/sets/swordmancer/",
+    "rights": "EndfieldTools掲載。ゲーム素材 © GRYPHLINE。紹介・プレイ共有の動画は公式ガイドラインの条件付き。素材そのものの再配布許諾は未確認。",
+    "original_sha256": "81db10d41b7ffb79a7d9c0966ab7933ee74da08c6071bf248dcf11d2b2cd0e0b"
+  },
+  {
+    "category": "gear",
+    "key": "Swordmancer Light Armor",
+    "name": "宏山点剣ライトアーマー",
+    "path": "icons/gear-ba760beddfe6.webp",
+    "source": "https://endfieldtools.dev/assets/images/endfield/itemicon/item_equip_t4_suit_phy01_body_01.png",
+    "source_page": "https://endfieldtools.dev/equipment/sets/swordmancer/",
+    "rights": "EndfieldTools掲載。ゲーム素材 © GRYPHLINE。紹介・プレイ共有の動画は公式ガイドラインの条件付き。素材そのものの再配布許諾は未確認。",
+    "original_sha256": "70ee997a650a9251d299d634e5d76b3267bb5e31e66c9b9a4827ed9a15a77e6b"
+  },
+  {
+    "category": "gear",
+    "key": "Swordmancer Micro Filter",
+    "name": "宏山点剣小型フィルター",
+    "path": "icons/gear-08af001288ed.webp",
+    "source": "https://endfieldtools.dev/assets/images/endfield/itemicon/item_equip_t4_suit_phy01_edc_02.png",
+    "source_page": "https://endfieldtools.dev/equipment/sets/swordmancer/",
+    "rights": "EndfieldTools掲載。ゲーム素材 © GRYPHLINE。紹介・プレイ共有の動画は公式ガイドラインの条件付き。素材そのものの再配布許諾は未確認。",
+    "original_sha256": "e8ede3d7e4c9f26cb1420f292afa7856da741a792b8d75aac1677588a362344f"
+  },
+  {
+    "category": "gear",
+    "key": "Swordmancer NAV Beacon",
+    "name": "宏山点剣定位ビーコン",
+    "path": "icons/gear-a18d430a9171.webp",
+    "source": "https://endfieldtools.dev/assets/images/endfield/itemicon/item_equip_t4_suit_phy01_edc_01.png",
+    "source_page": "https://endfieldtools.dev/equipment/sets/swordmancer/",
+    "rights": "EndfieldTools掲載。ゲーム素材 © GRYPHLINE。紹介・プレイ共有の動画は公式ガイドラインの条件付き。素材そのものの再配布許諾は未確認。",
+    "original_sha256": "ec42363d38c8dd5756a39dd1ff2eeb79eae32eb380c97c9287bb478edd8b5ec4"
+  },
+  {
+    "category": "gear",
+    "key": "Swordmancer TAC Gauntlets",
+    "name": "宏山点剣ガントレット",
+    "path": "icons/gear-bdd70f4d5e39.webp",
+    "source": "https://endfieldtools.dev/assets/images/endfield/itemicon/item_equip_t4_suit_phy01_hand_02.png",
+    "source_page": "https://endfieldtools.dev/equipment/sets/swordmancer/",
+    "rights": "EndfieldTools掲載。ゲーム素材 © GRYPHLINE。紹介・プレイ共有の動画は公式ガイドラインの条件付き。素材そのものの再配布許諾は未確認。",
+    "original_sha256": "ac0802a6a76697c7adc761ef6833f5edee184d8040ac84cad55a3c4479908fc5"
+  },
+  {
+    "category": "gear",
+    "key": "Swordmancer TAC Gauntlets T1",
+    "name": "宏山点剣ガントレットⅠ",
+    "path": "icons/gear-76be39689a65.webp",
+    "source": "https://endfieldtools.dev/assets/images/endfield/itemicon/item_equip_t4_suit_phy01_hand_03.png",
+    "source_page": "https://endfieldtools.dev/equipment/sets/swordmancer/",
+    "rights": "EndfieldTools掲載。ゲーム素材 © GRYPHLINE。紹介・プレイ共有の動画は公式ガイドラインの条件付き。素材そのものの再配布許諾は未確認。",
+    "original_sha256": "9a4ba5bc409ee17acf8622e64354a9f5f1b015cc6bf0abf95ae60e0d5e91063c"
+  },
+  {
+    "category": "gear",
+    "key": "Swordmancer TAC Gloves",
+    "name": "宏山点剣戦闘用グローブ",
+    "path": "icons/gear-a1c5123bec77.webp",
+    "source": "https://endfieldtools.dev/assets/images/endfield/itemicon/item_equip_t4_suit_phy01_hand_01.png",
+    "source_page": "https://endfieldtools.dev/equipment/sets/swordmancer/",
+    "rights": "EndfieldTools掲載。ゲーム素材 © GRYPHLINE。紹介・プレイ共有の動画は公式ガイドラインの条件付き。素材そのものの再配布許諾は未確認。",
+    "original_sha256": "54093d5f8e849381c2891fb0192525fa8decd9186442a6cbcadbf4b4a20220a3"
+  },
+  {
+    "category": "gear",
+    "key": "Tide Fall Light Armor",
+    "name": "干潮軽防具",
+    "path": "icons/gear-e611c3ef869f.webp",
+    "source": "https://endfieldtools.dev/assets/images/endfield/itemicon/item_equip_t4_suit_burst01_body_01.png",
+    "source_page": "https://endfieldtools.dev/equipment/sets/tide-surge/",
+    "rights": "EndfieldTools掲載。ゲーム素材 © GRYPHLINE。紹介・プレイ共有の動画は公式ガイドラインの条件付き。素材そのものの再配布許諾は未確認。",
+    "original_sha256": "632d6e35e0a79474d24c50f1066cdab6176c9ba50ef1d9020caa4ef22da34b8e"
+  },
+  {
+    "category": "gear",
+    "key": "Tide Fall Light Armor T1",
+    "name": "干潮軽防具Ⅰ",
+    "path": "icons/gear-c20f82b15fac.webp",
+    "source": "https://endfieldtools.dev/assets/images/endfield/itemicon/item_equip_t4_suit_burst01_body_02.png",
+    "source_page": "https://endfieldtools.dev/equipment/sets/tide-surge/",
+    "rights": "EndfieldTools掲載。ゲーム素材 © GRYPHLINE。紹介・プレイ共有の動画は公式ガイドラインの条件付き。素材そのものの再配布許諾は未確認。",
+    "original_sha256": "a3062d8f3524cdbfae90aaa0aac6b3cbb687517afbc8a2034d79302fe16458c8"
+  },
+  {
+    "category": "gear",
+    "key": "Tide Surge Gauntlets",
+    "name": "満潮ガントレット",
+    "path": "icons/gear-90dc8153e4eb.webp",
+    "source": "https://endfieldtools.dev/assets/images/endfield/itemicon/item_equip_t4_suit_burst01_hand_01.png",
+    "source_page": "https://endfieldtools.dev/equipment/sets/tide-surge/",
+    "rights": "EndfieldTools掲載。ゲーム素材 © GRYPHLINE。紹介・プレイ共有の動画は公式ガイドラインの条件付き。素材そのものの再配布許諾は未確認。",
+    "original_sha256": "93c1366ae6670c3ad21b571f2f3660de559b600c316b0b1168e9a3541158381c"
+  },
+  {
+    "category": "gear",
+    "key": "Turbid Cutting Torch",
+    "name": "濁流ホットカッター",
+    "path": "icons/gear-0700f499b391.webp",
+    "source": "https://endfieldtools.dev/assets/images/endfield/itemicon/item_equip_t4_suit_burst01_edc_02.png",
+    "source_page": "https://endfieldtools.dev/equipment/sets/tide-surge/",
+    "rights": "EndfieldTools掲載。ゲーム素材 © GRYPHLINE。紹介・プレイ共有の動画は公式ガイドラインの条件付き。素材そのものの再配布許諾は未確認。",
+    "original_sha256": "23f260465664a0e07c9b3444af34deb35f68309fd68a25f1e6f5f2e974efb97a"
+  },
+  {
+    "category": "gear",
+    "key": "Turbid Cutting Torch T1",
+    "name": "濁流ホットカッターⅠ",
+    "path": "icons/gear-226337afc2c5.webp",
+    "source": "https://endfieldtools.dev/assets/images/endfield/itemicon/item_equip_t4_suit_burst01_edc_03.png",
+    "source_page": "https://endfieldtools.dev/equipment/sets/tide-surge/",
+    "rights": "EndfieldTools掲載。ゲーム素材 © GRYPHLINE。紹介・プレイ共有の動画は公式ガイドラインの条件付き。素材そのものの再配布許諾は未確認。",
+    "original_sha256": "ac449a226781ff3d94bbfc7f19b6c7eb702f4c0d83ed6c0ee05622061022ebc5"
+  },
+  {
+    "category": "gear",
+    "key": "Type 50 Yinglung Beacon",
+    "name": "50式応龍ビーコン",
+    "path": "icons/gear-29789235680d.webp",
+    "source": "https://endfieldtools.dev/assets/images/endfield/itemicon/item_equip_t4_suit_atk02_edc_06.png",
+    "source_page": "https://endfieldtools.dev/equipment/sets/type-50-yinglung/",
+    "rights": "EndfieldTools掲載。ゲーム素材 © GRYPHLINE。紹介・プレイ共有の動画は公式ガイドラインの条件付き。素材そのものの再配布許諾は未確認。",
+    "original_sha256": "c1855faf9cf6c8c8554fcd1d4a23e949237ead4f19794dacf59794f199bb1b48"
+  },
+  {
+    "category": "gear",
+    "key": "Type 50 Yinglung Gloves",
+    "name": "50式応龍プロテクター",
+    "path": "icons/gear-8b88e37157f7.webp",
+    "source": "https://endfieldtools.dev/assets/images/endfield/itemicon/item_equip_t4_suit_atk02_hand_01.png",
+    "source_page": "https://endfieldtools.dev/equipment/sets/type-50-yinglung/",
+    "rights": "EndfieldTools掲載。ゲーム素材 © GRYPHLINE。紹介・プレイ共有の動画は公式ガイドラインの条件付き。素材そのものの再配布許諾は未確認。",
+    "original_sha256": "b9c6143dbf14c3ac74c43f974260fc0be5e4de7ae1bfaf1726744607a66758f8"
+  },
+  {
+    "category": "gear",
+    "key": "Type 50 Yinglung Hands PPE",
+    "name": "50式応龍グローブ",
+    "path": "icons/gear-8da6812dc4e4.webp",
+    "source": "https://endfieldtools.dev/assets/images/endfield/itemicon/item_equip_t4_suit_atk02_hand_03.png",
+    "source_page": "https://endfieldtools.dev/equipment/sets/type-50-yinglung/",
+    "rights": "EndfieldTools掲載。ゲーム素材 © GRYPHLINE。紹介・プレイ共有の動画は公式ガイドラインの条件付き。素材そのものの再配布許諾は未確認。",
+    "original_sha256": "27b41767b3fdd1119297e2e0c5b26db3821cc8774d919aec3e3dc00d0f062fe9"
+  },
+  {
+    "category": "gear",
+    "key": "Type 50 Yinglung Heavy Armor",
+    "name": "50式応龍重防具",
+    "path": "icons/gear-a5e1db11a2b8.webp",
+    "source": "https://endfieldtools.dev/assets/images/endfield/itemicon/item_equip_t4_suit_atk02_body_01.png",
+    "source_page": "https://endfieldtools.dev/equipment/sets/type-50-yinglung/",
+    "rights": "EndfieldTools掲載。ゲーム素材 © GRYPHLINE。紹介・プレイ共有の動画は公式ガイドラインの条件付き。素材そのものの再配布許諾は未確認。",
+    "original_sha256": "7f76f5f518ac0bcaf2e29bf836fe3983b49c9f0776b205726abb5076d94703ed"
+  },
+  {
+    "category": "gear",
+    "key": "Type 50 Yinglung Heavy Armor T1",
+    "name": "50式応龍重防具Ⅰ",
+    "path": "icons/gear-e6d24d0ced54.webp",
+    "source": "https://endfieldtools.dev/assets/images/endfield/itemicon/item_equip_t4_suit_atk02_body_02.png",
+    "source_page": "https://endfieldtools.dev/equipment/sets/type-50-yinglung/",
+    "rights": "EndfieldTools掲載。ゲーム素材 © GRYPHLINE。紹介・プレイ共有の動画は公式ガイドラインの条件付き。素材そのものの再配布許諾は未確認。",
+    "original_sha256": "c66b2a55c07345815175db9a84234c504c9e345756f2123139cd49aac96e3c61"
+  },
+  {
+    "category": "gear",
+    "key": "Type 50 Yinglung Heavy Armor T2",
+    "name": "50式応龍重防具Ⅱ",
+    "path": "icons/gear-e06f490aba3f.webp",
+    "source": "https://endfieldtools.dev/assets/images/endfield/itemicon/item_equip_t4_suit_atk02_body_03.png",
+    "source_page": "https://endfieldtools.dev/equipment/sets/type-50-yinglung/",
+    "rights": "EndfieldTools掲載。ゲーム素材 © GRYPHLINE。紹介・プレイ共有の動画は公式ガイドラインの条件付き。素材そのものの再配布許諾は未確認。",
+    "original_sha256": "505f980997220782b64ef470fd0732113b8eb0806012f3a693a28d8e9222479a"
+  },
+  {
+    "category": "gear",
+    "key": "Type 50 Yinglung Knife",
+    "name": "50式応龍短剣",
+    "path": "icons/gear-6d5a9e29f8bc.webp",
+    "source": "https://endfieldtools.dev/assets/images/endfield/itemicon/item_equip_t4_suit_atk02_edc_04.png",
+    "source_page": "https://endfieldtools.dev/equipment/sets/type-50-yinglung/",
+    "rights": "EndfieldTools掲載。ゲーム素材 © GRYPHLINE。紹介・プレイ共有の動画は公式ガイドラインの条件付き。素材そのものの再配布許諾は未確認。",
+    "original_sha256": "095e1c429da0365c5be40d8ad65ca247b3267cb9a387af3e7b264ce41bf48610"
+  },
+  {
+    "category": "gear",
+    "key": "Type 50 Yinglung Light Armor",
+    "name": "50式応龍軽防具",
+    "path": "icons/gear-9a0ac8a276d4.webp",
+    "source": "https://endfieldtools.dev/assets/images/endfield/itemicon/item_equip_t4_suit_atk02_body_04.png",
+    "source_page": "https://endfieldtools.dev/equipment/sets/type-50-yinglung/",
+    "rights": "EndfieldTools掲載。ゲーム素材 © GRYPHLINE。紹介・プレイ共有の動画は公式ガイドラインの条件付き。素材そのものの再配布許諾は未確認。",
+    "original_sha256": "d0527bffee092ae31b438c22a1f6fe3694b504990a21f57648642ef58526992f"
+  },
+  {
+    "category": "gear",
+    "key": "Type 50 Yinglung Radar",
+    "name": "50式応龍レーダー",
+    "path": "icons/gear-f05248c71c79.webp",
+    "source": "https://endfieldtools.dev/assets/images/endfield/itemicon/item_equip_t4_suit_atk02_edc_01.png",
+    "source_page": "https://endfieldtools.dev/equipment/sets/type-50-yinglung/",
+    "rights": "EndfieldTools掲載。ゲーム素材 © GRYPHLINE。紹介・プレイ共有の動画は公式ガイドラインの条件付き。素材そのものの再配布許諾は未確認。",
+    "original_sha256": "ca4eaf14a91ce162012a40a5b45fb1d2c255ab7974685fdfc37de0a5d4df7f2b"
+  },
+  {
+    "category": "gear",
+    "key": "Type 50 Yinglung Radar T1",
+    "name": "50式応龍レーダーⅠ",
+    "path": "icons/gear-0b8e02bb8e02.webp",
+    "source": "https://endfieldtools.dev/assets/images/endfield/itemicon/item_equip_t4_suit_atk02_edc_02.png",
+    "source_page": "https://endfieldtools.dev/equipment/sets/type-50-yinglung/",
+    "rights": "EndfieldTools掲載。ゲーム素材 © GRYPHLINE。紹介・プレイ共有の動画は公式ガイドラインの条件付き。素材そのものの再配布許諾は未確認。",
+    "original_sha256": "7b898d69fe34f635af3e76241788fddf4d9aeabb2b4a2d7cd6e0e9302204a05b"
+  },
+  {
+    "category": "gear",
+    "key": "Type 50 Yinglung Radar T2",
+    "name": "50式応龍レーダーⅡ",
+    "path": "icons/gear-1161a31567d2.webp",
+    "source": "https://endfieldtools.dev/assets/images/endfield/itemicon/item_equip_t4_suit_atk02_edc_03.png",
+    "source_page": "https://endfieldtools.dev/equipment/sets/type-50-yinglung/",
+    "rights": "EndfieldTools掲載。ゲーム素材 © GRYPHLINE。紹介・プレイ共有の動画は公式ガイドラインの条件付き。素材そのものの再配布許諾は未確認。",
+    "original_sha256": "ef5fc61f7df82781992ef55713210585bec07b3074a1f61862cb1ac3664668b4"
+  },
+  {
+    "category": "gear",
+    "key": "Type 50 Yinglung Soft Armor",
+    "name": "50式応龍ソフトアーマー",
+    "path": "icons/gear-ee1e39c48688.webp",
+    "source": "https://endfieldtools.dev/assets/images/endfield/itemicon/item_equip_t4_suit_atk02_body_05.png",
+    "source_page": "https://endfieldtools.dev/equipment/sets/type-50-yinglung/",
+    "rights": "EndfieldTools掲載。ゲーム素材 © GRYPHLINE。紹介・プレイ共有の動画は公式ガイドラインの条件付き。素材そのものの再配布許諾は未確認。",
+    "original_sha256": "4b5c41ee75921c4f064302b2206f79d23d16cc1521b0f8fe547557da1fd2ebf3"
+  },
+  {
+    "category": "gear",
+    "key": "Wave Swell Heavy Armor",
+    "name": "奔浪ヘビーアーマー",
+    "path": "icons/gear-77dfd050a076.webp",
+    "source": "https://endfieldtools.dev/assets/images/endfield/itemicon/item_equip_t4_suit_burst01_body_03.png",
+    "source_page": "https://endfieldtools.dev/equipment/sets/tide-surge/",
+    "rights": "EndfieldTools掲載。ゲーム素材 © GRYPHLINE。紹介・プレイ共有の動画は公式ガイドラインの条件付き。素材そのものの再配布許諾は未確認。",
+    "original_sha256": "554d77d0386490f375a87013d08bdd2f36a03dc80177560f41e3eb60322615a2"
+  },
+  {
+    "category": "gear",
+    "key": "Xiranflow Baton",
+    "name": "壌流棍棒",
+    "path": "icons/gear-ae21eb3bc413.webp",
+    "source": "https://endfieldtools.dev/assets/images/endfield/itemicon/item_equip_t4_suit_expend_spell01_edc_02.png",
+    "source_page": "https://endfieldtools.dev/equipment/sets/xiranflow/",
+    "rights": "EndfieldTools掲載。ゲーム素材 © GRYPHLINE。紹介・プレイ共有の動画は公式ガイドラインの条件付き。素材そのものの再配布許諾は未確認。",
+    "original_sha256": "7d64f60d1f56281449323ce1656d075f5455f6fc2b7070e48c2ec37622067b73"
+  },
+  {
+    "category": "gear",
+    "key": "Xiranflow Gloves",
+    "name": "壌流プロテクター",
+    "path": "icons/gear-dac127af691d.webp",
+    "source": "https://endfieldtools.dev/assets/images/endfield/itemicon/item_equip_t4_suit_expend_spell01_hand_02.png",
+    "source_page": "https://endfieldtools.dev/equipment/sets/xiranflow/",
+    "rights": "EndfieldTools掲載。ゲーム素材 © GRYPHLINE。紹介・プレイ共有の動画は公式ガイドラインの条件付き。素材そのものの再配布許諾は未確認。",
+    "original_sha256": "b66f4698cf331c2ef9fa27717f27c087f1db14b2a1d9735a2403d5cac46ac029"
+  },
+  {
+    "category": "gear",
+    "key": "Xiranflow Light Armor",
+    "name": "壌流軽防具",
+    "path": "icons/gear-ec8154008514.webp",
+    "source": "https://endfieldtools.dev/assets/images/endfield/itemicon/item_equip_t4_suit_expend_spell01_body_02.png",
+    "source_page": "https://endfieldtools.dev/equipment/sets/xiranflow/",
+    "rights": "EndfieldTools掲載。ゲーム素材 © GRYPHLINE。紹介・プレイ共有の動画は公式ガイドラインの条件付き。素材そのものの再配布許諾は未確認。",
+    "original_sha256": "34b70ef7eb22cc876cae243fa524dc731f3812f7fa76ef31c363f2003396883d"
+  },
+  {
+    "category": "gear",
+    "key": "Æthertech Analysis Band",
+    "name": "軽量超域分析バンド",
+    "path": "icons/gear-e83d6db4e55e.webp",
+    "source": "https://endfieldtools.dev/assets/images/endfield/itemicon/item_equip_t4_suit_poise01_edc_01.png",
+    "source_page": "https://endfieldtools.dev/equipment/sets/thertech/",
+    "rights": "EndfieldTools掲載。ゲーム素材 © GRYPHLINE。紹介・プレイ共有の動画は公式ガイドラインの条件付き。素材そのものの再配布許諾は未確認。",
+    "original_sha256": "227227a75e4815c1c1c5977be9ed7a8e5fbdaa25e0a80fca9c15657b422f2166"
+  },
+  {
+    "category": "gear",
+    "key": "Æthertech Gloves",
+    "name": "軽量超域ガントレット",
+    "path": "icons/gear-b21dbb662f58.webp",
+    "source": "https://endfieldtools.dev/assets/images/endfield/itemicon/item_equip_t4_suit_poise01_hand_01.png",
+    "source_page": "https://endfieldtools.dev/equipment/sets/thertech/",
+    "rights": "EndfieldTools掲載。ゲーム素材 © GRYPHLINE。紹介・プレイ共有の動画は公式ガイドラインの条件付き。素材そのものの再配布許諾は未確認。",
+    "original_sha256": "6760b49ecf7f6fddc811810b4a20954170bc551d9a0523d4e425316ccab63c4a"
+  },
+  {
+    "category": "gear",
+    "key": "Æthertech Light Gloves",
+    "name": "軽量超域プロテクター",
+    "path": "icons/gear-48c853884230.webp",
+    "source": "https://endfieldtools.dev/assets/images/endfield/itemicon/item_equip_t4_suit_poise01_hand_02.png",
+    "source_page": "https://endfieldtools.dev/equipment/sets/thertech/",
+    "rights": "EndfieldTools掲載。ゲーム素材 © GRYPHLINE。紹介・プレイ共有の動画は公式ガイドラインの条件付き。素材そのものの再配布許諾は未確認。",
+    "original_sha256": "9105e4f5d070b739b3f6dfaf765b6e688d21eef4f22e3ec53224ddccfaa66a9a"
+  },
+  {
+    "category": "gear",
+    "key": "Æthertech Plating",
+    "name": "軽量超域プレート",
+    "path": "icons/gear-9d94326f0f91.webp",
+    "source": "https://endfieldtools.dev/assets/images/endfield/itemicon/item_equip_t4_suit_poise01_body_01.png",
+    "source_page": "https://endfieldtools.dev/equipment/sets/thertech/",
+    "rights": "EndfieldTools掲載。ゲーム素材 © GRYPHLINE。紹介・プレイ共有の動画は公式ガイドラインの条件付き。素材そのものの再配布許諾は未確認。",
+    "original_sha256": "2f34edfd183d084718b0029f8a3b8f0a123a8190fce0ae6bac0fc40e78834937"
+  },
+  {
+    "category": "gear",
+    "key": "Æthertech Stabilizer",
+    "name": "軽量超域安定器",
+    "path": "icons/gear-d40b6b3d1dea.webp",
+    "source": "https://endfieldtools.dev/assets/images/endfield/itemicon/item_equip_t4_suit_poise01_edc_02.png",
+    "source_page": "https://endfieldtools.dev/equipment/sets/thertech/",
+    "rights": "EndfieldTools掲載。ゲーム素材 © GRYPHLINE。紹介・プレイ共有の動画は公式ガイドラインの条件付き。素材そのものの再配布許諾は未確認。",
+    "original_sha256": "f5dc5bfd116cf0821d7fb30b7f57e57e68c7b325299d2ae0c04ba5f48d7575d8"
+  },
+  {
+    "category": "gear",
+    "key": "Æthertech Stabilizer T1",
+    "name": "軽量超域安定器Ⅰ",
+    "path": "icons/gear-73ff654ea669.webp",
+    "source": "https://endfieldtools.dev/assets/images/endfield/itemicon/item_equip_t4_suit_poise01_edc_03.png",
+    "source_page": "https://endfieldtools.dev/equipment/sets/thertech/",
+    "rights": "EndfieldTools掲載。ゲーム素材 © GRYPHLINE。紹介・プレイ共有の動画は公式ガイドラインの条件付き。素材そのものの再配布許諾は未確認。",
+    "original_sha256": "df724f5b2384d4292f53aedf107833aaeddd10ed67b72fbee64f376ec37772ab"
+  },
+  {
+    "category": "gear",
+    "key": "Æthertech Watch",
+    "name": "軽量超域腕時計",
+    "path": "icons/gear-e5b1d5b213ac.webp",
+    "source": "https://endfieldtools.dev/assets/images/endfield/itemicon/item_equip_t4_suit_poise01_edc_04.png",
+    "source_page": "https://endfieldtools.dev/equipment/sets/thertech/",
+    "rights": "EndfieldTools掲載。ゲーム素材 © GRYPHLINE。紹介・プレイ共有の動画は公式ガイドラインの条件付き。素材そのものの再配布許諾は未確認。",
+    "original_sha256": "a6f8979496e58ebe2012c8c57e20101c3049ce770de7a93e414999a4174b8bd3"
+  },
+  {
+    "category": "gear",
+    "key": "Bonekrusha Figurine T1",
+    "name": "骨砕の小像Ⅰ",
+    "path": "icons/gear-f64923700e07.webp",
+    "source": "https://endfieldtools.dev/assets/images/endfield/itemicon/item_equip_t4_suit_attri01_edc_06.png",
+    "source_page": "https://endfieldtools.dev/equipment/sets/bonekrusha/",
+    "rights": "EndfieldTools掲載。ゲーム素材 © GRYPHLINE。紹介・プレイ共有の動画は公式ガイドラインの条件付き。素材そのものの再配布許諾は未確認。",
+    "original_sha256": "56198c0eb94429db2de9650f5a3e24b7793b6ef4c4f015286cda2ca7be0c95be",
+    "same_icon_as": "Bonekrusha Figurine",
+    "verified_icon_id": "item_equip_t4_suit_attri01_edc_06",
+    "verification": "AKE 1.7.2 ItemTableのiconIdが完全一致。既存画像を再利用。"
+  },
+  {
+    "category": "gear",
+    "key": "Bonekrusha Poncho T1",
+    "name": "骨砕のマントⅠ",
+    "path": "icons/gear-123967a5ad04.webp",
+    "source": "https://endfieldtools.dev/assets/images/endfield/itemicon/item_equip_t4_suit_attri01_body_04.png",
+    "source_page": "https://endfieldtools.dev/equipment/sets/bonekrusha/",
+    "rights": "EndfieldTools掲載。ゲーム素材 © GRYPHLINE。紹介・プレイ共有の動画は公式ガイドラインの条件付き。素材そのものの再配布許諾は未確認。",
+    "original_sha256": "1003418c0e0071b2964690a4049b0a93b74ffcc81db56f7aa962e3fc4ef0898a",
+    "same_icon_as": "Bonekrusha Poncho",
+    "verified_icon_id": "item_equip_t4_suit_attri01_body_04",
+    "verification": "AKE 1.7.2 ItemTableのiconIdが完全一致。既存画像を再利用。"
+  },
+  {
+    "category": "gear",
+    "key": "Catastrophe Gauze Cartridge T1",
+    "name": "天災防護カートリッジⅠ",
+    "path": "icons/gear-c405c617ce3b.webp",
+    "source": "https://endfieldtools.dev/assets/images/endfield/itemicon/item_equip_t3_suit_usp01_edc_02.png",
+    "source_page": "https://endfieldtools.dev/equipment/sets/catastrophe/",
+    "rights": "EndfieldTools掲載。ゲーム素材 © GRYPHLINE。紹介・プレイ共有の動画は公式ガイドラインの条件付き。素材そのものの再配布許諾は未確認。",
+    "original_sha256": "2c7c07172ad5b3d857f39a0a015af5fb091f63f56aa89d33e11ebbf4ab6b5e32",
+    "same_icon_as": "Catastrophe Gauze Cartridge",
+    "verified_icon_id": "item_equip_t3_suit_usp01_edc_02",
+    "verification": "AKE 1.7.2 ItemTableのiconIdが完全一致。既存画像を再利用。"
+  },
+  {
+    "category": "gear",
+    "key": "Eternal Xiranite Gloves T1",
+    "name": "流転ガントレットⅠ",
+    "path": "icons/gear-ad9ff96d37e3.webp",
+    "source": "https://endfieldtools.dev/assets/images/endfield/itemicon/item_equip_t4_suit_usp02_hand_01.png",
+    "source_page": "https://endfieldtools.dev/equipment/sets/eternal-xiranite/",
+    "rights": "EndfieldTools掲載。ゲーム素材 © GRYPHLINE。紹介・プレイ共有の動画は公式ガイドラインの条件付き。素材そのものの再配布許諾は未確認。",
+    "original_sha256": "dec51d4720e3196e9f0827f43897c7133e2babf2bb7df7971dea33d41523b065",
+    "same_icon_as": "Eternal Xiranite Gloves",
+    "verified_icon_id": "item_equip_t4_suit_usp02_hand_01",
+    "verification": "AKE 1.7.2 ItemTableのiconIdが完全一致。既存画像を再利用。"
+  },
+  {
+    "category": "gear",
+    "key": "LYNX Connector T1",
+    "name": "生物補助コンタクタⅠ",
+    "path": "icons/gear-f53ea05d2428.webp",
+    "source": "https://endfieldtools.dev/assets/images/endfield/itemicon/item_equip_t4_suit_heal01_edc_01.png",
+    "source_page": "https://endfieldtools.dev/equipment/sets/lynx/",
+    "rights": "EndfieldTools掲載。ゲーム素材 © GRYPHLINE。紹介・プレイ共有の動画は公式ガイドラインの条件付き。素材そのものの再配布許諾は未確認。",
+    "original_sha256": "29df161515eb5ae1bd58d58591142a701c8ba0a524cb38f6036dfd5b586d0435",
+    "same_icon_as": "LYNX Connector",
+    "verified_icon_id": "item_equip_t4_suit_heal01_edc_01",
+    "verification": "AKE 1.7.2 ItemTableのiconIdが完全一致。既存画像を再利用。"
+  },
+  {
+    "category": "gear",
+    "key": "Type 50 Yinglung Gloves T1",
+    "name": "50式応龍プロテクターⅠ",
+    "path": "icons/gear-8b88e37157f7.webp",
+    "source": "https://endfieldtools.dev/assets/images/endfield/itemicon/item_equip_t4_suit_atk02_hand_01.png",
+    "source_page": "https://endfieldtools.dev/equipment/sets/type-50-yinglung/",
+    "rights": "EndfieldTools掲載。ゲーム素材 © GRYPHLINE。紹介・プレイ共有の動画は公式ガイドラインの条件付き。素材そのものの再配布許諾は未確認。",
+    "original_sha256": "b9c6143dbf14c3ac74c43f974260fc0be5e4de7ae1bfaf1726744607a66758f8",
+    "same_icon_as": "Type 50 Yinglung Gloves",
+    "verified_icon_id": "item_equip_t4_suit_atk02_hand_01",
+    "verification": "AKE 1.7.2 ItemTableのiconIdが完全一致。既存画像を再利用。"
+  }
+]
