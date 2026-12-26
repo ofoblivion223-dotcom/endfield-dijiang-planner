@@ -1,0 +1,10 @@
+攻略動画一覧ページの追加
+現在の公開通常動画40本（2026年12月26日取得）を掲載。
+このZIPを既存のGitHubリポジトリのルート（index.htmlがあるフォルダ）に展開して上書きし、GitHub DesktopでCommit → Pushしてください。
+TOPと /videos/ に追加されます。他の計算ツールは変更しません。
+
+動画を更新する方法
+Python 3を使えるPCでリポジトリのルートから python scripts/update-video-catalog.py を実行します。
+公開通常動画の一覧とサムネイルを取得し、videos/catalog.json・catalog.js・thumbnails を更新します。
+その後、GitHub DesktopでCommit → Pushしてください。YouTubeの仕様変更で取得できない場合や複数ページに分かれた場合は、既存の一覧を維持して停止します。
+現時点では自動定期更新は実装していません。

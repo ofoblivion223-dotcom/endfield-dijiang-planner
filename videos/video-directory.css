@@ -1,0 +1,35 @@
+/* Shared C2 typography, neutral surfaces and a restrained yellow selection state. */
+.videoMain{max-width:90rem}
+.videoTitle{align-items:center}
+.videoChannel{display:flex;align-items:center;gap:var(--s2);text-decoration:none;color:var(--text);font-size:var(--t-sm)}
+.videoChannel img{width:42px;height:42px;object-fit:cover;flex:none;border:var(--border) solid var(--line)}
+.videoChannel small{display:block;color:var(--muted);font-size:var(--t-xs);text-decoration:underline}
+.videoFilters{background:var(--panel);border:var(--border) solid var(--line);border-radius:var(--r2);padding:var(--s4);display:grid;gap:var(--s3)}
+.videoSearch{font-size:var(--t-sm);display:grid;gap:var(--s1);font-weight:700;max-width:34rem}
+.videoSearch input{width:100%;font-weight:400;min-height:var(--touch-h)}
+.videoCategoryWrap h2{font-size:var(--t-sm);margin-bottom:var(--s1)}
+.videoCategories{display:flex;flex-wrap:wrap;gap:var(--s2)}
+.videoCategories button{display:flex;align-items:center;justify-content:center;gap:var(--s2);min-height:var(--touch-h);text-align:left;padding:var(--s1) var(--s3)}
+.videoCategories button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent-outline);font-weight:800}
+.videoCategories button small{font-family:var(--numeric-font);font-weight:600;font-size:var(--t-xs)}
+.videoResultsHeader{display:flex;align-items:center;justify-content:space-between;padding:var(--s3) 0;color:var(--muted);font-size:var(--t-sm);gap:var(--s2)}
+.videoResultsHeader p{font-weight:700;color:var(--text)}
+.videoGrid,.homeVideoPreview{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--s4)}
+.videoCard{background:var(--panel);border:var(--border) solid var(--line);border-radius:var(--r2);min-width:0;overflow:hidden;color:var(--text);text-decoration:none;display:flex;flex-direction:column}
+.videoCard:hover{border-color:var(--control-line)}.videoCard:hover .videoCardTitle{text-decoration:underline}
+.videoThumb{position:relative;aspect-ratio:16/9;background:var(--surface-strong);overflow:hidden;display:grid;place-items:center}
+.videoThumb img{display:block;width:100%;height:100%;object-fit:cover}
+.videoThumbFallback{color:var(--muted);font-size:var(--t-xs);text-align:center;padding:var(--s2)}
+.videoDuration{position:absolute;bottom:var(--s2);right:var(--s2);background:#181818;color:#fff;padding:2px 5px;font-family:var(--numeric-font);font-size:var(--t-xs);font-weight:650;line-height:1.4}
+.videoCardCopy{padding:var(--s3);display:flex;flex-direction:column;gap:var(--s2);flex:1}
+.videoCardTitle{font-size:var(--t-sm);font-weight:750;line-height:1.5;overflow-wrap:anywhere}
+.videoCardTags{display:flex;flex-wrap:wrap;gap:var(--s1) var(--s2);margin-top:auto;font-size:var(--t-xs);color:var(--muted)}
+.videoCardTags span+span{border-left:var(--border) solid var(--line);padding-left:var(--s2)}
+.videoEmpty{background:var(--panel);border:var(--border) solid var(--line);padding:var(--s4);font-size:var(--t-sm);display:grid;justify-items:start;gap:var(--s3)}
+.videoMetaFoot{margin-top:var(--s4);font-size:var(--t-xs);color:var(--muted)}
+.creatorDirectoryLink{color:inherit;font-size:var(--t-sm);font-weight:700}
+.homeVideoPreview{grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s3);margin-top:var(--s3)}
+.directoryAction{margin-top:var(--s3)}
+@media(max-width:1050px){.videoGrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:720px){.videoGrid,.homeVideoPreview{grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s2)}.videoChannel{align-self:flex-start}.videoTitle{align-items:flex-start;flex-direction:column;gap:var(--s2)}.videoFilters{padding:var(--s3)}.videoCardCopy{padding:var(--s2)}.videoCardTitle{font-size:var(--t-sm)}}
+@media(max-width:390px){.videoCategories button{padding:var(--s1) var(--s2);font-size:var(--t-xs)}.videoGrid,.homeVideoPreview{grid-template-columns:1fr}.videoCard{display:grid;grid-template-columns:42% minmax(0,1fr);align-items:start}.videoThumb{width:100%}.videoCardCopy{align-self:stretch;gap:var(--s1)}.videoDuration{bottom:4px;right:4px}.hub .siteHeaderActions,.videoPage .siteHeaderActions{gap:6px}.hub .siteIdentity strong,.videoPage .siteIdentity strong{font-size:12px}}
