@@ -1,12 +1,143 @@
-<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>帝江号 シフト最適化 | Endfield</title><meta name="description" content="手持ちのオペレーターと昇進段階から帝江号の自動交替シフトを計算。"><link rel="stylesheet" href="style.css"></head>
-<body><header><div class="top"><div class="mark">EF</div><span>AZUKI / 効率検証ツール</span><span class="ver">VER 1.7 · 36人</span></div><div class="hero"><div class="tag">O.M.V. DIJIANG // SHIFT PLANNER</div><h1>帝江号<br><span>シフト最適化</span></h1><p>所持オペレーターから、体力切れを防ぎつつ船室の生産効率を高めるA/B交替編成を計算します。</p><div class="heroStats"><span>最大5船室</span><span>24時間周期</span><span>重複配置なし</span></div></div></header>
-<main>
-<section class="panel"><div class="heading"><div><div class="eyebrow">01 / ROSTER</div><h2>手持ちを選択</h2><p>各キャラの昇進段階を設定。未取得の能力ノードは、開放済みの段階に合わせて下げてください。</p></div><div class="count" id="count">0 / 36</div></div>
-<div class="controls rosterTools"><button type="button" id="all">全員選択</button><button type="button" id="clear" class="neutral">すべて解除</button><button type="button" id="lower" class="neutral">★4・5のみ選択</button><label class="bulk">選択中の昇進 <select id="bulk"><option value="0">未昇進</option><option value="1">昇進Ⅰ</option><option value="2">昇進Ⅱ</option><option value="3" selected>昇進Ⅲ</option><option value="4">昇進Ⅳ</option></select></label><input id="search" type="search" placeholder="名前で絞り込み"></div><div id="roster" class="rosterGrid"></div><p class="muted tiny">設定は端末内に保存されます。ゲームアカウントへのログインは不要。</p></section>
-<section class="panel"><div class="heading"><div><div class="eyebrow">02 / FACILITIES</div><h2>船室・優先度</h2><p>生産したい素材と船室の人数枠を指定します。優先度の数値は素材間の比較の重みです（理性換算ではありません）。</p></div></div><div class="facilityGrid" id="facilities"></div>
-<div class="settings"><label>シフトの基準時刻（日本時間）<select id="origin"></select></label><label>安全余裕（残る体力）<select id="buffer"><option value="0.02">2%（推奨）</option><option value="0.05">5%</option><option value="0.10">10%</option><option value="0">0% 理論上限</option></select></label><label>交替の方式<select id="split"><option value="auto">船室ごとに時間を調整</option><option value="12">12時間ずつ固定</option></select></label><label>探索精度<select id="depth"><option value="normal">標準</option><option value="deep">詳細探索（時間がかかる）</option></select></label></div>
-<div class="run"><button class="primary" id="run">シフトを計算する</button><span id="status" role="status">所持キャラを選択してください</span><div id="progress" class="progress" hidden><i></i></div></div></section>
-<section id="result" class="panel result" hidden aria-live="polite"></section>
-<section class="panel info"><div class="eyebrow">03 / METHODS</div><h2>計算の根拠と制約</h2><details open><summary>基本モデル</summary><p>基礎勤務可能時間50,000秒（13時間53分20秒）、基礎回復時間30,000秒（8時間20分）。体力消耗軽減と指揮中枢の回復速度上昇はそれぞれ加算。指揮中枢のシフト時間に応じて、休憩区間を分割して回復量を算出します。各シフトの消耗量は100%未満（指定された安全余裕）、日々の回復量以下である必要があります。</p><p>製造・培養・応接室の速度は人員数 n（1人以上）に対し <code>(1 + 0.4 × n) × (1 + 対象スキル合計/100)</code>。1日の平均効率はA/Bそれぞれの稼働時間で加重平均します。無人の時間は0%として扱います。</p></details><details><summary>探索方法と未確認仕様</summary><p>各編成について整数時間の交替時刻（3〜21時間、指揮中枢11〜13時間）を全探索し、複数の初期編成からオペレーターの交代を反復して全船室合計の高効率な候補を探索します。全配置の数学的な最適解を証明するものではありません。シフトは24時間周期、全て同じ開始時刻、重複配属禁止を前提としています。全船室の両班に人員を配置できる人数がいる場合は、全班に最低1人を配置する案を優先します。開始時の体力は十分に回復済みとし、フレンド助力・手動交替なしです。</p><p>手がかり個別の出現確率上昇は、収集速度と異なるため最適化スコアに含めません。製造枠・培養素材が満タンになった時点からの停止、種の不足、ゲーム内の端数処理は別途考慮が必要です。片方が無人の船室は自動交替未成立として警告します。</p></details><details><summary>出典（2026年12月25日確認）</summary><ul><li><a href="https://endfield.gryphline.com/ja-jp/news/9560" target="_blank" rel="noopener">公式アップデート告知「丹青渡」船室シフトの追加・停止条件</a></li><li><a href="https://yuanaruru.com/endfield-wiki/systems/dijiang/" target="_blank" rel="noopener">Endfield Wiki（1.7、12月16日データ）船室・配属スキル一覧</a></li><li><a href="https://github.com/rmxlinux/EndfieldData" target="_blank" rel="noopener">EndfieldData（ゲームデータ公開バックアップ）</a></li><li><a href="https://note.com/tkmed4/n/n00c3a01cf2ad" target="_blank" rel="noopener">Homura氏のシフト研究・稼働時間測定</a></li><li><a href="https://www.reddit.com/r/Endfield/comments/1xbxgv0/optimal_dijang_shift_rotation_guide_aka_how_to_be/" target="_blank" rel="noopener">実測に基づく消耗・回復・生産式の検証（英語）</a></li></ul><p>非公式の試算ツールです。ゲーム内の表示と一致しない場合は実際の稼働可能時間を優先してください。</p></details></section>
-</main><footer>AZUKI / ENDFIELD SHIFT PLANNER • 非公式・Ver1.7</footer>
-<script src="data.js"></script><script src="solver.js"></script><script src="app.js"></script></body></html>
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>エンドフィールド攻略ツール</title>
+<meta name="description" content="アークナイツ：エンドフィールドのプレイを支援する非公式計算ツール。帝江号のシフト最適化など。">
+<script src="theme.js"></script>
+<link rel="stylesheet" href="assets/fonts/noto-sans-jp/font.css">
+<link rel="stylesheet" href="assets/fonts/ibm-plex-mono/font.css">
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="shell.css">
+<link rel="stylesheet" href="home.css">
+</head>
+<body class="hub">
+<header class="siteHeader">
+  <div class="shellHeader">
+    <a class="siteIdentity siteHomeLink" href="./"><span class="siteMark" aria-hidden="true">E</span><strong>エンドフィールド攻略ツール</strong></a>
+    <div class="siteHeaderActions"><span class="siteNavLink active" aria-current="page">ツール一覧</span><button type="button" class="themeToggle" id="themeToggle" aria-label="ダークモードに切り替え" title="ダークモードに切り替え"><svg viewBox="0 0 24 24" class="themeMoon" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 14.4A9 9 0 0 1 9.6 3.2a9 9 0 1 0 11.2 11.2Z"/></svg><svg viewBox="0 0 24 24" class="themeSun" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"/></svg><span id="themeLabel">ダーク</span></button></div>
+  </div>
+</header>
+<div class="hubLayout">
+<aside class="hubRail" aria-label="ページ内ナビゲーション">
+  <h2>ツール</h2>
+  <nav><a class="railSelected" href="#availableTitle">すべてのツール <span id="railToolCount"></span></a><div class="railToolLinks" id="railToolLinks"></div><a class="railSecondary" href="#creatorTitle">攻略・検証動画</a><a href="#aboutTitle">サイトについて</a></nav>
+  <p>非公式ファンツール</p>
+</aside>
+<main class="hubMain">
+  <div class="hubTitle"><h1>攻略ツール一覧</h1><p>エンドフィールドの攻略に役立つツールをまとめています。</p></div>
+  <nav class="quickTools" id="quickTools" aria-label="ツールを直接開く" hidden></nav>
+  <section class="hubSection" aria-labelledby="availableTitle">
+    <div class="hubSectionHeader"><h2 id="availableTitle">利用できるツール</h2><span id="toolCount"></span></div>
+    <div class="toolGrid">
+      <article class="toolEntry" data-short-name="帝江号シフト">
+        <div class="toolEntryCopy">
+          <div class="toolMeta"><span>帝江号・工業</span><span class="toolVersion">Ver 1.7</span></div>
+          <h3>帝江号シフト最適化</h3>
+          <p>手持ちのオペレーターを選ぶと、生産効率のよいシフトを自動で作成します。</p>
+          <p class="toolFeatures">12時間固定・自由シフト、複数素材の同時培養に対応。生産物を選んで計算してください。</p>
+          <a class="toolOpen" href="dijiang/">シフトを計算する</a>
+        </div>
+        <div class="toolSample shiftExample" aria-label="製造室1のシフト計算例"><div class="sampleHeader"><strong>製造室1：オペレーター経験値</strong><span>計算結果の一例</span></div><div class="shiftExampleRow"><div class="shiftExampleTime"><strong class="shiftA">A班</strong><span>01:00–09:00</span></div><div class="shiftExampleMembers"><div class="shiftExampleOperator" data-operator-id="Argent Flow"><span>ミンホ</span></div><div class="shiftExampleOperator" data-operator-id="Zhuang Fangyi"><span>ゾアン・ファンイ</span></div><div class="shiftExampleOperator" data-operator-id="Purrchena"><span>プチエナ</span></div></div></div><div class="shiftExampleRow"><div class="shiftExampleTime"><strong class="shiftB">B班</strong><span>09:00–翌01:00</span></div><div class="shiftExampleMembers"><div class="shiftExampleOperator" data-operator-id="Ember"><span>エンバー</span></div><div class="shiftExampleOperator" data-operator-id="Camille"><span>カミーユ</span></div><div class="shiftExampleOperator" data-operator-id="Laevatain"><span>レーヴァテイン</span></div></div></div><div class="shiftExampleFoot"><span>日平均生産効率</span><strong>418%</strong></div><p class="sampleNote">全36人・昇進IV、自由シフト、各班3人・標準設定の例。実際の結果は手持ちに応じて変わります。</p></div>
+      </article>
+      <article class="toolEntry" data-short-name="PT火力比較">
+        <div class="toolEntryCopy">
+          <div class="toolMeta"><span>戦闘・育成</span><span class="toolVersion">試算ツール</span></div>
+          <h3>PT火力比較</h3>
+          <p>対応する編成と育成条件を選んで、武器や育成状況を変えたときのPT DPSを比較します。</p>
+          <p class="toolFeatures">同じ行動順で比較することで、変更した項目による火力差を確認できます。</p>
+          <a class="toolOpen" href="dps-compare/">PT火力を比較する</a>
+        </div>
+        <div class="toolSample dpsSample">
+          <div class="sampleHeader"><strong>変更前と変更後の比較</strong><span>操作の流れ</span></div>
+          <div class="dpsSampleBody">
+            <div><span>現在の編成</span><strong>武器・育成状況</strong></div>
+            <div><span>変更後の編成</span><strong>比較したい条件</strong></div>
+          </div>
+          <p class="sampleNote">PT全体のDPS・各キャラクターの火力・変更による増減を確認できます。</p>
+        </div>
+      </article>
+      <article class="toolEntry" data-short-name="DPS計算機">
+        <div class="toolEntryCopy">
+          <div class="toolMeta"><span>戦闘・検証</span><span class="toolVersion">詳細設定</span></div>
+          <h3>DPS計算機</h3>
+          <p>キャラクターのステータス、武器・基質・装備、行動順を設定して、ダメージを詳しく検証します。</p>
+          <p class="toolFeatures">Andre's Benchの計算機を日本語化。計算の前提や技別ダメージまで確認できます。</p>
+          <a class="toolOpen" href="dps-lab/">詳細計算機を開く</a>
+        </div>
+        <div class="toolSample">
+          <div class="sampleHeader"><strong>詳細な戦闘計算</strong><span>検証向け</span></div>
+          <div class="dpsSampleBody">
+            <div><span>ビルド</span><strong>ステータス・装備</strong></div>
+            <div><span>タイムライン</span><strong>行動順・ダメージ</strong></div>
+          </div>
+          <p class="sampleNote">元の計算機の詳細設定・検証機能を利用できます。</p>
+        </div>
+      </article>
+      <article class="toolEntry" data-short-name="気球パズル">
+        <div class="toolEntryCopy">
+          <div class="toolMeta"><span>探索・パズル</span><span class="toolVersion">試算ツール</span></div>
+          <h3>気球パズル解答ツール</h3>
+          <p>ゲーム内の盤面と気球の個数を入力すると、気球の正しい配置が表示されます。</p>
+          <p class="toolFeatures">解が複数ある場合や、自分で考えた配置も確認できます。</p>
+          <a class="toolOpen" href="balloon/">パズルを解く</a>
+        </div>
+        <div class="toolSample balloonSample" aria-label="気球パズルの表示例">
+          <div class="sampleHeader"><strong>配置の解答</strong><span>表示例</span></div>
+          <div class="balloonSampleBody">
+            <div class="balloonMiniGrid" aria-hidden="true">
+              <span>×</span><span>×</span><span class="miniOpen">○</span><span>×</span><span>×</span>
+              <span>×</span><span>×</span><span>×</span><span>×</span><span>×</span>
+              <span class="miniSolved">2</span><span>×</span><span class="miniOpen">○</span><span>×</span><span class="miniSolved">2</span>
+              <span>×</span><span>×</span><span>×</span><span>×</span><span>×</span>
+              <span>×</span><span>×</span><span class="miniOpen">○</span><span>×</span><span>×</span>
+            </div>
+            <div class="balloonSampleStats"><span>左右の偏り<strong>0</strong></span><span>上下の偏り<strong>0</strong></span><span>浮力合計<strong>4</strong></span></div>
+          </div>
+          <p class="sampleNote">浮力2の気球を2個使用した計算例。実際の盤面で入力する内容は異なります。</p>
+        </div>
+      </article>
+      <article class="toolEntry" data-short-name="源石回路">
+        <div class="toolEntryCopy">
+          <div class="toolMeta"><span>探索・パズル</span><span class="toolVersion">試算ツール</span></div>
+          <h3>源石回路パズル解答ツール</h3>
+          <p>ゲーム内の盤面、色ごとの必要数、ピースの形を入力すると、解答を自動で計算します。</p>
+          <p class="toolFeatures">ピースを置く位置と回転方向が分かります。</p>
+          <a class="toolOpen" href="circuit/">源石回路を解く</a>
+        </div>
+        <div class="toolSample" aria-label="源石回路配置例">
+          <div class="sampleHeader"><strong>ピースの配置</strong><span>表示例</span></div>
+          <div class="balloonSampleBody">
+            <div class="circuitMiniGrid" aria-hidden="true">
+              <span>×</span><span></span><span></span><span class="circuitGreen">固</span>
+              <span class="circuitGreen">P1</span><span></span><span></span><span></span>
+              <span class="circuitGreen">P1</span><span class="circuitGreen">P1</span><span class="circuitYellow">P2</span><span class="circuitYellow">P2</span>
+              <span></span><span></span><span></span><span></span>
+            </div>
+            <div class="balloonSampleStats"><span>使用ピース<strong>2 / 2</strong></span><span>行・列の必要数<strong>一致</strong></span></div>
+          </div>
+          <p class="sampleNote">4×4・2色の計算例。実際の盤面に合わせて入力してください。</p>
+        </div>
+      </article>
+    </div>
+  </section>
+  <section class="creatorSection" aria-labelledby="creatorTitle">
+    <div class="hubSectionHeader"><h2 id="creatorTitle">攻略・検証動画</h2></div>
+    <div class="channelCard">
+      <img class="channelAvatar" src="assets/azuki-channel.webp" width="80" height="80" alt="" decoding="async">
+      <div class="channelCopy"><h3>Azuki @Game解説</h3><p class="channelHandle">@azukisan1234</p><p>アークナイツ：エンドフィールドの攻略・検証動画を投稿しています。</p></div>
+      <a class="channelOpen" href="https://www.youtube.com/@azukisan1234" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m10 9 5 3-5 3Z" fill="currentColor" stroke="none"/></svg><span>YouTubeチャンネルを見る</span></a>
+    </div>
+  </section>
+  <section class="hubNotice" aria-labelledby="aboutTitle">
+    <h2 id="aboutTitle">このサイトについて</h2>
+    <p>個人で開発している非公式の攻略支援サイトです。計算結果はゲーム内の仕様をもとにした試算です。</p>
+    <p>計算はブラウザ内で完結し、ゲームアカウントとの連携は不要です。各ツールの計算根拠や注意点は個別ページで確認できます。</p>
+  </section>
+</main></div>
+<footer class="siteFooter">アークナイツ：エンドフィールド 非公式ファンツール <span>© Gryphline / Hypergryph　ゲーム関連の権利は各権利者に帰属します。</span></footer>
+<script src="dijiang/portraits.js" defer></script>
+<script src="home.js" defer></script>
+</body>
+</html>

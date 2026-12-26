@@ -1,0 +1,45 @@
+Andre's Bench — an unofficial fan project, not affiliated with GRYPHLINE or
+Hypergryph. Arknights: Endfield and its game assets are © their owners.
+
+Code (everything outside data/, rotations/ and docs/) — MIT, see LICENSE.
+
+Data (data/, rotations/, docs/measurements*.md) — CC BY-SA 4.0, see
+data/LICENSE. It is derived from the Endfield Talos Wiki
+(https://endfield.wiki.gg), licensed CC BY-SA 4.0, and has been modified:
+parsed into JSON, with units, roles and effect layouts decided by this
+project. Each page's revision id is recorded in data/endfield/raw/ and in
+data/endfield/_manifest.json. The effect layers (data/endfield/effects/*.yaml)
+quote the wiki's text verbatim in their `seen` fields.
+
+Frame data, skill windows and a few client-side constants are read from a
+client datamine (https://github.com/rmxlinux/EndfieldData); only the derived
+values are committed, not the dump.
+
+Icons are game assets downloaded from the wiki at build time and are not
+committed; they are not covered by the wiki's licence or by this repository's.
+
+In docs/guides/, the clips, screenshots and cheat-sheet cards show the game
+(footage, interface, icons, art): that content is © its owners, shared as fan
+content, and is not covered by this repository's licences.
+
+The showcase import uses Enka.Network (https://enka.network).
+
+===== Independent integration / 日本語統合版 =====
+Upstream: Andre’s Bench contributors, commit
+99702e6a1f9953988a49e6643879eeff652a6a33
+https://github.com/andresbench/calculator/tree/99702e6a1f9953988a49e6643879eeff652a6a33
+The engine, source bundle and game identifiers are unchanged. This integration
+uses the Endfield tools shared design tokens and local font CSS, Japanese UI
+and warning translations; display-only Japanese game name dictionary.
+Confirmed Japanese names mapped from corresponding English/Japanese
+game text identifiers, using publicly available game text data:
+https://github.com/rmxlinux/EndfieldData
+and the project's local AKE-derived weapon/gear dictionary. The Japanese
+dictionary is for display only; unresolved names, original wiki descriptions
+and evidence quotations remain in English. No raw game images or footage
+are distributed by this page; the original site's guide is linked instead.
+The original engine's assumptions and limits still apply; no gameplay or
+Datafield comparison has been performed in this integration.
+Tracking disabled; Enka import available on original website only.
+Manual JSON import/export, .rot formats and local save identifiers unchanged.
+Runtime dependency notices are in DEPENDENCIES-LICENSES.txt.

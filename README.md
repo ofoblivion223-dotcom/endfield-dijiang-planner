@@ -1,58 +1,25 @@
-# 帝江号シフト最適化ツール
+# エンドフィールド攻略ツール
+静的な複数ページ構成。ユーザーのブラウザ内で完結し、サーバー・データベースは不要。
+- `index.html`: TOP・利用できるツール一覧。
+- `dijiang/index.html`: 帝江号シフト最適化（旧ロジックを維持）。`worker.js` と画像は同階層。
+- `tokens.css`, `shell.css`: 新規ツールにも再利用する共通デザイン。
+- `home.css`: TOP専用。
+- `design/`, `tokens/`: 設計記録。
 
-アークナイツ：エンドフィールド Ver1.7（2026年12月25日時点）向けの非公式Webツール。
-手持ちオペレーター・昇進・船室配置枠・生産種類・優先度を指定し、A/Bシフトの24時間平均生産効率を最大化する候補を探索します。
+## GitHub / Cloudflare
+リポジトリ例: endfield-tools。展開後このフォルダの中身をリポジトリのルートへ置く。Pagesの場合はビルド不要・出力フォルダ `.`。GitHub Pagesでも相対パスで動く。既存のCloudflareプロジェクトなら親URLを変更せず利用できる（TOPは /、帝江号は /dijiang/）。新規プロジェクトを作る場合は新しい親URLが付与される。既存の端末保存情報は同じドメインなら引き継ぐが、別ドメインに変更すると自動移行されない。
 
-## ローカル開発
+このZIPは画像付きの非公開確認用です。公開GitHubへは画像なし版を使用してください。PORTRAITS.mdを確認してください。
 
-Node.jsやPythonを使える環境で、フォルダをHTTPで配信します。ブラウザがWeb Workerを制限するため、index.htmlをダブルクリックするのではなく、開発サーバーを利用してください。
+## テーマ
+TOPと各ツールで共通の `theme.js` と `tokens.css` を使用。既定はライト。ヘッダーの月/太陽ボタンでライト・ダークを切替し、同一ドメインのブラウザ内で設定を保存。
 
-Windows PowerShell:
-```powershell
-py -m http.server 8000
-```
+- `balloon/`: 気球パズル解答ツール。公開ルールを参考に独立実装、元のソースはコピーしていない。5×5・固定・残りの気球・解探索・手動判定に対応。
+- `circuit/`: 源石回路パズル。盤面・ピース・色制約からブラウザ内で求解、スクショローカル参照。自動画像認識は未実装。
 
-ブラウザで http://localhost:8000 を開きます。
+- `dps-compare/`: 対応する4人編成をプリセットから選び、育成条件・武器などの変更前後のPT DPSを比較する簡易版。
+- `dps-lab/`: Andre's Bench の公開計算機を取り込んだ詳細検証用（日本語・共通ライト/ダークテーマ）。詳細は各ツール内の出典、対応範囲、ライセンス、再構築手順を参照。計算は同一の公開エンジンを利用するが、Datafieldの理論条件と同じとは限らない。
 
-## GitHub Pagesへの公開
-
-1. GitHubで新しいリポジトリ（例: endfield-dijiang-planner）を作る。
-2. ZIPを解凍したファイルをリポジトリのルートにアップロードする（ZIPのままアップロードしない）。
-3. Settings → Pages → Build and deployment → Deploy from a branch → main → /(root) → Save。
-4. Pagesに表示されるURLへアクセス。
-
-GitHub Freeでは公開リポジトリでPagesを利用できます。公開設定を変更する前に、ソースの公開可否を確認してください。
-GitHub公式: https://docs.github.com/ja/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site
-
-## ファイル構成
-
-- index.html: 入力・結果画面、計算仕様、出典。
-- style.css: レスポンシブUI。
-- data.js: 配属スキルおよび36人のオペレーター情報。
-- solver.js: 制約付きシフト探索。
-- worker.js: Web Workerで計算。
-- app.js: 入力、保存、結果表示、CSV出力。
-- tests/verify.js: 配属・体力・時間の制約検証（Node.jsで実行）。
-- .nojekyll: GitHub Pagesの静的ファイル配信設定。
-
-```powershell
-node tests/verify.js
-```
-
-## 計算上の限界
-
-- 24時間周期、整数時間、共通開始時刻、所持オペレーターの重複禁止をモデル化。
-- 基礎勤務50,000秒・基礎休憩30,000秒。消耗軽減・回復上昇加算、実際の指揮中枢の時間に応じて回復量を区切る。
-- 全体の配置は複数回のヒューリスティック探索。数学的な最適解を常に保証しない。
-- 個別手がかり出現確率、種不足、生産枠の上限到達、フレンド支援、ゲーム内の端数処理は目的関数に含めない。
-- ゲーム内の実測による全編成の長時間検証は未実施。
-- オペレーターの所持状態はブラウザlocalStorageに保存する。サイトに送信する実装はない。
-- GitHubへの公開・ライセンス指定は所有者自身が決めること。画像・ゲームファイルは同梱していない。
-
-## 出典
-
-- [公式バージョンアップデート「丹青渡」](https://endfield.gryphline.com/ja-jp/news/9560)
-- [配属スキルと船室データ](https://yuanaruru.com/endfield-wiki/systems/dijiang/)
-- [公開ゲームデータのバックアップ](https://github.com/rmxlinux/EndfieldData)
-- [Homura氏のシフト研究](https://note.com/tkmed4/n/n00c3a01cf2ad)
-- [英語圏の体力・生産効率検証](https://www.reddit.com/r/Endfield/comments/1xbxgv0/optimal_dijang_shift_rotation_guide_aka_how_to_be/)
+## この配布版（2026-12-26）
+ZIPの中身を展開するとルートに index.html が現れます。同じ階層の各フォルダもまとめて配置してください。単独HTMLでは動作しません。詳細DPS計算機の日本語化済みビルド、再構築用パッチおよびライセンスを同梱しています。
+ローカル確認: このディレクトリから `python -m http.server 8000` を実行し http://localhost:8000/ を開いてください。テスト: `node scripts/verify-ui.mjs` と `node dps-compare/test.mjs`。

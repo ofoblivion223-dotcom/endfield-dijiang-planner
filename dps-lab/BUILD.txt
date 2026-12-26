@@ -1,0 +1,18 @@
+Rebuild from upstream commit:
+git clone https://github.com/andresbench/calculator.git
+cd calculator
+git checkout 99702e6a1f9953988a49e6643879eeff652a6a33
+git apply /path/to/dps-lab/INTEGRATION.patch
+pip install -r requirements.txt
+python tools/ef/export.py
+rm -f app/public/og.png app/public/llms.txt app/public/robots.txt app/public/data/roster.json app/public/data/bundle.ru.json
+(cd engine && npm ci && npm test)
+(cd app && npm ci && npm run build)
+Copy app/dist contents and this integration's licence and build files to dps-lab/.
+Requires the parent Endfield tools shared theme.js, tokens.css, shell.css and local
+Noto Sans JP / IBM Plex Mono font CSS, at ../assets/fonts/.
+Japanese UI dictionaries are included in INTEGRATION.patch. Underlying data
+and engine are unchanged, identifiers remain English; .rot import/export unchanged.
+Node v24.24.0 and Python 3.12.16 were used, upstream specifies Node 22.
+The upstream engine test suite previously passed all 775 tests / 88 files.
+TypeScript checks and production build passed after localization.

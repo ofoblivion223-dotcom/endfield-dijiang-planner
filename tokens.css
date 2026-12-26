@@ -1,0 +1,76 @@
+/* AZUKI shared tool design tokens; light theme; safe to reuse across tools. */
+:root {
+  color-scheme: light;
+  --bg: #F4F4F4;
+  --panel: #FFFFFF;
+  --surface: #EDEDED;
+  --surface-strong: #E1E1E1;
+  --line: #D0D0D0;
+  --subtle: #E5E5E5;
+  --control-line: #767676;
+  --text: #242424;
+  --muted: #555555;
+  --tertiary: #666666;
+  --accent: #F4CB32;
+  --accent-hover: #FFDD59;
+  --accent-soft: #FFF5C8;
+  --accent-outline: #866400;
+  --accent-ink: #242424;
+  --link: #242424;
+  --warn: #873C20;
+  --warn-surface: #FFF1E7;
+  --warn-outline: #C08A70;
+  --green: #23633F;
+  --shift-a: #454545;
+  --shift-b: #D5D5D5;
+  --rank-6: #b57920;
+  --rank-5: #b69a16;
+  --rank-4: #698da8;
+  --white: #FFFFFF;
+  --font: "Noto Sans JP","Yu Gothic UI",Meiryo,system-ui,sans-serif;
+  --numeric-font: "IBM Plex Mono",ui-monospace,Consolas,monospace;
+  --t-xs: .75rem; --t-sm: .875rem; --t-base: 1rem;
+  --t-md: 1.0625rem; --t-lg: 1.25rem; --t-xl: 1.5rem; --t-xxl: 2rem;
+  --s1: .25rem; --s2: .5rem; --s3: .75rem; --s4: 1rem; --s5: 1.25rem; --s6: 1.5rem; --s8: 2rem; --s10: 2.5rem;
+  --r1: 0px; --r2: 2px; --r3: 4px;
+  --border: 1px; --control-h: 2.75rem; --touch-h: 2.75rem;
+  --max-width: 90rem; --sidebar: 21rem; --motion: 150ms;
+  --portrait-desktop: 6.25rem; --portrait-mobile: 5.75rem; --tile-min: 8.1rem; --avatar-sm: 2.375rem;
+  --bar-h: 1.625rem; --run-height: 5rem;
+  --section: #242424;
+  --section-ink: #FFFFFF;
+  --puzzle-green:#317A57; --puzzle-yellow:#E2BC3C; --puzzle-blue:#235C9A; --puzzle-red:#A63D42; --puzzle-on-color:#FFFFFF;
+}
+
+/* Dark mode: retain yellow for actions/selection and tune every semantic surface. */
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#161616;
+  --panel:#232323;
+  --surface:#303030;
+  --surface-strong:#383838;
+  --line:#484848;
+  --subtle:#383838;
+  --control-line:#888888;
+  --text:#F3F3F3;
+  --muted:#BFBFBF;
+  --tertiary:#B0B0B0;
+  --accent:#F4CB32;
+  --accent-hover:#FFDD59;
+  --accent-soft:#382F13;
+  --accent-outline:#D3AD29;
+  --accent-ink:#242424;
+  --link:#F3F3F3;
+  --warn:#FFD09B;
+  --warn-surface:#392820;
+  --warn-outline:#A97553;
+  --green:#A6DBB4;
+  --shift-a:#676767;
+  --shift-b:#4F4F4F;
+  --rank-6:#d79945;
+  --rank-5:#e4d878;
+  --rank-4:#8db2d5;
+  --white:#FFFFFF;
+  --section: #383838;
+  --section-ink: #F6F6F6;
+}

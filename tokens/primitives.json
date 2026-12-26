@@ -1,0 +1,230 @@
+{
+  "bg": {
+    "$type": "color",
+    "$value": "#eef0f1"
+  },
+  "panel": {
+    "$type": "color",
+    "$value": "#ffffff"
+  },
+  "surface": {
+    "$type": "color",
+    "$value": "#f6f7f7"
+  },
+  "surface-strong": {
+    "$type": "color",
+    "$value": "#e5e9eb"
+  },
+  "line": {
+    "$type": "color",
+    "$value": "#c9cfd2"
+  },
+  "subtle": {
+    "$type": "color",
+    "$value": "#e0e4e6"
+  },
+  "control-line": {
+    "$type": "color",
+    "$value": "#849099"
+  },
+  "text": {
+    "$type": "color",
+    "$value": "#22292d"
+  },
+  "muted": {
+    "$type": "color",
+    "$value": "#4f5c64"
+  },
+  "tertiary": {
+    "$type": "color",
+    "$value": "#626e76"
+  },
+  "accent": {
+    "$type": "color",
+    "$value": "#f4d637"
+  },
+  "accent-hover": {
+    "$type": "color",
+    "$value": "#ffe04b"
+  },
+  "accent-soft": {
+    "$type": "color",
+    "$value": "#fff7ce"
+  },
+  "accent-outline": {
+    "$type": "color",
+    "$value": "#986f00"
+  },
+  "accent-ink": {
+    "$type": "color",
+    "$value": "#22292d"
+  },
+  "link": {
+    "$type": "color",
+    "$value": "#31566c"
+  },
+  "warn": {
+    "$type": "color",
+    "$value": "#81421c"
+  },
+  "warn-surface": {
+    "$type": "color",
+    "$value": "#fff2e5"
+  },
+  "warn-outline": {
+    "$type": "color",
+    "$value": "#d6a478"
+  },
+  "green": {
+    "$type": "color",
+    "$value": "#23633f"
+  },
+  "shift-a": {
+    "$type": "color",
+    "$value": "#37464e"
+  },
+  "shift-b": {
+    "$type": "color",
+    "$value": "#d8e0e3"
+  },
+  "rank-6": {
+    "$type": "color",
+    "$value": "#b57920"
+  },
+  "rank-5": {
+    "$type": "color",
+    "$value": "#b69a16"
+  },
+  "rank-4": {
+    "$type": "color",
+    "$value": "#698da8"
+  },
+  "white": {
+    "$type": "color",
+    "$value": "#ffffff"
+  },
+  "font": {
+    "$type": "fontFamily",
+    "$value": "\"Noto Sans JP\",\"Yu Gothic UI\",Meiryo,system-ui,sans-serif"
+  },
+  "t-xs": {
+    "$type": "dimension",
+    "$value": ".75rem"
+  },
+  "t-sm": {
+    "$type": "dimension",
+    "$value": ".875rem"
+  },
+  "t-base": {
+    "$type": "dimension",
+    "$value": "1rem"
+  },
+  "t-md": {
+    "$type": "dimension",
+    "$value": "1.0625rem"
+  },
+  "t-lg": {
+    "$type": "dimension",
+    "$value": "1.25rem"
+  },
+  "t-xl": {
+    "$type": "dimension",
+    "$value": "1.5rem"
+  },
+  "t-xxl": {
+    "$type": "dimension",
+    "$value": "2rem"
+  },
+  "s1": {
+    "$type": "dimension",
+    "$value": ".25rem"
+  },
+  "s2": {
+    "$type": "dimension",
+    "$value": ".5rem"
+  },
+  "s3": {
+    "$type": "dimension",
+    "$value": ".75rem"
+  },
+  "s4": {
+    "$type": "dimension",
+    "$value": "1rem"
+  },
+  "s5": {
+    "$type": "dimension",
+    "$value": "1.25rem"
+  },
+  "s6": {
+    "$type": "dimension",
+    "$value": "1.5rem"
+  },
+  "s8": {
+    "$type": "dimension",
+    "$value": "2rem"
+  },
+  "s10": {
+    "$type": "dimension",
+    "$value": "2.5rem"
+  },
+  "r1": {
+    "$type": "dimension",
+    "$value": "2px"
+  },
+  "r2": {
+    "$type": "dimension",
+    "$value": "4px"
+  },
+  "r3": {
+    "$type": "dimension",
+    "$value": "6px"
+  },
+  "border": {
+    "$type": "dimension",
+    "$value": "1px"
+  },
+  "control-h": {
+    "$type": "dimension",
+    "$value": "2.5rem"
+  },
+  "touch-h": {
+    "$type": "dimension",
+    "$value": "2.75rem"
+  },
+  "max-width": {
+    "$type": "dimension",
+    "$value": "90rem"
+  },
+  "sidebar": {
+    "$type": "dimension",
+    "$value": "21rem"
+  },
+  "motion": {
+    "$type": "duration",
+    "$value": "150ms"
+  },
+  "portrait-desktop": {
+    "$type": "dimension",
+    "$value": "6.25rem"
+  },
+  "portrait-mobile": {
+    "$type": "dimension",
+    "$value": "5.75rem"
+  },
+  "tile-min": {
+    "$type": "dimension",
+    "$value": "8.1rem"
+  },
+  "avatar-sm": {
+    "$type": "dimension",
+    "$value": "2.375rem"
+  },
+  "bar-h": {
+    "$type": "dimension",
+    "$value": "1.625rem"
+  },
+  "run-height": {
+    "$type": "dimension",
+    "$value": "5rem"
+  }
+}

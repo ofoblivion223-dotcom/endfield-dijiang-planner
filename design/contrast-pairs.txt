@@ -1,0 +1,11 @@
+text panel #22292d #ffffff 14.76:1
+muted panel #4f5c64 #ffffff 6.89:1
+muted surface #4f5c64 #f6f7f7 6.42:1
+muted accent-soft #4f5c64 #fff7ce 6.38:1
+tertiary panel #626e76 #ffffff 5.24:1
+accent-ink accent #22292d #f4d637 10.20:1
+white shift-a #ffffff #37464e 9.77:1
+text shift-b #22292d #d8e0e3 11.03:1
+warn warn-surface #81421c #fff2e5 6.99:1
+green panel #23633f #ffffff 7.17:1
+control-line panel #849099 #ffffff 3.27:1

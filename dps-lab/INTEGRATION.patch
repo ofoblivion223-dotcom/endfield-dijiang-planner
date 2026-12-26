@@ -1,0 +1,3435 @@
+diff --git a/app/index.html b/app/index.html
+index 5cb8eb1..cc95cce 100644
+--- a/app/index.html
++++ b/app/index.html
+@@ -1,77 +1,25 @@
+ <!doctype html>
+-<html lang="en">
+-  <head>
+-    <meta charset="UTF-8" />
+-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+-    <title>Andre’s Bench — Arknights: Endfield damage calculator and rotation track</title>
+-    <meta name="description" content="Free damage calculator and rotation track for Arknights: Endfield: operator builds, the damage of every hit, team rotations in time, import from the Enka showcase. Every number says where it comes from." />
+-    <link rel="canonical" href="https://andresbench.moe/" />
+-    <link rel="alternate" type="text/plain" href="https://andresbench.moe/llms.txt" title="llms.txt" />
+-    <meta name="theme-color" content="#14161a" />
+-
+-    <meta property="og:type" content="website" />
+-    <meta property="og:site_name" content="Andre’s Bench" />
+-    <meta property="og:title" content="Andre’s Bench — Arknights: Endfield damage calculator" />
+-    <meta property="og:description" content="Builds, the damage of every hit and team rotations in time, with every number traced to its source. Free, open source, English and Russian." />
+-    <meta property="og:url" content="https://andresbench.moe/" />
+-    <meta property="og:image" content="https://andresbench.moe/og.png" />
+-    <meta property="og:image:width" content="1200" />
+-    <meta property="og:image:height" content="630" />
+-    <meta property="og:image:alt" content="Andre’s Bench: a rotation track with a four-person team" />
+-    <meta property="og:locale" content="en_US" />
+-    <meta property="og:locale:alternate" content="ru_RU" />
+-    <meta name="twitter:card" content="summary_large_image" />
+-
+-    <script type="application/ld+json">
+-      {
+-        "@context": "https://schema.org",
+-        "@type": "WebApplication",
+-        "name": "Andre’s Bench",
+-        "alternateName": "Andres Bench",
+-        "url": "https://andresbench.moe/",
+-        "description": "Free damage calculator and rotation track for Arknights: Endfield: operator builds, the damage of every hit, team rotations in time, import from the Enka showcase.",
+-        "applicationCategory": "GameApplication",
+-        "applicationSubCategory": "Damage calculator",
+-        "operatingSystem": "Any",
+-        "browserRequirements": "Requires JavaScript",
+-        "inLanguage": ["en", "ru"],
+-        "isAccessibleForFree": true,
+-        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+-        "about": { "@type": "VideoGame", "name": "Arknights: Endfield" },
+-        "license": "https://opensource.org/licenses/MIT",
+-        "image": "https://andresbench.moe/og.png",
+-        "sameAs": ["https://github.com/andresbench/calculator", "https://ko-fi.com/andresbench"]
+-      }
+-    </script>
+-  </head>
+-  <body>
+-    <!-- What a crawler without JavaScript reads; the app replaces it on start. -->
+-    <div id="root">
+-      <div class="shell about">
+-        <h1>Andre’s Bench — damage calculator and rotation track for Arknights: Endfield</h1>
+-        <p>
+-          The build editor shows an operator’s stats with weapon, gear, potentials and talents, and the damage of every
+-          hit with the formula broken down factor by factor. The rotation track plays a whole team’s rotation in time:
+-          SP, ultimate energy, cooldowns, combo triggers, debuffs, stagger and buffs, and adds up the damage and DPS.
+-          Builds can be imported from the in-game showcase through Enka.Network.
+-        </p>
+-        <p>
+-          Every number is a fact from the game data or a measurement, a named assumption, or listed as not counted.
+-          Free, open source (MIT), in English and Russian. Unofficial fan project.
+-        </p>
+-        <p lang="ru">Калькулятор урона и трек ротаций для Arknights: Endfield, интерфейс на русском и английском.</p>
+-        <p>
+-          <a href="/guide/">How to use it</a> · <a href="/ru/guide/" lang="ru">Как пользоваться</a> ·
+-          <a href="/guides/endministrator/">Endministrator guide</a> ·
+-          <a href="/ru/guides/endministrator/" lang="ru">Гайд по Эндминистратору</a> ·
+-          <a href="/agents/">Use it from an AI assistant</a> ·
+-          <a href="/ru/agents/" lang="ru">Из ИИ-ассистента</a> ·
+-          <a href="https://github.com/andresbench/calculator">Source on GitHub</a>
+-        </p>
+-        <noscript><p>The calculator runs in the browser and needs JavaScript.</p></noscript>
+-      </div>
+-    </div>
+-    <script type="module" src="/src/main.tsx"></script>
+-  </body>
++<html lang="ja">
++<head>
++<meta charset="utf-8">
++<meta name="viewport" content="width=device-width,initial-scale=1">
++<title>詳細DPS計算機 | エンドフィールド攻略ツール</title>
++<meta name="description" content="キャラクター・武器・装備を設定して行動表からダメージとPT DPSを詳細に検証します。">
++<meta name="robots" content="noindex, nofollow">
++<script src="../theme.js"></script>
++<link rel="stylesheet" href="../assets/fonts/noto-sans-jp/font.css">
++<link rel="stylesheet" href="../assets/fonts/ibm-plex-mono/font.css">
++<link rel="stylesheet" href="../tokens.css">
++<link rel="stylesheet" href="../shell.css">
++</head>
++<body>
++<header class="siteHeader">
++  <div class="shellHeader">
++    <a class="siteIdentity siteHomeLink" href="../"><span class="siteMark" aria-hidden="true">E</span><strong>エンドフィールド攻略ツール</strong></a>
++    <div class="siteHeaderActions"><a class="siteNavLink" href="../">ツール一覧</a><button type="button" class="themeToggle" id="themeToggle" aria-label="ダークモードに切り替え" title="ダークモードに切り替え"><svg viewBox="0 0 24 24" class="themeMoon" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 14.4A9 9 0 0 1 9.6 3.2a9 9 0 1 0 11.2 11.2Z"/></svg><svg viewBox="0 0 24 24" class="themeSun" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"/></svg><span id="themeLabel">ダーク</span></button></div>
++  </div>
++</header>
++<div id="root"><main class="toolMain"><h1>詳細DPS計算機</h1><p>読み込み中…</p><noscript>JavaScriptを有効にしてください。</noscript></main></div>
++<script type="module" src="/src/main.tsx"></script>
++</body>
+ </html>
+diff --git a/app/src/About.tsx b/app/src/About.tsx
+index 7429039..ddaaf85 100644
+--- a/app/src/About.tsx
++++ b/app/src/About.tsx
+@@ -9,16 +9,16 @@
+ 
+ import type { Bundle } from '@engine/index.js';
+ 
+-import { useLang, useT, type Lang } from './i18n/index.js';
++import { useLang, useT } from './i18n/index.js';
+ 
+ const REPO = 'https://github.com/andresbench/calculator';
+ const MEASUREMENTS = `${REPO}/blob/main/docs/measurements.md`;
+ const ISSUES = `${REPO}/issues`;
+ /** The guide as plain pages on the site (seo.ts builds them from docs/). */
+-const GUIDE = { en: '/guide/', ru: '/ru/guide/' };
+-export const ENDMIN_GUIDE = { en: '/guides/endministrator/', ru: '/ru/guides/endministrator/' };
++const GUIDE = { en: 'https://andresbench.moe/guide/', ru: 'https://andresbench.moe/ru/guide/' };
++export const ENDMIN_GUIDE = { en: 'https://andresbench.moe/guides/endministrator/', ru: 'https://andresbench.moe/ru/guides/endministrator/' };
+ /** How to use the calculator from an AI assistant (seo.ts builds it from docs/agents*.md). */
+-export const AGENTS_GUIDE = { en: '/agents/', ru: '/ru/agents/' };
++export const AGENTS_GUIDE = { en: 'https://andresbench.moe/agents/', ru: 'https://andresbench.moe/ru/agents/' };
+ /** A plain link, not Ko-fi's overlay widget: no third-party script on the page. */
+ export const KOFI = 'https://ko-fi.com/andresbench';
+ const COMMIT = typeof __BUILD_COMMIT__ === 'string' ? __BUILD_COMMIT__ : '';
+@@ -81,12 +81,12 @@ export function About({ bundle }: { bundle: Bundle }): JSX.Element {
+       <p className="hint">{t.footer.snapshot(bundle.source.pages, bundle.source.maxRevid, bundle.generatedAt.slice(0, 10))}</p>
+       <p>{t.about.datamine}</p>
+       <p>
+-        {t.about.enka}{' '}
++        Enka.Networkからの連携は原作者のサイトで利用可能です。{' '}
+         <a href="https://enka.network/" target="_blank" rel="noreferrer">
+           enka.network
+         </a>
+       </p>
+-      <p>{t.about.stats}</p>
++      <p>統合版は外部アクセス解析を無効にしています。計算エンジン・ゲームデータは原作者のものを使用しています。</p>
+       <p className="hint">
+         {t.about.assets} {t.about.unofficial}
+       </p>
+@@ -111,30 +111,3 @@ export function About({ bundle }: { bundle: Bundle }): JSX.Element {
+   );
+ }
+ 
+-/** EN / RU, remembered per browser. */
+-export function LanguageSwitch(): JSX.Element {
+-  const t = useT();
+-  return (
+-    <span className="lang" role="group" aria-label={t.language.label}>
+-      <LangButton lang="en" label="EN" title={t.language.en} />
+-      <LangButton lang="ru" label="RU" title={t.language.ru} />
+-    </span>
+-  );
+-}
+-
+-
+-function LangButton({ lang, label, title }: { lang: Lang; label: string; title: string }): JSX.Element {
+-  const current = useLang((state) => state.lang);
+-  const setLang = useLang((state) => state.setLang);
+-  return (
+-    <button
+-      type="button"
+-      className={current === lang ? 'chip chip--on' : 'chip'}
+-      title={title}
+-      aria-pressed={current === lang}
+-      onClick={() => setLang(lang)}
+-    >
+-      {label}
+-    </button>
+-  );
+-}
+diff --git a/app/src/App.tsx b/app/src/App.tsx
+index adb7f47..6f69bc4 100644
+--- a/app/src/App.tsx
++++ b/app/src/App.tsx
+@@ -17,10 +17,9 @@ import BuildEditor from './BuildEditor.js';
+ import { ELEMENT_COLOR } from './colors.js';
+ import Track from './Track.js';
+ import { iconUrl, useBundle } from './data.js';
+-import { EnkaImport } from './EnkaImport.js';
+ import { ErrorBoundary } from './ErrorBoundary.js';
+ import { useLang, useT } from './i18n/index.js';
+-import { useNames, useRuNames } from './i18n/names.js';
++import { useNames } from './i18n/names.js';
+ import { hasRotationLink } from './share.js';
+ import { useApp } from './store.js';
+ 
+@@ -44,7 +43,7 @@ function OperatorCard({
+   return (
+     <article
+       className={owned ? 'card card--owned' : 'card'}
+-      style={{ '--accent': accent } as React.CSSProperties}
++      style={{ '--element': accent } as React.CSSProperties}
+       onClick={onOpen}
+       role="button"
+       tabIndex={0}
+@@ -82,10 +81,10 @@ function OperatorCard({
+ 
+         <div className="card__attrs">
+           <span>
+-            {t.common.main} <b>{operator.mainAttribute ?? '—'}</b>
++            {t.common.main} <b>{n.term(operator.mainAttribute ?? '—')}</b>
+           </span>
+           <span>
+-            {t.common.sub} <b>{operator.subAttribute ?? '—'}</b>
++            {t.common.sub} <b>{n.term(operator.subAttribute ?? '—')}</b>
+           </span>
+         </div>
+ 
+@@ -118,11 +117,7 @@ export default function App(): JSX.Element {
+   // «Only mine» starts on when there is a roster, and does not exist without one.
+   const [onlyMine, setOnlyMine] = useState<boolean | null>(null);
+ 
+-  const loadRuNames = useRuNames((store) => store.load);
+-  useEffect(() => {
+-    document.documentElement.lang = lang;
+-    if (lang === 'ru') loadRuNames();
+-  }, [lang, loadRuNames]);
++  useEffect(() => {document.documentElement.lang = 'ja';}, []);
+   // The screen lives in the address, so a reload keeps you on the track and
+   // the browser's back button works between sections.
+   const [screen, setScreenState] = useState<Screen>(() => screenFromHash(window.location.hash));
+@@ -239,7 +234,7 @@ export default function App(): JSX.Element {
+ 
+   return frame(
+     <>
+-      <p className="lead">{t.roster.tagline}</p>
++      <p className="lead">{t.roster.tagline}</p><p className="hint">確認済みの日本語名を表示しています。日本語名や効果原文の照合ができない項目は、英語表記のまま残しています。</p>
+ 
+       <div className="controls">
+         <input
+@@ -318,7 +313,9 @@ export default function App(): JSX.Element {
+         {notice && <span className="muted">{notice}</span>}
+       </div>
+ 
+-      <EnkaImport bundle={data} onImported={state.reload} />
++      <p className="hint">
++        Enka連携は原作者のサイトで利用できます： <a href="https://andresbench.moe/" target="_blank" rel="noreferrer">andresbench.moe</a>. このツールでは構成JSONの読み込み・書き出しができます。
++      </p>
+ 
+       <section className="grid">
+         {operators.map((operator) => (
+diff --git a/app/src/BuildEditor.tsx b/app/src/BuildEditor.tsx
+index 6d5689a..1dc6524 100644
+--- a/app/src/BuildEditor.tsx
++++ b/app/src/BuildEditor.tsx
+@@ -37,7 +37,7 @@ import { describeApply, explainEffect } from './explain.js';
+ import { Info } from './Info.js';
+ import { ensureEditable, useApp } from './store.js';
+ import { currentT, useLang, useT } from './i18n/index.js';
+-import { currentNames, useNames, type Names } from './i18n/names.js';
++import { currentNames, useNames, type Names, displayLabel, jpText } from './i18n/names.js';
+ import { say } from './messages.js';
+ 
+ function Origin({ origin }: { origin: Provenance | undefined }): JSX.Element | null {
+@@ -119,7 +119,7 @@ function EffectsPanel({
+           <span className="effects__cond">{effectCondition(effect)}</span>
+         </span>
+         <span className="effects__value">{text}</span>
+-        <span className={`conf conf--${effect.confidence}`} title={effect.confidence}>
++        <span className={`conf conf--${effect.confidence}`} title={displayLabel(effect.confidence)}>
+           ●
+         </span>
+       </Info>
+@@ -179,7 +179,7 @@ function EffectsPanel({
+                         </option>
+                       ))}
+                     </select>
+-                    <span className={`conf conf--${effect.confidence}`} title={effect.confidence}>
++                    <span className={`conf conf--${effect.confidence}`} title={displayLabel(effect.confidence)}>
+                       ●
+                     </span>
+                   </li>
+@@ -227,7 +227,7 @@ function effectName(effect: Effect, n: Names): string {
+ }
+ 
+ function effectCondition(effect: Effect): string | null {
+-  return effect.source.kind === 'weapon' ? effect.source.name : effect.source.condition;
++  return effect.source.kind === 'weapon' ? currentNames().skill(effect.source.name) : effect.source.condition ? jpText(effect.source.condition) : null;
+ }
+ 
+ function formatValue(value: number, unit: 'frac' | 'flat'): string {
+@@ -271,7 +271,7 @@ function WeaponColumns({
+           const hit = resolved?.[component.key];
+           return (
+             <tr key={component.key}>
+-              <td>{component.key}</td>
++              <td>{displayLabel(component.tag ?? component.key)}{component.key.match(/\s*\[[^\]]+\]$/)?.[0] ?? ""}</td>
+               <td>
+                 <select
+                   value={column ?? ''}
+@@ -298,7 +298,7 @@ function WeaponColumns({
+                     ? tt.provenance.default
+                     : t.columnByHand
+                   : hit
+-                    ? t.columnFrom(hit.via, hit.cost ?? null, hit.confidence)
++                    ? t.columnFrom(displayLabel(hit.via), hit.cost ?? null, displayLabel(hit.confidence))
+                     : t.columnUnknown}
+               </td>
+             </tr>
+@@ -352,7 +352,7 @@ function GearSlot({
+   return (
+     <div className="slot">
+       <div className="slot__head">
+-        <span className="slot__name">{SLOT_NAMES[index]}</span>
++        <span className="slot__name">{displayLabel(SLOT_NAMES[index] ?? "")}</span>
+         {piece && maxTier > 0 && (
+           <label className="slot__tier">
+             {t.editor.tier}
+@@ -689,7 +689,7 @@ export default function BuildEditor({
+               .sort((a, b) => a.class.localeCompare(b.class) || a.name.localeCompare(b.name))
+               .map((enemy) => (
+                 <option key={enemy.key} value={enemy.key}>
+-                  [{enemy.class}] {n.enemy(enemy.key, enemy.name)}
++                  [{n.term(enemy.class)}] {n.enemy(enemy.key, enemy.name)}
+                 </option>
+               ))}
+           </select>
+@@ -743,7 +743,7 @@ export default function BuildEditor({
+                     )}
+                   </td>
+                   <td className="muted">
+-                    {skill.label}
++                    {displayLabel(skill.label)}
+                     {skill.count !== 1 && (
+                       <span
+                         className="tag tag--soft"
+@@ -777,8 +777,8 @@ export default function BuildEditor({
+                       <Number_ value={skill.result.damage} />
+                     </b>
+                   </td>
+-                  <td className={`conf conf--${skill.result.confidence}`}>
+-                    {skill.result.confidence}
++                  <td className={`conf conf--${displayLabel(skill.result.confidence)}`}>
++                    {displayLabel(skill.result.confidence)}
+                   </td>
+                   <td>
+                     <button
+diff --git a/app/src/BuildVariants.tsx b/app/src/BuildVariants.tsx
+index 05add36..2c719b2 100644
+--- a/app/src/BuildVariants.tsx
++++ b/app/src/BuildVariants.tsx
+@@ -30,7 +30,7 @@ import {
+ 
+ import { countEvent } from './analytics.js';
+ import { currentT, useLang, useT } from './i18n/index.js';
+-import { currentNames } from './i18n/names.js';
++import { currentNames, displayLabel } from './i18n/names.js';
+ import { useApp } from './store.js';
+ 
+ /** Showcase id in the selectors: the roster build, not a stored variant. */
+@@ -267,7 +267,7 @@ export function ComparePanel({
+     entry?.variants.find((item) => item.id === entry.active)?.name ?? (roster ? tv.showcase : tv.default);
+   const skillRows = a.skills.map((skill) => {
+     const twin = b.skills.find((item) => item.id === skill.id);
+-    return { id: skill.id, label: `${skill.type} · ${skill.label}`, a: skill.result.damage, b: twin?.result.damage ?? 0 };
++    return { id: skill.id, label: `${displayLabel(skill.type)} · ${displayLabel(skill.label)}`, a: skill.result.damage, b: twin?.result.damage ?? 0 };
+   });
+ 
+   return (
+@@ -298,8 +298,8 @@ export function ComparePanel({
+         </thead>
+         <tbody>
+           {statRows(a, b).map((row) => (
+-            <tr key={row.label}>
+-              <td>{row.label}</td>
++            <tr key={displayLabel(row.label)}>
++              <td>{displayLabel(row.label)}</td>
+               <td>{format(row.a, row.format)}</td>
+               <td>{format(row.b, row.format)}</td>
+               <Delta a={row.a} b={row.b} />
+@@ -310,7 +310,7 @@ export function ComparePanel({
+           </tr>
+           {skillRows.map((row) => (
+             <tr key={row.id}>
+-              <td>{row.label}</td>
++              <td>{displayLabel(row.label)}</td>
+               <td>{format(row.a, 'int')}</td>
+               <td>{format(row.b, 'int')}</td>
+               <Delta a={row.a} b={row.b} />
+diff --git a/app/src/Chrome.tsx b/app/src/Chrome.tsx
+index c5d5e91..a79616e 100644
+--- a/app/src/Chrome.tsx
++++ b/app/src/Chrome.tsx
+@@ -6,7 +6,7 @@
+ import type { Bundle } from '@engine/index.js';
+ 
+ import logo from '../assets/logo.svg?raw';
+-import { AGENTS_GUIDE, ENDMIN_GUIDE, KOFI, LanguageSwitch } from './About.js';
++import { AGENTS_GUIDE, ENDMIN_GUIDE, KOFI } from './About.js';
+ import { useLang, useT } from './i18n/index.js';
+ 
+ export type Screen = 'roster' | 'track' | 'about';
+@@ -34,11 +34,11 @@ export function SiteHeader({ screen, onNavigate }: { screen: Screen; onNavigate:
+       >
+         {/* Inline, so the app's colours paint it whatever the system theme is. */}
+         <span className="site__logo" aria-hidden="true" dangerouslySetInnerHTML={{ __html: LOGO }} />
+-        <span className="site__name">Andre&rsquo;s Bench</span>
++        <span className="site__name">詳細DPS計算機</span>
+         <span className="site__alpha" title={t.site.alphaTitle}>
+           {t.site.alpha}
+         </span>
+-        <span className="site__tag">{t.site.tag}</span>
++        <span className="site__tag">Andre’s Bench</span>
+       </a>
+       <nav className="site__nav" aria-label={t.site.navLabel}>
+         {/* Not a screen of the app: a page of its own (built by seo.ts), so a plain link. */}
+@@ -60,7 +60,7 @@ export function SiteHeader({ screen, onNavigate }: { screen: Screen; onNavigate:
+             {t.site.nav[section]}
+           </button>
+         ))}
+-        <LanguageSwitch />
++
+       </nav>
+     </header>
+   );
+@@ -74,6 +74,10 @@ export function SiteFooter({ bundle, onAbout }: { bundle: Bundle; onAbout: () =>
+         {t.footer.snapshot(bundle.source.pages, bundle.source.maxRevid, bundle.generatedAt.slice(0, 10))}
+       </div>
+       <div className="foot__src foot__links">
++        <a href="https://github.com/andresbench/calculator" target="_blank" rel="noreferrer">原作者の計算機・コード</a>
++        <a href="./LICENSE.txt">コード MIT</a>
++        <a href="./DATA-LICENSE.txt">データ CC BY-SA</a>
++        <a href="./NOTICE.txt">出典・変更内容</a>
+         <span>
+           {t.about.data('Endfield Talos Wiki', bundle.source.license)} {t.about.unofficial}
+         </span>
+diff --git a/app/src/RosterStrip.tsx b/app/src/RosterStrip.tsx
+index 767bbad..cc23c6a 100644
+--- a/app/src/RosterStrip.tsx
++++ b/app/src/RosterStrip.tsx
+@@ -71,7 +71,7 @@ export function BuildCard({
+           <tr>
+             <td>{t.common.skills}</td>
+             <td>
+-              BA {build.skills.basic} · BS {build.skills.battle} · CS {build.skills.combo} · ULT{' '}
++              通常 {build.skills.basic} · 戦技 {build.skills.battle} · 連携 {build.skills.combo} · 必殺{' '}
+               {build.skills.ultimate}
+             </td>
+           </tr>
+diff --git a/app/src/Track.tsx b/app/src/Track.tsx
+index 188a2b7..6ff5a47 100644
+--- a/app/src/Track.tsx
++++ b/app/src/Track.tsx
+@@ -68,7 +68,7 @@ import { compact, trackDamage, type TrackDamage } from './trackDamage.js';
+ import { useApp } from './store.js';
+ import { ELEMENT_COLOR } from './colors.js';
+ import { useLang, useT } from './i18n/index.js';
+-import { opName, useNames } from './i18n/names.js';
++import { displayAction,currentNames, opName, useNames } from './i18n/names.js';
+ import { say } from './messages.js';
+ import { hasRotationLink, rotationFromHash, shareUrl } from './share.js';
+ import { buildTrack, viewFromSteps, type TrackSetup, type TrackView } from './track.js';
+@@ -125,10 +125,10 @@ function Palette({
+             key={option.token}
+             type="button"
+             className="chip"
+-            title={option.name}
++            title={currentNames().skill(option.name)}
+             onClick={() => onAdd(option)}
+           >
+-            {option.token}
++            {displayAction(option.token)}
+           </button>
+         ))}
+         {/* Not skills: they take time, which is what a rotation sometimes needs. */}
+@@ -234,7 +234,7 @@ function StepList({
+               {operator?.icon && <img src={iconUrl(operator.icon)} alt="" width={18} height={18} />}
+               <span className="step__actor">{opName(bundle, step.actor)}</span>
+               <span className="step__kind">
+-                {step.kind === 'WAIT' ? `${t.pause} ${step.seconds ?? 0}s` : step.kind === 'DODGE' ? t.dodge : step.kind}
++                {step.kind === 'WAIT' ? `${t.pause} ${step.seconds ?? 0}s` : step.kind === 'DODGE' ? t.dodge : displayAction(step.kind)}
+                 {step.sequence ?? ''}
+                 {step.optional && '~'}
+                 {step.uncertain && '?'}
+@@ -944,7 +944,7 @@ export default function Track({ bundle, onBack }: { bundle: Bundle; onBack: () =
+                 .sort((a, b) => a.class.localeCompare(b.class) || a.name.localeCompare(b.name))
+                 .map((enemy) => (
+                   <option key={enemy.key} value={enemy.key}>
+-                    [{enemy.class}] {n.enemy(enemy.key, enemy.name)}
++                    [{n.term(enemy.class)}] {n.enemy(enemy.key, enemy.name)}
+                   </option>
+                 ))}
+             </optgroup>
+diff --git a/app/src/TrackCanvas.tsx b/app/src/TrackCanvas.tsx
+index 3f8fcfa..d733d7a 100644
+--- a/app/src/TrackCanvas.tsx
++++ b/app/src/TrackCanvas.tsx
+@@ -23,6 +23,7 @@ import { explainFrame, explainSp, explainTerm } from './explain.js';
+ import { Info, InfoBody } from './Info.js';
+ import { useT } from './i18n/index.js';
+ import { opName, useNames } from './i18n/names.js';
++import { displayLabel, displayAction } from './i18n/names.js';
+ import { say } from './messages.js';
+ import { frameAt, type StackSeries, type TrackView } from './track.js';
+ import { compact, type BuffMarker, type StepDamage, type TrackDamage } from './trackDamage.js';
+@@ -517,7 +518,7 @@ export function TrackCanvas({
+                       <InfoBody
+                         title={(refused ? t.notPlayedTitle : t.skippedTitle)(
+                           n.operator(lane.key, lane.name),
+-                          `${item.step.kind}${item.step.sequence ?? ''}${item.step.optional ? '~' : ''}`,
++                          `${displayAction(item.step.kind)}${item.step.sequence ?? ''}${item.step.optional ? '~' : ''}`,
+                         )}
+                         kind={refused ? t.notPlayedKind : t.skippedKind}
+                       >
+@@ -535,7 +536,7 @@ export function TrackCanvas({
+                       className={`act act--ghost act--skipped${refused ? ' act--bad' : ''}${selected === item.step.index ? ' act--picked' : ''}`}
+                       style={{ left: LANE_HEAD + item.at * scale, width: 22, borderColor: ELEMENT_COLOR[lane.element] ?? '#888' }}
+                     >
+-                      {item.step.kind}
++                      {displayAction(item.step.kind)}
+                       {item.step.sequence ?? ''}
+                     </div>
+                   </Info>
+@@ -589,7 +590,7 @@ export function TrackCanvas({
+                           ...(tail ? { ['--solid' as string]: tail } : {}),
+                         }}
+                       >
+-                        {frame.step.kind}
++                        {displayAction(frame.step.kind)}
+                         {frame.step.sequence ?? ''}
+                         {openedBy(trigger) && <i className="act__open" />}
+                       </div>
+@@ -733,7 +734,7 @@ function DamageLines({ damage }: { damage: StepDamage | undefined }): JSX.Elemen
+       <ul className="infocard__list">
+         {damage.parts.map((part, index) => (
+           <li key={index}>
+-            {part.label}
++            {displayLabel(part.label)}
+             {part.stacks ? t.timesStacks(part.stacks) : ''}: {compact(part.damage)}
+           </li>
+         ))}
+diff --git a/app/src/analytics.ts b/app/src/analytics.ts
+index f9cb4ca..1f0f101 100644
+--- a/app/src/analytics.ts
++++ b/app/src/analytics.ts
+@@ -1,79 +1,6 @@
+-/**
+- * Visit counts: GoatCounter on the project's own server (stats.andresbench.moe).
+- *
+- * No cookies and nothing stored in the browser. GoatCounter keeps the path,
+- * the referrer, the browser and screen size, and the country; the IP only
+- * makes a daily salted hash to tell a returning visitor from a new one.
+- *
+- * What is counted is chosen here, never taken from the address: the hash of
+- * a shared link carries a whole rotation, and a showcase import a UID. So
+- * paths are fixed names (`/track`, `/operator/Lifeng`) and events carry no
+- * data of their own.
+- *
+- * The script loads in the production build only; GoatCounter itself also
+- * ignores localhost.
+- *
+- * The static pages (seo.ts: the guides) are counted by the same script, from
+- * a snippet of their own with a fixed path per page and the page's title.
+- */
+-
+-export const ENDPOINT = 'https://stats.andresbench.moe/count';
+-export const SCRIPT = 'https://stats.andresbench.moe/count.js';
+-
+-interface Hit {
+-  path: string;
+-  title?: string;
+-  event?: boolean;
+-}
+-
+-interface GoatCounter {
+-  count: (hit: Hit) => void;
+-}
+-
+-declare global {
+-  interface Window {
+-    goatcounter?: GoatCounter & { no_onload?: boolean };
+-  }
+-}
+-
+-const queue: Hit[] = [];
+-let state: 'off' | 'loading' | 'ready' = 'off';
+-
+-function load(): void {
+-  if (state !== 'off' || !import.meta.env.PROD) return;
+-  state = 'loading';
+-  const script = document.createElement('script');
+-  script.async = true;
+-  script.src = SCRIPT;
+-  script.dataset.goatcounter = ENDPOINT;
+-  // The app counts its own screens; no automatic count on load.
+-  script.dataset.goatcounterSettings = JSON.stringify({ no_onload: true });
+-  script.onload = () => {
+-    state = 'ready';
+-    for (const hit of queue.splice(0)) window.goatcounter?.count(hit);
+-  };
+-  // Blocked or offline: counting is not worth an error.
+-  script.onerror = () => {
+-    queue.length = 0;
+-  };
+-  document.head.appendChild(script);
+-}
+-
+-function send(hit: Hit): void {
+-  if (!import.meta.env.PROD) return;
+-  load();
+-  if (state === 'ready') window.goatcounter?.count(hit);
+-  else queue.push(hit);
+-}
+-
+-/** A screen of the app, under a fixed path. */
+-export function countView(path: string, title?: string): void {
+-  send({ path, title: title ?? path });
+-}
+-
+-/** Something done on the site; the name is the whole event. */
++/** Tracking disabled in this independent static build. */
++export const ENDPOINT = '';
++export const SCRIPT = '';
++export function countView(_path: string, _title?: string): void {}
+ export type CountedEvent = 'enka-import' | 'rotation-link-copied' | 'rotation-link-opened' | 'rotation-downloaded' | 'for-ai-copied';
+-
+-export function countEvent(name: CountedEvent): void {
+-  send({ path: name, title: name, event: true });
+-}
++export function countEvent(_name: CountedEvent): void {}
+diff --git a/app/src/explain.tsx b/app/src/explain.tsx
+index 036469f..a9c08e7 100644
+--- a/app/src/explain.tsx
++++ b/app/src/explain.tsx
+@@ -12,7 +12,7 @@ import type { Bundle, Effect, EffectApply, Frame, Operator, Skill, TeamMember }
+ import { classify, openedBy } from '@engine/index.js';
+ 
+ import { currentT } from './i18n/index.js';
+-import { currentNames, opName } from './i18n/names.js';
++import { currentNames, opName, displayLabel, jpText } from './i18n/names.js';
+ import { say } from './messages.js';
+ 
+ import { InfoBody } from './Info.js';
+@@ -42,7 +42,7 @@ export function explainTerm(bundle: Bundle, term: string, as?: string): JSX.Elem
+       kind={as ?? t.explain.behaviour[kind]}
+       source={mechanic?.revid ? t.explain.revid(mechanic.revid) : 'Module:Glossary/misc'}
+     >
+-      {entry?.description && <p className="infocard__text">{entry.description}</p>}
++      {entry?.description && <p className="infocard__text">{jpText(entry.description)}</p>}
+       {appliedBy.length > 0 && (
+         <p className="infocard__meta">
+           {t.explain.appliedBy} {appliedBy.slice(0, 6).join(', ')}
+@@ -70,13 +70,13 @@ export function describeApply(apply: EffectApply): string {
+     apply.skillType,
+     apply.staggered ? t.apply.vsStaggered : null,
+   ]
+-    .filter(Boolean)
++    .filter((s): s is string => typeof s==='string').map(displayLabel)
+     .join(' ');
+-  const per = apply.perAttribute ? t.apply.perPoint(apply.perAttribute.join(' + ')) : '';
++  const per = apply.perAttribute ? t.apply.perPoint(apply.perAttribute.map(displayLabel).join(' + ')) : '';
+   const stacks = apply.stacks ? t.apply.upTo(apply.stacks.max) : '';
+   const duration = apply.duration != null ? t.apply.for(apply.duration) : '';
+-  const needs = apply.targetHas ? t.apply.needs(apply.targetHas.join(t.apply.or)) : '';
+-  const boost = apply.boost ? t.apply.boost(apply.boost.factor, apply.boost.targetHas.join(t.apply.or)) : '';
++  const needs = apply.targetHas ? t.apply.needs(apply.targetHas.map(displayLabel).join(t.apply.or)) : '';
++  const boost = apply.boost ? t.apply.boost(apply.boost.factor, apply.boost.targetHas.map(displayLabel).join(t.apply.or)) : '';
+   return `${amount}${per} ${t.stat[apply.stat] ?? apply.stat}${where ? ` (${where})` : ''}${stacks}${duration}${needs}${boost}`;
+ }
+ 
+@@ -92,11 +92,11 @@ export function explainEffect(effect: Effect): JSX.Element {
+   const t = currentT().explain;
+   return (
+     <InfoBody
+-      title={effect.source.name}
+-      kind={`${effect.source.kind}${effect.source.condition ? ` · ${effect.source.condition}` : ''}`}
++      title={effect.source.kind==='talent' ? currentNames().talent(effect.source.name) : effect.source.kind==='potential' ? currentNames().potential(effect.source.name) : effect.source.kind==='gear-set' ? currentNames().set(effect.item??effect.source.name,effect.source.name) : currentNames().skill(effect.source.name)}
++      kind={`${currentT().notes.kind[effect.source.kind] ?? effect.source.kind}${effect.source.condition ? ` · ${jpText(effect.source.condition)}` : ''}`}
+       source={effect.revid ? t.revid(effect.revid) : undefined}
+     >
+-      {effect.text && <p className="infocard__text">{effect.text}</p>}
++      {effect.text && <p className="infocard__text">{jpText(effect.text)}</p>}
+       {effect.apply.length > 0 && (
+         <ul className="infocard__list">
+           {effect.apply.map((apply, index) => (
+@@ -110,7 +110,7 @@ export function explainEffect(effect: Effect): JSX.Element {
+       {effect.stale && (
+         <p className="infocard__meta">{t.stale}</p>
+       )}
+-      <p className="infocard__meta">{t.confidence(effect.confidence, effect.evidence ?? null)}</p>
++      <p className="infocard__meta">{t.confidence(displayLabel(effect.confidence), effect.evidence ?? null)}</p>
+       {effect.note && <p className="infocard__meta">{effect.note}</p>}
+     </InfoBody>
+   );
+@@ -146,7 +146,7 @@ export function explainSkill(
+       source={`${n.operator(operator.key, operator.name)}${operator.revid ? ` · ${t.revid(operator.revid)}` : ''}`}
+     >
+       {extra?.at != null && <p className="infocard__meta">{t.at(extra.at)}</p>}
+-      {skill.text && <p className="infocard__text">{skill.text}</p>}
++      {skill.text && <p className="infocard__text">{jpText(skill.text)}</p>}
+ 
+       {rows.length > 0 && (
+         <table className="infocard__stats">
+@@ -161,8 +161,8 @@ export function explainSkill(
+                     ? `${value} s`
+                     : String(value);
+               return (
+-                <tr key={stat.label}>
+-                  <td>{stat.label}</td>
++                <tr key={displayLabel(stat.label)}>
++                  <td>{displayLabel(stat.label)}</td>
+                   <td>{shown}</td>
+                 </tr>
+               );
+diff --git a/app/src/i18n/index.ts b/app/src/i18n/index.ts
+index 96f50ba..c58f08e 100644
+--- a/app/src/i18n/index.ts
++++ b/app/src/i18n/index.ts
+@@ -1,61 +1,17 @@
+-/**
+- * The interface language.
+- *
+- * Picked from the browser on the first visit, then remembered in
+- * `localStorage` (a per-viewer convenience: a blocked storage just means
+- * asking the browser again). Components read strings through `useT()`, which
+- * also re-renders them when the language changes. Helpers called while such
+- * a component renders — tooltips, message formatting — use `currentT()`.
+- */
+-
++/** The integrated calculator uses only Japanese. Stored engine identifiers stay unchanged. */
+ import { create } from 'zustand';
++import type { Strings } from './en.js';
++import { ja } from './ja.js';
+ 
+-import { en, type Strings } from './en.js';
+-import { ru } from './ru.js';
+-
++// Retain the upstream type for code paths that reference English-language original docs.
+ export type Lang = 'en' | 'ru';
+-export const LANGS: Lang[] = ['en', 'ru'];
+-
+-const KEY = 'andresbench.lang';
+-const DICTS: Record<Lang, Strings> = { en, ru };
+-
+-function initial(): Lang {
+-  try {
+-    const saved = localStorage.getItem(KEY);
+-    if (saved === 'en' || saved === 'ru') return saved;
+-  } catch {
+-    // Storage blocked: fall through to the browser's language.
+-  }
+-  return typeof navigator !== 'undefined' && navigator.language?.toLowerCase().startsWith('ru') ? 'ru' : 'en';
+-}
+-
++export const LANGS: Lang[] = ['en'];
+ interface LangState {
+   lang: Lang;
+   setLang: (lang: Lang) => void;
+ }
+-
+-export const useLang = create<LangState>((set) => ({
+-  lang: initial(),
+-  setLang: (lang) => {
+-    try {
+-      localStorage.setItem(KEY, lang);
+-    } catch {
+-      // Not remembered this time; the choice still applies.
+-    }
+-    set({ lang });
+-  },
+-}));
+-
+-export function useT(): Strings {
+-  return DICTS[useLang((state) => state.lang)];
+-}
+-
+-export function currentT(): Strings {
+-  return DICTS[useLang.getState().lang];
+-}
+-
+-export function currentLang(): Lang {
+-  return useLang.getState().lang;
+-}
+-
++export const useLang = create<LangState>(() => ({lang: 'en', setLang: () => {}}));
++export function useT(): Strings { return ja; }
++export function currentT(): Strings { return ja; }
++export function currentLang(): Lang { return 'en'; }
+ export type { Strings };
+diff --git a/app/src/i18n/names.ts b/app/src/i18n/names.ts
+index 358b2c7..d46dae0 100644
+--- a/app/src/i18n/names.ts
++++ b/app/src/i18n/names.ts
+@@ -1,74 +1,10 @@
+-/**
+- * Game names in the interface language.
+- *
+- * The bundle is English and stays English: synergy and the effects layer
+- * match skills and sets by their English names, so the Russian ones never
+- * replace anything in the data. They are looked up only where a name is
+- * shown, from `bundle.ru.json` (official names: the wiki's `Cargo:Locales`
+- * and the client's own text, `tools/ef/names_ru.py`). Missing → English.
+- *
+- * The file is fetched once, the first time Russian is chosen (`App`).
+- */
+-
+-import { useMemo } from 'react';
+-import { create } from 'zustand';
+-
+-import { SCHEMA, type Bundle } from '@engine/index.js';
+-
+-import { currentLang, useLang } from './index.js';
+-
+-type Table = Record<string, string>;
+-
+-interface RuNames {
+-  operators: Table;
+-  skills: Table;
+-  talents: Table;
+-  potentials: Table;
+-  weapons: Table;
+-  gear: Table;
+-  sets: Table;
+-  enemies: Table;
+-  terms: Table;
+-}
+-
+-const VERSION = typeof __BUNDLE_VERSION__ === 'string' ? __BUNDLE_VERSION__ : '';
+-
+-export const useRuNames = create<{ ru: RuNames | null; requested: boolean; load: () => void }>((set, get) => ({
+-  ru: null,
+-  requested: false,
+-  load: () => {
+-    if (get().requested) return;
+-    set({ requested: true });
+-    void (async () => {
+-      try {
+-        const url = VERSION ? `data/bundle.ru.json?v=${VERSION}` : 'data/bundle.ru.json';
+-        const response = await fetch(url);
+-        if (!response.ok) return;
+-        const payload = (await response.json()) as Partial<RuNames> & { schema?: number };
+-        if (payload.schema !== SCHEMA) return;
+-        set({
+-          ru: {
+-            operators: payload.operators ?? {},
+-            skills: payload.skills ?? {},
+-            talents: payload.talents ?? {},
+-            potentials: payload.potentials ?? {},
+-            weapons: payload.weapons ?? {},
+-            gear: payload.gear ?? {},
+-            sets: payload.sets ?? {},
+-            enemies: payload.enemies ?? {},
+-            terms: payload.terms ?? {},
+-          },
+-        });
+-      } catch {
+-        // No Russian names: English ones are shown, which is the fallback anyway.
+-        // A network error is not the answer "there is no file": the next call
+-        // (a language switch, a reload of the screen) asks again.
+-        set({ requested: false });
+-      }
+-    })();
+-  },
+-}));
+-
++/** Display-only names derived by matching English and Japanese game text IDs.
++ * Engine identifiers, export strings and calculations remain unchanged.
++ * Where an exact official name was not resolved, keep the original. */
++import type { Bundle } from '@engine/index.js';
++import { JP_NAMES } from './ja-names.js';
++const get = (category: string, key: string, fallback = key): string =>
++  JP_NAMES[category]?.[key] ?? JP_NAMES[category]?.[fallback] ?? fallback;
+ export interface Names {
+   operator: (key: string, fallback: string) => string;
+   skill: (name: string) => string;
+@@ -78,50 +14,29 @@ export interface Names {
+   gear: (key: string, fallback: string) => string;
+   set: (key: string, fallback?: string) => string;
+   enemy: (key: string, fallback: string) => string;
+-  /** Glossary terms, elements, classes, skill types, tags. */
+   term: (name: string) => string;
+ }
+-
+-const ENGLISH: Names = {
+-  operator: (_key, fallback) => fallback,
+-  skill: (name) => name,
+-  talent: (name) => name,
+-  potential: (name) => name,
+-  weapon: (_key, fallback) => fallback,
+-  gear: (_key, fallback) => fallback,
+-  set: (key, fallback) => fallback ?? key,
+-  enemy: (_key, fallback) => fallback,
+-  term: (name) => name,
++const JAPANESE: Names = {
++  operator: (key,fallback) => get('operator',key,fallback),
++  skill: name => get('skill',name),
++  talent: name => get('talent',name),
++  potential: name => get('potential',name),
++  weapon: (key,fallback) => get('weapon',key,fallback),
++  gear: (key,fallback) => get('gear',key,fallback),
++  set: (key,fallback=key) => get('set',key,fallback),
++  enemy: (key,fallback) => get('enemy',key,fallback),
++  term: name => get('term',name),
+ };
+-
+-function russian(ru: RuNames): Names {
+-  return {
+-    operator: (key, fallback) => ru.operators[key] ?? fallback,
+-    skill: (name) => ru.skills[name] ?? name,
+-    talent: (name) => ru.talents[name] ?? name,
+-    potential: (name) => ru.potentials[name] ?? name,
+-    weapon: (key, fallback) => ru.weapons[key] ?? fallback,
+-    gear: (key, fallback) => ru.gear[key] ?? fallback,
+-    set: (key, fallback) => ru.sets[key] ?? fallback ?? key,
+-    enemy: (key, fallback) => ru.enemies[key] ?? fallback,
+-    term: (name) => ru.terms[name] ?? name,
+-  };
+-}
+-
+-/** Names for a component: re-renders when the language or the file arrives. */
+-export function useNames(): Names {
+-  const lang = useLang((state) => state.lang);
+-  const ru = useRuNames((state) => state.ru);
+-  return useMemo(() => (lang === 'ru' && ru ? russian(ru) : ENGLISH), [lang, ru]);
+-}
+-
+-/** For helpers called while a component that used `useNames()` renders. */
+-export function currentNames(): Names {
+-  const { ru } = useRuNames.getState();
+-  return currentLang() === 'ru' && ru ? russian(ru) : ENGLISH;
++export function useNames(): Names {return JAPANESE;}
++export function currentNames(): Names {return JAPANESE;}
++export function opName(bundle: Bundle,key: string): string {return JAPANESE.operator(key,bundle.operators[key]?.name ?? key);}
++export function jpText(text: string): string {return get('text',text);}
++/** Display labels only; original tokens are still used for .rot exports and simulation. */
++const labels: Record<string,string> = {Gloves:'グローブ',Armor:'防具',Kit:'アクセサリー',Attack:'攻撃力',AttributeBonus:'能力値補正', 'Ultimate Gain':'必殺チャージ効率',HP:'HP', 'Critical Rate':'会心率','Arts Intensity':'アーツ強度', 'Main Attribute':'主能力', 'Secondary Attribute':'副能力', 'Staggered':'ブレイク状態', 'Vulnerable':'クラッシュ', 'Stagger':'ブレイク', 'Link':'リンク','Confirmed':'確認済み','Inferred':'推定','Unknown':'不明'};
++export function displayLabel(label: string):string {
++  return labels[label] ?? JP_NAMES.term?.[label] ?? JP_NAMES.text?.[label] ?? label;
+ }
+-
+-/** An operator's shown name by key, with the bundle's English name as fallback. */
+-export function opName(bundle: Bundle, key: string): string {
+-  return currentNames().operator(key, bundle.operators[key]?.name ?? key);
++export function displayAction(token: string):string {
++  const map:Record<string,string> = {BA:'通常',FS:'重攻撃',FIN:'終撃',DIVE:'落下攻撃',BS:'戦技',CS:'連携技',ULT:'必殺技',WAIT:'待機',DODGE:'回避'};
++  return token.replace(/^(BA|FS|FIN|DIVE|BS|CS|ULT|WAIT|DODGE)/,m=>map[m]??m);
+ }
+diff --git a/app/src/messages.ts b/app/src/messages.ts
+index 4a2618e..22adaed 100644
+--- a/app/src/messages.ts
++++ b/app/src/messages.ts
+@@ -1,19 +1,7 @@
+-/**
+- * Engine messages as text for the interface.
+- *
+- * The engine emits codes with parameters (`@engine/messages`); this is the
+- * one place the app turns them into words, in the current language.
+- * Operators are shown by their names from the bundle.
+- */
+-
+-import { EN_MESSAGES, formatMessage, type Bundle, type Message } from '@engine/index.js';
+-
+-import { currentLang } from './i18n/index.js';
++import { formatMessage, type Bundle, type Message } from '@engine/index.js';
+ import { currentNames } from './i18n/names.js';
+-import { RU_MESSAGES } from './i18n/messages.ru.js';
+-
++import { JA_MESSAGES } from './i18n/messages.ja.js';
+ export function say(bundle: Bundle, message: Message): string {
+-  const catalog = currentLang() === 'ru' ? RU_MESSAGES : EN_MESSAGES;
+   const names = currentNames();
+-  return formatMessage(message, { name: (key) => names.operator(key, bundle.operators[key]?.name ?? key) }, catalog);
++  return formatMessage(message, {name:key=>names.operator(key,bundle.operators[key]?.name ?? key)}, JA_MESSAGES);
+ }
+diff --git a/app/src/styles.css b/app/src/styles.css
+index 89e3815..38fffae 100644
+--- a/app/src/styles.css
++++ b/app/src/styles.css
+@@ -1,12 +1,4 @@
+-:root {
+-  --bg: #14161a;
+-  --panel: #1c1f26;
+-  --line: #2a2f39;
+-  --text: #e6e6e6;
+-  --dim: #9099a8;
+-  --accent: #7aa2f7;
+-  color-scheme: dark;
+-}
++:root { --dim: var(--muted); }
+ 
+ * { box-sizing: border-box; }
+ 
+@@ -14,7 +6,7 @@ body {
+   margin: 0;
+   background: var(--bg);
+   color: var(--text);
+-  font: 14px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
++  font-family:var(--font);font-size:var(--t-base);line-height:1.55;
+ }
+ 
+ .shell { max-width: 1180px; margin: 0 auto; padding: 24px 16px 48px; }
+@@ -28,13 +20,13 @@ body {
+ .site__logo { display: block; width: 40px; height: 40px; flex: none; }
+ .site__logo svg { display: block; width: 100%; height: 100%; }
+ /* The SVG carries light and dark colours for the system theme; the app is always dark. */
+-.site__logo svg .line { fill: #ece9e1; }
+-.site__logo svg .gold { fill: #e0b75a; }
++.site__logo svg .line { fill: var(--text); }
++.site__logo svg .gold { fill: var(--accent-outline); }
+ .site__name { font-size: 22px; font-weight: 650; letter-spacing: -0.01em; white-space: nowrap; }
+ .site__tag { color: var(--dim); font-size: 14px; }
+ .site__alpha {
+   font-size: 11px; font-weight: 650; letter-spacing: 0.06em; text-transform: uppercase;
+-  padding: 2px 7px; border-radius: 999px; border: 1px solid #e0b75a; color: #e0b75a; white-space: nowrap;
++  padding: 2px 7px; border-radius:var(--r2); border: 1px solid var(--accent-outline); color: var(--accent-outline); white-space: nowrap;
+ }
+ .site__nav { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+ .site__nav .lang { margin-left: 8px; }
+@@ -58,18 +50,18 @@ body {
+ }
+ .controls input {
+   background: var(--panel); border: 1px solid var(--line); color: var(--text);
+-  border-radius: 8px; padding: 7px 11px; min-width: 180px; font: inherit;
++  border-radius:var(--r2); padding: 7px 11px; min-width: 180px; font: inherit;
+ }
+ .controls input:focus { outline: 2px solid var(--accent); outline-offset: -1px; }
+ 
+ .chips { display: flex; gap: 6px; flex-wrap: wrap; }
+ .chip {
+   background: var(--panel); border: 1px solid var(--line); color: var(--dim);
+-  border-radius: 999px; padding: 5px 12px; cursor: pointer; font: inherit;
++  border-radius:var(--r2); padding: 5px 12px; cursor: pointer; font: inherit;
+ }
+ .chip:hover { color: var(--text); }
+ a.chip { display: inline-block; text-decoration: none; }
+-.chip--on { color: #14161a; background: var(--accent, #7aa2f7); border-color: transparent; font-weight: 600; }
++.chip--on { color: var(--accent-ink); background: var(--accent); border-color: transparent; font-weight: 600; }
+ .count { margin-left: auto; color: var(--dim); font-variant-numeric: tabular-nums; }
+ 
+ .grid {
+@@ -81,14 +73,14 @@ a.chip { display: inline-block; text-decoration: none; }
+   display: flex; gap: 12px; padding: 12px;
+   background: var(--panel); border: 1px solid var(--line);
+   border-left: 3px solid var(--accent);
+-  border-radius: 10px;
++  border-radius:var(--r2);
+ }
+ .card__portrait { position: relative; flex: none; }
+-.card__portrait img { display: block; border-radius: 8px; background: #0e1013; }
+-.card__noicon { width: 72px; height: 72px; border-radius: 8px; background: #0e1013; }
++.card__portrait img { display: block; border-radius:var(--r2); background: var(--surface); }
++.card__noicon { width: 72px; height: 72px; border-radius:var(--r2); background: var(--surface); }
+ .card__rarity {
+   position: absolute; left: 0; bottom: -2px; right: 0; text-align: center;
+-  font-size: 9px; color: #f2c14e; letter-spacing: -1px;
++  font-size: 9px; color: var(--accent-outline); letter-spacing: -1px;
+ }
+ 
+ .card__body { min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+@@ -107,9 +99,9 @@ a.chip { display: inline-block; text-decoration: none; }
+ 
+ .tag {
+   font-size: 10px; padding: 1px 6px; border-radius: 4px;
+-  background: #262b34; color: var(--dim); border: 1px solid var(--line);
++  background: var(--surface-strong); color: var(--dim); border: 1px solid var(--line);
+ }
+-.tag--soft { background: #3a2f1a; color: #e0b050; border-color: #54432233; }
++.tag--soft { background: var(--accent-soft); color: var(--accent-outline); border-color: var(--line); }
+ 
+ .empty { color: var(--dim); padding: 32px 0; text-align: center; }
+ 
+@@ -122,18 +114,18 @@ a.chip { display: inline-block; text-decoration: none; }
+ .foot__src { font-size: 11px; }
+ 
+ .error {
+-  background: #2a1a1a; border: 1px solid #5a2a2a; color: #ffb4b4;
+-  padding: 12px; border-radius: 8px; white-space: pre-wrap;
++  background: var(--warn-surface); border: 1px solid var(--warn-outline); color: var(--warn);
++  padding: 12px; border-radius:var(--r2); white-space: pre-wrap;
+ }
+ code { background: var(--panel); padding: 2px 6px; border-radius: 4px; }
+ 
+ /* ---------------------------------------------------------- build editor */
+ 
+ .card { cursor: pointer; transition: border-color .12s, transform .12s; }
+-.card:hover { transform: translateY(-1px); }
++.card:hover {  }
+ .card:focus-visible { outline: 2px solid var(--accent); }
+ .card--owned .card__portrait::after {
+-  content: ''; position: absolute; inset: -3px; border-radius: 10px;
++  content: ''; position: absolute; inset: -3px; border-radius:var(--r2);
+   border: 1px solid var(--accent); opacity: .5; pointer-events: none;
+ }
+ 
+@@ -141,7 +133,7 @@ code { background: var(--panel); padding: 2px 6px; border-radius: 4px; }
+   display: flex; align-items: center; gap: 14px; margin-bottom: 20px;
+   padding-bottom: 14px; border-bottom: 1px solid var(--line);
+ }
+-.editor__head img { border-radius: 8px; background: #0e1013; }
++.editor__head img { border-radius:var(--r2); background: var(--surface); }
+ .editor__head h2 { margin: 0; font-size: 20px; }
+ 
+ .editor__grid {
+@@ -150,7 +142,7 @@ code { background: var(--panel); padding: 2px 6px; border-radius: 4px; }
+ }
+ .panel {
+   background: var(--panel); border: 1px solid var(--line);
+-  border-radius: 10px; padding: 14px;
++  border-radius:var(--r2); padding: 14px;
+ }
+ .panel--wide { grid-column: span 2; }
+ .panel--full { margin-top: 12px; }
+@@ -165,38 +157,38 @@ code { background: var(--panel); padding: 2px 6px; border-radius: 4px; }
+ .inline { flex-direction: row; align-items: center; gap: 6px; margin-top: 8px; }
+ .check { flex-direction: row !important; align-items: center; gap: 6px; }
+ input[type=number], select {
+-  background: #0e1013; border: 1px solid var(--line); color: var(--text);
+-  border-radius: 6px; padding: 5px 7px; font: inherit; max-width: 100%;
++  background: var(--surface); border: 1px solid var(--line); color: var(--text);
++  border-radius:var(--r2); padding: 5px 7px; font: inherit; max-width: 100%;
+ }
+ input[type=number] { width: 62px; }
+ select { width: 100%; }
+ 
+ .origin { font-size: 9px; padding: 1px 5px; border-radius: 3px; margin-left: 4px; }
+-.origin--profile { background: #17351f; color: #74c98a; }
+-.origin--manual  { background: #33301a; color: #d4bd6a; }
+-.origin--default { background: #2a2a2f; color: #8b8b96; }
++.origin--profile { background: var(--surface); color: var(--green); }
++.origin--manual  { background: var(--accent-soft); color: var(--warn); }
++.origin--default { background: var(--surface); color: var(--muted); }
+ 
+ .hint { font-size: 11px; color: var(--dim); margin: 8px 0 0; line-height: 1.45; }
+-.hint--warn { color: #d4a05a; }
++.hint--warn { color: var(--warn); }
+ 
+ .slots { display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); }
+-.slot { border: 1px solid var(--line); border-radius: 8px; padding: 9px; background: #0e1013; }
++.slot { border: 1px solid var(--line); border-radius:var(--r2); padding: 9px; background: var(--surface); }
+ .slot__head { display: flex; justify-content: space-between; align-items: center;
+   font-size: 10px; color: var(--dim); text-transform: uppercase; letter-spacing: .05em; }
+ .slot__tier { display: flex; align-items: center; gap: 4px; text-transform: none; }
+ .slot__tier select { width: 48px; }
+ .slot__body { display: flex; align-items: center; gap: 8px; margin: 8px 0; }
+-.slot__body img { border-radius: 6px; flex: none; }
++.slot__body img { border-radius:var(--r2); flex: none; }
+ .slot__stats { list-style: none; margin: 0; padding: 0; font-size: 11px; }
+ .stat { display: flex; justify-content: space-between; gap: 6px; padding: 1px 0; color: var(--dim); }
+ .stat b { color: var(--text); font-weight: 500; }
+-.stat--foreign { color: #d47a7a; }
+-.warn { font-size: 9px; color: #d47a7a; }
++.stat--foreign { color: var(--warn); }
++.warn { font-size: 9px; color: var(--warn); }
+ 
+ .sets { list-style: none; margin: 10px 0 0; padding: 0; display: flex; gap: 8px; flex-wrap: wrap; }
+-.set { font-size: 11px; color: var(--dim); background: #0e1013;
+-  border: 1px solid var(--line); border-radius: 6px; padding: 3px 8px; }
+-.set--on { color: #74c98a; border-color: #2c5c3a; }
++.set { font-size: 11px; color: var(--dim); background: var(--surface);
++  border: 1px solid var(--line); border-radius:var(--r2); padding: 3px 8px; }
++.set--on { color: var(--green); border-color: var(--green); }
+ 
+ .stats, .damage { width: 100%; border-collapse: collapse; font-size: 12px; }
+ .stats td, .damage td, .damage th { padding: 4px 6px; border-bottom: 1px solid var(--line); }
+@@ -208,9 +200,9 @@ select { width: 100%; }
+   font-variant-numeric: tabular-nums;
+ }
+ 
+-.conf--confirmed { color: #74c98a; }
+-.conf--inferred  { color: #d4bd6a; }
+-.conf--unknown   { color: #d47a7a; }
++.conf--confirmed { color: var(--green); }
++.conf--inferred  { color: var(--warn); }
++.conf--unknown   { color: var(--warn); }
+ 
+ .breakdown { list-style: none; margin: 6px 0; padding: 0; font-size: 11px; }
+ .breakdown li { display: flex; gap: 8px; align-items: baseline; padding: 2px 0; }
+@@ -219,15 +211,15 @@ select { width: 100%; }
+ .breakdown em { color: var(--dim); font-style: normal; font-size: 10px; }
+ 
+ .warnings, .unaccounted ul { list-style: none; margin: 8px 0 0; padding: 0;
+-  font-size: 11px; color: #d4a05a; }
++  font-size: 11px; color: var(--warn); }
+ .warnings li, .unaccounted li { padding: 1px 0; }
+ /* Skipped optional steps: what the rotation asked for, not a warning. */
+ .panel__sub { margin: 10px 0 0; font-size: 11px; font-weight: 600; color: var(--dim); }
+ .warnings--skipped { margin-top: 4px; color: var(--dim); }
+-.unaccounted { margin-top: 12px; padding: 10px; border-radius: 8px;
+-  background: #221c12; font-size: 11px; }
+-.unaccounted { border-color: #3d3020; }
+-.unaccounted b { color: #d4a05a; }
++.unaccounted { margin-top: 12px; padding: 10px; border-radius:var(--r2);
++  background: var(--warn-surface); font-size: 11px; }
++.unaccounted { border-color: var(--warn-outline); }
++.unaccounted b { color: var(--warn); }
+ .controls--small { margin-top: -6px; font-size: 11px; }
+ .controls--small .chip { cursor: pointer; }
+ 
+@@ -236,7 +228,7 @@ select { width: 100%; }
+ .track { display: flex; flex-direction: column; gap: 12px; }
+ .track__scroll {
+   overflow-x: auto; overflow-y: hidden; cursor: crosshair;
+-  background: var(--panel); border: 1px solid var(--line); border-radius: 10px;
++  background: var(--panel); border: 1px solid var(--line); border-radius:var(--r2);
+   padding: 10px 0 12px;
+ }
+ .track__inner { position: relative; min-height: 120px; }
+@@ -255,10 +247,10 @@ select { width: 100%; }
+ .span {
+   position: absolute; height: 15px; border-radius: 3px; font-size: 9px;
+   padding: 0 5px; line-height: 15px; white-space: nowrap; overflow: hidden;
+-  background: #24303c; color: #8fb8d8; border: 1px solid #31465a;
++  background: var(--surface-strong); color: var(--text); border: 1px solid var(--line);
+ }
+ .span--open {
+-  background: repeating-linear-gradient(90deg, #24303c 0 6px, #1e2832 6px 12px);
++  background: repeating-linear-gradient(90deg, var(--surface-strong) 0 6px, var(--surface) 6px 12px);
+   border-style: dashed;
+ }
+ 
+@@ -276,50 +268,50 @@ select { width: 100%; }
+    full), the combo's cooldown in white (bright when it is back). */
+ .ultbar, .combobar {
+   position: absolute; left: 64px; right: 8px; height: 2px;
+-  background: #11161c; border-radius: 1px; overflow: hidden;
++  background: var(--surface); border-radius: 1px; overflow: hidden;
+ }
+ .ultbar { bottom: 2px; }
+ .combobar { bottom: 5px; }
+-.ultbar__fill { display: block; height: 100%; background: #7a6634; }
+-.ultbar--full .ultbar__fill { background: #ffd66b; box-shadow: 0 0 4px #ffd66b; }
+-.combobar__fill { display: block; height: 100%; background: #555b63; }
+-.combobar--ready .combobar__fill { background: #ffffff; box-shadow: 0 0 4px #ffffff; }
++.ultbar__fill { display: block; height: 100%; background: var(--accent-outline); }
++.ultbar--full .ultbar__fill { background: var(--accent);  }
++.combobar__fill { display: block; height: 100%; background: var(--control-line); }
++.combobar--ready .combobar__fill { background: var(--text);  }
+ .ultbar--full, .combobar--ready { overflow: visible; }
+ .lane__body { position: absolute; left: 0; right: 0; top: 0; height: 100%; }
+ .lane { position: relative; }
+ .act {
+   position: absolute; top: 4px; height: 21px; border-radius: 4px;
+-  background: #1d2531; border: 1px solid; border-left-width: 3px;
++  background: var(--panel); border: 1px solid; border-left-width: 3px;
+   font-size: 10px; line-height: 19px; padding: 0 5px; color: var(--text);
+   white-space: nowrap; overflow: hidden; cursor: pointer;
+ }
+-.act:hover { background: #26303e; }
+-.act--bad { background: #3a2020; border-color: #7a3a3a !important; }
++.act:hover { background: var(--surface-strong); }
++.act--bad { background: var(--warn-surface); border-color: var(--warn-outline) !important; }
+ /* The operator busy in the background after the press lets go: a pale tail. */
+ .act--tail {
+   --hatch: repeating-linear-gradient(135deg, rgba(255, 255, 255, .07) 0 3px, transparent 3px 7px);
+-  background: linear-gradient(to right, #1d2531 var(--solid), transparent var(--solid)), var(--hatch);
++  background: linear-gradient(to right, var(--panel) var(--solid), transparent var(--solid)), var(--hatch);
+ }
+-.act--tail:hover { background: linear-gradient(to right, #26303e var(--solid), rgba(38, 48, 62, .5) var(--solid)), var(--hatch); }
+-.act--tail.act--bad { background: linear-gradient(to right, #3a2020 var(--solid), rgba(58, 32, 32, .5) var(--solid)), var(--hatch); }
++.act--tail:hover { background: linear-gradient(to right, var(--surface-strong) var(--solid), rgba(38, 48, 62, .5) var(--solid)), var(--hatch); }
++.act--tail.act--bad { background: linear-gradient(to right, var(--warn-surface) var(--solid), rgba(58, 32, 32, .5) var(--solid)), var(--hatch); }
+ /* A hit of the step, at its time from the client's frames: may fall past the block. */
+ .act-hit {
+-  position: absolute; top: 24px; width: 1px; height: 5px; background: #ffd66b;
++  position: absolute; top: 24px; width: 1px; height: 5px; background: var(--accent);
+   pointer-events: none; z-index: 1;
+ }
+ /* A combo written before its cooldown ends: the wait before the press. */
+ .act-wait {
+-  position: absolute; top: 14px; height: 0; border-top: 1px dashed #7a6a3a;
++  position: absolute; top: 14px; height: 0; border-top: 1px dashed var(--accent-outline);
+   pointer-events: auto; cursor: help;
+ }
+ 
+ .playhead {
+-  position: absolute; top: 0; bottom: 0; width: 2px; background: #ffb400;
++  position: absolute; top: 0; bottom: 0; width: 2px; background: var(--accent);
+   pointer-events: none; z-index: 3;
+ }
+ .playhead::before {
+   content: ''; position: absolute; top: -2px; left: -4px;
+-  border: 5px solid transparent; border-top-color: #ffb400;
++  border: 5px solid transparent; border-top-color: var(--accent);
+ }
+ 
+ /* Track ¾, damage ¼: both on one screen. Narrow windows stack them. */
+@@ -332,8 +324,8 @@ select { width: 100%; }
+ /* Stack counters: stacks are spent, not waited out, so no bars. */
+ .stacks { position: relative; margin-bottom: 2px; }
+ .stackrow {
+-  position: relative; background: #171b21;
+-  border-top: 1px solid #222831;
++  position: relative; background: var(--surface);
++  border-top: 1px solid var(--line);
+ }
+ .stackrow__label {
+   position: sticky; left: 0; z-index: 2; width: 150px; box-sizing: border-box;
+@@ -344,15 +336,15 @@ select { width: 100%; }
+ .stackbar { position: absolute; bottom: 3px; border-radius: 2px 2px 0 0; opacity: .75; }
+ .stackrow__eaten {
+   position: absolute; top: 3px; transform: translateX(-50%);
+-  font-size: 10px; color: #ff8a8a; font-weight: 700; z-index: 3;
+-  background: #2a1a1a; border: 1px solid #5a2a2a; border-radius: 3px;
++  font-size: 10px; color: var(--warn); font-weight: 700; z-index: 3;
++  background: var(--warn-surface); border: 1px solid var(--warn-outline); border-radius: 3px;
+   padding: 0 3px; line-height: 13px;
+ }
+ 
+ /* SP: three bars of a hundred, as in the game. */
+ .sp {
+-  position: relative; margin-bottom: 8px; background: #141a20;
+-  border-top: 1px solid #222831; border-bottom: 1px solid var(--line);
++  position: relative; margin-bottom: 8px; background: var(--surface);
++  border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
+ }
+ .sp__label {
+   position: sticky; left: 0; z-index: 2; width: 150px; box-sizing: border-box;
+@@ -361,43 +353,43 @@ select { width: 100%; }
+ }
+ .sp__divider {
+   position: absolute; left: 150px; right: 0; height: 0; z-index: 3;
+-  border-top: 1px dashed #5a6675;
++  border-top: 1px dashed var(--control-line);
+ }
+ .sp__divider span {
+-  position: absolute; left: -34px; top: -7px; font-size: 9px; color: #6b7787;
++  position: absolute; left: -34px; top: -7px; font-size: 9px; color: var(--muted);
+ }
+-.sp__seg { position: absolute; bottom: 0; background: #4a86b0; opacity: .9; }
++.sp__seg { position: absolute; bottom: 0; background: var(--shift-a); opacity: .9; }
+ 
+ /* ------------------------------------------------------- tooltips (E4) */
+ 
+ .infocard {
+   position: fixed; z-index: 999; pointer-events: none;
+-  background: #0f1318; border: 1px solid #333c47; border-radius: 8px;
++  background: var(--panel); border: 1px solid var(--control-line); border-radius:var(--r2);
+   padding: 10px 12px; font-size: 11px; line-height: 1.45;
+-  box-shadow: 0 8px 24px #0009;
++  
+ }
+ .infocard__head { display: flex; gap: 8px; align-items: baseline; margin-bottom: 5px; }
+ .infocard__head b { font-size: 12px; }
+ .infocard__kind { font-size: 9px; color: var(--dim); }
+-.infocard__text { margin: 0 0 6px; color: #cbd3dd; white-space: pre-wrap; }
++.infocard__text { margin: 0 0 6px; color: var(--text); white-space: pre-wrap; }
+ .infocard__meta { margin: 4px 0 0; color: var(--dim); font-size: 10px; }
+-.infocard__good { margin: 4px 0 0; color: #74c98a; font-size: 10px; }
+-.infocard__bad { margin: 4px 0 0; color: #ff8a8a; font-size: 10px; }
++.infocard__good { margin: 4px 0 0; color: var(--green); font-size: 10px; }
++.infocard__bad { margin: 4px 0 0; color: var(--warn); font-size: 10px; }
+ .infocard__source {
+-  margin-top: 7px; padding-top: 5px; border-top: 1px solid #242c36;
+-  color: #6b7787; font-size: 9px;
++  margin-top: 7px; padding-top: 5px; border-top: 1px solid var(--line);
++  color: var(--muted); font-size: 9px;
+ }
+-.infocard__list { margin: 4px 0 0; padding-left: 14px; color: #cbd3dd; font-size: 10px; }
++.infocard__list { margin: 4px 0 0; padding-left: 14px; color: var(--text); font-size: 10px; }
+ .infocard__list li { margin: 1px 0; }
+ 
+ /* Effects panel: three record states — in stats, from the track, not modelled. */
+ .effects { display: flex; flex-direction: column; gap: 8px; }
+ .effects__group > b { font-size: 10px; color: var(--dim); text-transform: uppercase; letter-spacing: 0.04em; }
+ .effects__list { list-style: none; margin: 3px 0 0; padding: 0; }
+-.effects__list li { display: flex; gap: 6px; align-items: baseline; padding: 2px 0; border-bottom: 1px solid #1b2027; }
++.effects__list li { display: flex; gap: 6px; align-items: baseline; padding: 2px 0; border-bottom: 1px solid var(--line); }
+ .effects__list li:last-child { border-bottom: 0; }
+ .effects__name { flex: 1; }
+-.effects__value { color: #cbd3dd; font-variant-numeric: tabular-nums; }
++.effects__value { color: var(--text); font-variant-numeric: tabular-nums; }
+ .effects__cond { font-size: 9px; color: var(--dim); }
+ .effects__list select { width: auto; min-width: 56px; padding: 2px 4px; font-size: 11px; }
+ .effects--off .effects__name { color: var(--dim); }
+@@ -413,31 +405,31 @@ select { width: 100%; }
+ .spbar {
+   display: flex; align-items: center; gap: 4px; cursor: help;
+   padding: 6px 10px; background: var(--panel);
+-  border: 1px solid var(--line); border-radius: 8px;
++  border: 1px solid var(--line); border-radius:var(--r2);
+ }
+ .spbar__seg {
+-  width: 96px; height: 13px; background: #11161c;
+-  border: 1px solid #2b3540; border-radius: 3px; overflow: hidden;
++  width: 96px; height: 13px; background: var(--surface);
++  border: 1px solid var(--line); border-radius: 3px; overflow: hidden;
+ }
+-.spbar__seg--full { border-color: #d8a83a; }
+-.spbar__fill { height: 100%; background: linear-gradient(180deg, #6fb0d8, #3f7ea6); }
+-.spbar__seg--full .spbar__fill { background: linear-gradient(180deg, #ffd66b, #e0a72e); }
++.spbar__seg--full { border-color: var(--accent-outline); }
++.spbar__fill { height: 100%; background:var(--shift-a); }
++.spbar__seg--full .spbar__fill { background:var(--accent); }
+ .spbar__value {
+   font-size: 11px; color: var(--dim); font-variant-numeric: tabular-nums;
+   min-width: 30px; text-align: right;
+ }
+ 
+-.span__level { color: #d8a25a; font-weight: 700; }
+-.span__mark { font-style: normal; color: #7d8896; }
++.span__level { color: var(--accent-outline); font-weight: 700; }
++.span__mark { font-style: normal; color: var(--muted); }
+ .act__open {
+   position: absolute; right: 2px; top: 2px; width: 4px; height: 4px;
+-  border-radius: 50%; background: #74c98a;
++  border-radius: 50%; background: var(--green);
+ }
+ .act { position: absolute; }
+ 
+ /* --------------------------------------------------- rotation editor */
+ 
+-.palette { display: flex; align-items: baseline; gap: 8px; padding: 5px 0; border-bottom: 1px solid #1b2027; }
++.palette { display: flex; align-items: baseline; gap: 8px; padding: 5px 0; border-bottom: 1px solid var(--line); }
+ .palette:last-of-type { border-bottom: 0; }
+ .palette__who { display: flex; align-items: center; gap: 5px; min-width: 132px; font-size: 12px; }
+ .palette__keys { display: flex; gap: 4px; flex-wrap: wrap; }
+@@ -451,42 +443,42 @@ select { width: 100%; }
+ 
+ .step {
+   display: flex; align-items: center; gap: 8px; padding: 4px 8px;
+-  border: 1px solid transparent; border-radius: 6px; cursor: grab; font-size: 12px;
++  border: 1px solid transparent; border-radius:var(--r2); cursor: grab; font-size: 12px;
+ }
+-.step:hover { background: #0e1013; }
+-.step--on { border-color: var(--accent); background: #0e1013; }
+-.step--bad { border-left: 3px solid #d47a7a; }
++.step:hover { background: var(--surface); }
++.step--on { border-color: var(--accent); background: var(--surface); }
++.step--bad { border-left: 3px solid var(--warn); }
+ .step--skipped .step__kind { opacity: .5; text-decoration: line-through; }
+ .step__no { width: 20px; color: var(--dim); font-variant-numeric: tabular-nums; text-align: right; }
+ .step__actor { min-width: 108px; }
+ .step__kind {
+   font-weight: 600; font-variant-numeric: tabular-nums;
+-  background: #262b34; border-radius: 4px; padding: 1px 6px;
++  background: var(--surface-strong); border-radius: 4px; padding: 1px 6px;
+ }
+ .step__note { color: var(--dim); font-size: 11px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+-.step__warn { color: #d47a7a; font-weight: 700; }
+-.step__grip { margin-left: auto; color: #3a4049; }
++.step__warn { color: var(--warn); font-weight: 700; }
++.step__grip { margin-left: auto; color: var(--muted); }
+ 
+ .step__edit {
+   display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+   padding: 6px 8px 10px 28px; font-size: 11px; color: var(--dim);
+ }
+ .step__noteinput {
+-  flex: 1; min-width: 180px; background: #0e1013; border: 1px solid var(--line);
+-  color: var(--text); border-radius: 6px; padding: 4px 7px; font: inherit;
++  flex: 1; min-width: 180px; background: var(--surface); border: 1px solid var(--line);
++  color: var(--text); border-radius:var(--r2); padding: 4px 7px; font: inherit;
+ }
+ 
+ .act--picked { outline: 2px solid var(--accent); outline-offset: 1px; }
+ 
+ input[type=text].wide { width: 260px; }
+ input[type=text] {
+-  background: #0e1013; border: 1px solid var(--line); color: var(--text);
+-  border-radius: 6px; padding: 5px 7px; font: inherit;
++  background: var(--surface); border: 1px solid var(--line); color: var(--text);
++  border-radius:var(--r2); padding: 5px 7px; font: inherit;
+ }
+ 
+ .export {
+-  width: 100%; margin-top: 8px; background: #0e1013; color: var(--text);
+-  border: 1px solid var(--line); border-radius: 8px; padding: 10px;
++  width: 100%; margin-top: 8px; background: var(--surface); color: var(--text);
++  border: 1px solid var(--line); border-radius:var(--r2); padding: 10px;
+   font: 12px/1.5 ui-monospace, SFMono-Regular, Menlo, monospace; resize: vertical;
+ }
+ 
+@@ -502,7 +494,7 @@ input[type=text] {
+ 
+ .trackhead__side {
+   display: flex; flex-direction: column; gap: 8px;
+-  background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 12px;
++  background: var(--panel); border: 1px solid var(--line); border-radius:var(--r2); padding: 12px;
+ }
+ .trackhead__title { display: flex; align-items: center; gap: 10px; }
+ .trackhead__title h1 { margin: 0; font-size: 15px; font-weight: 650; }
+@@ -516,7 +508,7 @@ input[type=text] {
+ 
+ .roster {
+   display: flex; flex-direction: column; gap: 8px; min-width: 0;
+-  background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 12px;
++  background: var(--panel); border: 1px solid var(--line); border-radius:var(--r2); padding: 12px;
+ }
+ .roster__tiles {
+   display: grid; gap: 6px; align-content: start;
+@@ -528,10 +520,10 @@ input[type=text] {
+ .tile {
+   position: relative; aspect-ratio: 1; padding: 3px; cursor: grab;
+   display: flex; align-items: center; justify-content: center;
+-  background: #0e1013; border: 1px solid var(--line); border-bottom: 2px solid var(--accent);
+-  border-radius: 8px; transition: transform .1s, border-color .1s;
++  background: var(--surface); border: 1px solid var(--line); border-bottom: 2px solid var(--accent);
++  border-radius:var(--r2); transition: transform .1s, border-color .1s;
+ }
+-.tile:hover { transform: translateY(-1px); border-color: var(--accent); }
++.tile:hover {  border-color: var(--accent); }
+ .tile:active { cursor: grabbing; }
+ .tile img { width: 100%; height: 100%; object-fit: cover; border-radius: 5px; }
+ .tile--in { box-shadow: 0 0 0 2px var(--accent); }
+@@ -539,7 +531,7 @@ input[type=text] {
+ .tile__name { font-size: 10px; color: var(--dim); }
+ .tile__slot {
+   position: absolute; right: 2px; bottom: 2px; font-size: 9px; font-weight: 700;
+-  background: #000c; color: #fff; border-radius: 3px; padding: 0 3px; line-height: 13px;
++  background: var(--section); color: var(--section-ink); border-radius: 3px; padding: 0 3px; line-height: 13px;
+ }
+ 
+ /* ------------------------------------------------- slider and slots */
+@@ -552,7 +544,7 @@ input[type=text] {
+ 
+ .track__ruler {
+   height: 22px; cursor: ew-resize;
+-  background: linear-gradient(180deg, #20252e, #1a1e25);
++  background:var(--surface);
+   border-bottom: 1px solid var(--line);
+ }
+ .track__ruler .tick { top: 3px; }
+@@ -561,13 +553,13 @@ input[type=text] {
+ .playhead::before { top: -10px; left: -5px; border-width: 6px; }
+ .playhead__time {
+   position: absolute; top: -10px; left: 8px; font-size: 9px; line-height: 12px;
+-  background: #ffb400; color: #14161a; font-weight: 700; padding: 0 3px; border-radius: 3px;
++  background: var(--accent); color: var(--accent-ink); font-weight: 700; padding: 0 3px; border-radius: 3px;
+   font-variant-numeric: tabular-nums; white-space: nowrap;
+ }
+ 
+ .lane__slot {
+   font-size: 9px; font-weight: 700; color: var(--dim); font-variant-numeric: tabular-nums;
+-  background: #262b34; border-radius: 3px; padding: 0 3px; line-height: 14px;
++  background: var(--surface-strong); border-radius: 3px; padding: 0 3px; line-height: 14px;
+ }
+ /* Who starts controlled: a radio at the end of the lane head. Hollow when the track picked. */
+ .controldot {
+@@ -575,17 +567,17 @@ input[type=text] {
+   border-radius: 50%; border: 1px solid var(--dim); background: transparent; cursor: pointer;
+ }
+ .controldot:disabled { cursor: default; }
+-.controldot--on { border-color: #e8edf3; background: #e8edf3; }
+-.controldot--auto { background: radial-gradient(circle, #e8edf3 0 2px, transparent 3px); }
++.controldot--on { border-color: var(--text); background: var(--text); }
++.controldot--auto { background: radial-gradient(circle, var(--text) 0 2px, transparent 3px); }
+ /* Who is controlled when: a thin line under the lane's actions. */
+ .lane__control {
+   position: absolute; bottom: 1px; height: 2px; border-radius: 1px;
+-  background: #e8edf38c; pointer-events: auto;
++  background: var(--control-line); pointer-events: auto;
+ }
+ .lane__head--drag { cursor: grab; }
+ .lane__head--drag:active { cursor: grabbing; }
+-.lane--drop { background: #7aa2f71f; box-shadow: inset 0 0 0 1px var(--accent); }
+-.lane--drop .lane__head { background: #22304a; }
++.lane--drop { background: var(--accent-soft); box-shadow: inset 0 0 0 1px var(--accent); }
++.lane--drop .lane__head { background: var(--accent-soft); }
+ .lane--empty .lane__head { font-size: 10px; border: 1px dashed var(--line); border-left: 0; border-right: 0; }
+ 
+ /* -------------------------------------------------- combo priority */
+@@ -593,11 +585,11 @@ input[type=text] {
+ .priority__row { display: flex; gap: 10px; }
+ .priority__item {
+   position: relative; display: flex; flex-direction: column; align-items: center; gap: 2px;
+-  cursor: grab; padding: 4px; border-radius: 8px; border: 1px solid transparent;
++  cursor: grab; padding: 4px; border-radius:var(--r2); border: 1px solid transparent;
+ }
+ .priority__item:hover { border-color: var(--line); }
+ .priority__item--drag { opacity: .4; }
+-.priority__item img { border-radius: 50%; background: #0e1013; border: 2px solid #3a4250; }
++.priority__item img { border-radius: 50%; background: var(--surface); border: 2px solid var(--line); }
+ .priority__no { font-size: 11px; color: var(--dim); font-weight: 600; }
+ .linkish {
+   background: none; border: 0; padding: 0; color: var(--accent); cursor: pointer; font: inherit;
+@@ -614,35 +606,35 @@ input[type=text] {
+   background: transparent; border-style: dashed !important; border-left-width: 1px;
+   color: var(--dim); opacity: .75; text-align: center; padding: 0;
+ }
+-.act--ghost:hover { opacity: 1; color: var(--text); background: #26303e; }
++.act--ghost:hover { opacity: 1; color: var(--text); background: var(--surface-strong); }
+ /* An optional step (~) the game would not let be pressed: not played, takes no time. */
+ .act--skipped { opacity: .45; text-decoration: line-through; }
+ 
+ /* ------------------------------------------------------------ damage */
+ 
+-.infocard__damage { margin-top: 8px; padding-top: 6px; border-top: 1px solid #242c36; color: #cbd3dd; }
+-.infocard__damage b { color: #ffd66b; font-size: 12px; font-variant-numeric: tabular-nums; }
++.infocard__damage { margin-top: 8px; padding-top: 6px; border-top: 1px solid var(--line); color: var(--text); }
++.infocard__damage b { color: var(--accent); font-size: 12px; font-variant-numeric: tabular-nums; }
+ .dmg__head { display: flex; gap: 22px; margin-bottom: 10px; }
+ .dmg__head div { display: flex; flex-direction: column; }
+-.dmg__head b { font-size: 20px; font-variant-numeric: tabular-nums; color: #ffd66b; font-weight: 650; }
++.dmg__head b { font-size: 20px; font-variant-numeric: tabular-nums; color: var(--accent); font-weight: 650; }
+ .dmg__head span { font-size: 10px; color: var(--dim); text-transform: uppercase; letter-spacing: .05em; }
+ .dmg__bars { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+ .dmg__bars li { display: grid; grid-template-columns: minmax(0, 90px) 1fr auto; gap: 8px; align-items: center; font-size: 11px; }
+ .dmg__name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+ .dmg .dmg__head { flex-wrap: wrap; gap: 8px 18px; }
+-.dmg__bar { height: 8px; background: #11161c; border-radius: 4px; overflow: hidden; }
+-.dmg__bar i { display: block; height: 100%; background: linear-gradient(90deg, #e0a72e, #ffd66b); }
++.dmg__bar { height: 8px; background: var(--surface); border-radius: 4px; overflow: hidden; }
++.dmg__bar i { display: block; height: 100%; background:var(--accent); }
+ .dmg__value { text-align: right; color: var(--dim); font-variant-numeric: tabular-nums; }
+ .dmg__missing { margin-top: 8px; font-size: 11px; color: var(--dim); }
+ .dmg__missing summary { cursor: pointer; }
+-.step__dmg { margin-left: auto; color: #ffd66b; font-size: 11px; font-variant-numeric: tabular-nums; }
++.step__dmg { margin-left: auto; color: var(--accent); font-size: 11px; font-variant-numeric: tabular-nums; }
+ .step__dmg + .step__warn, .step__dmg ~ .step__grip { margin-left: 8px; }
+ 
+ /* Roster import from an Enka showcase */
+ .enka { margin-bottom: 16px; }
+ .enka__form { display: flex; gap: 8px; flex-wrap: wrap; }
+ .enka__form input { flex: 1 1 260px; min-width: 0; background: var(--panel, transparent); color: var(--text);
+-  border: 1px solid var(--line, #333); border-radius: 6px; padding: 6px 10px; font: inherit; }
++  border: 1px solid var(--line); border-radius:var(--r2); padding: 6px 10px; font: inherit; }
+ .enka__form input:focus { outline: 2px solid var(--accent); outline-offset: -1px; }
+ .enka__report { margin-top: 10px; font-size: 12px; }
+ .enka__report p { margin: 0 0 6px; }
+@@ -652,12 +644,12 @@ input[type=text] {
+ .variants .chip { cursor: pointer; }
+ .variants__form { display: flex; gap: 6px; align-items: center; }
+ .variants__form input { background: var(--bg); color: var(--text); border: 1px solid var(--line);
+-  border-radius: 6px; padding: 4px 8px; font: inherit; font-size: 12px; width: 160px; }
++  border-radius:var(--r2); padding: 4px 8px; font: inherit; font-size: 12px; width: 160px; }
+ .compare__pick { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 10px; font-size: 12px; }
+ .compare td:nth-child(n+2), .compare th:nth-child(n+2) { text-align: right; }
+ .compare__divider td { color: var(--dim); font-size: 11px; padding-top: 12px; }
+-.delta--up { color: #8fcf7a; }
+-.delta--down { color: #e27a7a; }
++.delta--up { color: var(--green); }
++.delta--down { color: var(--warn); }
+ .infocard__sub { margin-top: 6px; font-size: 10px; text-transform: uppercase; letter-spacing: .05em; color: var(--dim); }
+ 
+ /* Buffs under the playhead, left of the ribbon */
+@@ -671,17 +663,118 @@ input[type=text] {
+ .buffs__empty { font-size: 10px; color: var(--dim); }
+ .buff {
+   position: relative; display: inline-flex; width: 24px; height: 24px; border-radius: 5px;
+-  background: #11161c; border: 1px solid #31465a; overflow: visible;
++  background: var(--surface); border: 1px solid var(--line); overflow: visible;
+ }
+ .buff img { border-radius: 4px; }
+-.buff--target { border-color: #8a4a4a; }
++.buff--target { border-color: var(--warn-outline); }
+ .buff__letter { margin: auto; font-size: 9px; color: var(--dim); }
+ .buff__stacks {
+   position: absolute; right: -4px; bottom: -4px; min-width: 12px; height: 12px; padding: 0 2px;
+-  border-radius: 6px; background: #ffd66b; color: #14161a; font-size: 9px; font-weight: 700;
++  border-radius:var(--r2); background: var(--accent); color: var(--accent-ink); font-size: 9px; font-weight: 700;
+   line-height: 12px; text-align: center;
+ }
+ 
+ /* The language switch */
+ .lang { display: inline-flex; gap: 4px; }
+ .foot__links { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
++
++/* C2 integrated UI: shared site tokens, consistent controls and mobile layouts. */
++.shell,.shell--wide {max-width:var(--max-width);padding:var(--s6);margin:auto;}
++.site{align-items:center;gap:var(--s4);padding-bottom:var(--s4);margin-bottom:var(--s5)}
++.site__brand{flex-wrap:wrap;gap:var(--s3)}
++.site__logo{display:none}
++.site__name{font-size:var(--t-xxl);font-weight:800;letter-spacing:0;white-space:normal}
++.site__tag,.site__alpha{font-size:var(--t-xs);letter-spacing:0}
++.site__alpha{border-color:var(--control-line);color:var(--muted)}
++.site__nav{gap:var(--s2);width:100%}
++.site__nav .chip{min-height:var(--touch-h);display:inline-flex;align-items:center;justify-content:center}
++.chip{color:var(--text);border-color:var(--control-line);font-size:var(--t-sm);min-height:var(--control-h);font-weight:650}
++.chip--on,.chip--on:hover:not(:disabled){background:var(--accent);color:var(--accent-ink);border-color:var(--accent-outline)}
++input[type=number],select,input[type=text],input[type=search]{border-color:var(--control-line);background:var(--panel);font-size:var(--t-sm);min-height:var(--control-h)}
++input[type=number]{width:76px}
++input[type=checkbox]{accent-color:var(--accent)}
++.panel,.trackhead__side,.roster{border-radius:var(--r1);border-color:var(--line);background:var(--panel);min-width:0}
++.panel h3{font-size:var(--t-base);letter-spacing:0;text-transform:none;font-weight:750;color:var(--text);border-bottom:1px solid var(--line);padding-bottom:var(--s2)}
++.trackhead__title h1,.editor__head h2{font-size:var(--t-lg);font-weight:800}
++.card{border-radius:var(--r1);border-left-color:var(--element,var(--control-line));padding:var(--s3);align-items:center}
++.card__portrait{min-width:60px;min-height:64px}
++.card__noicon{width:64px;height:64px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r1)}
++.card__name{font-size:var(--t-base);font-weight:750;flex-wrap:wrap;overflow-wrap:anywhere}
++.card__meta,.card__attrs,.card__skill{font-size:var(--t-sm);flex-wrap:wrap}
++.card__meta span{color:var(--text)!important}
++.tag{font-size:var(--t-xs);border-radius:var(--r2)}
++.card__rarity{font-size:12px;letter-spacing:0;position:relative;bottom:auto;color:var(--accent-outline);display:block}
++.card__portrait:has(.card__noicon){min-height:0}
++.card__portrait:has(.card__noicon) .card__noicon{height:45px}
++.card__portrait:has(.card__noicon) .card__rarity{margin-top:4px}
++.hint,.hint--warn,.warnings,.unaccounted,.controls--small,.counts,.foot,.foot__src{font-size:var(--t-sm);overflow-wrap:anywhere}
++.slot__head,.slot__stats,.fields label,.inline,.effects__list select,.effects__group>b{font-size:var(--t-sm);letter-spacing:0}
++.fields label{min-width:0}
++.slot__body{min-width:0}
++.panel select{min-width:0}
++.stats,.damage{font-size:var(--t-sm)}
++.stats td,.damage td,.damage th{padding:var(--s2);overflow-wrap:anywhere}
++.damage th{font-size:var(--t-xs);letter-spacing:0}
++.damage td:nth-child(3), .stats td:nth-child(2), .dmg__value,.step__dmg{font-family:var(--numeric-font);font-variant-numeric:tabular-nums}
++.dmg__head b,.infocard__damage b,.step__dmg{color:var(--text);font-family:var(--numeric-font)}
++.dmg__head b{font-size:var(--t-xl)}
++.dmg__head span,.dmg__bars li,.dmg__missing{font-size:var(--t-sm)}
++.dmg__bar i{background:var(--accent)}
++.foot a,.about a,.linkish{color:var(--link);text-decoration:underline}
++.infocard{border:1px solid var(--control-line);pointer-events:none;max-width:min(90vw,420px);max-height:80vh;overflow:hidden}
++.infocard__text,.infocard__list,.infocard__meta,.infocard__source{font-size:var(--t-xs);overflow-wrap:anywhere}
++.infocard__head b{font-size:var(--t-sm)}
++.track__scroll{max-width:100%;min-width:0}
++.trackhead__meta{flex-wrap:wrap}
++.track__panels{grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
++.grid{grid-template-columns:repeat(auto-fill,minmax(min(100%,255px),1fr))}
++.editor__grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr))}
++.palette{align-items:flex-start;flex-wrap:wrap}
++.palette__keys .chip,.trackhead__side .chip,.roster__foot .chip,.trackhead__title .chip{min-height:var(--control-h);font-size:var(--t-sm);padding:var(--s2)}
++.tile{border-radius:var(--r2);min-width:0;min-height:var(--touch-h);border-bottom-color:var(--element,var(--control-line))}
++.tile__name{font-size:var(--t-xs);overflow-wrap:anywhere;color:var(--text);white-space:normal;text-align:center}
++.step{border-radius:var(--r2);min-height:var(--touch-h);padding:var(--s2);gap:var(--s2)}
++.step__note{min-width:0}.step__kind,.step__actor{font-size:var(--t-xs)}
++.step__actor{min-width:0}
++.editor__split{grid-template-columns:repeat(2,minmax(0,1fr))}
++button.linkish{min-height:auto}.priority__item{min-height:var(--touch-h)}
++:where(button,a,input,select,textarea,[role="button"]):focus-visible{outline:2px solid var(--link);outline-offset:2px}
++@media(max-width:820px){
++ .panel--wide{grid-column:span 1}
++ .editor__split{grid-template-columns:1fr}
++ .trackhead,.track__main{grid-template-columns:minmax(0,1fr)}
++}
++@media(max-width:600px){
++ .shell,.shell--wide{padding:var(--s4) var(--s3)}
++ .site__name{font-size:var(--t-xl)}
++ .site__tag{display:block}
++ .site__nav{gap:var(--s2)}
++ .site__nav .chip{flex:1 1 42%}
++ .editor__head{flex-wrap:wrap}
++ .editor__grid,.grid{grid-template-columns:minmax(0,1fr)}
++ .panel,.trackhead__side,.roster{max-width:100%;overflow-x:auto;padding:var(--s3)}
++ .track__lane,.track,.track__main{min-width:0}
++ .palette__keys .chip{min-height:var(--touch-h)}
++ .trackhead__title{flex-wrap:wrap}
++ .controls input,.chips select,input[type=text].wide{max-width:100%}
++ .controls .count{margin-left:0}
++ .breakdown li{flex-wrap:wrap}
++ .breakdown li span:nth-child(2){min-width:0}
++ .spbar__seg{width:min(72px,17vw)}
++ .step__edit{padding-inline-start:var(--s2)}
++ .step__noteinput{min-width:0;max-width:100%}
++ .step__note{display:none}
++ .priority__row{flex-wrap:wrap}
++ .slot__head{font-size:var(--t-xs)}
++}
++@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}}
++/* Japanese labels and numeric columns: keep values readable in dense panels. */
++.editor__grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,335px),1fr))}
++.stats td:nth-child(2),.damage td:nth-child(2),.damage td:nth-child(3),.stat b{white-space:nowrap;overflow-wrap:normal;word-break:normal}
++.stats td:first-child{min-width:4.6em;overflow-wrap:normal;word-break:normal}
++.effects__list li{display:grid;grid-template-columns:minmax(7em,1fr) minmax(0,1.2fr) auto;align-items:baseline;gap:var(--s2)}
++.effects__name,.effects__value{min-width:0;overflow-wrap:break-word;word-break:normal}
++.effects__cond{display:block;font-size:var(--t-xs)}
++input[type=range], input[type=checkbox],input[type=radio]{accent-color:var(--accent)}
++@media(max-width:820px){.editor__grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,335px),1fr))}}
++@media(max-width:600px){.editor__grid{grid-template-columns:minmax(0,1fr)}.stats td{padding:var(--s1)}.effects__list li{grid-template-columns:minmax(6em,1fr) minmax(0,1.2fr) auto;gap:var(--s1)}}
+diff --git a/app/vite.config.ts b/app/vite.config.ts
+index 56e1059..406c3be 100644
+--- a/app/vite.config.ts
++++ b/app/vite.config.ts
+@@ -6,8 +6,7 @@ import { fileURLToPath, URL } from 'node:url';
+ import react from '@vitejs/plugin-react';
+ import { defineConfig } from 'vite';
+ 
+-import { enkaImport } from './enka';
+-import { staticPages } from './seo';
++
+ 
+ /**
+  * A short hash of the bundle the build ships with. The page asks for
+@@ -37,7 +36,8 @@ export default defineConfig(({ command }) => ({
+   },
+   // enkaImport: roster refresh from an Enka showcase, dev server only.
+   // staticPages: the guide as plain HTML and the sitemap, build only.
+-  plugins: [react(), enkaImport(), staticPages()],
++  base: './',
++  plugins: [react()],
+   resolve: {
+     alias: {
+       // The engine is linked as source, not as a built package: one copy of
+diff --git a/app/src/i18n/ja-names.ts b/app/src/i18n/ja-names.ts
+new file mode 100644
+index 0000000..87e7954
+--- /dev/null
++++ b/app/src/i18n/ja-names.ts
+@@ -0,0 +1,1424 @@
++export const JP_NAMES = {
++  "operator": {
++    "Akekuri": "アケクリ",
++    "Alesh": "アレッシュ",
++    "Antal": "アンタル",
++    "Arcane": "オクギ",
++    "Arclight": "アークライト",
++    "Ardelia": "アルデリア",
++    "Argent Flow": "ミンホ",
++    "Avywenna": "アイビーエナ",
++    "Camille": "カミーユ",
++    "Catcher": "キャッチャー",
++    "Chen Qianyu": "チェン・センユー",
++    "Da Pan": "ダパン",
++    "Ember": "エンバー",
++    "Endministrator (female)": "管理人（女性）",
++    "Endministrator (male)": "管理人（男性）",
++    "Estella": "エステーラ",
++    "Fluorite": "フローライト",
++    "Gilberta": "ギルベルタ",
++    "Kay": "ケーちゃん",
++    "Laevatain": "レーヴァテイン",
++    "Last Rite": "ラストライト",
++    "Lifeng": "リーフォン",
++    "Liino": "リーノ",
++    "Mi Fu": "ミ・フ",
++    "Mimino": "ミミノ",
++    "Perlica": "ペリカ",
++    "Pogranichnik": "ポグラニチニク",
++    "Purrchena": "プチエナ",
++    "Rossi": "ロッシ",
++    "Si": "スー",
++    "Snowshine": "スノーシャイン",
++    "Tangtang": "タンタン",
++    "Typhoeus": "ティフォロス",
++    "Wulfgard": "ウルフガード",
++    "Xaihi": "ザイヒ",
++    "Yvonne": "イヴォンヌ",
++    "Zhuang Fangyi": "ゾアン・ファンイ"
++  },
++  "skill": {
++    "Sword of Aspiration": "切磋琢磨",
++    "Burst of Passion": "ほとばしる情熱",
++    "Flash and Dash": "突撃一閃",
++    "SQUAD! ON ME!": "全員、集合！",
++    "Basic Rod Casting": "キャストの基本",
++    "Unconventional Lure": "型破りのルアー",
++    "Auger Angling": "穴釣り術",
++    "One Monster Catch!": "大物、ヒット！",
++    "Exchange Current": "交換電流",
++    "Specified Research Subject": "指定研究対象",
++    "EMP Test Site": "磁気嵐実験場",
++    "Overclocked Moment": "リミッター、解除",
++    "Artillery Interdiction": "重火力迎撃",
++    "Jadecrushing Grid": "砕玉領域",
++    "Yinglung Stance IV": "応龍四式",
++    "Gloompurge": "破晦",
++    "Seek and Hunt": "追跡捕獲",
++    "Tempestuous Arc": "疾風迅雷",
++    "Peal of Thunder": "雷鳴",
++    "Exploding Blitz": "轟雷裂電",
++    "Rocky Whispers": "岩の囁き",
++    "Dolly Rush": "ドリーラッシュ",
++    "Eruption Column": "イラプション・コラム",
++    "Wooly Party": "もふもふパーティー",
++    "Dust Resplendent": "輝塵",
++    "Darkness Cowed": "鎮影",
++    "Stars Shifted": "星霜",
++    "Heavens Sundered": "破天",
++    "Thunderlance: Blitz": "雷槍・迅撃",
++    "Thunderlance: Interdiction": "雷槍・逆襲",
++    "Thunderlance: Strike": "雷槍・閃撃",
++    "Thunderlance: Final Shock": "雷槍・決震",
++    "Sanguine Absolution": "血の償い",
++    "Blazing Exorcism": "影祓う",
++    "Heartstake Thorn": "心抉る棘",
++    "Sanguine Downpour": "降り注ぐ深紅",
++    "Basic Tactics": "基礎戦術",
++    "Rigid Interdiction": "強制ブロック",
++    "Timely Suppression": "即時制圧",
++    "Textbook Assault": "教科書通り",
++    "Soaring Break": "飛霞破り",
++    "Ascending Strike": "蒼穹返し",
++    "Soar to the Stars": "天河昇",
++    "Blade Gale": "凍風斬り",
++    "ROLLING CUT!": "乱切り！",
++    "FLIP DA WOK!": "鍋振り！",
++    "MORE SPICE!": "調味料！",
++    "CHOP 'N DUNK!": "具材投入！",
++    "Sword Art of Assault": "突陣の剣技",
++    "Forward March": "出征",
++    "Frontline Support": "前線支援",
++    "Re-Ignited Oath": "誓約の炎",
++    "Destructive Sequence": "破壊配列",
++    "Constructive Sequence": "構成配列",
++    "Sealing Sequence": "封印配列",
++    "Bombardment Sequence": "攻撃配列",
++    "Audio Noise": "ノイズ",
++    "Onomatopoeia": "オノマトペ",
++    "Distortion": "ディストーション",
++    "Tremolo": "トレモロ",
++    "Signature Gun Kata": "自己流射撃法",
++    "Tiny Surprise": "ちょっとイタズラ",
++    "Free Giveaway": "特別サービス",
++    "Apex Prankster": "つまんない茶番",
++    "Arcane Staff: Beam Cohesion Arts": "秘杖・エネルギー束縛",
++    "Arcane Staff: Gravity Mode": "秘杖・引力モード",
++    "Arcane Staff: Matrix Displacement": "秘杖・マトリックス転移",
++    "Arcane Staff: Gravity Field": "秘杖・重力場",
++    "Wild Wacky-Whack": "やせいのだげき",
++    "\"Really Heavy Bash\"": "“おもいいちげき”",
++    "\"Really Kwik Smash\"": "“はやいいちげき”",
++    "\"Really Sweet Combi-Bonker!\"": "“超あまあま特製ハンマー”",
++    "Flaming Cinders": "残り火",
++    "Smouldering Fire": "焼滅",
++    "Seethe": "烈火",
++    "Dance of Rime": "氷霜の舞",
++    "Esoteric Legacy of Seš'qa": "セシュカの秘伝",
++    "Winter's Devourer": "冬喰",
++    "Vigil Services": "終の別れ",
++    "Ruination": "摧破",
++    "Turbid Avatar": "浄化身",
++    "Aspect of Wrath": "忿怒形",
++    "Heart of the Unmoving": "不動心",
++    "Starry Heart Throb": "キラめきハート",
++    "Dazzling Focus": "キラキラフォーカス",
++    "Delightful Harmonics": "ときめきメロディー",
++    "Dawnstar Concerto": "綺羅星コンチェルト",
++    "Fistmancer of Blades": "剣に拳の意あり",
++    "Qingbo Triplex": "清波三芸",
++    "Fists of No Regrets": "拳に悔い無し",
++    "Pile of No Mercy": "心絶やす",
++    "Protocol α: Breach": "協約α：突破",
++    "Protocol ω: Strike": "協約ω：雷撃",
++    "Instant Protocol: Chain": "即時協約：閃光鎖",
++    "Protocol ε: 70.41K": "協約ε：70.41κ",
++    "All-Out Offensive": "全面攻勢",
++    "The Pulverizing Front": "戦線粉砕",
++    "Full Moon Slash": "満月迎撃",
++    "Shieldguard Banner, Forward": "盾兵旗隊、進め",
++    "DESSERT! HAVE SOME!": "お菓子、どうぞ～！",
++    "I'M NOT SLEEPING!": "寝てませんよ！",
++    "CAKE OR \"PREZZIE\"": "お菓子or“プレゼント”",
++    "NAUGHTY IS BANNED!": "悪いことは許しませ～ん！",
++    "Seething Wolfblood": "滾る狼血",
++    "Crimson Shadow": "真紅の影",
++    "Moment of Blazing Shadow": "刹那の影",
++    "\"Razorclaw\" Ambuscade": "“鋭爪”奇襲",
++    "Artistic Urge": "卒意",
++    "Brushwork Realm": "山河を映して",
++    "Fully Envisioned": "胸中に成竹在り",
++    "No One Spoils the Fun": "白けさせるでない！",
++    "Hypothermic Assault": "極低温猛撃",
++    "Saturated Defense": "限界防御",
++    "Polar Rescue": "極地救援",
++    "Frigid Snowfield": "凍てつく寒霜",
++    "I'LL BLOW YOUR MIND!": "脳天ぶち抜く！",
++    "IMA WAVERIDAAH!": "波が来るぜ！",
++    "RIVER, TO ME!": "川よ、俺様に従え！",
++    "DA CHIEF SEES YOU!": "大親分が見てっぞ！",
++    "Wildlands Huntress": "荒原の狩猟",
++    "Piercing Arrows of the Woods": "風裂く一矢",
++    "Rampant Thorns": "荒れ狂うトゲ",
++    "Call of Ice Mountain": "氷山の呼び声",
++    "Rapid Fire Akimbo": "多重連射",
++    "Thermite Tracers": "灼熱の弾痕",
++    "Frag Grenade·β": "フラググレネード・β",
++    "Wolven Fury": "狼の怒り",
++    "Stress Testing": "ストレステスト",
++    "Stack Overflow": "スタックオーバーフロー",
++    "Exuberant Trigger": "超絶トリガー",
++    "Brr-Brr-Bomb β": "ひえひえビーム・β型",
++    "Flashfreezer υ37": "アイスちゃん・υ37",
++    "Cryoblasting Pistolier": "アイスシューター",
++    "Jolting Arts": "迅雷法",
++    "Mantra of Sundering": "驚雷訣",
++    "Breath of Transformation": "一息万変",
++    "Smiting Tempest": "風雷轟轟",
++    "Suppression: Emergency Boost": "圧制・応急強化",
++    "Combative: Amaranthine Cleave": "巧技・赤断",
++    "Brutality: Lands of Yore": "残虐・千秋の旧土",
++    "Fracture: Artzy Exaggeration": "切骨・芸術暴論",
++    "Twilight: Imposing Peak": "夜幕・高山仰止",
++    "Efficacy: Fuel for the Torch": "効率・灯火燃焼",
++    "Medicant: Shimmering Curtain": "治癒・閃耀の幕",
++    "Flow: Absolver of Guilt": "流回・汲罪",
++    "Detonate: Brigand's Bane": "噴発・平賊の仇",
++    "Brutality: Cemented Fury": "残虐・憤怒接合",
++    "Medicant: Blight Fervor": "治癒・侵蝕性狂熱",
++    "Infliction: Vicious Purge": "付術・残酷粛清",
++    "Suppression: Concentric Circles": "圧制・同心円",
++    "Detonate: Complexed Advantage": "噴発・集約効率",
++    "Pursuit: Duty Fulfilled": "追襲・使命遂行",
++    "Medicant: Sweetness and Dreams": "治癒・甘さと夢",
++    "Detonate: Imposing Champion": "噴発・勝者威圧",
++    "Infliction: Tidal Murmurs": "付術・潮汐の囁き",
++    "Brutality: Disciplinarian": "残虐・規則遵守",
++    "Suppression: Stacked Hew": "圧制・多層切断",
++    "Assault: Vision for Tomorrow": "強攻・明日への祈り",
++    "Suppression: Fin Chaser's Intent": "圧制・鱗獣追い",
++    "Medicant: Glory of Knighthood": "治癒・騎士の栄光",
++    "Efficacy: Overlapping Flickers": "効率・重なる微光",
++    "Twilight: Blazing Wail": "夜幕・咆哮する烈火",
++    "Efficacy: Mincing Therapy": "効率・切断療法",
++    "Inspiring: Back to the Broken City": "昂揚・残城崩壊",
++    "Medicant: Redemption of Faith": "治癒・信仰救済",
++    "Twilight: Lingering Glow": "夜幕・消えぬ輝き",
++    "Pursuit: Great Hero": "追襲・大英雄",
++    "Infliction: Long Time Wish": "付術・長願",
++    "Suppression: Olden Moon": "圧制・在りし日の皓月",
++    "Inspiring: Start of a Saga": "昂揚・遠路の始まり",
++    "Suppression: Astrophysics": "圧制・宇宙空間物理学",
++    "Efficacy: Dabbles of Ink": "効率・墨筆の彩り",
++    "Efficacy: Feedback Loop": "効率・回環",
++    "Detonate: Bonechilling": "噴発・切骨の寒さ",
++    "Suppression: Streaming Blitz": "圧制・流電",
++    "Efficacy: Secret History": "効率・秘史",
++    "Pursuit: Unending Cycle": "追襲・生々流転",
++    "Infliction: Coursing Stars": "付術・星流る荒野",
++    "Fracture: Gnashing Wolves": "切骨・噛みつく群狼",
++    "Inspiring: Mortise-and-Tenon Analysis": "昂揚・接続分析法",
++    "Efficacy: Weight of Mountain": "効率・山河在り",
++    "Infliction: Lone and Distant Sail": "付術・遠影孤帆",
++    "Flow: Reincarnation": "流回・輪廻",
++    "Pursuit: Transcendent Arts": "追襲・アーツ昇華",
++    "Flow: Unbridled Edge": "流回・自由奔放",
++    "Efficacy: Tenacious Will": "効率・忍耐力",
++    "Infliction: Conquest of Icy Peaks": "付術・氷山を越えて",
++    "Detonate: Rapid Strike": "噴発・速攻",
++    "Twilight: Humiliation": "夜幕・屈辱",
++    "Suppression: Tillite Etchings": "圧制・モレーン蝕痕",
++    "Infliction: Road Home for All Life": "付術・衆生の帰路",
++    "Suppression: Layered Suffering": "圧制・多重苦",
++    "Crusher: Honed into Legion": "破砕・鍛錬の兵",
++    "Detonate: Skybreaker": "噴発・スカイブレイカー",
++    "Twilight: Azure Clouds": "夜幕・青雲",
++    "Pursuit: Aid from the Past": "追襲・往時の援助",
++    "Detonate: Seeker of the Esoteric": "噴発・鉤玄探求",
++    "Twilight: Lustrous Pyre": "夜幕・灯火の煌き",
++    "Assault: Total Support": "強攻・全般支援",
++    "Detonate: Dawn of the Long Night": "噴発・長夜の暁",
++    "Crusher: Princely Deterrence": "破砕・君主威圧",
++    "Combative: Anthem of Cinder": "巧技・残火の余韻",
++    "Flow: Sweetening Function": "流回・あまいエネルギー",
++    "Flow: Thermal Release": "流回・高熱解放",
++    "Medicant: Eye of Talos": "治癒・タロスの目",
++    "Infliction: Sincere Interrogation": "付術・全力追及",
++    "Detonate: Debilitating Assault": "噴発・堅陣破り",
++    "Detonate: Hunter Instinct": "噴発・狩人の本能",
++    "Infliction: Covetous Buildup": "付術・欲望堆積",
++    "Combative: Virtuous Gain": "巧技・美徳収益",
++    "Infliction: Wedge of Civilization": "付術・文明楔",
++    "Infliction: White Night Nova": "付術・白夜新星",
++    "Infliction: Wilderness Cluster": "付術・荒廃集積"
++  },
++  "talent": {
++    "Skirmisher": "遊刃",
++    "Cheer of Victory": "勝利の喝采",
++    "Staying in the Zone": "集中タイム",
++    "Forged": "鍛錬",
++    "Flash-frozen for Freshness": "急速冷凍",
++    "Veteran Angler": "釣りの達人",
++    "Keen Mind": "明晰",
++    "Improviser": "アドリブ",
++    "Subconscious Act": "無意識",
++    "Keen Mind/Stalwart": "明晰/守誓",
++    "Tactical Planning": "画策",
++    "Weapon Honing": "研ぎ澄ます",
++    "Wildland Trekker": "荒野の吟遊者",
++    "Hannabit Wisdom": "衆生智慧",
++    "Friendly Presence": "友の面影",
++    "Mountainpeak Surfer": "山頂サーフィン",
++    "Stalwart": "守誓",
++    "Zenith of Voltmancy": "天奔る稲妻",
++    "Springvolt Galore": "春雷に捧ぐ宴",
++    "Expedited Delivery": "配達の効率化",
++    "Tactful Approach": "婉曲手段",
++    "Hunter of Transgression": "罪追人",
++    "Bloodfount Revival": "血の蘇生",
++    "Resilient Defense": "不屈の防壁",
++    "Comprehensive Mindset": "俯瞰思考",
++    "Slashing Edge": "斬鋒",
++    "Momentum Breaker": "破勢",
++    "Reduce and Thicken": "とろみづけ",
++    "Salty or Mild": "味見",
++    "Inflamed for the Assault": "突陣の意志",
++    "Pay the Ferric Price": "鉄で鉄を貫く",
++    "Essence Disintegration": "根源瓦解",
++    "Realspace Stasis": "空間静止",
++    "Commiseration": "類は友を呼ぶ",
++    "Laziness Pays Off Now": "惰性",
++    "Love the Stab and Twist": "泣きっ面に石",
++    "Unpredictable": "予測不可能",
++    "Messenger's Song": "トランスポーターの歌声",
++    "Late Reply": "遅れてきた返信",
++    "Bottomless Arsenal": "そこなし武器庫",
++    "Have a Waffle!": "はちみつワッフルだよ！",
++    "Scorching Heart": "灼熱の心",
++    "Re-Ignition": "再燃",
++    "Hypothermia": "低体温症",
++    "Cryogenic Embrittlement": "低温脆性",
++    "Illumination": "円頓",
++    "Subduer of Evil": "伏魔",
++    "Idol Zone": "アイドルゾーン",
++    "Starry Boost of 1st Magnitude": "一等星の応援",
++    "Stern Crackdown": "冷酷無比",
++    "Vigilant Fury": "怒りを封ず",
++    "Obliteration Protocol": "殲滅協約",
++    "Cycle Protocol": "循環協約",
++    "The Living Banner": "生ける旗印",
++    "Tactical Instruction": "戦術指導",
++    "Your sorry came LATE!": "謝っても遅いのですっ！",
++    "Ambassador's Duty": "アンバサダーの務め",
++    "Nicks and Scratches": "爪痕",
++    "Seething Blood": "ざわめく血",
++    "Proxy's Patronage": "代理人の気遣い",
++    "Unsoiled Brush": "丹青褪せず",
++    "Polar Survival": "極地生存",
++    "SAR Professional": "救援専門家",
++    "Fam of Honor": "肝胆相照らす",
++    "Riot Bringer": "嵐を呼ぶ娘",
++    "Prey Checklist": "獲物のチェック",
++    "Huntress's Focus": "狩人の集中力",
++    "Scorching Fangs": "灼熱の牙",
++    "Code of Restraint": "節制規則",
++    "Execute Process": "エグゼキュートプロセス",
++    "Freeze Protocol": "フリーズプロトコル",
++    "Barrage of Technology": "ハイテクバースト",
++    "Freezing Point": "氷点",
++    "Force of Nature": "天地造化",
++    "Ordained by Heaven": "承天之佑"
++  },
++  "potential": {
++    "Positive Feedback": "ポジティブなFB",
++    "Passionate Idealist": "熱い理想",
++    "Committed Team Player": "全力サポート",
++    "Super Perfect Status": "花丸満点",
++    "Tempo of Awareness": "残心のリズム",
++    "Super Salty Comeback": "人生大逆転！",
++    "Calm and Tranquil": "無心",
++    "May the Willing Bite": "針は願う者の前に",
++    "Insane Angling Set": "狂気のスイベル",
++    "Mega Lunker Rumors": "特大鱗獣ニュース",
++    "Improved Automation": "自動化研究",
++    "Applied Originium Theory": "源石理論応用",
++    "Granny's Reminder": "祖母の教え",
++    "High Specs Tech Tester": "高規格技術テスト",
++    "Watcher of the Sea": "観海",
++    "Heart of Ice Cold Ferrium": "鉄の心",
++    "Wielder of Stone": "銜石",
++    "Mind of Refined Steel": "鋼の精神",
++    "Homeward Glance": "回顧",
++    "Child of the Storm": "嵐の子",
++    "Speed Battler": "短期決戦",
++    "\"Hanna\"": "「歌」",
++    "Aldertone's Teachings": "詩教者の教訓",
++    "Servant of the Wildlands": "荒野の修響者",
++    "Dolly Paradise": "羊の楽園",
++    "Game Rewards": "ゲームのご褒美",
++    "Explosive Eruption": "もこもこ噴火",
++    "Rock Blossom": "岩の中のお花",
++    "Volcanic Steam": "火山の蒸気",
++    "Wildswept Storm": "野を掠る軽雷",
++    "Electrified Spring": "万物醒ます光",
++    "Storm Blitz": "風を追う流電",
++    "Starflow Illuminated": "星河澄明",
++    "Invitation to Celestial Lights": "日月を随える",
++    "Doubling Down": "ダブル・ダウン",
++    "Pole of Menace": "圧強め",
++    "Hard Negotiator": "一歩も譲らない",
++    "Very Experienced": "経験豊富",
++    "Carrot and Sharp Stick": "人参とムチ",
++    "Flame-Anointed Lance": "烈火炎槍",
++    "Tracker of Witch Scent": "巫術追跡",
++    "Thorned Incapacitor": "茨の棘",
++    "Agašlehem's Sigil": "番人の証",
++    "Sanguine Convention": "分け与えし血",
++    "Multi-layered Readiness": "念のために準備",
++    "Bonus Spec Training": "追加訓練",
++    "Unwavering Post": "不屈の心",
++    "Compensated Suffering": "苦難の代償",
++    "Choice Without Regrets": "悔いなき選択",
++    "\"Shadowless\"": "「絶影」",
++    "Heirloom Martial Arts": "伝家の武術",
++    "Dual-Wielding Swordmancer": "双剣侠客",
++    "Improvised Chi Xiao": "自製赤霄剣",
++    "Bonded with the World": "心で背負う",
++    "Fine Cooking": "繊細調理",
++    "Harmonized Flavors": "五味調和",
++    "Model Employee": "先進仕事マン",
++    "Special Blend": "自家製ソース",
++    "Fire it Up": "最大火力",
++    "Nomadic Fort": "移動要塞",
++    "Steel-Hardened Veteran": "百戦錬磨",
++    "Indomitable Front": "不屈の戦線",
++    "Undying Embers": "炎は絶えず",
++    "The Steel Oath": "鉄の誓い",
++    "Final Awakening": "最後の目覚め",
++    "Reflection of Authority": "権能映写",
++    "Commander of Originium": "源石を統べる者",
++    "Habitual Delay": "先延ばし常習犯",
++    "Lowered Expectations": "期待厳禁",
++    "Delayed Work": "先送り主義",
++    "Life Over Mission": "任務より命大事に",
++    "Survival is a Win": "生きてるだけで大勝利",
++    "Ten-Finger Smith": "どっちも利き手",
++    "Mind Reading Technique": "読心術",
++    "Triple Surprise": "サプライズ×3",
++    "Prank Master": "トラブルメーカー",
++    "Craver of Chaos": "楽しいよね？",
++    "Above the Clouds": "雲の上で",
++    "Wind Walker": "風に乗って",
++    "Quick, Gentle Steps": "軽やかステップ",
++    "Dances with Clouds": "ふわふわダンス",
++    "Special Mail": "特別な手紙",
++    "Wildness Ignited": "「もえるやせい」",
++    "Expert Roamer": "アウトドア専門家",
++    "Picnic Prep": "ピクニックの準備",
++    "\"Bonkie I Made\"": "「おいらのハンマー」",
++    "\"Kwikker Smash\"": "「はやくたたく」",
++    "Heart of Melting Flame": "劫火の心",
++    "Pursuit of Memories": "追憶の旅",
++    "Fragments from the Past": "在りし日の欠片",
++    "Ice Cream Furnace": "アイスクリーム炉",
++    "Proof of Existence": "存在の証明",
++    "Undertaker's Gift": "墓守の贈り物",
++    "Absolute Zero Armament": "零度武装",
++    "Overlord of Winter": "厳冬を統べる",
++    "Sincere Wake": "心を込めたお別れ",
++    "Winter is Returning": "寒風、再び",
++    "Breaking the Obsession": "破執",
++    "Self Refinement": "修行",
++    "Spiritual Cultivation": "養心",
++    "Brief Instant": "刹那",
++    "Unremitting": "精進",
++    "Flawless Stage Work": "100点のステージ",
++    "Committed Rehearsals": "舞台裏の決意",
++    "Longing for the Horizon": "大空に憧れて",
++    "Meteoric Rhythm": "流星のリズム",
++    "Heart-Whipping Q&A": "ジャールの問いかけ",
++    "Restless Watch": "気巡らす",
++    "Kinesthesia of Harmony": "心手合一",
++    "Complete Warmup": "肩慣らし",
++    "Qi Thrice-Refined": "気功三絶",
++    "Pugilist of the Stockade": "山林より拳出ずる",
++    "Crisis Handling": "危機対策",
++    "Negotiation Tactics": "交渉戦略",
++    "Supervisory Duties": "監察官の責任",
++    "Constant Guidance": "長期導流",
++    "Reentry Control": "バック・イン・コントロール",
++    "Frontline Sweep": "前線制圧",
++    "\"Advance\"": "「進軍」",
++    "When the Banner Flutters": "翻る戦旗",
++    "Shield of Talos-II": "タロⅡの盾",
++    "Newly Forged Blade": "新生の刃",
++    "Warm Like the Sun": "太陽みたいにあったかい",
++    "\"Super Energetic\"": "「エネルギッシュ」",
++    "Useful \"Prezzies\"": "「礼」はムダなく",
++    "After the Feast": "ごちそうのあと",
++    "Hot Like a BBQ Fire": "焚き火よりアチチッ",
++    "Origin of Admiration": "憧れの出発点",
++    "Gap to Perfection": "理想との距離",
++    "Tangible Duties": "責任の重み",
++    "Innocent Wish": "無垢な願い",
++    "Legendary Destination": "伝説の終着点",
++    "Spring and Autumn as Ink": "春秋、墨と為す",
++    "Three Marks Deep in Wood": "一筆入魂",
++    "Study of Muscles and Bones": "骨力を宿す",
++    "Perfectly Composed in Spirit": "精神を全きものとす",
++    "Brush Dab in Eye's White": "点睛の一筆",
++    "Cold Shelter": "低体温避難所",
++    "Storm Region": "吹雪地帯",
++    "Polar Survival Guide": "極地サバイバルガイド",
++    "Tundra Aegis": "凍土の盾",
++    "Cold Disaster Specialist": "氷原災害専門家",
++    "Reserve Hoard": "お宝たんまり",
++    "River's Daughter": "水の申し子",
++    "Chiefly Vibe": "大親分の貫禄",
++    "Qingbo Meditation": "清波流の修行",
++    "Chief's All-Eldritch Gaze": "魔眼パワー",
++    "Samifjod Fletching": "サーミの矢作り",
++    "Huntress's Stride": "狩人のペース",
++    "Thorny Trap": "トゲの罠",
++    "No Escape": "逃げ場はもうない",
++    "Fatal Shot": "弦音ひとつ",
++    "Firearm Mods": "銃器改造",
++    "Hunting Hour": "狩猟開始",
++    "Will of the Pack": "狼群の意志",
++    "Natural Predator": "天性のハンター",
++    "Agile Execution": "クイックアクション",
++    "Link Aggregation": "リンクフュージョン",
++    "Mapping Node": "マッピングノード",
++    "Grayscale Release": "グレーリリース",
++    "Controlled Recursion": "コントロール再帰",
++    "Flash Freezer": "速凍の助手",
++    "Flawless Creation": "完璧な作品",
++    "Tink-a-Power": "ピタチャージ",
++    "Rebellious Mood": "反逆テンション",
++    "Expert Mechcrafter": "メカエキスパート",
++    "Four Symbols of Harmony": "四象和合",
++    "Acuity of Fine Details": "通元識微",
++    "Sense and Response": "一感一応",
++    "Absolute Composure": "千定万定",
++    "Storm of Transformation": "風雲一変"
++  },
++  "weapon": {
++    "Aggeloslayer": "アンゲロス・スレイヤー",
++    "Amaranthine Tassel": "赤纓",
++    "Ancient Canal": "千古恒常",
++    "Artzy Tyrannical": "芸術の独裁者",
++    "Aspirant": "仰止",
++    "Beacon of Duty": "灯火の使命",
++    "Bedazzling Night Debut": "プリズムナイトデビュー",
++    "Blessing of Lustrous Carmine": "カーマインヴェール",
++    "Brigand's Calling": "落草",
++    "Chimeric Justice": "正義嵌合",
++    "Chivalric Virtues": "騎士精神",
++    "Clannibal": "同類共食",
++    "Cohesive Traction": "求心の槍",
++    "Complexed Industry": "複合工業",
++    "Darhoff 7": "ダルホフ7",
++    "Delivery Guaranteed": "使命必達",
++    "Dessert Moment": "スイーツタイム",
++    "Detonation Unit": "破壊ユニット",
++    "Dreams of the Starry Beach": "蒼星の囁き",
++    "Eminent Repute": "輝かしき名声",
++    "Exemplar": "鑑",
++    "Farsight": "ファーサイト",
++    "Finchaser 3.0": "フィンチェイサー3.0",
++    "Finishing Call": "最期の声",
++    "Flickers in the Mist": "朧光",
++    "Fluorescent Roc": "蛍光雷羽",
++    "Forgeborn Scathe": "フレイムフォージ",
++    "Former Finery": "昔日の逸品",
++    "Fortmaker": "堅城鋳造者",
++    "Freedom to Proselytize": "布教の自由",
++    "Glorious Memory": "栄光の記憶",
++    "Golden Age": "黄金時代",
++    "Grand Vision": "大願",
++    "Home Longing": "望郷",
++    "Howling Guard": "ロアーガード",
++    "Hypernova Auto": "オート・ハイパーノヴァ",
++    "Industry 0.1": "工業零点一",
++    "JET": "J.E.T.",
++    "Jade Vessel": "玉中身",
++    "Jiminy 12": "ジミニ12",
++    "Junction Point": "連結点",
++    "Khravengger": "クラヴェンガー",
++    "Lone Barge": "孤舟",
++    "Long Heritage": "悠久の継承",
++    "Long Road": "長路",
++    "Lunar Calling": "問月",
++    "Lupine Scarlet": "狼緋",
++    "Monaihe": "術無",
++    "Mountain Bearer": "負山",
++    "Navigator": "ナビゲーター",
++    "Never Rest": "不知帰",
++    "OBJ Arts Identifier": "O.B.J.術識",
++    "OBJ Edge of Lightness": "O.B.J.軽刃",
++    "OBJ Heavy Burden": "O.B.J.重責",
++    "OBJ Razorhorn": "O.B.J.鋭矛",
++    "OBJ Velocitous": "O.B.J.迅速",
++    "Oblivion": "遺忘",
++    "Opero 77": "オッペロ77",
++    "Opus: Etch Figure": "作品：蝕跡",
++    "Opus: The Living": "作品：衆生",
++    "Pathfinder's Beacon": "開拓者の道標",
++    "Peco 5": "ペッコ5",
++    "Phantom Pain": "ファントムペイン",
++    "Prominent Edge": "顕鋒",
++    "Quencher": "鍛冶師",
++    "Raid Comet": "アサルトメテオ",
++    "Rapid Ascent": "フーヤオ",
++    "Rational Farewell": "合理的決別",
++    "Seeker of Dark Lung": "探龍",
++    "Stanza of Memorials": "弔いの詩",
++    "Suffering's End": "苦難の果",
++    "Sundered Prince": "破砕君主",
++    "Sundering Steel": "鋼鉄余音",
++    "Sweet Deal": "スウィートディール",
++    "Tarr 11": "タール11",
++    "Thermite Cutter": "テルミット・カッター",
++    "Thunderberge": "大雷斑",
++    "Twelve Questions": "十二問",
++    "Type 42: Solemn Phalanx": "四二式・粛陣",
++    "Umbra of Frigid Eventide": "寒夜の影",
++    "Umbral Torch": "ダークトーチ",
++    "Valiant": "勇猛",
++    "Wave Tide": "潮流",
++    "Wedge": "楔",
++    "White Night Nova": "白夜新星",
++    "Wild Wanderer": "荒野迷走",
++    "Star of Tomorrow": "ライジングスター"
++  },
++  "gear": {
++    "AIC Alloy Plate": "集成合金板",
++    "AIC Ceramic Plate": "集成セラミック板",
++    "AIC Fieldwork Armor": "集成訓練防具",
++    "AIC Fieldwork Assault Armor": "集成訓練強襲防具",
++    "AIC Fieldwork Assault Gloves": "集成訓練強襲プロテクター",
++    "AIC Fieldwork Assault Push Knife": "集成訓練強襲ナイフ",
++    "AIC Fieldwork CQB Armor": "集成訓練剣術防具",
++    "AIC Fieldwork CQB Gloves": "集成訓練剣術プロテクター",
++    "AIC Fieldwork CQB Hacksaw": "集成訓練剣術チェーンソー",
++    "AIC Fieldwork Ember": "集成訓練火種石",
++    "AIC Fieldwork Flashlight": "集成訓練ライト",
++    "AIC Fieldwork Gloves": "集成訓練グローブ",
++    "AIC Fieldwork Hands": "集成訓練プロテクター",
++    "AIC Fieldwork Machete": "集成訓練多機能ナイフ",
++    "AIC Fieldwork Mecha-Armor": "集成訓練重装防具",
++    "AIC Fieldwork Mecha-Gloves": "集成訓練重装プロテクター",
++    "AIC Fieldwork Mecha-Slab": "集成訓練重装鋼板",
++    "AIC Fieldwork Medic Armor": "集成訓練医療防具",
++    "AIC Fieldwork Medic Gloves": "集成訓練医療プロテクター",
++    "AIC Fieldwork Plate": "集成訓練鋼製防具",
++    "AIC Fieldwork Power Bank": "集成訓練電力プラグ",
++    "AIC Fieldwork Vest": "集成訓練ベスト",
++    "AIC Fieldwork Wraps": "集成訓練サポーター",
++    "AIC Gauntlets": "集成ガントレット",
++    "AIC Heavy Armor": "集成重防具",
++    "AIC Heavy Plate": "集成重量防護板",
++    "AIC Light Armor": "集成軽防具",
++    "AIC Light Plate": "集成軽量防護板",
++    "AIC Tactical Gloves": "集成戦闘用グローブ",
++    "Aburrey Auditory Chip": "アブリー聴覚チップ",
++    "Aburrey Auditory Chip T1": "アブリー聴覚チップⅠ",
++    "Aburrey Flashlight": "アブリーライト",
++    "Aburrey Gauntlets": "アブリーガントレット",
++    "Aburrey Heavy Armor": "アブリー重防具",
++    "Aburrey Heavy Armor T1": "アブリー重防具Ⅰ",
++    "Aburrey Light Armor": "アブリー軽防具",
++    "Aburrey Light Armor T1": "アブリー軽防具Ⅰ",
++    "Aburrey Sensor Chip": "アブリーセンサーチップ",
++    "Aburrey Sensor Chip T1": "アブリーセンサーチップⅠ",
++    "Aburrey UV Lamp": "アブリーUVランプ",
++    "Armored MSGR Flashlight": "重装トランスポーターライト",
++    "Armored MSGR Flashlight T1": "重装トランスポーターライトⅠ",
++    "Armored MSGR Gloves": "重装トランスポーターグローブ",
++    "Armored MSGR Gloves T1": "重装トランスポーターグローブⅠ",
++    "Armored MSGR Gloves T2": "重装トランスポーターグローブⅡ",
++    "Armored MSGR Gyro": "重装トランスポーターのスピナー",
++    "Armored MSGR Gyro T1": "重装トランスポーターのスピナーⅠ",
++    "Armored MSGR Jacket": "重装トランスポータージャケット",
++    "Armored MSGR Jacket T1": "重装トランスポータージャケットⅠ",
++    "Basic Armor": "簡易防具",
++    "Basic Gauntlets": "簡易ガントレット",
++    "Basic Gloves": "簡易プロテクター",
++    "Basic PPE": "簡易防護服",
++    "Bonekrusha Figurine": "骨砕の小像",
++    "Bonekrusha Figurine T1": "骨砕の小像Ⅰ",
++    "Bonekrusha Figurine T2": "骨砕の小像Ⅱ",
++    "Bonekrusha Gloves": "骨砕のガントレット",
++    "Bonekrusha Heavy Armor": "骨砕の重防具",
++    "Bonekrusha Heavy Armor T1": "骨砕の重防具Ⅰ",
++    "Bonekrusha Heavy Armor T2": "骨砕の重防具Ⅱ",
++    "Bonekrusha Mask": "骨砕のマスク",
++    "Bonekrusha Mask T1": "骨砕のマスクⅠ",
++    "Bonekrusha Mask T2": "骨砕のマスクⅡ",
++    "Bonekrusha Poncho": "骨砕のマント",
++    "Bonekrusha Poncho T1": "骨砕のマントⅠ",
++    "Bonekrusha Wristband": "骨砕のグローブ",
++    "Bonekrusha Wristband T1": "骨砕のグローブⅠ",
++    "Catastrophe Filter": "天災防護フィルター",
++    "Catastrophe Gauze Cartridge": "天災防護カートリッジ",
++    "Catastrophe Gauze Cartridge T1": "天災防護カートリッジⅠ",
++    "Catastrophe Gloves": "天災防護グローブ",
++    "Catastrophe Heavy Armor": "天災防護重防具",
++    "Catastrophe Heavy Armor T1": "天災防護重防具Ⅰ",
++    "Deep Rampart Armor": "天険防具",
++    "Deep Rampart Comms": "天険通信機",
++    "Deep Rampart Gauntlets": "天険ガントレット",
++    "Deepsink Gloves": "沈水グローブ",
++    "Emergency Comm": "応急通信機",
++    "Emergency Compression Core": "応急圧縮装置",
++    "Eternal Xiranite Armor": "流転マント",
++    "Eternal Xiranite Auxiliary Arm": "流転ロボットアーム",
++    "Eternal Xiranite Bracing Slab": "流転補強板",
++    "Eternal Xiranite Bracing Slab T1": "流転補強板Ⅰ",
++    "Eternal Xiranite Channeling Gloves": "流転伝導プロテクター",
++    "Eternal Xiranite Gloves": "流転ガントレット",
++    "Eternal Xiranite Gloves T1": "流転ガントレットⅠ",
++    "Eternal Xiranite HVY Gauntlets": "流転ヘビーガントレット",
++    "Eternal Xiranite Hands": "流転グローブ",
++    "Eternal Xiranite Heavy Slab": "流転重量プレート",
++    "Eternal Xiranite Light Armor": "流転軽防具",
++    "Eternal Xiranite Light Armor T1": "流転軽防具Ⅰ",
++    "Eternal Xiranite MOD Armor": "流転改造防具",
++    "Eternal Xiranite Overalls": "流転防護服",
++    "Eternal Xiranite Power Core": "流転蓄電装置",
++    "Eternal Xiranite Power Core T1": "流転蓄電装置Ⅰ",
++    "Eternal Xiranite Rangefinder": "流転レンジファインダー",
++    "Eternal Xiranite Wraps": "流転ハンドガード",
++    "Frontiers Analyzer": "パイオニア分析装置",
++    "Frontiers Armor": "パイオニア防具",
++    "Frontiers Armor T1": "パイオニア防具Ⅰ",
++    "Frontiers Armor T2": "パイオニア防具Ⅱ",
++    "Frontiers Armor T3": "パイオニア防具Ⅲ",
++    "Frontiers Blight RES Gloves": "パイオニア耐蝕グローブ",
++    "Frontiers Comm": "パイオニア通信機",
++    "Frontiers Comm T1": "パイオニア通信機Ⅰ",
++    "Frontiers Composite RHA": "パイオニア多層鋼板",
++    "Frontiers Compressed Slab": "パイオニア積層板",
++    "Frontiers Extra O2 Tube": "パイオニアガス供給強化装置",
++    "Frontiers Extra O2 Tube T1": "パイオニアガス供給強化装置Ⅰ",
++    "Frontiers Fiber Gloves": "パイオニア繊維グローブ",
++    "Frontiers Fiber Gloves T1": "パイオニア繊維グローブⅠ",
++    "Frontiers HVY Gauntlets": "パイオニア重量ガントレット",
++    "Frontiers HVY Steel Plate": "パイオニア重量鋼製防具",
++    "Frontiers LITE Armor": "パイオニア軽量防具",
++    "Frontiers LITE Gloves": "パイオニア軽量プロテクター",
++    "Frontiers O2 Tube": "パイオニアガス供給装置",
++    "Frontiers Protection Suit": "パイオニア防護服",
++    "Grizzled Edge Armor": "旧鋒防具",
++    "Grizzled Edge Armor T1": "旧鋒防具Ⅰ",
++    "Grizzled Edge Gauntlets": "旧鋒ガントレット",
++    "Grizzled Edge Gauntlets T1": "旧鋒ガントレットⅠ",
++    "Grizzled Edge Push Knife": "旧鋒ナイフ",
++    "Grizzled Edge Push Knife T1": "旧鋒ナイフⅠ",
++    "Hanging River O2 Tube": "懸河ガス供給装置",
++    "Hot Work Exo-Rig": "火山用補助スーツ",
++    "Hot Work Exoskeleton": "火山用パワードスーツ",
++    "Hot Work Gauntlets": "火山用ガントレット",
++    "Hot Work Gauntlets T1": "火山用ガントレットⅠ",
++    "Hot Work Gloves": "火山用グローブ",
++    "Hot Work Hands PPE": "火山用プロテクター",
++    "Hot Work Insulation Slab": "火山用遮熱板",
++    "Hot Work Power Bank": "火山用パワーバッテリー",
++    "Hot Work Power Cartridge": "火山用モバイルバッテリー",
++    "Hot Work Pyrometer": "火山用温度測定器",
++    "LYNX Aegis Injector": "生物補助修理針",
++    "LYNX Connector": "生物補助コンタクタ",
++    "LYNX Connector T1": "生物補助コンタクタⅠ",
++    "LYNX Connector T2": "生物補助コンタクタⅡ",
++    "LYNX Cuirass": "生物補助ベスト",
++    "LYNX Cuirass T1": "生物補助ベストⅠ",
++    "LYNX Gauntlets": "生物補助手袋",
++    "LYNX Gauntlets T1": "生物補助手袋Ⅰ",
++    "LYNX Gloves": "生物補助グローブ",
++    "LYNX Heavy Armor": "生物補助重防具",
++    "LYNX Slab": "生物補助プレート",
++    "MI Security Armband": "M.I.警備アームバンド",
++    "MI Security Armor": "M.I.警備防具",
++    "MI Security Armor T1": "M.I.警備防具Ⅰ",
++    "MI Security Gloves": "M.I.警備グローブ",
++    "MI Security Gloves T1": "M.I.警備グローブⅠ",
++    "MI Security Hands PPE": "M.I.警備ブレスレット",
++    "MI Security Hands PPE T1": "M.I.警備ブレスレットⅠ",
++    "MI Security Overalls": "M.I.警備マント",
++    "MI Security Overalls T1": "M.I.警備マントⅠ",
++    "MI Security Overalls T2": "M.I.警備マントⅡ",
++    "MI Security Push Knife": "M.I.警備ナイフ",
++    "MI Security Push Knife T1": "M.I.警備ナイフⅠ",
++    "MI Security Scope": "M.I.警備照準器",
++    "MI Security Scope T1": "M.I.警備照準器Ⅰ",
++    "MI Security Toolkit": "M.I.警備マルチツール",
++    "Miner Armor": "鉱山防具",
++    "Miner Armor T1": "鉱山防具Ⅰ",
++    "Miner Cleansuit": "鉱山保護服",
++    "Miner Comm": "鉱山通信機",
++    "Miner Comm T1": "鉱山通信機Ⅰ",
++    "Miner Compression Core": "鉱山圧縮装置",
++    "Miner Compression Core T1": "鉱山圧縮装置Ⅰ",
++    "Miner Drive Wheel": "鉱山伝動装置",
++    "Miner Drive Wheel T1": "鉱山伝動装置Ⅰ",
++    "Miner Fists": "鉱山プロテクター",
++    "Miner Fists T1": "鉱山プロテクターⅠ",
++    "Miner Gauntlets": "鉱山ガントレット",
++    "Miner Gauntlets T1": "鉱山ガントレットⅠ",
++    "Miner Gloves": "鉱山作業用グローブ",
++    "Miner Gloves T1": "鉱山作業用グローブⅠ",
++    "Miner Gloves T2": "鉱山作業用グローブⅡ",
++    "Miner Overalls": "鉱山防護服",
++    "Miner Overalls T1": "鉱山防護服Ⅰ",
++    "Miner Turbine": "鉱山過給機",
++    "Miner Turbine T1": "鉱山過給機Ⅰ",
++    "Miner Vest": "鉱山軽防具",
++    "Miner Wrists": "鉱山籠手",
++    "Mordvolt Insulation Battery": "蝕電遮断バッテリー",
++    "Mordvolt Insulation Battery T1": "蝕電遮断バッテリーⅠ",
++    "Mordvolt Insulation Gloves": "蝕電遮断グローブ",
++    "Mordvolt Insulation Gloves T1": "蝕電遮断グローブⅠ",
++    "Mordvolt Insulation Vest": "蝕電遮断ベスト",
++    "Mordvolt Insulation Vest T1": "蝕電遮断ベストⅠ",
++    "Mordvolt Insulation Vest T2": "蝕電遮断ベストⅡ",
++    "Mordvolt Insulation Wrench": "蝕電遮断スパナ",
++    "Mordvolt Insulation Wrench T1": "蝕電遮断スパナⅠ",
++    "Mordvolt Insulation Wrench T2": "蝕電遮断スパナⅡ",
++    "Mordvolt Resistant Battery": "蝕電防護バッテリー",
++    "Mordvolt Resistant Battery T1": "蝕電防護バッテリーⅠ",
++    "Mordvolt Resistant Gloves": "蝕電防護グローブ",
++    "Mordvolt Resistant Gloves T1": "蝕電防護グローブⅠ",
++    "Mordvolt Resistant Vest": "蝕電防護ベスト",
++    "Mordvolt Resistant Vest T1": "蝕電防護ベストⅠ",
++    "Mordvolt Resistant Wrench": "蝕電防護スパナ",
++    "Mordvolt Resistant Wrench T1": "蝕電防護スパナⅠ",
++    "Prototype Heavy Armor": "試作型重防具",
++    "Prototype Heavy Armor T1": "試作型重防具Ⅰ",
++    "Pulser Labs Armor Slab": "パルス式装甲板",
++    "Pulser Labs Calibrator": "パルス式校正器",
++    "Pulser Labs Disruptor Suit": "パルス式妨害服",
++    "Pulser Labs Gloves": "パルス式グローブ",
++    "Pulser Labs Invasion Core": "パルス式侵入装置",
++    "Pulser Labs Light Armor": "パルス式軽防具",
++    "Pulser Labs Light Gauntlets": "パルス式プロテクター",
++    "Pulser Labs Probe": "パルス式探針",
++    "Qingbo Bamboo Cutter": "清波竹製短剣",
++    "Qingbo Cask": "清波水筒",
++    "Qingbo Gauntlets": "清波ガントレット",
++    "Qingbo Gloves": "清波プロテクター",
++    "Qingbo Heavy Armor": "清波重防具",
++    "Qingbo Light Armor": "清波軽防具",
++    "Qingbo Positioning Kit": "清波探知器具",
++    "Qingbo Positioning Kit T1": "清波探知器具Ⅰ",
++    "Redeemer Armor": "救国防具",
++    "Redeemer Gloves": "救国プロテクター",
++    "Redeemer Hands": "救国グローブ",
++    "Redeemer Plates": "救国重防具",
++    "Redeemer Seal": "救国印章",
++    "Redeemer Seal T1": "救国印章Ⅰ",
++    "Redeemer Tag": "救国識別札",
++    "Redeemer Tag T1": "救国識別札Ⅰ",
++    "Rift Trekker Armor Slab": "渡淵装甲板",
++    "Rift Trekker Gauntlets": "渡淵ガントレット",
++    "Rift Trekker Gloves": "渡淵プロテクター",
++    "Rift Trekker HVY Gauntlets": "渡淵ヘビーガントレット",
++    "Rift Trekker HVY Plate": "渡淵鋼製重防具",
++    "Rift Trekker Hands": "渡淵グローブ",
++    "Rift Trekker Heavy Armor": "渡淵重防具",
++    "Rift Trekker LITE Armor": "渡淵ライトアーマー",
++    "Rift Trekker LITE Wraps": "渡淵ライトハンドガード",
++    "Rift Trekker Light Armor": "渡淵軽防具",
++    "Rift Trekker Overalls": "渡淵防護服",
++    "Rift Trekker Rock Pick": "渡淵破岩錐",
++    "Rift Trekker Silver Blade": "渡淵白刃",
++    "Rift Trekker Steel Armor": "渡淵鋼製防具",
++    "Rift Trekker Wraps": "渡淵ハンドガード",
++    "Roving MSGR Fists": "遍歴トランスポーターグローブ",
++    "Roving MSGR Fists T1": "遍歴トランスポーターグローブⅠ",
++    "Roving MSGR Flashlight": "遍歴トランスポーターライト",
++    "Roving MSGR Flashlight T1": "遍歴トランスポーターライトⅠ",
++    "Roving MSGR Flashlight T2": "遍歴トランスポーターライトⅡ",
++    "Roving MSGR Gyro": "遍歴トランスポーターのスピナー",
++    "Roving MSGR Gyro T1": "遍歴トランスポーターのスピナーⅠ",
++    "Roving MSGR Jacket": "遍歴トランスポータージャケット",
++    "Roving MSGR Jacket T1": "遍歴トランスポータージャケットⅠ",
++    "Swordmancer Dagger": "宏山点剣短剣",
++    "Swordmancer Fiber Armor": "宏山点剣繊維防具",
++    "Swordmancer Flint": "宏山点剣火石",
++    "Swordmancer Heavy Armor": "宏山点剣ヘビーアーマー",
++    "Swordmancer Heavy Armor T1": "宏山点剣ヘビーアーマーⅠ",
++    "Swordmancer Light Armor": "宏山点剣ライトアーマー",
++    "Swordmancer Micro Filter": "宏山点剣小型フィルター",
++    "Swordmancer NAV Beacon": "宏山点剣定位ビーコン",
++    "Swordmancer TAC Gauntlets": "宏山点剣ガントレット",
++    "Swordmancer TAC Gauntlets T1": "宏山点剣ガントレットⅠ",
++    "Swordmancer TAC Gloves": "宏山点剣戦闘用グローブ",
++    "Tide Fall Light Armor": "干潮軽防具",
++    "Tide Fall Light Armor T1": "干潮軽防具Ⅰ",
++    "Tide Surge Gauntlets": "満潮ガントレット",
++    "Turbid Cutting Torch": "濁流ホットカッター",
++    "Turbid Cutting Torch T1": "濁流ホットカッターⅠ",
++    "Type 50 Yinglung Beacon": "50式応龍ビーコン",
++    "Type 50 Yinglung Gloves": "50式応龍プロテクター",
++    "Type 50 Yinglung Gloves T1": "50式応龍プロテクターⅠ",
++    "Type 50 Yinglung Hands PPE": "50式応龍グローブ",
++    "Type 50 Yinglung Heavy Armor": "50式応龍重防具",
++    "Type 50 Yinglung Heavy Armor T1": "50式応龍重防具Ⅰ",
++    "Type 50 Yinglung Heavy Armor T2": "50式応龍重防具Ⅱ",
++    "Type 50 Yinglung Knife": "50式応龍短剣",
++    "Type 50 Yinglung Knife T1": "50式応龍短剣Ⅰ",
++    "Type 50 Yinglung Light Armor": "50式応龍軽防具",
++    "Type 50 Yinglung Radar": "50式応龍レーダー",
++    "Type 50 Yinglung Radar T1": "50式応龍レーダーⅠ",
++    "Type 50 Yinglung Radar T2": "50式応龍レーダーⅡ",
++    "Type 50 Yinglung Soft Armor": "50式応龍ソフトアーマー",
++    "Wave Swell Heavy Armor": "奔浪ヘビーアーマー",
++    "Xiranflow Baton": "壌流棍棒",
++    "Xiranflow Gloves": "壌流プロテクター",
++    "Xiranflow Light Armor": "壌流軽防具",
++    "Æthertech Analysis Band": "軽量超域分析バンド",
++    "Æthertech Gloves": "軽量超域ガントレット",
++    "Æthertech Light Gloves": "軽量超域プロテクター",
++    "Æthertech Plating": "軽量超域プレート",
++    "Æthertech Stabilizer": "軽量超域安定器",
++    "Æthertech Stabilizer T1": "軽量超域安定器Ⅰ",
++    "Æthertech Watch": "軽量超域腕時計"
++  },
++  "set": {
++    "AIC Fieldwork": "集成訓練",
++    "AIC Heavy": "集成重装",
++    "AIC Light": "集成軽量",
++    "Aburrey's Legacy": "アブリー遺声",
++    "Armored MSGR": "重装トランスポーター",
++    "Bonekrusha": "骨砕",
++    "Catastrophe": "天災防護",
++    "Deep Rampart": "天険",
++    "Eternal Xiranite": "流転",
++    "Frontiers": "パイオニア",
++    "Grizzled Edge": "旧鋒",
++    "Hot Work": "火山用",
++    "LYNX": "生物補助",
++    "MI Security": "M.I.警備",
++    "Mordvolt Insulation": "蝕電遮断",
++    "Mordvolt Resistant": "蝕電防護",
++    "Pulser Labs": "パルス式",
++    "Qingbo": "清波",
++    "Roving MSGR": "遍歴トランスポーター",
++    "Swordmancer": "宏山点剣",
++    "Tide Surge": "満潮",
++    "Type 50 Yinglung": "50式応龍",
++    "Xiranflow": "壌流",
++    "Æthertech": "軽量超域"
++  },
++  "enemy": {
++    "Acid Originium Slug": "酸液オリジムシ",
++    "Acid Originium Slug α": "酸液オリジムシα",
++    "Alleikhreos, Chiliarch": "千人隊長アレイクレウス",
++    "Armored Manglerbeast": "鎧裂獣",
++    "Axe Armorbeast": "斧甲獣",
++    "Blazemist Originium Slug": "焔霧オリジムシ",
++    "Blitzcrash Blightshade": "噪雷の蝕影",
++    "Bolete Prince": "キノコウ太子",
++    "Bonekrusher Ambusher": "ボーンクラッシャーの潜伏狙撃手",
++    "Bonekrusher Arsonist": "ボーンクラッシャーの始末屋",
++    "Bonekrusher Ballista": "ボーンクラッシャーの狙撃手",
++    "Bonekrusher Executioner": "ボーンクラッシャーの処刑人",
++    "Bonekrusher Infiltrator": "ボーンクラッシャーの潜入者",
++    "Bonekrusher Pyromancer": "ボーンクラッシャーの炎術師",
++    "Bonekrusher Raider": "ボーンクラッシャーの略奪者",
++    "Bonekrusher Ripptusk": "骨砕牙獣",
++    "Bonekrusher Siegeknuckles": "ボーンクラッシャーの攻城者",
++    "Bonekrusher Vanguard": "ボーンクラッシャーの先鋒",
++    "Breaking Gust": "断雲翁",
++    "Brutal Pincerbeast": "凶暴原生鉗獣",
++    "Cloud Obliterator": "開天将",
++    "Cloud Stalker": "盗雲客",
++    "Craghowler": "大山吼獣",
++    "Effigy": "擬態アンゲロス",
++    "Elite Ambusher": "潜伏狙撃手・精鋭",
++    "Elite Executioner": "処刑人・精鋭",
++    "Elite Raider": "略奪者・精鋭",
++    "Elite Ripptusk": "凶猛牙獣・精鋭",
++    "Ereignis": "エアアイグニス",
++    "Falsewings": "擬翼アンゲロス",
++    "Falsewings α": "擬翼アンゲロスα",
++    "Firemist Originium Slug": "熱霧オリジムシ",
++    "Fortune's Stash": "存財",
++    "Glaring Rakerbeast": "鋭目彪獣",
++    "Gloomwald's Rage": "樹海の怒",
++    "Grove Archer": "穿林矢",
++    "Hazefyre Axe Armorbeast": "霧火斧甲獣",
++    "Hazefyre Claw": "霧火ランドブレーカー",
++    "Hazefyre Tuskbeast": "霧火牙獣",
++    "Heavy Ram": "剛角アンゲロス",
++    "Heavy Ram α": "剛角アンゲロスα",
++    "Heavy Sting": "槍棘アンゲロス",
++    "Heavy Sting α": "槍棘アンゲロスα",
++    "Hedron": "錐晶アンゲロス",
++    "Hedron δ": "錐晶アンゲロスδ",
++    "Highway Reaver": "不惜命",
++    "Hill Smasher": "砕山将",
++    "Imbued Quillbeast": "チャージ球刺獣",
++    "Indigenous Pincerbeast": "原生鉗獣",
++    "Maned Measure": "行度",
++    "Marble Appendage": "白亜・従肢",
++    "Mudflow": "濁流アンゲロス",
++    "Mudflow δ": "濁流アンゲロスδ",
++    "Nefarith, \"Bonekrusher\"": "「ボーンクラッシャー」ネファリス",
++    "Nefarith, \"Conqueror\"": "「征服者」ネファリス",
++    "Nimbus Razor": "切雲老",
++    "Prism": "稜鏡アンゲロス",
++    "Quillbeast": "球刺獣",
++    "Quillbeast Blightshade": "球刺獣の蝕影",
++    "Rakerbeast Blightshade": "彪獣の蝕影",
++    "Ram": "巨角アンゲロス",
++    "Ram α": "巨角アンゲロスα",
++    "Rhodagn the Bonekrushing Fist": "「ボーンクラッシャーの拳」ロダン",
++    "Road Plunderer": "不残財",
++    "Rockhowler": "山吼獣",
++    "Ruan Yi": "ルアン・イー",
++    "Scroll of Tactics": "奇用",
++    "Sentinel": "哨戒アンゲロス",
++    "Shroomkrusher Nidwyrm": "キノコクラッシャーの蛟獣",
++    "Shroomkrusher Sporeguard": "キノコクラッシャーの先鋒",
++    "Shroomkrusher Sporeknuckles": "キノコクラッシャーの攻城者",
++    "Simmer's Purge": "解燥",
++    "Skydrummer": "天鼓",
++    "Spotted Rakerbeast": "百眼彪獣",
++    "Sting": "針棘アンゲロス",
++    "Sting α": "針棘アンゲロスα",
++    "Sweeping Wind": "過堂風",
++    "Tidalklast": "破潮の像",
++    "Tidewalker": "潮進アンゲロス",
++    "Tidewalker δ": "潮進アンゲロスδ",
++    "Triaggelos": "トリアンゲロス",
++    "Tunneling Nidwyrm": "潜地蛟獣",
++    "Tuskbeast Blightshade": "牙獣の蝕影",
++    "Walking Chrysopolis": "歩行晶城",
++    "Waterlamp": "水灯虫",
++    "Wild Tuskbeast": "野生牙獣",
++    "Woodcraft Slug": "ムシ型ゴーレム",
++    "Woodcraft Wanderer": "巡回ゴーレム",
++    "YSTF Captain Blightshade": "応龍隊長の蝕影",
++    "YSTF Elite Blightshade": "応龍精鋭先鋒の蝕影",
++    "YSTF Glaiver Blightshade": "応龍突撃兵の蝕影",
++    "YSTF Vanguard Blightshade": "応龍先鋒の蝕影",
++    "Æthillu": "イーサルー"
++  },
++  "term": {
++    "Heat Infliction": "灼熱付着",
++    "Link": "リンク",
++    "Vanguard": "先鋒",
++    "Heat": "灼熱",
++    "Sword": "片手剣",
++    "Cryo": "寒冷",
++    "Arts Susc.": "アーツ脆弱",
++    "Supporter": "補助",
++    "Electric": "電磁",
++    "Arts Unit": "アーツユニット",
++    "Nature Infliction": "自然付着",
++    "Corrode": "腐食",
++    "Crowd Control": "牽制",
++    "Caster": "術師",
++    "Nature": "自然",
++    "Electric Infliction": "電磁付着",
++    "HP Treatment": "治療",
++    "Electrify": "感電",
++    "Crush": "猛撃",
++    "Guard": "前衛",
++    "Damage Dealer": "大ダメージ",
++    "Striker": "突撃",
++    "Polearm": "長柄武器",
++    "Protect": "加護",
++    "Shield": "シールド",
++    "Defender": "重装",
++    "Physical": "物理",
++    "Lift": "浮遊",
++    "Knock Down": "転倒",
++    "Cryo Infliction": "寒冷付着",
++    "PHY Susc.": "物理脆弱",
++    "Handcannon": "拳銃",
++    "Combust": "燃焼",
++    "Vulnerable": "クラッシュ",
++    "Breach": "破砕",
++    "Crit": "会心",
++    "Arts Burst": "アーツ爆発",
++    "Arts DMG": "アーツダメージUP",
++    "Suppression": "圧制",
++    "Combative": "巧技",
++    "Brutality": "残虐",
++    "Fracture": "切骨",
++    "Physical DMG": "物理ダメージUP",
++    "Efficacy": "効率",
++    "Treatment Efficiency": "回復効率UP",
++    "Medicant": "治癒",
++    "Heat DMG": "灼熱ダメージUP",
++    "Flow": "流回",
++    "Detonate": "噴発",
++    "HP": "HPアップ",
++    "Infliction": "付術",
++    "Electric DMG": "電磁ダメージUP",
++    "Pursuit": "追襲",
++    "Cryo DMG": "寒冷ダメージUP",
++    "Inspiring": "昂揚",
++    "Nature DMG": "自然ダメージUP",
++    "Crusher": "破砕",
++    "Final DMG Reduction": "全ダメージ軽減",
++    "Battle Skill DMG Bonus": "戦技ダメージUP",
++    "Physical DMG Bonus": "物理ダメージUP",
++    "Ultimate Gain Efficiency": "必殺チャージの回復効率",
++    "Treatment Bonus": "回復効率UP",
++    "Combo Skill DMG Bonus": "連携技ダメージUP",
++    "All Skill DMG": "全スキルダメージUP",
++    "Attack": "攻撃",
++    "Cryo & Electric DMG": "寒冷&電磁ダメージUP",
++    "Heat & Nature DMG": "灼熱&自然ダメージUP",
++    "Ultimate DMG Bonus": "必殺技ダメージUP",
++    "Basic Attack DMG Bonus": "通常攻撃ダメージUP",
++    "Alpha": "幹部クラス",
++    "Absorb": "吸収",
++    "Arts Infliction": "アーツ付着",
++    "Arts Reaction": "アーツ異常",
++    "Arts Susceptibility": "アーツ脆弱",
++    "Aurora": "オーロラ境界",
++    "Bell of Three Presences": "三訓鐘",
++    "Blight Miasma (or simply: Miasma)": "侵蝕霧/霧",
++    "Blightshade": "蝕影",
++    "Cryo Amp": "寒冷増幅",
++    "Cryo Burst": "寒冷爆発",
++    "Cryo Susceptibility": "寒冷脆弱",
++    "DMG Over Time": "持続ダメージ",
++    "DMG Type": "ダメージ種類",
++    "Debuff Consumption": "状態消費",
++    "Dispel": "浄化",
++    "Electric Burst": "電磁爆発",
++    "Feranmut": "巨獣",
++    "Final Strike": "重攻撃",
++    "Fixed DMG": "固定ダメージ",
++    "Fowlbeast": "羽獣",
++    "Haste": "加速",
++    "Heat Burst": "灼熱爆発",
++    "Heroes of Terra": "テラの英雄",
++    "Howlerbeast": "咆獣",
++    "Hunting Arrow": "猟矢",
++    "Immobilization": "行動停止",
++    "Ink Spirit": "墨魎",
++    "La Fantoma": "ラヴァンドマ",
++    "Luoyi": "洛駅",
++    "Miasma Gas": "霧",
++    "Nature Amp": "自然増幅",
++    "Nature Burst": "自然爆発",
++    "Nature Susceptibility": "自然脆弱",
++    "Originium Crystal": "源石結晶",
++    "Physical Amp": "物理増幅",
++    "Physical Status": "物理異常",
++    "Precursor": "旧文明",
++    "Proxy": "代理人",
++    "Razor Clawmark": "染まる爪痕",
++    "Shatter": "粉砕",
++    "Sign": "啓示",
++    "Sky Pole": "天杭",
++    "Stagger Node": "ブレイク点",
++    "Status Level": "異常段階",
++    "Susceptible": "脆弱",
++    "Talos": "タロス",
++    "Very Large Rift": "巨大な裂け目",
++    "Class": "職業",
++    "Element": "属性",
++    "Operator": "人事",
++    "Protection": "加護効果",
++    "ATK": "攻撃力",
++    "DEF": "防御力",
++    "STR": "筋力",
++    "AGL": "敏捷",
++    "INT": "知性",
++    "WIL": "意志",
++    "Strength": "筋力",
++    "Agility": "敏捷",
++    "Intellect": "知性",
++    "Will": "意志",
++    "Aether": "アーツ",
++    "Basic Attack": "通常攻撃",
++    "Battle Skill": "戦技",
++    "Combo Skill": "連携技",
++    "Ultimate": "必殺技",
++    "Finisher": "終撃",
++    "Dive Attack": "落下攻撃",
++    "Arts Intensity": "アーツ強度",
++    "Critical Rate": "会心率",
++    "Critical DMG": "会心ダメージ",
++    "DMG Bonus": "ダメージ上昇",
++    "Enemy": "敵",
++    "Common": "一般",
++    "Elite": "精鋭",
++    "Boss": "ボス",
++    "Stagger": "ブレイク",
++    "Staggered": "ブレイク状態",
++    "Susceptibility": "脆弱",
++    "confirmed": "確認済み",
++    "inferred": "推定",
++    "assumed": "仮定",
++    "measured": "実測",
++    "estimated": "推定",
++    "unknown": "不明",
++    "manual": "手動",
++    "default": "初期値",
++    "SP Recovery": "SP回復"
++  },
++  "text": {
++    "BATK SEQ 1 Multiplier": "通常攻撃1段目ダメージ倍率",
++    "BATK SEQ 2 Multiplier": "通常攻撃2段目ダメージ倍率",
++    "BATK SEQ 3 Multiplier": "通常攻撃3段目ダメージ倍率",
++    "BATK SEQ 4 Multiplier": "通常攻撃4段目ダメージ倍率",
++    "Finisher ATK Multiplier": "終撃ダメージ倍率",
++    "Dive ATK Multiplier": "落下攻撃ダメージ倍率",
++    "SP Cost": "SP消費",
++    "DMG Multiplier": "ダメージ倍率",
++    "DMG Multiplier per SEQ": "1段ごとのダメージ倍率",
++    "Stagger per SEQ": "1段ごとのブレイク値",
++    "SP Recovery per SEQ": "1段ごとのSP回復量",
++    "Ultimate Energy Gain": "必殺チャージ回復量",
++    "Ultimate Energy Cost": "必殺チャージ消費",
++    "BATK SEQ 5 Multiplier": "通常攻撃5段目ダメージ倍率",
++    "SP Recovery by Consuming 1 Infliction Stack": "付着1段階消費時のSP回復量",
++    "SP Recovery by Consuming 2 Infliction Stacks": "付着2段階消費時のSP回復量",
++    "SP Recovery by Consuming 3 Infliction Stacks": "付着3段階消費時のSP回復量",
++    "SP Recovery by Consuming 4 Infliction Stacks": "付着4段階消費時のSP回復量",
++    "Rare Fin Chance": "珍鱗釣上確率",
++    "Enhanced DMG Multiplier": "強化ダメージ倍率",
++    "Additional SP Recovery": "SP追加回復量",
++    "Ultimate DMG Multiplier": "必殺技ダメージ倍率",
++    "Base SP Recovery": "基礎SP回復量",
++    "Additional SP Recovery per Target Defeated": "敵撃破時のSP追加回復量",
++    "MAX SP Recovery": "SP回復上限",
++    "Duration (s)": "持続時間（秒）",
++    "Base DMG Multiplier": "基礎ダメージ倍率",
++    "Base Stagger": "基礎ブレイク値",
++    "Imprisonment and Susceptibility Duration (s)": "牢獄と脆弱持続時間（秒）",
++    "Explosion DMG Multiplier": "爆発ダメージ倍率",
++    "Explosion Stagger": "爆発ブレイク値",
++    "Bonus DMG Multiplier": "追加ダメージ倍率",
++    "Bonus Susceptibility Duration (s)": "追加脆弱持続時間（秒）",
++    "Gloompurger Array Creation DMG Multiplier": "破晦陣生成ダメージ倍率",
++    "Gloompurger Array Creation Stagger": "破晦陣生成ブレイク値",
++    "Gloompurger Array Duration (s)": "破晦陣持続時間（秒）",
++    "Forced Corrosion Duration (s)": "強制腐食持続時間（秒）",
++    "Cluster Strike Total DMG Multiplier": "集中攻撃総ダメージ倍率",
++    "Gloompurge Arcana DMG Multiplier": "破晦訣明ダメージ倍率",
++    "Gloompurge Arcana Stagger": "破晦訣明ブレイク値",
++    "Base Susceptibility": "基礎脆弱効果",
++    "Max Bonus Susceptibility from Will": "意志による最大追加脆弱効果",
++    "Will for MAX Bonus Susceptibility": "脆弱効果の最大追加に対応する意志",
++    "SEQ 1 DMG Multiplier": "1段目ダメージ倍率",
++    "SEQ 2 DMG Multiplier": "2段目ダメージ倍率",
++    "SEQ 2 Stagger": "2段目ブレイク値",
++    "Additional ATK Stagger": "追加ブレイク値",
++    "SEQ 1 Stagger": "1段目ブレイク値",
++    "Susceptibility Duration (s)": "脆弱持続時間（秒）",
++    "Corrode Duration (s)": "腐食持続時間（秒）",
++    "Bolt Rush DMG Multiplier": "奔雷ダメージ倍率",
++    "Bolt Rush Stagger": "奔雷ブレイク値",
++    "Battle Skill Change Duration (s)": "戦技変化持続時間（秒）",
++    "Charge DMG Multiplier": "突進ダメージ倍率",
++    "Cleansing Cleave DMG Multiplier": "鋭光ダメージ倍率",
++    "Ground Pierce DMG Multiplier": "突き刺しダメージ倍率",
++    "Thunderlance DMG Multiplier": "雷槍ダメージ倍率",
++    "Thunderlance Stagger": "雷槍ブレイク値",
++    "Thunderlance EX DMG Multiplier": "強雷槍ダメージ倍率",
++    "Thunderlance EX Stagger": "強雷槍ブレイク値",
++    "Thunderlance Duration (s)": "雷槍の存在する時間（秒）",
++    "Thunderlance EX Duration (s)": "強雷槍の存在する時間（秒）",
++    "Firefang Vesperwings Duration (s)": "燃える血の翼持続時間（秒）",
++    "Hunter Pursuit DMG Multiplier": "追及ダメージ倍率",
++    "Hunter Pursuit Stagger": "追及ブレイク値",
++    "Hunter Pursuit SP Recovery": "追及SP回復量",
++    "Hunter Pursuit State Duration (s)": "追及状態持続時間（秒）",
++    "Protection": "加護効果",
++    "Base Shield": "シールド基礎値",
++    "Shield Increase per Defense": "防御力1ごとのシールド値UP",
++    "Shield Duration (s)": "シールド持続時間（秒）",
++    "SEQ 3 DMG Multiplier": "3段目ダメージ倍率",
++    "SEQ 3 Stagger": "3段目ブレイク値",
++    "Weakness Effect": "弱体化効果",
++    "Weakness Duration (s)": "弱体化持続時間（秒）",
++    "Lift Duration (s)": "浮遊時間（秒）",
++    "Slash Multiplier": "斬撃ダメージ倍率",
++    "First Strike Stagger": "1撃目ブレイク値",
++    "Final Strike DMG Multiplier": "必殺一撃ダメージ倍率",
++    "Final Strike Stagger": "必殺一撃ブレイク値",
++    "Crush DMG Bonus": "猛撃ダメージ追加UP",
++    "Aerial Flurry DMG Multiplier": "空中斬撃ダメージ倍率",
++    "Additional Stagger Dealt When Hit": "被攻撃による追加ブレイク値",
++    "Base Treatment": "基礎回復値",
++    "Treatment Increase per Will": "意志1ごとの回復値UP",
++    "Shield Conversion Ratio (HP)": "シールド変換割合（HP）",
++    "Crystal Shattering DMG Multiplier": "結晶粉砕ダメージ倍率",
++    "Seal Duration (s)": "封印時間（秒）",
++    "DMG Multiplier Against Non-Solidified Enemies": "非凍結状態の敵へのダメージ倍率",
++    "DMG Multiplier Against Solidified Enemies": "凍結状態の敵へのダメージ倍率",
++    "Physical Susceptibility Multiplier": "物理脆弱倍率",
++    "Physical Susceptibility Duration": "物理脆弱持続時間",
++    "SEQ 4 DMG Multiplier": "4段目ダメージ倍率",
++    "Battle Skill AOE Boost": "戦技範囲UP",
++    "Battle Skill DMG Boost": "戦技ダメージUP",
++    "Gravity Pull DMG Multiplier": "引力ダメージ倍率",
++    "Field Duration (s)": "力場持続時間（秒）",
++    "Base Arts Susceptibility": "基礎アーツ脆弱効果",
++    "Arts Susceptibility Boost per Vulnerability": "クラッシュ1段階ごとのアーツ脆弱効果UP",
++    "Bonus DMG Multiplier per Hot Edgy Naives": "熱き天性1段階ごとの追加ダメージ倍率",
++    "SP Recovery per Picnic Snack": "ピクニックのおやつ1つのSP回復量",
++    "Base Explosion DMG Multiplier": "爆発ダメージ倍率（初回）",
++    "Base Explosion Stagger": "爆発ブレイク値（初回）",
++    "DMG Over Time Multiplier per SEQ": "持続ダメージ1段ごとの倍率",
++    "Additional ATK Ultimate Energy Gain": "追加攻撃の必殺チャージ回復量",
++    "During Ultimate: BATK SEQ 1 Stagger": "必殺技期間中1段目ブレイク値",
++    "During Ultimate: BATK SEQ 2 Stagger": "必殺技期間中2段目ブレイク値",
++    "During Ultimate: Additional ATK Multiplier": "必殺技期間中追加攻撃倍率",
++    "During Ultimate: Additional ATK Stagger": "必殺技期間中追加攻撃ブレイク値",
++    "During Ultimate: Combustion Duration (s)": "必殺技期間中の燃焼時間（秒）",
++    "Ultimate Energy Gain when Hitting 1 Enemy": "敵1体命中時の必殺チャージ回復量",
++    "Ultimate Energy Gain when Hitting 2 Enemies": "敵2体命中時の必殺チャージ回復量",
++    "Ultimate Energy Gain when Hitting 3 Enemies": "敵3体以上命中時の必殺チャージ回復量",
++    "Enhanced BATK SEQ 1 Multiplier": "強化通常攻撃1段目ダメージ倍率",
++    "Enhanced BATK SEQ 2 Multiplier": "強化通常攻撃2段目ダメージ倍率",
++    "Enhanced BATK SEQ 3 Multiplier": "強化通常攻撃3段目ダメージ倍率",
++    "Enhanced BATK SEQ 4 Multiplier": "強化通常攻撃4段目ダメージ倍率",
++    "Mirage Additional ATK DMG Multiplier": "幻影追撃ダメージ倍率",
++    "Ice Shard DMG Multiplier": "氷柱ダメージ倍率",
++    "Slash Base DMG Multiplier": "斬撃基礎ダメージ倍率",
++    "Slash Stagger": "斬撃ブレイク値",
++    "Bonus DMG Multiplier per Infliction Stack": "付着消費1段階ごとの追加ダメージ倍率",
++    "Base Ultimate Energy Gain": "必殺チャージ基礎回復量",
++    "Additional Ultimate Energy Gain per Infliction Stack": "付着消費1段階ごとの必殺チャージ追加回復量",
++    "Physical Susceptibility Duration (s)": "物理脆弱持続時間（秒）",
++    "Combo Duration (s)": "リンク持続時間（秒）",
++    "First ATK Multiplier": "初回ダメージ倍率",
++    "Additional ATK Interval (s)": "追加攻撃間隔（秒）",
++    "Beat Interval (s)": "歌唱間隔（秒）",
++    "Vocalist Stance Duration (s)": "ライブモード持続時間（秒）",
++    "ATK Boost": "攻撃力UP",
++    "Stage Pyrotechnics DMG Multiplier": "ステージ花火ダメージ倍率",
++    "Electrifying Extravaganza DMG Multiplier": "クライマックス最高潮ダメージ倍率",
++    "Amp Increase per Will": "意志1ごとの増幅UP効果",
++    "MAX Amp from Will": "意志による増幅UP上限",
++    "Base Treatment for 1st Treatment": "初回回復の基礎回復値",
++    "DMG Multiplier per Beat": "歌唱1回あたりのダメージ倍率",
++    "Base Treatment per Beat": "1回あたりの基礎回復値",
++    "Cosmovoice Stance Duration (s)": "パフォーマンスモード持続時間（秒）",
++    "Electrifying Extravaganza Stagger": "クライマックス最高潮ブレイク値",
++    "Cloudtrapper DMG Multiplier": "断雲ダメージ倍率",
++    "Trail and Mangle DMG Multiplier": "追形ダメージ倍率",
++    "Trail and Mangle Stagger": "追形ブレイク値",
++    "World Splitter DMG Multiplier": "開天ダメージ倍率",
++    "World Splitter Stagger": "開天ブレイク値",
++    "Electrify Duration (s)": "感電時間（秒）",
++    "SP Recovery by Consuming 1 Vulnerability Stack": "クラッシュ1段階消費時のSP回復量",
++    "SP Recovery by Consuming 2 Vulnerability Stacks": "クラッシュ2段階消費時のSP回復量",
++    "SP Recovery by Consuming 3 Vulnerability Stacks": "クラッシュ3段階消費時のSP回復量",
++    "SP Recovery by Consuming 4 Vulnerability Stacks": "クラッシュ4段階消費時のSP回復量",
++    "SEQ 1 SP Recovery": "1段目のSP回復量",
++    "SEQ 2 SP Recovery": "2段目のSP回復量",
++    "SEQ 3 SP Recovery": "3段目のSP回復量",
++    "Enhanced SEQ 3 DMG Multiplier": "強化3段目ダメージ倍率",
++    "Enhanced SEQ 3 Stagger": "強化3段目ブレイク値",
++    "Enhanced SEQ 3 SP Recovery": "強化3段目のSP回復量",
++    "Steel Oath Duration": "鉄誓持続時間",
++    "Advance DMG Multiplier": "進軍ダメージ倍率",
++    "Advance Stagger": "進軍ブレイク値",
++    "Harass DMG Multiplier": "撹乱ダメージ倍率",
++    "Harass SP Recovery": "撹乱のSP回復量",
++    "Decisive Assault DMG Multiplier": "勝決ダメージ倍率",
++    "Decisive Assault Stagger": "勝決ブレイク値",
++    "Decisive Assault SP Recovery": "勝決のSP回復量",
++    "Shield Up Duration (s)": "盾状態持続時間（秒）",
++    "Shield Up Duration After Successful Block (s)": "ブロック成功後の盾状態持続時間（秒）",
++    "Headbutt DMG Multiplier": "頭突きダメージ倍率",
++    "Headbutt Stagger": "頭突きブレイク値",
++    "Additional SP Return": "追加SP返還量",
++    "Bomb: DMG Multiplier": "爆弾：ダメージ倍率",
++    "Bomb: Stagger": "爆弾：ブレイク値",
++    "Handicraft: DMG Multiplier": "手作りアイテム：ダメージ倍率",
++    "Yummy Dessert: Base Treatment": "おいし～お菓子：基礎回復値",
++    "Yummy Dessert: Treatment Increase per Will": "おいし～お菓子：意志1ごとの回復値UP",
++    "Ambassador's Special: Base Chance": "アンバサダーのスペシャルギフト：基礎出現確率",
++    "Ambassador's Special: DMG Multiplier": "アンバサダーのスペシャルギフト：ダメージ倍率",
++    "Ambassador's Special: Stagger": "アンバサダーのスペシャルギフト：ブレイク値",
++    "SEQ 1 Ultimate Energy Gain": "1段目の必殺チャージ回復量",
++    "Critical DMG Boost": "会心ダメージUP",
++    "Buff Duration (s)": "ボーナス効果持続時間（秒）",
++    "SEQ 2 Ultimate Energy Gain": "2段目の必殺チャージ回復量",
++    "Stab Attack Total DMG Multiplier": "突き刺し総ダメージ倍率",
++    "SEQ 1 Slash DMG Multiplier": "斬撃1段目のダメージ倍率",
++    "SEQ 2 Slash DMG Multiplier": "斬撃2段目のダメージ倍率",
++    "Immobilization Duration (s)": "行動停止時間（秒）",
++    "Artful Intent Duration (s)": "筆意時間（秒）",
++    "DMG Record Ratio": "ダメージ記録率",
++    "Artful Intent Burst Stagger": "筆意爆発ブレイク値",
++    "Multiplier Increase per Stack Consumed or Absorbed": "1段階消費または吸収するごとにアップする倍率",
++    "Amp Duration (s)": "増幅時間（秒）",
++    "Initial Base Treatment": "基礎回復値（初回）",
++    "Initial Treatment Increase per Will": "意志1ごとの初回回復値UP",
++    "Base Treatment Over Time": "基礎回復値（持続）",
++    "Treatment Over Time Increase per Will": "意志1ごとの持続回復値UP",
++    "Treatment Over Time Interval (s)": "持続回復間隔（秒）",
++    "DMG Over Time Multiplier": "持続ダメージ倍率",
++    "DMG Over Time Interval (s)": "持続ダメージ間隔（秒）",
++    "Shooting DMG Multiplier": "射撃ダメージ倍率",
++    "Shot Stagger": "射撃ブレイク値",
++    "DMG Multiplier (1 Waterspout)": "1つの水竜巻によるダメージ倍率",
++    "Waterspout Duration (s)": "水竜巻持続時間（秒）",
++    "SP Return per Whirlpool": "湍水1つごとのSP返還量",
++    "Arts Susceptibility (2 Waterspouts)": "2つの水竜巻によるアーツ脆弱",
++    "Arts Susceptibility (3 Waterspouts)": "3つの水竜巻によるアーツ脆弱",
++    "Arts Susceptibility Duration (s)": "アーツ脆弱持続時間（秒）",
++    "Whirlpool Duration (s)": "湍水持続時間（秒）",
++    "DMG Over Time Total Multiplier": "持続ダメージ総倍率",
++    "OLDEN STARE Duration (s)": "古の紋様持続時間（秒）",
++    "Rogue Wave DMG Multiplier": "大波ダメージ倍率",
++    "Early Rogue Wave DMG Multiplier": "大波早期発生のダメージ倍率",
++    "Rogue Wave Stagger": "大波ブレイク値",
++    "Early Rogue Wave Stagger": "大波早期発生のブレイク値",
++    "Initial Aerial Shot DMG Multiplier": "ジャンプ射撃ダメージ倍率",
++    "ABATK DMG": "空中通常攻撃ダメージ",
++    "Aerial Final Strike DMG": "空中重攻撃ダメージ",
++    "Aerial Final Strike Stagger": "空中重攻撃ブレイク値",
++    "Power Shot Nature Burst DMG Multiplier": "強化射撃自然爆発ダメージ倍率",
++    "Additional Ultimate Energy": "必殺チャージ追加回復量",
++    "\"Huntress's Gaze\" Hit DMG": "「狩人の眼差し」命中ダメージ",
++    "Area DMG Over Time": "エリア持続ダメージ",
++    "Nature Burst DMG Boost": "自然爆発ダメージUP",
++    "Imbued Arrow Explosion DMG": "強力な矢による爆発ダメージ",
++    "Imbued Arrow Stagger": "強力な矢によるブレイク値",
++    "Normal Hail of Arrows DMG": "通常矢の雨ダメージ",
++    "Empowered Hail of Arrows DMG": "強化矢の雨ダメージ",
++    "Auxiliary Crystal Duration (s)": "サポートクリスタル持続時間（秒）",
++    "Arts Amp Duration (s)": "アーツ増幅持続時間（秒）",
++    "Base Cryo Amp": "基礎寒冷増幅効果",
++    "Base Nature Amp": "基礎自然増幅効果",
++    "Amp Increase per Intellect": "知性1ごとの増幅UP効果",
++    "MAX Amp from INT": "知性による増幅UP上限",
++    "DMG Multiplier of Solidification Applied": "凍結発動のダメージ倍率",
++    "Ultimate Energy from Solidification Applied": "凍結発動の必殺チャージ回復量",
++    "Number of Energy Releases": "エネルギー放出回数",
++    "Energy DMG Multiplier": "エネルギー放出ダメージ倍率",
++    "Additional Ultimate Energy Gain": "必殺チャージ追加回復量",
++    "BATK DMG Multiplier": "通常攻撃ダメージ倍率",
++    "Enhanced Final Strike DMG Multiplier": "強攻撃ダメージ倍率",
++    "Enhanced Final Strike Stagger": "強攻撃ブレイク値",
++    "Max Stacks": "最大段階数",
++    "Critical Rate Boost per Stack": "1段階ごとの会心率UP",
++    "Critical DMG Boost at Max Stacks": "段階MAXの会心ダメージUP",
++    "Thunder Strike DMG Multiplier": "雷撃ダメージ倍率",
++    "Total Stagger": "総ブレイク値",
++    "Bonus DMG Multiplier per Status Level of Electrification Consumed": "感電消費1段階ごとの追加ダメージ倍率",
++    "Bonus Ultimate Energy per Thunder Strike": "雷撃1回ごとの必殺チャージ追加回復量",
++    "Sunderblade Limit": "蒼雷剣数量上限",
++    "Sunderblade Duration (s)": "蒼雷剣の存在する時間（秒）",
++    "During Ultimate: Thunder Strike DMG Multiplier": "必殺技期間中の雷撃ダメージ倍率",
++    "During Ultimate: Bonus DMG Multiplier per Status Level of Electrification Consumed": "必殺技期間中感電消費1段階ごとの追加ダメージ倍率",
++    "Additional Ultimate Energy per Infliction Stack": "付着消費1段階ごとの必殺チャージ追加回復量",
++    "During Ultimate: DMG Multiplier": "必殺技期間中のダメージ倍率",
++    "During Ultimate: BATK SEQ 3 Multiplier": "必殺技期間中通常攻撃3段目倍率"
++  }
++} as unknown as Record<string, Record<string,string>>;
+diff --git a/app/src/i18n/ja.ts b/app/src/i18n/ja.ts
+new file mode 100644
+index 0000000..7c1c4ae
+--- /dev/null
++++ b/app/src/i18n/ja.ts
+@@ -0,0 +1,44 @@
++import type { Strings } from './en.js';
++
++export const ja: Strings = {
++  locale: 'ja-JP',
++  common: {
++    back: 'キャラクター一覧に戻る', loading: '読み込み中…', copy: 'コピー', cancel: 'キャンセル', save: '保存', rename: '名前を変更', delete: '削除', all: 'すべて', onlyMine: '所持のみ', allOperators: '全キャラクター', none: 'なし', empty: '未設定', level: 'レベル', elite: '昇進', potential: '潜在覚醒', potentialRank: rank => `潜在${rank}`, eliteRank: tier => tier ? `昇進${'ⅠⅡⅢⅣ'[tier-1] ?? tier}` : '未昇進', weapon: '武器', gear: '装備', skills: 'スキル', skillLevels: 'スキルレベル', main: '主能力', sub: '副能力', step: '行動', variant: '構成', title: '名前', seconds: value => `${value.toFixed(1)} 秒`, slot: slot => `枠 ${String(slot).padStart(2,'0')}`, stacks: count => `${count} 層`, andMore: count => ` ほか ${count} 件`,
++  },
++  language: {label: '言語', en: '日本語', ru: '日本語'},
++  provenance: {profile:'ゲーム内データ', manual:'手動設定', default:'初期値'},
++  crash: {
++    title:'画面の表示に失敗しました',hint:'設定と行動表はブラウザに保存されています。再試行し、同じエラーが出る場合はまずキャラクター一覧に戻ってください。保存内容の削除は最後の手段です。',retry:'再試行',toShowcase:'キャラクター一覧に戻る',erase:'保存済み構成と行動表を削除',eraseConfirm:'このブラウザに保存した構成と行動表をすべて削除します。元に戻せません。必要な構成は先に書き出してください。',
++  },
++  loadError:{title:'データを読み込めませんでした',hint:'ゲームデータを読み込めませんでした。ページを再読み込みしてください。直らない場合はサイトの更新中の可能性があります。',devHint:'データを書き出す：python3 tools/ef/export.py'},
++  roster:{tagline:'キャラクター・装備の詳細設定と行動表から、各攻撃のダメージやPT DPSを検証します。',unreleased:'未実装',notOwned:'未所持',search:'名前検索',searchLabel:'キャラクターを検索',nothing:'条件に一致するキャラクターがいません。',savedVariants:'保存済み構成：',exportBuilds:'構成を書き出す',importBuilds:'構成を読み込む',imported: count=>`${count} 件の構成を読み込みました`,importFailed:error=>`ファイルを読み込めませんでした：${error}`,importNotObject:'JSONオブジェクトではありません',importNoBuilds:'構成データがありません',exportName:date=>`andresbench-builds-${date}.json`},
++  site:{tag:'詳細DPS計算機',alpha:'試験版',alphaTitle:'試験版です。計算結果や保存形式が変わる場合があります。問題は出典ページのGitHubから報告できます。',navLabel:'ツール内ナビゲーション',nav:{guides:'攻略ガイド（原文）',agents:'AI連携（原文）',roster:'キャラクター',track:'行動表・PT DPS',about:'計算の根拠'}},
++  footer:{counts:c=>`キャラ ${c.operators} 枠 ／ 武器 ${c.weapons} 種 ／ 装備 ${c.gear} 種（${c.sets} セット）／ 敵 ${c.enemies} 種 ／ 戦闘仕様 ${c.mechanics} 件`,roster:count=>`所持 ${count} 人`,snapshot:(pages,revid,date)=>`Wiki ${pages} ページ・最終リビジョン ${revid ?? '—'} ／ ビルド ${date}`,about:'出典・計算の根拠',support:'原作者を支援（Ko-fi）'},
++  about:{
++    title:'詳細DPS計算機について',what:'アークナイツ：エンドフィールドの詳細ダメージ計算と行動表シミュレーターです。構成・行動表はブラウザに保存されます。必要に応じてファイルを書き出してください。',honesty:'計算値はゲーム資料・実測・仮定の区別を明示します。モデル化されていない効果も計算結果のそばに表示します。',guide:'原作者による使い方の解説（英語）：',guideLink:'Andre’s Bench ガイド',endminGuide:'管理人の解説（英語）：',endminGuideLink:'管理人ガイド',agents:'AIアシスタントから行動表を書き、検証する手順（英語）：',agentsLink:'AI連携ガイド',measured:'ゲーム内実測と照合した方法、許容誤差、検証資料（原文）：',madeTitle:'計算機の開発について',made:'原作者がAIと協力して作成した計算エンジンを使用しています。ゲームデータ・Wiki・実測に基づく計算であり、一部には未測定の仮定があります。',wrong:'計算に誤りがある場合は原作者へ報告してください：',issues:'GitHubの課題一覧',dataTitle:'ゲームデータ',data:(wiki,license)=>`${wiki} のゲームデータ（${license}）を解析し、単位と注釈を整理しています。`,datamine:'アニメーションフレームと重攻撃SP回復はクライアントデータ（rmxlinux/EndfieldData）に基づきます。',enka:'Enka.Network連携は原作者のサイトで利用できます。',stats:'この統合版は外部アクセス解析を使用しません。',assets:'ゲーム名称・画像・アイコンはGRYPHLINE / Hypergryphに帰属します。',unofficial:'非公式のファンツールです。GRYPHLINE / Hypergryphとの提携はありません。',codeTitle:'ソースコード',code:'コードはMITライセンスで公開されています。',build:commit=>`原作者ビルド ${commit}`,dev:'開発版',supportTitle:'原作者の活動を支援',support:'原作者を支援する場合はこちらからご利用いただけます。',
++  },
++  editor:{
++    notFound:'キャラクターが見つかりません。',operator:'キャラクター',skillShort:{basic:'通常攻撃',battle:'戦技',combo:'連携技',ultimate:'必殺技'},skillsHint:'基礎能力値はレベルに応じて変動します。昇進段階は素質の解放にも影響します。',skillsOrigin:'スキルレベル',weapon:'武器',gear:'装備',tier:'段階',foreign:'対象外',foreignTitle:'主能力値の異なる装備',bonusActive:'セット効果発動中',stats:'ステータス',attack:'攻撃力',notCounted:'計算対象外',artsIntensityNote:'物理異常・アーツ異常のダメージに適用',critDmg:value=>`会心ダメージ ${value.toFixed(0)}%`,columnByHand:'手動設定',columnFrom:(via,cost,confidence)=>`${via}・コスト ${cost ?? '?'}・${confidence}`,columnUnknown:'基質データがないため未適用',dummy:'敵の設定',dummyPlain:'仮想敵：防御力100・耐性なし',staggered:'ブレイク状態（+30%）',countCrit:'会心を考慮',resistNote:'ゲーム内の耐性評価をもとに復元し、クライアントデータと照合しています。',damage:'攻撃ごとのダメージ',headSkill:'スキル',headInstance:'攻撃・効果',headMultiplier:'倍率',headDamage:'ダメージ',headConfidence:'根拠',breakdown:'内訳',hitsUnknown:'ヒット数不明',perHit:'以下は1ヒット当たりのダメージ',needs:terms=>`（条件：${terms.join(' または ')}）`,unaccounted:'以下は計算値に含まれていません：',
++  },
++  effects:{
++    title:'効果・発動条件',missing:name=>`${name} の効果データが未整備です。武器・装備の効果は含みますが、素質と潜在覚醒は含みません。`,stale:count=>`${count} 件のWiki記述が解析後に更新されています。効果定義を再確認してください。`,inSheet:'ステータスに適用済み',tweaks:'スキル・リソースへの効果',triggered:'発動条件：仮定の重ね掛け数',trigger:'発動条件',asControlled:'操作中のキャラクターとして',off:'無効',on:'有効',times:count=>`${count}回`,assumption:'発動済みと仮定した効果です。ここで有効にした効果のみ以下の数値に反映します。',team:'味方への効果',notWearer:'（本人を除く）',teamHint:'参照表示です。行動表では味方への効果として適用します。',unmodeled:'モデル化されていない効果',
++  },
++  variants:{
++    showcase:'ゲーム内構成',default:'初期構成',showcaseTitle:'ゲーム内から取り込んだ読み取り専用構成です。編集すると新しい構成が作られます。',namePlaceholder:'例：基質663',newName:'新しい名前',nameLabel:'構成名',saveNew:'別構成として保存',forAi:'AI用に構成をコピー',forAiTitle:'武器・装備・育成条件を含む現在の設定をコピーします。',forAiCopied:'構成をコピーしました。AIへの入力に使用できます。',forAiFailed:error=>`コピーできませんでした：${error}`,edited:'編集済み',imported:'読み込み済み',numbered:index=>`構成 ${index}`,custom:'カスタム',customNumbered:index=>`カスタム ${index}`,confirmDelete:name=>`構成「${name}」を削除しますか？元に戻せません。`,compare:'構成を比較',compareHint:'上部の「別構成として保存」で2つ以上の構成を作成すると比較できます。',against:'比較対象',difference:'差分',new:'新規',noWeapon:'武器なし',noSet:'セットなし',perInstance:crit=>`攻撃ごとのダメージ（${crit?'会心あり':'非会心'}・下部の敵設定に準拠）`,sameDummy:'同じ敵・発動条件で比較しています。武器や装備固有の効果は、それを持つ構成だけに適用されます。',
++  },
++  enka:{
++    title:'Enkaから構成を読み込む',viaProxy:'原作者のプロキシを通じてEnka.Networkへ接続します。結果はブラウザに保存されます。',forget:'読み込んだ構成を削除',placeholder:'https://enka.network/ef/<UID>/ またはUID',linkLabel:'Enkaのリンク',importing:'読み込み中…',update:'Enkaから更新',hint:'ゲーム内プロフィールに掲載したキャラが対象です。',lastImport:when=>` 最終読み込み：${when}`,failed:reason=>`読み込み失敗：${reason}`,onShowcase:'プロフィール掲載中',nobody:'対象なし',newOnes:'新規',changed:'変更',unchanged:'変更なし',kept:'以前の読み込みから維持',unresolved:'未対応のデータ：',unknown:'未対応キャラクター：',variantActive:'保存構成が優先されています：',showShowcase:'ゲーム内構成に切り替え',failures:{account_link:'EnkaのエンドフィールドプロフィールURLが必要です',bad_source:'UIDまたはプロフィールURLを入力してください',http_400:'UID形式が不正です',http_404:'UIDが見つかりません',http_424:'メンテナンスまたはデータ更新中です',http_429:'リクエスト制限中です。しばらく待ってください',http_500:'Enkaの内部エラー',http_502:'プロキシからEnkaへ接続できません',http_503:'Enkaは現在利用できません',http_504:'タイムアウトしました',network:'Enkaへ接続できません',bad_payload:'未対応の形式です',unknown:'不明なエラー'},
++  },
++  strip:{hint:'行動表へドラッグ、または選択すると空き枠に追加',editedHere:'ブラウザで編集した構成',fromShowcase:'Enkaプロフィールの構成',assumed:fields=>`仮定の設定：${fields}`,piecesNoSet:'セット効果のない装備',weaponLevel:(name,level)=>`${name} Lv${level}`},
++  track:{
++    title:'行動表・PT DPS',rotationLabel:'行動表',variantLabel:'構成',enemyLabel:'敵',files:'サンプル行動表（読み取り専用）',drafts:'ブラウザに保存した行動表',noVariant:'構成なし',dummy:'仮想敵：ブレイクゲージなし',dummyMeter:(enemyClass,meter)=>`仮想敵：${enemyClass}のブレイクゲージ（${meter}）`,dummyGroup:'仮想敵',enemyGroup:'敵一覧',newDraft:'行動表を新規作成',duplicate:'複製',deleteDraft:'行動表を削除',zoom:'表示倍率',length:(length,waited)=>`${length.toFixed(1)} 秒（待機 ${waited.toFixed(1)} 秒）`,damageLine:(total,dps)=>`総ダメージ ${total} ／ DPS ${dps}`,noRotations:'行動表がありません。新規作成するか、下部に.rot形式のテキストを貼り付けてください。共有リンクからも開けます。',actions:'行動を追加',stagesHint:'ミ・フの戦技やロッシの連携技など、段階ごとに操作とコストが分かれる技があります。リーフォンやポグラニチニクの連続ヒットは一回の操作として扱います。',addCycle:'次のサイクルを追加',nextCycle:cycle=>`次の行動はサイクル ${cycle}`,stepsTitle:'行動順（入力順）',stepsEmpty:'PTを選択し、追加したい攻撃・行動を押してください。選択した行動の直後または末尾に追加されます。',cycle:cycle=>`サイクル ${cycle}`,dodge:'回避',dodgeTitle:'ジャスト回避：SP +7。自然回復は0.5秒停止し、所要時間は約1秒と推定。',pause:'待機',pauseTitle:'何もせず時間が経過します。SP回復・効果時間が進行します。待機時間を指定してください。',pauseSeconds:'秒数',ultimatesCharged:'必殺技がチャージ済みで開始',ultimatesChargedHint:'戦闘開始時に全員が必殺技を1回使える状態にします。',unlimitedSp:'SP制限なし',unlimitedSpHint:'SP待ちを無視して行動順を検討します。SP消費による必殺チャージは発生します。',strict:'発動できない行動を除外する',strictHint:'チャージ不足や連携条件未達の行動は再生せず、ダメージ・効果・SP・時間に含めません。問題として残ります。無効の場合は警告を表示しつつ実行します。（.rot形式では refused: skip）',optional:'任意（~）',uncertain:'未確定（?）',perfect:'ジャストタイミング（!）',notePlaceholder:'メモ（[ ]内に記録）',comboPriority:'連携技の優先順位',priorityCustom:'指定順',priorityDefault:'初期値：PT順',priorityHint:'同じ時刻に連携条件を満たした場合のみ適用します。',priorityReset:'PT順に戻す',priorityNeedsTwo:'PTに2人以上必要です。',rotation:'行動表',noVariantPlaceholder:'構成なし',team:'PT（第1枠から順に）',removeMember:'関連する行動も削除',addOperator:'キャラを追加',teamEmpty:'4枠まで選択できます。キャラをドラッグするか、一覧から選択します。',teamHint:'枠順は同時発動する連携技の優先順位や、スーなどの第1枠を参照する効果に影響します。行動表の名前部分をドラッグして入れ替えます。',replace:(name,steps)=>`${name} を入れ替えますか？関連する ${steps} 件の行動も削除します。`,readOnly:'サンプル行動表です。PTを変更するか複製すると編集できます。',export:'書き出し',exportHint:'.rot形式のテキストをコピー・保存できます。共有リンクを開いた人は自分の行動表として編集できます。',download:'.rotをダウンロード',copyLink:'共有リンクをコピー',linkCopied:'リンクをコピーしました。',linkFailed:error=>`リンクのコピーに失敗しました：${error}`,forAi:'AI用にコピー',forAiTitle:'行動表・リンク・各キャラの構成をまとめてコピーします。',forAiCopied:'AI用の行動表と構成をコピーしました。',forAiFailed:error=>`コピーに失敗しました：${error}`,import:'読み込み',importHint:'.rot形式のテキストを貼り付けるかファイルを読み込みます。構成ごとにブラウザに保存します。',importAgents:'AIから行動表を書く場合の説明：',importAgentsLink:'設定方法（原文）',importPlaceholder:'title: …\nteam: Lifeng, Chen Qianyu, Pogranichnik, Endministrator\n\nLifeng: BS > CS',importButton:'読み込む',importFile:'ファイル選択',importedTitle:'読み込み済み行動表',imported:count=>`${count} 件の行動表を読み込みました。`,importWarnings:problems=>`一部読み込み不能：${problems}`,importFailed:problems=>`読み込みできませんでした：${problems}`,roundTripOk:'書き出し・再読み込みで全行動が一致しました。',roundTripLost:problems=>`再読み込み時に差異があります：${problems}`,
++  },
++  canvas:{
++    trackLabel:'行動タイムライン。左右キーで行動間を移動、Shift併用で0.1秒移動。',rulerTitle:'ドラッグで時刻を移動。矢印キーで行動間を移動。',stackTitle:(label,value,from)=>`${label}：${value}層（${from.toFixed(1)}秒から）`,consumedTitle:count=>`${count} 層を消費（異常レベル${count}）`,vulnerableCounter:'最大4層。消費した層数が異常レベルです。',inflictionCounter:'属性ごとに最大4層のアーツ付着',position:slot=>`PT ${String(slot).padStart(2,'0')} 枠`,positionDrag:slot=>`PT ${String(slot).padStart(2,'0')} 枠。他の枠へドラッグして交換。`,ghostTitle:name=>`${name}：連携技発動可能`,ghostKind:'行動表に未入力',ghostText:(openedBy,at)=>`${openedBy} で連携条件が成立。クールダウンは ${at.toFixed(1)} 秒で終了。発動可能時間内に入力されていません。`,ghostClick:after=>`押すと行動 ${after} の後に追加します。`,ghostOpenedBy:(actor,action,step)=>`${actor} ${action}（行動 ${step}）`,strikeGhostTitle:name=>`${name}：重攻撃`,strikeGhostText:step=>`行動 ${step} の通常攻撃は重攻撃まで届いていません。重攻撃のSP回復・連携条件は発生しません。`,ultCharge:(energy,cost)=>`必殺チャージ ${energy} / ${cost}`,comboCooldown:left=>left>0?`連携技クールダウン残り ${left.toFixed(1)} 秒`:'連携技発動可能',controlStart:(name,chosen)=>`${name} を戦闘開始時に操作します${chosen?'':'（最初に攻撃したキャラを選択）'}。攻撃・回避や操作切替を伴うスキルで操作キャラが変わります。`,controlPick:name=>`戦闘開始時に ${name} を操作します。`,controlReset:'もう一度押すと、最初に攻撃したキャラを自動選択します。',controlSpan:(name,from,to)=>`${name} を ${from.toFixed(1)}〜${to.toFixed(1)} 秒に操作`,dropHere:'ここにキャラを配置',spLabel:sp=>`SP ${sp.toFixed(0)} / 300`,buffsEmpty:'効果なし',onTarget:'敵への効果',team:'味方',buffFrom:source=>`発生源：${source}`,buffOnTarget:'敵に付与',buffOn:who=>`${who} に付与`,buffStacks:count=>`・${count} 層`,buffUntil:until=>`・${until.toFixed(1)} 秒まで`,buffWhile:'・条件成立中',expected:'期待ダメージ',timesStacks:count=>`× ${count} 層`,withBuffs:'効果込み',damage:'ダメージ',total:'総ダメージ',perSecond:'DPS',by:t=>`${t.toFixed(1)} 秒まで`,expectedHint:'期待ダメージは非会心ダメージ×（1＋会心率×会心ダメージ増分）です。選択した敵、各キャラの表示構成を参照します。',notCounted:count=>`計算対象外（${count} 件）`,refusedDamage:(damage,share,steps)=>`うち ${damage}（${share.toFixed(0)}%）は発動不能な ${steps} 件の行動によるものです。下部の行動成立チェックを確認してください。`,at:t=>`${t.toFixed(1)} 秒時点`,stagger:'ブレイク',staggered:'ブレイク状態',ultEnergy:who=>`必殺チャージ・${who}`,nothingYet:'まだ行動がありません。',health:'行動成立チェック',emptyRotation:'行動表が空です。',noProblems:'問題なし：連携条件・SP・必殺チャージが成立しています。',problem:(step,text)=>`行動 ${step}：${text}`,skippedHead:count=>`スキップされた任意行動（${count} 件）`,skippedTitle:(name,action)=>`${name}：${action} を省略`,skippedKind:'任意行動・未発動',skippedText:'任意（~）に指定され、発動条件を満たさなかったため省略。ダメージ、SP、必殺チャージ、時間に含まれません。',notPlayedTitle:(name,action)=>`${name}：${action} 未発動`,notPlayedKind:'発動不能',notPlayedText:'発動条件を満たさないため実行していません。ダメージ、効果、SP、必殺チャージ、時間に含まれません。行動表を修正するか任意（~）に設定してください。',robust:'行動時間を半分・2倍にしても成立判定は変わりません。',fragile:(count,keys)=>`行動時間の変更で ${count} 件の判定が変わります：${keys}。実測による確認が必要です。`,waited:(waited,length)=>`${length.toFixed(1)} 秒中 ${waited.toFixed(1)} 秒はクールダウン・SP自然回復の待ち時間です。`,actionLabel:{BA:'通常攻撃',FS:'重攻撃',FIN:'終撃',DIVE:'落下攻撃',BS:'戦技',CS:'連携技',ULT:'必殺技'},
++  },
++  notes:{linkSpent:(count,bonus)=>`リンク ×${count}：ダメージ +${Math.round(bonus*100)}%`,teammatesShare:percent=>`味方には ${percent}% 適用`,onTarget:'・敵に適用',kind:{talent:'素質',potential:'潜在覚醒',weapon:'武器','gear-set':'セット効果',status:'異常状態',skill:'スキル'}},
++  factor:{attack:'攻撃力',skillMultiplier:'スキル倍率',dmgBonus:'ダメージ上昇',crit:'会心',amp:'増幅',staggered:'敵ブレイク状態',finisher:'終撃倍率',link:'リンク',weaken:'衰弱',susceptibility:'脆弱',dmgTaken:'被ダメージ増加',dmgReduction:'ダメージ軽減',protect:'加護',defense:'敵防御力',resistance:'敵耐性',multiplicative:'乗算効果',level:'隠しレベル補正',artsIntensity:'アーツ強度'},
++  explain:{
++    behaviour:{umbrella:'状態の分類。該当する状態で発動条件を満たす。',buildsVulnerable:'クラッシュの層を追加（最大4層）',consumesVulnerable:'クラッシュの層をすべて消費。消費数が異常レベル。',infliction:'敵に累積（同属性で最大4層）',consumesInfliction:'アーツ付着を消費',other:'効果時間のある敵への効果'},revid:revid=>`Wikiリビジョン ${revid}`,appliedBy:'付与元：',notModelled:what=>`モデル対象外：${what}`,stale:'解析後にWikiが更新されており、効果定義が古い可能性があります。',confidence:(level,evidence)=>`根拠：${level}${evidence?'・'+evidence:''}`,skillKind:(type,level)=>`${type}・Lv${level}`,at:t=>`${t.toFixed(1)} 秒`,openedBy:what=>`発動条件：${what}`,applies:what=>`付与：${what}`,cooldownCut:what=>`枠のクールダウン短縮：${what}`,teamSlot:what=>`PT枠：${what}`,priority:what=>`連携技優先順位：${what}`,spBars:bars=>`${bars.toFixed(2)} / 3 ゲージ`,sp:'SPはPT共有、上限300で自然回復します。通常、戦技は100（1ゲージ）を消費します。',spRegen:'SPは毎秒8回復と仮定。Wikiと重攻撃のクライアント値が一致していますが、フレーム単位の測定が必要です。',apply:{vsStaggered:'ブレイク状態の敵',perPoint:attributes=>` ${attributes} 1につき`,upTo:max=>`・最大${max}層`,for:seconds=>`・${seconds} 秒継続`,needs:terms=>`・敵に ${terms} が必要`,boost:(factor,terms)=>`・発動時に敵が ${terms} なら×${factor}`,or:' または '},stat:{attr:'能力値',atk_pct:'攻撃力％（PercentBonuses）',atk_attr_factor:'能力値1点当たり攻撃力（AttributeBonus）',atk_flat:'固定攻撃力（FixedBonus）',hp_pct:'HP％',crit_rate:'会心率',crit_dmg:'会心ダメージ',dmg_bonus:'ダメージ上昇（加算グループ）',arts_intensity:'アーツ強度',amp:'アーツ増幅',susceptibility:'敵脆弱',dmg_taken:'敵被ダメージ増加',dmg_reduction:'ダメージ軽減',weaken:'衰弱',protect:'加護',def_shred:'防御力低下',res_ignore:'耐性無視',base_multiplier:'基礎ダメージ倍率',skill_multiplier:'スキル固有倍率',stagger_flat:'ブレイク値',stagger_eff:'ブレイク効率',ult_gain_eff:'必殺チャージ効率',sp_return:'SP回復',sp_return_mult:'SP回復倍率',ult_energy:'必殺チャージ',sp_cost:'SP消費',cooldown_flat:'クールダウン（秒）',cooldown_pct:'クールダウン（割合）',ult_cost_pct:'必殺チャージ消費'},
++  },
++};
+diff --git a/app/src/i18n/messages.ja.ts b/app/src/i18n/messages.ja.ts
+new file mode 100644
+index 0000000..2caed85
+--- /dev/null
++++ b/app/src/i18n/messages.ja.ts
+@@ -0,0 +1,172 @@
++import { formatMessage, type Catalog, type MessageContext } from '@engine/index.js';
++import { currentNames } from './names.js';
++
++const n = (name: string): string => currentNames().term(name);
++const nameOf = (name:string):string => currentNames().operator(name,name);
++const sn = (name:string):string => currentNames().skill(name);
++const slot = (value: number) => `第${value}枠`;
++const list = (terms: string[]) => terms.map(n).join('、');
++const rowList = (rows: Array<{operator:string;label:string}>, ctx:MessageContext) => rows.map(row=>`${ctx.name(row.operator)}：${jpRow(row.label)}`).join('；');
++export const jpRow = (label:string):string => currentNames().term(label);
++const until = (value:number|null):string => value==null?'':`（${value.toFixed(1)}秒まで）`;
++export const JA_MESSAGES: Catalog = {
++  notInTeam:m=>`PTにいません：${nameOf(m.actor)}`,
++  noSkill:(m,c)=>`${c.name(m.operator)} に ${n(m.skill)} がありません`,
++  deferredExpired:(m,c)=>`${c.name(m.operator)} の ${sn(m.skill)}（行動${m.step}）は時間内に重攻撃がなく失効しました`,
++  ultimateNotCharged:m=>`必殺チャージ不足：必要 ${m.needs}／現在 ${(Math.floor(m.has*10)/10).toFixed(1)}`,
++  triggerMissing:m=>`連携条件：${m.terms.map(item=>n(item.term)+(item.min?`×${item.min}`:'')).join(' または ')}${m.consumed?' の消費':''}。現時点の敵は条件を満たしていません`,
++  triggerBlocked:m=>`連携条件：敵に ${list(m.terms)} がないこと。現在は付与されています`,
++  triggerOutOfStance:(m,c)=>`${n(m.stance)} 中のみ発動。現在 ${c.name(m.operator)} は条件を満たしていません`,
++  comboOutOfOrder:(m,c)=>`${c.name(m.other)} の連携技（行動${m.otherStep}）と同時に発動条件成立。${c.name(m.operator)} が優先されます。行動順または優先順位を変更してください`,
++  comboExpired:m=>`発動条件成立から ${m.seconds.toFixed(1)} 秒後に入力。受付時間 ${m.ready} 秒を超過しています`,
++  comboTriggerOnCooldown:m=>`クールダウン終了の ${m.seconds.toFixed(1)} 秒前に連携条件が成立したため発動できません`,
++  comboNoNewTrigger:m=>`${m.readyAt.toFixed(1)} 秒でクールダウン終了後、新規 ${n(m.term)} がありません。直近（行動${m.step}、${m.at.toFixed(1)}秒）は${m.step===m.usedBy?'前回の連携技自体で発生':`行動${m.usedBy}で消費済み`}`,
++  finisherNoMeter:()=> '終撃には敵のブレイク状態が必要です。ブレイクゲージのある敵を選択してください',
++  deviceMissing:m=>`敵に ${n(m.name)} がありません。先に付与後、異常を発動してください`,
++  deviceStanding:m=>`敵に ${n(m.name)} が付与済み。この操作は追加設置ではなく起爆になります`,
++  perfectUnused:()=> '「!」はジャストタイミング指定ですが、この行動にはタイミング依存効果がありません',
++  finisherNotStaggered:m=>`終撃には敵のブレイク状態が必要です：${m.stagger.toFixed(0)} / ${m.meter}`,
++  stepSkippedOptional:(m,c)=>`行動${m.step}（任意）を省略：${formatMessage(m.reason,c,JA_MESSAGES)}`,
++  spShort:m=>`SP不足：必要 ${m.needs}／現在 ${Math.floor(m.has)}`,
++  comboNotReady:m=>`連携技クールダウン残り ${m.seconds.toFixed(1)} 秒`,
++  skippedWithCast:m=>`未実行の行動${m.step}から続く行動です`,
++  notPlayed:(m,c)=>`未実行：${m.reasons.map(reason=>formatMessage(reason,c,JA_MESSAGES)).join('；')}`,
++  secondPhase:m=>`${n(m.to)} の第2段階（チャージ消費なし）`,
++  inflictionExpired:m=>`${n(m.element)}付着が失効しました`,
++  spEnough:()=> 'SP充足',spWaiting:()=> 'SP回復待ち',energyCharged:()=> 'チャージ済み',energyNotCharged:()=> 'チャージ不足',
++  cooldownCutEmptySlot:m=>`${slot(m.slot)} が空です`,
++  cooldownCut:(m,c)=>`${c.name(m.operator)}（${slot(m.slot)}）の連携技クールダウン −${m.seconds} 秒：${m.was.toFixed(1)} → ${m.now.toFixed(1)} 秒`,
++  cooldownCutWasted:(m,c)=>`${c.name(m.operator)}（${slot(m.slot)}）の連携技はクールダウン中ではないため、${m.seconds}秒短縮は未適用`,
++  cooldownReady:()=> '発動可能',
++  comboOnCooldown:m=>`クールダウン待ち：${m.seconds.toFixed(1)}秒`,
++  comboSlowsWorld:m=>`連携技中は本人以外が ${m.seconds.toFixed(2)} 秒停止`,
++  comboWentDark:m=>`入力の ${(m.seconds-m.ready).toFixed(1)} 秒前に発動受付終了`,
++  triggerNotOpen:()=> '発動条件未成立',
++  triggerUnread:m=>m.own?`未確認の発動条件：${n(m.own)} はモデル対象外`:'未確認の発動条件：モデルがこの事象を検知できません',
++  triggerOpenedBy:(m,c)=>m.by.map(hit=>`${n(hit.term)}${hit.absorbedBy?`を${c.name(hit.absorbedBy)}が吸収`:''}（行動${hit.step}）`).join('、'),
++  priorityOutOfOrder:()=> '優先順位と不一致',
++  priorityInOrder:m=>`行動${m.after} の後に発動（優先順位一致）`,
++  finalStrikeSp:m=>`SP +${m.sp}`,
++  finisherReady:()=> '敵ブレイク状態',finisherNotReady:()=> '敵はブレイク状態ではありません',targetStaggered:()=> '敵ブレイク状態',
++  stanceEntered:m=>`${n(m.stance)} へ移行${until(m.until)}`,
++  grantArmed:m=>`操作キャラの次の重攻撃 ${m.times} 回に ${n(m.term)}${until(m.until)}`,
++  grantOnStrike:(m,c)=>`${c.name(m.operator)} の ${n(m.term)} を今回の重攻撃に付与：残り${m.left}回`,
++  grantWithheld:m=>`${n(m.term)} 未適用：${m.has!=null?`敵に ${n(m.has)} がない`:`敵に ${n(m.lacks??'')} がある`}`,
++  stockGained:m=>`${n(m.term)} がフィールドに ${m.count} 個`,
++  stockSpent:m=>`${n(m.term)} ${m.spent} 個消費：${n(m.makes)} ${m.made} 個生成${m.sp>0?`、SP +${m.sp}`:''}`,
++  transformGained:m=>`戦技が ${sn(m.move)} に変化${until(m.until)}`,
++  transformedCast:m=>`${sn(m.move)} を ${n(m.as)} として扱う`,
++  enhancedBasicGained:m=>`通常攻撃が ${sn(m.move)} に変化${until(m.until)}`,
++  enhancedBasicPaused:m=>`${sn(m.move)} の効果時間がスキル発動中は停止${until(m.until)}`,
++  enhancedBasicCast:m=>`${sn(m.move)}：必殺技の連撃を通常攻撃ダメージとして扱う`,
++  duringUltimateCast:m=>`${sn(m.ultimate)} 中の戦技：必殺技中の攻撃を適用`,
++  ownStacksShort:m=>`${n(m.term)} が ${m.have}/${m.need}：追加攻撃なし`,
++  ownStacksSpent:m=>`${n(m.term)} ${m.spent}層を消費して追加攻撃${m.energy>0?`、必殺チャージ +${+m.energy.toFixed(1)}`:''}`,
++  ownStacksGained:(m,c)=>`${c.name(m.operator)}：${n(m.term)} ${m.count}層`,
++  ownStacksAbsorbed:(m,c)=>`${c.name(m.operator)} が ${n(m.term)} ${m.absorbed} 層を吸収（${currentNames().talent(m.talent)}）`,
++  goneBeforeStrike:m=>`${n(m.term)} は${m.until.toFixed(1)}秒で終了し、最後の攻撃までに失効（消費なし）`,
++  strikeAfter:m=>`${currentNames().talent(m.talent)}：次の通常攻撃が重攻撃になる（1ヒット）`,
++  echoed:m=>m.elements.length?`敵に既にある ${m.elements.map(e=>n(e)+'付着').join('、')} を再付与`:`再付与なし：敵に対象属性付着が${m.min>1?`${m.min}層以上`:''}ない`,
++  devicePlanted:m=>`敵に ${n(m.name)} を付着${until(m.until)}`,
++  deviceSetOff:m=>`行動${m.step}の ${n(m.name)} を起爆：${m.seconds.toFixed(1)}秒後に爆発`,
++  detonated:m=>`行動${m.step}の ${n(m.name)} を起爆：強化された爆発が発生`,
++  barrage:m=>`効果時間全体：${m.shots}射撃と最後の攻撃（${m.seconds.toFixed(1)}秒）`,
++  chargesGained:m=>`${n(m.term)} ${m.points}獲得${until(m.until)}`,
++  chargeSpent:(m,c)=>`${c.name(m.operator)} が ${n(m.term)} 1消費：残り${m.left}${m.sp>0?`、SP +${m.sp}`:''}`,
++  staggerNode:m=>`ブレイク値 ${Math.round(m.share*100)}% に到達`,
++  slotSwap:(m,c)=>`${n(m.term)} の代わりに ${n(m.alt)}：${slot(m.slot)} は ${c.name(m.operator)}（${n(m.element)}）`,
++  slotKeep:m=>`${n(m.term)}：${slot(m.slot)} は ${n(m.element)} ではない`,
++  shatter:()=> '凍結を消費 → 粉砕',
++  statusLevel:m=>String(m.level),
++  reaction:m=>`${n(m.element)}＋${n(m.standing)} ${m.consumed}層 → ${n(m.reaction)}（異常Lv${m.consumed}）`,
++  burst:m=>`${n(m.element)}アーツ爆発（${m.stack}層）`,
++  reactionForced:m=>`${n(m.term)} を直接付与（層消費なし、異常LvⅠ）`,
++  consumed:m=>`消費：${m.items.map(item=>n(item.term)+(item.count!=null?`×${item.count}`:'')).join('、')}`,
++  deferred:m=>`次の重攻撃${m.window!=null?`（${m.window}秒以内）`:''}に付与`,
++  delivers:(m,c)=>`${c.name(m.operator)} の ${sn(m.skill)} が今回の重攻撃で発生`,
++  landsLater:m=>`発動の ${m.seconds.toFixed(2)}秒後、後続行動中に状態付与`,
++  landsHere:(m,c)=>`${c.name(m.operator)} の ${sn(m.skill)}（行動${m.step}）がここで命中`,
++  waitsForHit:(m,c)=>`${c.name(m.operator)} の戦技命中待ち ${m.seconds.toFixed(2)}秒`,
++  waitsForStrike:(m,c)=>`${c.name(m.operator)} の重攻撃命中待ち ${m.seconds.toFixed(2)}秒`,
++  waitsForComboHit:(m,c)=>`${c.name(m.operator)} の連携技命中待ち ${m.seconds.toFixed(2)}秒`,
++  applies:m=>list(m.terms),debuffActive:m=>`有効${until(m.until)}`,
++  spRecovered:m=>`SP +${m.sp} 回復`,
++  spRecoveredFor:(m,c)=>`${c.name(m.operator)} の ${sn(m.skill)} の命中による層消費でSP +${m.sp}`,
++  spReturned:m=>`${n(m.term)} 消費によりSP +${m.sp}`,
++  effectEnergy:(m,c)=>`${c.name(m.operator)}：${sn(m.source)} により必殺チャージ +${+m.energy.toFixed(1)}`,
++  stagesAreHits:m=>`一回の操作：段階${m.written}は同じ発動内のヒットとして処理`,
++  movesByStacks:m=>`${m.stacks}層消費により ${m.moves} 回攻撃${m.enhanced?'（最後は強化）':''}`,
++  linkSpent:m=>`リンクを ${m.count} 層消費：ダメージ +${Math.round(m.bonus*100)}%`,
++  crystalsShattered:(m,c)=>`${m.owner===m.by?'自身':c.name(m.owner)} の源石結晶を粉砕`,
++  perfectDodge:m=>`ジャスト回避：SP +${m.sp}、自然回復 ${m.pause}秒停止`,
++  skillWindow:m=>`${m.seconds.toFixed(2)}秒後に次の行動が可能（クライアントフレーム${m.measured?'・動画検証済み':''}）`,
++  cutsceneRegen:m=>`必殺技演出中、SP自然回復が ${m.seconds.toFixed(2)}秒停止`,
++  markStacks:m=>`${n(m.mark)}：敵に${m.stacks}層`,
++  vulnerableAdded:m=>`クラッシュ +${m.count}：敵に${m.stacks}層`,
++  vulnerableInstead:m=>`${n(m.term)} を異常なしの敵に使用：代わりにクラッシュ1層を付与`,
++  perfectTiming:m=>`ジャストタイミング：クラッシュ +${m.count}、敵に${m.stacks}層`,
++  notPerfect:m=>`「!」指定なし：クラッシュ追加${m.count}層なし`,
++  nothingInflicted:m=>`消費可能なアーツ付着なし：${list(m.terms)} 不発`,
++  markDetonated:m=>`${n(m.mark)} 起爆：${m.stacks}層・異常効果 ×${m.boost}`,
++  pause:m=>`待機 ${m.seconds}秒`,
++  rotUnparsed:m=>`${m.line}行目：読み取り不能「${m.token}」`,
++  rotNoActor:m=>`${m.line}行目：行動のキャラクターが不明「${m.token}」`,
++  rotNoAction:m=>`${m.line}行目：行動なし`,
++  rotUnknownOperator:m=>`行動${m.step}：未対応キャラ「${m.actor}」`,
++  rotUnknownTeamMember:m=>`${m.line}行目：${m.list}: に未対応キャラ「${m.name}」`,
++  rotActorNotInTeam:(m,c)=>`行動${m.step}：${c.name(m.actor)} がteam: に含まれていません`,
++  rotTeamSize:m=>`PT・行動表に${m.count}人。PT上限は4人です`,
++  draftStepCount:m=>`再読み込み前${m.before}件、後${m.after}件`,
++  draftStepChanged:m=>`行動${m.step}：「${m.was}」から「${m.now}」に変化`,
++  importUnknownOperator:m=>`PTに未対応キャラ「${m.actor}」`,
++  importEmpty:()=> 'PT・行動表が空です',
++  importTeamSize:m=>`行動するキャラクターが${m.count}人。PT上限は4人です`,
++  importBadLink:()=> '共有リンクから行動表を読み取れません',
++  statsNoCurve:m=>`キャラの ${n(m.stat)} の成長値が不明`,
++  statsNoWeaponAtk:m=>`${currentNames().weapon(m.weapon,m.weapon)} の攻撃力成長値が不明`,
++  statsNoWeapon:()=> '武器未設定：キャラの攻撃力のみ計算',
++  statsGearStatUnparsed:m=>`装備の能力値 ${n(m.stat)} は解析未対応（${currentNames().gear(m.piece,m.piece)}）`,
++  statsNoGear:()=> '装備未設定',
++  statsTooMuchGear:m=>`装備枠は4つですが${m.count}個指定されています`,
++  evAttack:()=> 'stats.tsで計算',
++  evDmgBonus:()=> 'ダメージ上昇は加算グループ（2026-09-06実測）',
++  evStaggered:()=> 'ブレイク状態：被ダメージ +30%',
++  evWeaken:()=> 'Wikiでは非線形累積とされるため、乗算は仮定',
++  evDmgTaken:()=> '破砕・感電等による被ダメージ増加を加算し、ダメージ上昇と乗算',
++  evProtect:()=> '最大効果のみ適用（加算しない）',
++  evDefense:()=> '原作者のモデルでは敵の防御力100（全レベル）で、×0.5',
++  evResistConfirmed:()=> 'Wikiの耐性評価はゲーム内数値と一致',
++  evResistInferred:()=> 'ゲームUIの耐性評価から復元（数値の直接確認なし）',
++  evLevelPhysical:()=> '物理異常： (391 + レベル)/392（非表示の内部補正）',
++  evLevel:()=> '(195 + レベル)/196（非表示の内部補正）',
++  evArtsIntensity:()=> '2026-09-04実測3点、アーツ強度0〜71.8、最大誤差4/14,221',
++  noteDotNoCrit:()=> '持続ダメージは会心しないため会心を除外',
++  noteNoLevel:()=> 'キャラレベル不明：隠しレベル補正を未適用',
++  noteArtsIntensityIgnored:()=> 'アーツ強度は通常のスキルダメージに影響しない（3条件で実測）',
++  buffNoTrigger:m=>`${sn(m.effect)}：発動条件のない累積効果は未追跡。構成画面で仮定してください`,
++  buffAssumed:m=>`${sn(m.effect)}：「${m.condition}」を成立と仮定。仮想敵からの攻撃は発生しません`,
++  buffNoDuration:m=>`${sn(m.effect)}：効果時間不明のため行動表終了まで継続と仮定`,
++  buffCritUntracked:m=>`${sn(m.effect)}：会心発動依存の累積効果は未追跡`,
++  buffCritExpected:m=>`${sn(m.effect)}：会心発動の累積は期待値で計算。各ヒットで会心率を加算し整数到達ごとに1層`,
++  buffNeverOnDummy:m=>`${sn(m.effect)}：「${m.trigger}」は仮想敵では発生しません`,
++  buffTriggerUntracked:m=>`${sn(m.effect)}：発動条件「${m.trigger}」は未追跡`,
++  noLayout:(m,c)=>`${c.name(m.operator)} の素質と潜在覚醒（素質${m.talents}件）の効果定義が未整備`,
++  unmodeled:m=>`${m.where}：${m.text}`,
++  staleLayout:m=>`${sn(m.effect)}：Wiki更新後の効果定義を要確認`,
++  weaponNoLayout:m=>`${currentNames().weapon(m.weapon,m.weapon)}（${n(m.component)}）の効果定義が未整備`,
++  setNoLayout:m=>`${currentNames().set(m.set)} のセット効果定義が未整備`,
++  trackCorrosion:()=> '腐食の効果は付与から1秒ごとに更新します。各行動内の命中は行動開始時の値を使用します。',
++  trackLink:()=> 'リンクは消費するスキルの全ヒットに適用。異なるダメージ種別扱いのヒットでは未測定。',
++  trackNextStep:()=> '発動で得るバフは同一スキルの後続動作と以降の行動に適用。付与したヒット自体は原則未適用（実測 #23、#61）。',
++  trackHitTimes:()=> '後続操作後に命中する攻撃は命中時点のバフ、自身の行動内の命中は操作開始時のバフを使用します。',
++  trackHitGuess:(m,c)=>`${c.name(m.operator)} の ${sn(m.skill)}：Wikiの攻撃段数とクライアントのヒット数が異なるため、全行のダメージを最終ヒット時刻に配置`,
++  trackStatusSnapshot:()=> '異常デバフは発動時点のアーツ強度を使用。毎ヒット再計算の有無は未確認（実測 #46）。',
++  trackStaggerAtStart:()=> '敵ブレイクによる+30%はヒット単位で判定。ブレイク値が付くヒットが不明な場合、その行動自体には適用せず次の行動から適用（実測 #45）。',
++  trackGrantSnapshot:()=> '脆弱・増幅の値は付与時点の意志・知性・クラッシュ層を参照します。ザイヒの結晶は攻撃したキャラがHP最大と仮定（実測 #50）。',
++  trackGrantUncounted:(m,c)=>`付与されたが計算対象外：${m.rows.map(row=>`${c.name(row.operator)}：${n(row.term)}（${row.reason==='chance'?'確率依存':'特定キャラ・条件依存'}）`).join('；')}`,
++  trackNoLayout:(m,c)=>`${c.name(m.operator)}：効果定義が未整備のため行動表で素質効果なし`,
++  trackConditional:(m,c)=>`条件付き攻撃：${rowList(m.rows,c)}`,
++  trackHitCount:(m,c)=>`ヒット数不明のため1回計算：${rowList(m.rows,c)}`,
++  trackBarrage:(m,c)=>`${c.name(m.operator)} の必殺技：クライアントのフレームを参照。Wikiのシーケンス単位ではなく各射撃で会心累積を計算（実測 #52）`,
++  trackFuse:(m,c)=>`${c.name(m.operator)}：${n(m.name)} のダメージは戦技の行動で計算。実際の爆発時刻は ${m.fuse==null?'後続':m.fuse.toFixed(1)+'秒後'}で、自然付着を伴う（実測 #53）`,
++};

@@ -1,0 +1,686 @@
+{
+  "Endministrator": {
+    "jp_name": "管理人",
+    "source_name": "Endministrator",
+    "source_url": "https://cdn.perlica.moe/images/operators/portraits/endministrator-a.webp",
+    "source_alt": "6-Star Physical Guard operator portrait",
+    "relative_path": "portraits/endministrator-a.webp",
+    "original_size": [
+      152,
+      212
+    ],
+    "original_bytes": 15494,
+    "original_sha256": "20eda103761206a6c39f0538766f6666ffebe2f37997eb69a1369ac57514759b",
+    "output_size": [
+      115,
+      160
+    ],
+    "output_bytes": 9636,
+    "sha256": "bb7ad1c8ace6af30b1694a3e3cd86f31fbb3b0c2ffdac78499a186a0383fad0f"
+  },
+  "Perlica": {
+    "jp_name": "ペリカ",
+    "source_name": "Perlica",
+    "source_url": "https://cdn.perlica.moe/images/operators/portraits/perlica.webp",
+    "source_alt": "5-Star Electric Caster operator portrait",
+    "relative_path": "portraits/perlica.webp",
+    "original_size": [
+      152,
+      212
+    ],
+    "original_bytes": 15312,
+    "original_sha256": "00fee1bba8b636396b5aed9e5f4a3c1533bbf9716cee0c8658fb2588e51b79c5",
+    "output_size": [
+      115,
+      160
+    ],
+    "output_bytes": 9204,
+    "sha256": "3a7a0f2455fbe0c1d83fbfb95d5b22dc01befa8fd97d6a57576b309dd4bc7825"
+  },
+  "Chen Qianyu": {
+    "jp_name": "チェン・センユー",
+    "source_name": "Chen Qianyu",
+    "source_url": "https://cdn.perlica.moe/images/operators/portraits/chen-qianyu.webp",
+    "source_alt": "5-Star Physical Guard operator portrait",
+    "relative_path": "portraits/chen-qianyu.webp",
+    "original_size": [
+      152,
+      212
+    ],
+    "original_bytes": 18582,
+    "original_sha256": "26ec0023684e91441576a80ef7b86b3445fdfad75fdf73d3a33eae6dbe41563c",
+    "output_size": [
+      115,
+      160
+    ],
+    "output_bytes": 12688,
+    "sha256": "70dcaa86b68f92f7aa40dccbeea6ac70f0d4cf2006057edb5c6f9323b91a6cf6"
+  },
+  "Wulfgard": {
+    "jp_name": "ウルフガード",
+    "source_name": "Wulfgard",
+    "source_url": "https://cdn.perlica.moe/images/operators/portraits/wulfgard.webp",
+    "source_alt": "5-Star Heat Caster operator portrait",
+    "relative_path": "portraits/wulfgard.webp",
+    "original_size": [
+      152,
+      212
+    ],
+    "original_bytes": 16638,
+    "original_sha256": "799d855101a813cea7e67c622cc15eeb9dde4f7a67cfc30b49eec603fe0382a2",
+    "output_size": [
+      115,
+      160
+    ],
+    "output_bytes": 10814,
+    "sha256": "ca032a4430e45f772344bc99f8f2007371ad07b481104af41d833e4fc29cbf00"
+  },
+  "Arclight": {
+    "jp_name": "アークライト",
+    "source_name": "Arclight",
+    "source_url": "https://cdn.perlica.moe/images/operators/portraits/arclight.webp",
+    "source_alt": "5-Star Electric Vanguard operator portrait",
+    "relative_path": "portraits/arclight.webp",
+    "original_size": [
+      152,
+      212
+    ],
+    "original_bytes": 17454,
+    "original_sha256": "6a1bfc2e816d71e4c381dfec5dbc0dbc1f65ca45a306396285345cf26d3cc15b",
+    "output_size": [
+      115,
+      160
+    ],
+    "output_bytes": 11626,
+    "sha256": "a360543880c9439dacc61352c24642437b79f849439d52bfe794ee402ddff811"
+  },
+  "Ember": {
+    "jp_name": "エンバー",
+    "source_name": "Ember",
+    "source_url": "https://cdn.perlica.moe/images/operators/portraits/ember.webp",
+    "source_alt": "6-Star Heat Defender operator portrait",
+    "relative_path": "portraits/ember.webp",
+    "original_size": [
+      152,
+      212
+    ],
+    "original_bytes": 18776,
+    "original_sha256": "c6874b8cea3950a88b7b1439287e813a19dc613b69a26cf02685cac397181baf",
+    "output_size": [
+      115,
+      160
+    ],
+    "output_bytes": 11662,
+    "sha256": "74df75cc1787de41a0d3810c0f0a4bbc0aaaeaf66ad71a1fc2a2445fe01ef2f8"
+  },
+  "Xaihi": {
+    "jp_name": "ザイヒ",
+    "source_name": "Xaihi",
+    "source_url": "https://cdn.perlica.moe/images/operators/portraits/xaihi.webp",
+    "source_alt": "5-Star Cryo Supporter operator portrait",
+    "relative_path": "portraits/xaihi.webp",
+    "original_size": [
+      152,
+      212
+    ],
+    "original_bytes": 16236,
+    "original_sha256": "888496990c6e875fa2a7d1c163423404d1314aa48d4ee6c4a919a87abbb9565d",
+    "output_size": [
+      115,
+      160
+    ],
+    "output_bytes": 9994,
+    "sha256": "3081779925d5ae7e9286964f1fd879c7975af1692565d47a8d97310cee6ba43c"
+  },
+  "Avywenna": {
+    "jp_name": "アイビーエナ",
+    "source_name": "Avywenna",
+    "source_url": "https://cdn.perlica.moe/images/operators/portraits/avywenna.webp",
+    "source_alt": "5-Star Electric Striker operator portrait",
+    "relative_path": "portraits/avywenna.webp",
+    "original_size": [
+      152,
+      212
+    ],
+    "original_bytes": 17214,
+    "original_sha256": "216517e829d79b42f5f76b8d40446f9453c10542effb1ec4cda691a65583a70d",
+    "output_size": [
+      115,
+      160
+    ],
+    "output_bytes": 10904,
+    "sha256": "32f7e8268a29f48a25e1f3a8da738358ed4ff2a1cee6a16e035e5dc21d9a5083"
+  },
+  "Gilberta": {
+    "jp_name": "ギルベルタ",
+    "source_name": "Gilberta",
+    "source_url": "https://cdn.perlica.moe/images/operators/portraits/gilberta.webp",
+    "source_alt": "6-Star Nature Supporter operator portrait",
+    "relative_path": "portraits/gilberta.webp",
+    "original_size": [
+      152,
+      212
+    ],
+    "original_bytes": 18842,
+    "original_sha256": "ae5b4d5a930286698db46a5f0593aa845c8d088aaab5e6f4c71680028030c468",
+    "output_size": [
+      115,
+      160
+    ],
+    "output_bytes": 11258,
+    "sha256": "4b279fc03036d170613685c18ee99f8e84dd1257f8847044a698518969747959"
+  },
+  "Snowshine": {
+    "jp_name": "スノーシャイン",
+    "source_name": "Snowshine",
+    "source_url": "https://cdn.perlica.moe/images/operators/portraits/snowshine.webp",
+    "source_alt": "5-Star Cryo Defender operator portrait",
+    "relative_path": "portraits/snowshine.webp",
+    "original_size": [
+      152,
+      212
+    ],
+    "original_bytes": 16636,
+    "original_sha256": "599b0b7330a608315f5ba2e116fc3f7e2df3ec27701785874be88040f1b8cc36",
+    "output_size": [
+      115,
+      160
+    ],
+    "output_bytes": 9710,
+    "sha256": "2de72b33b6020645c33036ba5e6a02e656815840aa8f3598f01e735960f78179"
+  },
+  "Lifeng": {
+    "jp_name": "リーフォン",
+    "source_name": "Lifeng",
+    "source_url": "https://cdn.perlica.moe/images/operators/portraits/lifeng.webp",
+    "source_alt": "6-Star Physical Guard operator portrait",
+    "relative_path": "portraits/lifeng.webp",
+    "original_size": [
+      152,
+      212
+    ],
+    "original_bytes": 17316,
+    "original_sha256": "270ff36b624c7e9daed49bc4bd810215e93a5733b5cfea1d267760ba7ede1eaf",
+    "output_size": [
+      115,
+      160
+    ],
+    "output_bytes": 12530,
+    "sha256": "f8c3bb4f3093399bc25e162cc4355021a2ae9e062d33af0f9b42e85c7973af36"
+  },
+  "Laevatain": {
+    "jp_name": "レーヴァテイン",
+    "source_name": "Laevatain",
+    "source_url": "https://cdn.perlica.moe/images/operators/portraits/laevatain.webp",
+    "source_alt": "6-Star Heat Striker operator portrait",
+    "relative_path": "portraits/laevatain.webp",
+    "original_size": [
+      152,
+      212
+    ],
+    "original_bytes": 17798,
+    "original_sha256": "be6509a395140636cbf18fdaeb53bfe548d4ba7bdb1076120af7d0264fb0ea7f",
+    "output_size": [
+      115,
+      160
+    ],
+    "output_bytes": 11486,
+    "sha256": "d81229239a2c6a07fc9e64df792ee90a1d8a8de9e466aa0e1a3410aee502c15a"
+  },
+  "Yvonne": {
+    "jp_name": "イヴォンヌ",
+    "source_name": "Yvonne",
+    "source_url": "https://cdn.perlica.moe/images/operators/portraits/yvonne.webp",
+    "source_alt": "6-Star Cryo Striker operator portrait",
+    "relative_path": "portraits/yvonne.webp",
+    "original_size": [
+      152,
+      212
+    ],
+    "original_bytes": 17398,
+    "original_sha256": "a736f6ff41c935e85116ae45b7cbbce18486bd900edce6c4a24dbae3ab42157f",
+    "output_size": [
+      115,
+      160
+    ],
+    "output_bytes": 9924,
+    "sha256": "b2fd2fd50f57113db1f365e4d7c3482ed3b2d1a9e560ee18478b1732d7ef8c2e"
+  },
+  "Da Pan": {
+    "jp_name": "ダパン",
+    "source_name": "Da Pan",
+    "source_url": "https://cdn.perlica.moe/images/operators/portraits/da-pan.webp",
+    "source_alt": "5-Star Physical Striker operator portrait",
+    "relative_path": "portraits/da-pan.webp",
+    "original_size": [
+      152,
+      212
+    ],
+    "original_bytes": 11246,
+    "original_sha256": "779fd7c9eb1d337e6c274991772eab0d179a30a7cb9420813b2da103e6b17d73",
+    "output_size": [
+      115,
+      160
+    ],
+    "output_bytes": 7046,
+    "sha256": "e6d864a3812003d080c2ac26794d0a6cd6d6b6f06cbfb68f6eebe7f07575227c"
+  },
+  "Akekuri": {
+    "jp_name": "アケクリ",
+    "source_name": "Akekuri",
+    "source_url": "https://cdn.perlica.moe/images/operators/portraits/akekuri.webp",
+    "source_alt": "4-Star Heat Vanguard operator portrait",
+    "relative_path": "portraits/akekuri.webp",
+    "original_size": [
+      152,
+      212
+    ],
+    "original_bytes": 16246,
+    "original_sha256": "31c839487ee1415a38be8714bd5b68d5a73900b7a57aa659740845a6083312ea",
+    "output_size": [
+      115,
+      160
+    ],
+    "output_bytes": 10106,
+    "sha256": "2d7799f8a569975314c1be40df51751594c6acbce3a8bdb3ede6c862237890b8"
+  },
+  "Catcher": {
+    "jp_name": "キャッチャー",
+    "source_name": "Catcher",
+    "source_url": "https://cdn.perlica.moe/images/operators/portraits/catcher.webp",
+    "source_alt": "4-Star Physical Defender operator portrait",
+    "relative_path": "portraits/catcher.webp",
+    "original_size": [
+      152,
+      212
+    ],
+    "original_bytes": 15812,
+    "original_sha256": "4876419b8a05206e12d25f8d80e273e25d4bd1a9918136e0d43d740d103229a1",
+    "output_size": [
+      115,
+      160
+    ],
+    "output_bytes": 10180,
+    "sha256": "d9a7b0896bcd03c007a5bc737ffdd03211fee8dfe207d6f11f76a18692f14271"
+  },
+  "Estella": {
+    "jp_name": "エステーラ",
+    "source_name": "Estella",
+    "source_url": "https://cdn.perlica.moe/images/operators/portraits/estella.webp",
+    "source_alt": "4-Star Cryo Guard operator portrait",
+    "relative_path": "portraits/estella.webp",
+    "original_size": [
+      152,
+      212
+    ],
+    "original_bytes": 12556,
+    "original_sha256": "8febaa77c2474827a939dc899a4003ac0c8b43d515df847b95a24463f75f51d0",
+    "output_size": [
+      115,
+      160
+    ],
+    "output_bytes": 8450,
+    "sha256": "f673cc00231029966ce39ce0aff7a8836ef104be0c59d10307f07e12a7a16b2b"
+  },
+  "Fluorite": {
+    "jp_name": "フローライト",
+    "source_name": "Fluorite",
+    "source_url": "https://cdn.perlica.moe/images/operators/portraits/fluorite.webp",
+    "source_alt": "4-Star Nature Caster operator portrait",
+    "relative_path": "portraits/fluorite.webp",
+    "original_size": [
+      152,
+      212
+    ],
+    "original_bytes": 14828,
+    "original_sha256": "748582b96c8124861403a88ff578b4084874517c83983fa123cafc8b6c21924d",
+    "output_size": [
+      115,
+      160
+    ],
+    "output_bytes": 8850,
+    "sha256": "fe07e0a30ab1d4d7cce1bf9beb21eb28073068bd631399de478c8393b13eda12"
+  },
+  "Antal": {
+    "jp_name": "アンタル",
+    "source_name": "Antal",
+    "source_url": "https://cdn.perlica.moe/images/operators/portraits/antal.webp",
+    "source_alt": "4-Star Electric Supporter operator portrait",
+    "relative_path": "portraits/antal.webp",
+    "original_size": [
+      152,
+      212
+    ],
+    "original_bytes": 14880,
+    "original_sha256": "bcab4dadb3e40c21028df66af62ce8bc440e8abbd19fe70571f19c7cd6b30769",
+    "output_size": [
+      115,
+      160
+    ],
+    "output_bytes": 10450,
+    "sha256": "cc5d9b99cd564b3e26c628995533da53f0d9ed308309e32945cfee6267182062"
+  },
+  "Alesh": {
+    "jp_name": "アレッシュ",
+    "source_name": "Alesh",
+    "source_url": "https://cdn.perlica.moe/images/operators/portraits/alesh.webp",
+    "source_alt": "5-Star Cryo Vanguard operator portrait",
+    "relative_path": "portraits/alesh.webp",
+    "original_size": [
+      152,
+      212
+    ],
+    "original_bytes": 18666,
+    "original_sha256": "038d0ade5f3468f9ea8655429df7b3d596202798f1498c9ca15e9117258b8b89",
+    "output_size": [
+      115,
+      160
+    ],
+    "output_bytes": 12122,
+    "sha256": "86b90e6e74adcc9709315ec3cbb01fc4a705104dc15b6c60e63da0ef5d4f9218"
+  },
+  "Ardelia": {
+    "jp_name": "アルデリア",
+    "source_name": "Ardelia",
+    "source_url": "https://cdn.perlica.moe/images/operators/portraits/ardelia.webp",
+    "source_alt": "6-Star Nature Supporter operator portrait",
+    "relative_path": "portraits/ardelia.webp",
+    "original_size": [
+      152,
+      212
+    ],
+    "original_bytes": 19052,
+    "original_sha256": "ce2d9e3e06a75c0a93a24fd2ce9c0863624fd07c13877152e3bc2f4d8bf2eceb",
+    "output_size": [
+      115,
+      160
+    ],
+    "output_bytes": 12052,
+    "sha256": "c7aa1c22ca4cb0d55f6c9423100f0a434a8f0c5d0f06fb2496df1be072d7f3b7"
+  },
+  "Last Rite": {
+    "jp_name": "ラストライト",
+    "source_name": "Last Rite",
+    "source_url": "https://cdn.perlica.moe/images/operators/portraits/last-rite.webp",
+    "source_alt": "6-Star Cryo Striker operator portrait",
+    "relative_path": "portraits/last-rite.webp",
+    "original_size": [
+      152,
+      212
+    ],
+    "original_bytes": 18116,
+    "original_sha256": "c430baa44d04a7ed55d2f648779e0789b8a2914e8a932d87c558fe94c47903b7",
+    "output_size": [
+      115,
+      160
+    ],
+    "output_bytes": 10818,
+    "sha256": "88c215578658178866e4d3ae95c69d2548382099f10ced7dd8296df919bf41c7"
+  },
+  "Tangtang": {
+    "jp_name": "タンタン",
+    "source_name": "Tangtang",
+    "source_url": "https://cdn.perlica.moe/images/operators/portraits/tangtang.webp",
+    "source_alt": "6-Star Cryo Caster operator portrait",
+    "relative_path": "portraits/tangtang.webp",
+    "original_size": [
+      152,
+      212
+    ],
+    "original_bytes": 18350,
+    "original_sha256": "5b2899f00decd49574d88e11978df566af27c276878dfe5f41299afa90c669c1",
+    "output_size": [
+      115,
+      160
+    ],
+    "output_bytes": 11818,
+    "sha256": "cb26f3581cb5a9f0213afd7a915d0a16c8b48ca5b03cb91aa009eebd83e0e8f5"
+  },
+  "Rossi": {
+    "jp_name": "ロッシ",
+    "source_name": "Rossi",
+    "source_url": "https://cdn.perlica.moe/images/operators/portraits/rossi.webp",
+    "source_alt": "6-Star Physical Guard operator portrait",
+    "relative_path": "portraits/rossi.webp",
+    "original_size": [
+      152,
+      212
+    ],
+    "original_bytes": 16964,
+    "original_sha256": "f3a0dd47bf1f4a8c25148ba62c70d94f1d6515e79a835188a7eb674877598963",
+    "output_size": [
+      115,
+      160
+    ],
+    "output_bytes": 8838,
+    "sha256": "28ba3e89ac7e6c86e9931b165caea72c8273e97482fe2c24fb15a8540cd409cc"
+  },
+  "Pogranichnik": {
+    "jp_name": "ポグラニチニク",
+    "source_name": "Pogranichnik",
+    "source_url": "https://cdn.perlica.moe/images/operators/portraits/pogranichnik.webp",
+    "source_alt": "6-Star Physical Vanguard operator portrait",
+    "relative_path": "portraits/pogranichnik.webp",
+    "original_size": [
+      152,
+      212
+    ],
+    "original_bytes": 17710,
+    "original_sha256": "328f896a4102f9e64fdab0941409108a1aeeaa9ea5d70bb7881a03d530a8d0a1",
+    "output_size": [
+      115,
+      160
+    ],
+    "output_bytes": 11574,
+    "sha256": "55471cccf368c15554510f585f5a8786e266f6a1b4ac59249abd14a4a667f505"
+  },
+  "Zhuang Fangyi": {
+    "jp_name": "ゾアン・ファンイ",
+    "source_name": "Zhuang Fangyi",
+    "source_url": "https://cdn.perlica.moe/images/operators/portraits/zhuang-fangyi.webp",
+    "source_alt": "6-Star Electric Striker operator portrait",
+    "relative_path": "portraits/zhuang-fangyi.webp",
+    "original_size": [
+      152,
+      212
+    ],
+    "original_bytes": 17898,
+    "original_sha256": "6ccddc2a3d4ec58a840e21dad1f70d9a494666137810bb7bc88363c665425cee",
+    "output_size": [
+      115,
+      160
+    ],
+    "output_bytes": 10654,
+    "sha256": "f267333ce89f528df0e26da4271c3acb44c70db10c76b44867fdaff971b24075"
+  },
+  "Mifu": {
+    "jp_name": "ミ・フ",
+    "source_name": "Mi Fu",
+    "source_url": "https://cdn.perlica.moe/images/operators/portraits/mi-fu.webp",
+    "source_alt": "6-Star Physical Guard operator portrait",
+    "relative_path": "portraits/mi-fu.webp",
+    "original_size": [
+      152,
+      212
+    ],
+    "original_bytes": 20696,
+    "original_sha256": "457b3e818445c8770507c8b8da632dab23b198234ccf053f059d6ee9eafa38a8",
+    "output_size": [
+      115,
+      160
+    ],
+    "output_bytes": 12604,
+    "sha256": "121429a69d2e9329df500f743eaca0fe97b67651e3db6fd9cbfa875fc435fac5"
+  },
+  "Arcane": {
+    "jp_name": "オクギ",
+    "source_name": "Arcane",
+    "source_url": "https://cdn.perlica.moe/images/operators/portraits/arcane.webp",
+    "source_alt": "6-Star Nature Caster operator portrait",
+    "relative_path": "portraits/arcane.webp",
+    "original_size": [
+      152,
+      212
+    ],
+    "original_bytes": 18954,
+    "original_sha256": "7914ee156cb2146431f57be7608a748a016a601d3fff7032caea453426d97573",
+    "output_size": [
+      115,
+      160
+    ],
+    "output_bytes": 11188,
+    "sha256": "ff4bb8394dfa3eb2d18bf77f7751b06b64f93d8a7bc18e383458c807c08f7e1b"
+  },
+  "Camille": {
+    "jp_name": "カミーユ",
+    "source_name": "Camille",
+    "source_url": "https://cdn.perlica.moe/images/operators/portraits/camille.webp",
+    "source_alt": "6-Star Heat Vanguard operator portrait",
+    "relative_path": "portraits/camille.webp",
+    "original_size": [
+      152,
+      212
+    ],
+    "original_bytes": 17120,
+    "original_sha256": "0814efc3f79d80f3506a2ced9b11966484191753efc08414134fe17c33c5fa24",
+    "output_size": [
+      115,
+      160
+    ],
+    "output_bytes": 11536,
+    "sha256": "747c34a1cbca34031fb1ba36e7db8d4d605727cff95a383f0563b8a60700a1a6"
+  },
+  "Typhoeus": {
+    "jp_name": "ティフォロス",
+    "source_name": "Typhoeus",
+    "source_url": "https://cdn.perlica.moe/images/operators/portraits/typhoeus.webp",
+    "source_alt": "6-Star Nature Striker operator portrait",
+    "relative_path": "portraits/typhoeus.webp",
+    "original_size": [
+      152,
+      212
+    ],
+    "original_bytes": 17534,
+    "original_sha256": "be06feac8e715c143b38c408d179064666d710b89f9e06569b4d6efc4f2e4da1",
+    "output_size": [
+      115,
+      160
+    ],
+    "output_bytes": 10206,
+    "sha256": "098a4f21d808987eaa2e2c134dc8e173b9b0be69bf5112d7003865afe3d4850a"
+  },
+  "Liino": {
+    "jp_name": "リーノ",
+    "source_name": "Liino",
+    "source_url": "https://cdn.perlica.moe/images/operators/portraits/liino.webp",
+    "source_alt": "6-Star Electric Supporter operator portrait",
+    "relative_path": "portraits/liino.webp",
+    "original_size": [
+      152,
+      212
+    ],
+    "original_bytes": 21376,
+    "original_sha256": "45cc9d49ac6dee31e0a6ad7f779cb8dcc54ce1b41bd41d169a313d16e4af29b4",
+    "output_size": [
+      115,
+      160
+    ],
+    "output_bytes": 12550,
+    "sha256": "ecaa7af7e65085ab0d95a89f0c38fa139732e088cee05ff0a52973e1882db2ad"
+  },
+  "Si": {
+    "jp_name": "スー",
+    "source_name": "Si",
+    "source_url": "https://cdn.perlica.moe/images/operators/portraits/si.webp",
+    "source_alt": "6-Star Cryo Supporter operator portrait",
+    "relative_path": "portraits/si.webp",
+    "original_size": [
+      152,
+      212
+    ],
+    "original_bytes": 20428,
+    "original_sha256": "ac0271c8f45f87c8022dcf9a55b7cfee173093b2c119e114b3a0b0ea27a09a4d",
+    "output_size": [
+      115,
+      160
+    ],
+    "output_bytes": 12362,
+    "sha256": "e06d1f89e7e323302ca45835487d90aaf5877c934e087eb0331bd02182727888"
+  },
+  "Argent Flow": {
+    "jp_name": "ミンホ",
+    "source_name": "Argent Flow",
+    "source_url": "https://cdn.perlica.moe/images/operators/portraits/argent-flow.webp",
+    "source_alt": "6-Star Electric Guard operator portrait",
+    "relative_path": "portraits/argent-flow.webp",
+    "original_size": [
+      152,
+      212
+    ],
+    "original_bytes": 20056,
+    "original_sha256": "5a4ace9051941ecded4f145b7935c196a9e83eb5c34b9e1cfd6f9e8cf697bcd6",
+    "output_size": [
+      115,
+      160
+    ],
+    "output_bytes": 11718,
+    "sha256": "1c3c67a2ba094a00ca67841f3a53a5e5856b137b22807b409dd6a75593adbda3"
+  },
+  "Purrchena": {
+    "jp_name": "プチエナ",
+    "source_name": "Purrchena",
+    "source_url": "https://cdn.perlica.moe/images/operators/portraits/purrchena.webp",
+    "source_alt": "5-Star Physical Defender operator portrait",
+    "relative_path": "portraits/purrchena.webp",
+    "original_size": [
+      152,
+      212
+    ],
+    "original_bytes": 12396,
+    "original_sha256": "7ea4e1a84cfa5b63a92936b46c052f8a8d3d48898225bd086c1c95effa77cf67",
+    "output_size": [
+      115,
+      160
+    ],
+    "output_bytes": 7096,
+    "sha256": "77cc5c200a025f44d5380184dd93e9b07f4113958a00f62eddb73594a1ab4ff5"
+  },
+  "Kay": {
+    "jp_name": "ケーちゃん",
+    "source_name": "Kay",
+    "source_url": "https://cdn.perlica.moe/images/operators/portraits/kay.webp",
+    "source_alt": "6-Star Nature Vanguard operator portrait",
+    "relative_path": "portraits/kay.webp",
+    "original_size": [
+      152,
+      212
+    ],
+    "original_bytes": 19400,
+    "original_sha256": "408bb70eab64061c04e70ca01c3b67349b5a7fbae1131e797d70e152fc437873",
+    "output_size": [
+      115,
+      160
+    ],
+    "output_bytes": 11754,
+    "sha256": "0b6d0983adf6f6437556c00d5a38b60cf2d0514fcd83d8e10012874e39c89196"
+  },
+  "Mimino": {
+    "jp_name": "ミミノ",
+    "source_name": "Mimino",
+    "source_url": "https://cdn.perlica.moe/images/operators/portraits/mimino.webp",
+    "source_alt": "5-Star Physical Supporter operator portrait",
+    "relative_path": "portraits/mimino.webp",
+    "original_size": [
+      152,
+      212
+    ],
+    "original_bytes": 18558,
+    "original_sha256": "a03f6a6bef8094ebbd8a5bbb4c022e41609f4ab384cc3387dc4be4113dc25047",
+    "output_size": [
+      115,
+      160
+    ],
+    "output_bytes": 11544,
+    "sha256": "fc6fe964763871b5a619544e3e5d53ff6ca89df077216c6d959f7c75b52bd863"
+  }
+}
