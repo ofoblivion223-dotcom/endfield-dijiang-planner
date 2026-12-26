@@ -63,3 +63,16 @@ Japanese terminology update (2026-12-26):
   calculation data and engine are unchanged.
 - Introductory workflow and calculation conditions added; linked to the
   separate PT comparison tool for easier build comparisons.
+
+Interactive comparison bridge (2026-12-26):
+The detailed rotation calculator and its upstream engine are unchanged.
+The simple comparison's chosen builds can be transferred as new explicit
+variants and a blank rotation. Previous variants/rotations are retained.
+No assumed simple-mode effect is transferred to the detailed simulator.
+
+The two calculator views share 9 supplemental static effect records from
+the canonical dps-compare/hit-coverage.json registry. The base upstream
+bundle remains byte-identical. Conditional/dynamic or incomplete records
+are intentionally excluded from this detailed-mode supplement, and original
+missing-effect warnings are retained. Verification is against game data and
+the established stat formula, not a new in-game measurement.

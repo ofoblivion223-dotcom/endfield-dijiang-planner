@@ -48,14 +48,29 @@ export function updateBuild(b,bundle,field,value,index){
  }
  if(field==='potential')b.potential=value;
 }
-function validInt(x,min,max){return Number.isInteger(x)&&x>=min&&x<=max}
+function validInt(x,min,max){return Number.isSafeInteger(x)&&x>=min&&x<=max}
+const record=value=>value!==null&&typeof value==='object'&&!Array.isArray(value);
+// 0..4 is the supported number of open tiers. A lower elite already gates
+// effects in the existing engine. An omitted/null selection keeps the legacy
+// all-open-within-elite behavior; short/empty passive arrays preserve it too.
+export function validTalentNodes(value){
+ return value==null||(record(value)&&validInt(value.attribute,0,4)
+  &&Array.isArray(value.passive)&&value.passive.length<=4
+  &&Array.from(value.passive).every(count=>validInt(count,0,4)));
+}
 export function validateBuild(bundle,key,b){
- if(!b||b.operatorKey!==key||!validInt(b.elite,0,4)||!validInt(b.level,LEVEL_MIN[b.elite],LEVEL_CAP[b.elite])||!validInt(b.potential,0,5))return false;
- if(!b.skills||SKILL_KEYS.some(k=>!validInt(b.skills[k],1,SKILL_CAP[b.elite])))return false;
- if(!validInt(b.weaponBreakthrough,0,4)||!validInt(b.weaponLevel,LEVEL_MIN[b.weaponBreakthrough],LEVEL_CAP[b.weaponBreakthrough])||!validInt(b.weaponPotential,0,5)||!Array.isArray(b.essence)||b.essence.length!==3||!b.essence.every((n,i)=>validInt(n,0,i===2?3:6)))return false;
- if(b.weaponKey!==null&&(bundle.weapons[b.weaponKey]?.type!==bundle.operators[key]?.weaponType||!bundle.weaponBreakthrough?.[b.weaponKey]))return false;
+ if(!record(b)||typeof key!=='string'||!Object.hasOwn(bundle.operators,key)||b.operatorKey!==key
+  ||!validInt(b.elite,0,4)||!validInt(b.level,LEVEL_MIN[b.elite],LEVEL_CAP[b.elite])||!validInt(b.potential,0,5))return false;
+ if(!record(b.skills)||SKILL_KEYS.some(k=>!validInt(b.skills[k],1,SKILL_CAP[b.elite]))||!validTalentNodes(b.talentNodes))return false;
+ if(!validInt(b.weaponBreakthrough,0,4)||!validInt(b.weaponLevel,LEVEL_MIN[b.weaponBreakthrough],LEVEL_CAP[b.weaponBreakthrough])
+  ||!validInt(b.weaponPotential,0,5)||!Array.isArray(b.essence)||b.essence.length!==3
+  ||!Array.from(b.essence).every((n,i)=>validInt(n,0,i===2?3:6)))return false;
+ if(b.weaponKey!==null&&(typeof b.weaponKey!=='string'||!Object.hasOwn(bundle.weapons,b.weaponKey)
+  ||bundle.weapons[b.weaponKey].type!==bundle.operators[key].weaponType||!bundle.weaponBreakthrough?.[b.weaponKey]))return false;
  if(!Array.isArray(b.gear)||b.gear.length!==4)return false;
- if(b.gear.some((g,i)=>g!==null&&(!g||bundle.gear.pieces[g.key]?.type!==SLOT_TYPES[i]||bundle.gear.pieces[g.key]?.rarity>Math.min(5,b.elite+2)||!validInt(g.tier,0,gearTierCount(bundle.gear.pieces[g.key])-1))))return false;
+ if(Array.from(b.gear).some((g,i)=>g!==null&&(!record(g)||typeof g.key!=='string'
+  ||!Object.hasOwn(bundle.gear.pieces,g.key)||bundle.gear.pieces[g.key].type!==SLOT_TYPES[i]
+  ||bundle.gear.pieces[g.key].rarity>Math.min(5,b.elite+2)||!validInt(g.tier,0,gearTierCount(bundle.gear.pieces[g.key])-1))))return false;
  return true;
 }
 export function calculate(bundle,preset,rawBuilds){

@@ -1,0 +1,139 @@
+{
+  "target": "Last Rite",
+  "A": {
+    "team": [
+      "Last Rite"
+    ],
+    "builds": {
+      "Last Rite": {
+        "operatorKey": "Last Rite",
+        "level": 90,
+        "elite": 4,
+        "potential": 0,
+        "skills": {
+          "basic": 9,
+          "battle": 9,
+          "combo": 9,
+          "ultimate": 9
+        },
+        "weaponKey": "Khravengger",
+        "weaponLevel": 90,
+        "gear": [
+          {
+            "key": "Tide Surge Gauntlets",
+            "tier": 3
+          },
+          {
+            "key": "Wave Swell Heavy Armor",
+            "tier": 3
+          },
+          {
+            "key": "Hanging River O2 Tube",
+            "tier": 3
+          },
+          {
+            "key": "Hanging River O2 Tube",
+            "tier": 3
+          }
+        ],
+        "provenance": {
+          "level": "default",
+          "elite": "default",
+          "potential": "default",
+          "skills": "default",
+          "weapon": "default",
+          "gear": "default"
+        },
+        "weaponColumns": {
+          "Strength [L]": 9,
+          "ATK [L]": 9,
+          "Detonate: Bonechilling": 4
+        },
+        "essence": [
+          6,
+          6,
+          3
+        ],
+        "weaponPotential": 0,
+        "weaponBreakthrough": 4
+      }
+    }
+  },
+  "B": {
+    "team": [
+      "Last Rite"
+    ],
+    "builds": {
+      "Last Rite": {
+        "operatorKey": "Last Rite",
+        "level": 90,
+        "elite": 4,
+        "potential": 0,
+        "skills": {
+          "basic": 9,
+          "battle": 9,
+          "combo": 9,
+          "ultimate": 9
+        },
+        "weaponKey": "Khravengger",
+        "weaponLevel": 90,
+        "gear": [
+          {
+            "key": "Tide Surge Gauntlets",
+            "tier": 3
+          },
+          {
+            "key": "Wave Swell Heavy Armor",
+            "tier": 3
+          },
+          {
+            "key": "Hanging River O2 Tube",
+            "tier": 3
+          },
+          {
+            "key": "Hanging River O2 Tube",
+            "tier": 3
+          }
+        ],
+        "provenance": {
+          "level": "default",
+          "elite": "default",
+          "potential": "default",
+          "skills": "default",
+          "weapon": "default",
+          "gear": "default"
+        },
+        "weaponColumns": {
+          "Strength [L]": 9,
+          "ATK [L]": 9,
+          "Detonate: Bonechilling": 4
+        },
+        "essence": [
+          6,
+          6,
+          3
+        ],
+        "weaponPotential": 0,
+        "weaponBreakthrough": 4
+      }
+    }
+  },
+  "conditions": {
+    "mode": "none",
+    "def": 100,
+    "staggered": false,
+    "resistances": {
+      "Physical": 1,
+      "Heat": 1,
+      "Cryo": 1,
+      "Electric": 1,
+      "Nature": 1,
+      "Aether": 1
+    },
+    "assumed": {},
+    "made": null,
+    "vulnerable": null,
+    "targetTerms": [],
+    "consumed": []
+  }
+}

@@ -237,3 +237,40 @@ button.setupSummary.modified{border-color:var(--accent-outline);box-shadow:inset
 .bulkTemplateControls button{min-height:44px}
 #bulkTemplateStatus:empty{display:none}
 @media(max-width:520px){.templateHeading{grid-template-columns:1fr}.templateItems{grid-template-columns:repeat(2,minmax(0,1fr))}.bulkTemplateControls{grid-template-columns:repeat(2,minmax(0,1fr))}.bulkTemplateControls button{grid-column:1/-1}}
+
+/* Single-target damage workspace; the whole result is readable at narrow widths. */
+.calcNav{display:flex;gap:var(--s2);margin:0 0 var(--s3);border-bottom:1px solid var(--line)}
+.calcNav a{padding:var(--s2) var(--s3);font-weight:700;text-decoration:none;color:var(--text);border-bottom:3px solid transparent}
+.calcNav a[aria-current=page]{border-color:var(--accent);background:var(--surface)}
+#workspace:not([hidden]){display:flex;flex-direction:column;gap:var(--s3)}
+#workspace>.panel{width:100%;margin-top:0}
+.targetLine{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s3);padding-bottom:var(--s2)}
+.targetLine strong{font-size:var(--t-lg)}
+.independentCards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s3);margin:var(--s3) 0;align-items:start}
+.sidePanel{display:grid;gap:var(--s2);min-width:0;border:1px solid var(--line);padding:var(--s2)}
+.sideHeader{display:flex;align-items:center;justify-content:space-between;gap:var(--s2);padding-bottom:var(--s2);border-bottom:1px solid var(--line)}
+.sideHeader h3{font-size:var(--t-base)}
+.sidePanel .compareActor{display:grid;grid-template-columns:minmax(100px,1fr) minmax(0,2fr);align-items:start}
+.sidePanel .compareActorHead{border:0;min-width:0;flex-wrap:wrap}
+.sidePanel .compareActorHead h4{font-size:var(--t-sm)}
+.conditionGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s2);align-items:end}
+.checkLabel{display:flex;flex-direction:row;align-items:center;min-height:44px;gap:var(--s2)}
+.checkLabel input{width:auto}
+.effectChoice{display:grid;grid-template-columns:minmax(0,1fr) minmax(75px,110px);align-items:center;border-bottom:1px solid var(--line);padding:var(--s2) 0}
+.effectChoice small,.hitTable small{display:block;font-size:var(--t-xs);color:var(--muted);font-weight:400;overflow-wrap:anywhere}
+.tableWrap{width:100%;overflow-x:auto}
+.hitTable{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;table-layout:fixed}
+.hitTable th,.hitTable td{padding:var(--s2);border-bottom:1px solid var(--line);text-align:right;overflow-wrap:anywhere;vertical-align:top}
+.hitTable thead{background:var(--surface-strong);font-size:var(--t-sm)}
+.hitTable th:first-child{text-align:left;width:40%}
+.hitTable td{font-family:var(--numeric-font);font-size:var(--t-sm)}
+.hitTable .rowDetail td{text-align:left;font-family:inherit;color:var(--muted);font-size:var(--t-sm);background:var(--surface)}
+.hitTable .positive{color:var(--green)}.hitTable .negative{color:var(--warn)}
+.partsGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s3)}
+.sideDiagnostics{padding:var(--s2);border:1px solid var(--line);margin-top:var(--s2)}
+.slotUnit{display:flex;flex-direction:column;min-width:0;gap:var(--s1)}
+.removeSlot{font-size:var(--t-xs);min-height:32px}
+@media(max-width:700px){.sidePanel .compareActor{display:flex;flex-direction:column}.sidePanel .compareActorHead{flex-wrap:nowrap}.conditionGrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:440px){.independentCards{gap:var(--s1)}.sidePanel{padding:var(--s1)}.sideHeader{flex-direction:column;align-items:flex-start}.sidePanel .summaryWeapon{flex-direction:column;align-items:flex-start}.sidePanel .summaryGear{gap:2px}.sidePanel .gearSlot{width:calc((100% - 6px)/4)}.hitTable th,.hitTable td{padding:6px 3px;font-size:12px}.hitTable th:first-child{width:38%}.hitTable small{font-size:11px}.hitTable .rowDetail td{font-size:13px}.targetLine{gap:var(--s2)}.calcNav a{padding:10px 8px;font-size:14px}.conditionGrid{grid-template-columns:1fr 1fr}.conditionGrid label:first-child{grid-column:1/-1}}
+.conditionGrid.stateChecks label:first-child{grid-column:auto}
+.stanceNotice{background:var(--surface);border:1px solid var(--line);padding:var(--s2);font-weight:700;color:var(--text);margin:var(--s2) 0}

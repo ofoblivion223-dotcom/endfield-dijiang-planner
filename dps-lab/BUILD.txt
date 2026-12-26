@@ -21,3 +21,26 @@ The updated integration adds an on-page workflow and Japanese terminology,
 with the same calculation engine and bundle. Rebuild instructions above are
 unchanged. TypeScript and static build completed successfully; revision
 preserves the original bundle SHA-256 and all .rot/storage identifiers.
+
+Comparison bridge update (2026-12-26):
+- Uses a versioned localStorage hand-off, explicit import, and the existing
+  IndexedDB keys. The import creates new build variants and an empty strict
+  draft, with no simple-mode assumed buffs or fabricated rotation.
+- Added local session selection restoration for the detailed track. No existing
+  storage format/key changes.
+- Bridge source test (from upstream root):
+  TSX_TSCONFIG_PATH=app/tsconfig.json node --import ./engine/node_modules/tsx/dist/loader.mjs app/tests/comparison-transfer.ts
+- Rebuild uses the same command and unchanged bundle. New files and changes
+  included in INTEGRATION.patch.
+
+Shared static effect registry:
+- At runtime the detailed app fetches ../dps-compare/hit-coverage.json.
+  It shares only the Last Rite Forged E1–E4, Absolute Zero Armament P2,
+  and Si Keen Mind E1–E4 records; checks the current snapshot's exact text,
+  ranks, static rows and duplicates before applying any. Failure uses the
+  original calculation data with a visible warning.
+- Keep the base bundle's original covered list and missing-layout warnings;
+  these nine records are not proof of complete operator effects. No
+  dynamic or timed effects are added to the detailed calculator.
+- Test from upstream root after applying the patch:
+  TSX_TSCONFIG_PATH=app/tsconfig.json node --import ./engine/node_modules/tsx/dist/loader.mjs app/tests/static-coverage.ts /path/to/dps-compare/hit-coverage.json

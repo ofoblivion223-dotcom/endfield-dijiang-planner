@@ -1,13 +1,12 @@
-import {assertBundle, jpOp, ATTR_JP, copy, weaponChoices, gearChoices, gearTierCount, SKILL_KEYS, LEVEL_CAP, LEVEL_MIN, SKILL_CAP, defaultBuilds, updateBuild, validateBuild, calculate, getStats} from './model.mjs';
-import {autoPreset,resolvePreset,rosterKeys,validTeam} from './auto.mjs';
+import {loadReleaseData} from './release-data.mjs';
+import {assertBundle,jpOp,ATTR_JP,copy,weaponChoices,gearChoices,gearTierCount,SKILL_KEYS,LEVEL_CAP,LEVEL_MIN,SKILL_CAP,updateBuild,validateBuild,getStats} from './model.mjs';
+import {rosterKeys} from './auto.mjs';
 import {templateList,templateReason,applyGearTemplate} from './templates.mjs';
+import {compareHits} from './hit-compare.mjs';
+import {STORAGE,OLD_STORAGE,TRANSFER,ELEMENTS,initialState,cloneA,replaceTeam,makeTransfer,validConditions} from './compare-state.mjs';
+let bundle,presets,names,icons,gearTemplates,skillJP,state,active='A',editingOp=null,editorTierMode='keep',editorSnapshot=null,history=[],draftTeam=[],draftIndex=0,teamSide='A',calcTimer,lastResult=null;
 const $=id=>document.getElementById(id), fmt=v=>Number.isFinite(v)?Math.round(v).toLocaleString('ja-JP'):'—', pct=v=>Number.isFinite(v)?(v>0?'+':'')+v.toFixed(2)+'%':'—';
 const esc=v=>String(v??'').replace(/[&<>"']/g,s=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[s]));
-const storage='endfield_dps_compare_v1';
-let bundle,presets,names,icons,gearTemplates,preset,A,B,active='A', editingOp=null;
-let editorTierMode='keep';
-let history=[],editorSnapshot=null;
-let draftTeam=[],draftIndex=0,searchMode="free",worker,calcId=0,calcTimer=null,busy=false,pending=null,lastCalc=null,desiredKey=null;
 const skillLabels={basic:'通常攻撃',battle:'戦技',combo:'連携技',ultimate:'必殺技'};
 const gearNames=['グローブ','防具','補助装備1','補助装備2'];
 const componentLabels={...ATTR_JP,'ULT Efficiency':'必殺チャージ効率','Main Attribute':'主能力値','Arts Intensity':'アーツ強度','Treatment Efficiency':'治療効率','Cryo DMG':'寒冷ダメージ','Electric DMG':'電磁ダメージ','Heat DMG':'灼熱ダメージ','Nature DMG':'自然ダメージ'};
@@ -20,51 +19,8 @@ const wpName=k=>names.weapon[k]||k||'なし',gName=k=>names.gear[k]||k||'なし'
 const select=(op,field,val,opts,i='')=>'<select data-op="'+esc(op)+'" data-field="'+field+'" data-index="'+i+'">'+opts.map(([n,label])=>'<option value="'+esc(n)+'"'+(String(n)===String(val)?' selected':'')+'>'+esc(label)+'</option>').join('')+'</select>';
 const nopts=(min,max,fn=v=>String(v))=>Array.from({length:max-min+1},(_,i)=>[i+min,fn(i+min)]);
 const field=(label,html,wide='')=>html.startsWith('<div class="imageSelect"')?'<div class="imageField '+wide+'"><span>'+esc(label)+'</span>'+html.replace('<select ','<select aria-label="'+esc(label)+'" ')+'</div>':'<label class="'+wide+'">'+esc(label)+html+'</label>';
-function store(){try{localStorage.setItem(storage,JSON.stringify({id:preset.id,A,B,active}))}catch{}}
-function choose(id,restore,retain=false){
- const oldA=A,oldB=B;
- preset=resolvePreset(bundle,presets,id)||autoPreset(bundle,presets[0].team);
- A=defaultBuilds(bundle,preset); B=copy(A);
- if(restore&&restore.id===preset.id&&preset.team.every(k=>validateBuild(bundle,k,restore.A?.[k])&&validateBuild(bundle,k,restore.B?.[k]))){A=copy(restore.A);B=copy(restore.B);active=restore.active==='B'?'B':'A';}
- else {active='A';if(retain&&oldA&&oldB)for(const k of preset.team){if(validateBuild(bundle,k,oldA[k])&&validateBuild(bundle,k,oldB[k])){A[k]=copy(oldA[k]);B[k]=copy(oldB[k]);}}}
- editingOp=null;renderTeam();renderCards();compute();syncUndo();store();
-}
 const normalize=v=>String(v??'').normalize('NFKC').toLocaleLowerCase('ja').trim();
 function searchMatches(query,values){const hay=normalize(values.join(' '));return normalize(query).split(/\s+/).filter(Boolean).every(word=>hay.includes(word));}
-function snapshot(){return {id:preset.id,A:copy(A),B:copy(B),active};}
-function remember(){history.push(snapshot());if(history.length>40)history.shift();}
-function syncUndo(){ $('undo').disabled=!history.length; }
-function restore(snap){preset=resolvePreset(bundle,presets,snap.id);A=copy(snap.A);B=copy(snap.B);active=snap.active;renderTeam();renderCards();compute();syncUndo();}
-function renderTeam(){
- $('bulkTemplateStatus').textContent='';
- $('presetCount').textContent=preset.auto?'自由編成':presets.length+' 登録編成';
- $('selectedTeam').innerHTML='<strong>'+esc(preset.title)+'</strong><div class="selectedRoster">'+preset.team.map((k,i)=>'<div>'+photo(k)+'<span>'+esc(jpOp(k))+(preset.auto&&i===0?' <small>操作</small>':'')+'</span></div>').join('')+'</div>';
- $('presetNote').textContent=preset.auto?'開始SP300・必殺満タン。操作キャラの通常攻撃3セット、戦技→重攻撃→連携→必殺を3周試行。発動不可の技は除外します。最適化や味方通常攻撃は含みません。':preset.archive?'旧版の参考行動表・実機未照合。固定の行動順のみ比較します。':'公開版の行動表（エンジン付属の実機測定を参照）。固定順・最適化なし。';
- $('presetSource').href=preset.source;
- $('presetSource').textContent=preset.auto?'計算エンジンの出典':'行動表の出典';$('autoControl').hidden=!preset.auto;$('autoTrace').hidden=!preset.auto;
-}
-function renderTeamOptions(){
- const q=$('teamSearch').value,filtered=presets.filter(p=>searchMatches(q,[p.title,...p.team,...p.team.map(jpOp)]));
- $('teamSearchStatus').textContent=filtered.length+' / '+presets.length+' 編成';
- $('teamOptions').innerHTML=filtered.length?filtered.map(p=>'<button type="button" class="teamOption" data-preset="'+esc(p.id)+'" aria-pressed="'+(preset.id===p.id)+'"><div class="teamOptionTitle"><strong>'+esc(p.title)+'</strong><span>'+(p.id===preset.id?'選択中':p.archive?'参考行動表':'公開版の行動表')+'</span></div><div class="selectedRoster">'+p.team.map(k=>'<div>'+photo(k)+'<span>'+esc(jpOp(k))+'</span></div>').join('')+'</div></button>').join(''):'<p class="emptyState">対応する編成がありません。現在の編成は変更されていません。</p>';
-}
-function renderFreeOptions(){
- const q=$('opSearch').value,keys=rosterKeys(bundle).filter(k=>searchMatches(q,[k,jpOp(k),ATTR_JP[bundle.operators[k].element]??'']));
- $('opSearchStatus').textContent=keys.length+' / '+rosterKeys(bundle).length+' 人';
- $('operatorOptions').innerHTML=keys.map(k=>{
-   const chosen=draftTeam.indexOf(k);
-   return '<button type="button" class="operatorOption" data-key="'+esc(k)+'" aria-pressed="'+(chosen!==-1)+'">'+photo(k)+'<b>'+esc(jpOp(k))+'</b><small>'+esc(chosen!==-1?'枠'+(chosen+1):ATTR_JP[bundle.operators[k].element]??'')+'</small></button>';
- }).join('')||'<p class="emptyState">一致するキャラがありません。</p>';
-}
-function renderDraft(){
- $('draftSlots').innerHTML=draftTeam.map((k,i)=>'<button type="button" class="draftSlot" data-slot="'+i+'" aria-pressed="'+(i===draftIndex)+'">'+(k?photo(k):'<span class="actorPic noImage">＋</span>')+'<span>'+esc(k?jpOp(k):'未選択')+'</span><small>'+(i===0?'操作キャラ':'枠 '+(i+1))+'</small></button>').join('');
- $('applyRoster').disabled=!validTeam(bundle,draftTeam);renderFreeOptions();
-}
-function setTeamMode(mode){
- searchMode=mode;$('freeMode').setAttribute('aria-pressed',String(mode==='free'));$('presetMode').setAttribute('aria-pressed',String(mode==='preset'));
- $('freeTeam').hidden=mode!=='free';$('presetTeam').hidden=mode!=='preset';
- if(mode==='free')renderDraft();else renderTeamOptions();
-}
 function fieldDiff(a,b){
  const p=[];
  const add=(key,label,x,y)=>{if(JSON.stringify(x)!==JSON.stringify(y))p.push({key,label,before:String(x??'なし'),after:String(y??'なし')})};
@@ -74,17 +30,10 @@ function fieldDiff(a,b){
  for(let i=0;i<4;i++)add('gear-'+i,gearNames[i],gName(a.gear[i]?.key)+(a.gear[i]?' +'+a.gear[i].tier:''),gName(b.gear[i]?.key)+(b.gear[i]?' +'+b.gear[i].tier:''));
  add('talentNodes','属性能力ノード',a.talentNodes?.attribute??'全解放',b.talentNodes?.attribute??'全解放');return p;
 }
-function current(){return active==='A'?A:B}
 function setupSummary(op,build,label,side,baseline){
  const skills=SKILL_KEYS.map(k=>build.skills[k]).join(' / '),changes=baseline?fieldDiff(baseline,build):[],diff=changes.length>0;
  const cls=(keys)=>changes.some(x=>keys.includes(x.key))?' changedField':'';
- return '<button class="setupSummary '+(diff?'modified':'')+'" aria-label="'+esc(jpOp(op)+' '+label+'の設定を編集')+'" data-edit-op="'+esc(op)+'" data-side="'+side+'" type="button"><div class="setupTitle"><b>'+label+'</b><span>'+(side==='B'?(diff?changes.length+'項目変更':'Aと同じ'):'編集')+'</span></div><div class="summaryWeapon'+cls(['weaponKey','weaponLevel','weaponPotential','weaponBreakthrough'])+'">'+itemImage('weapon',build.weaponKey)+'<div><strong>'+esc(wpName(build.weaponKey))+'</strong><small>武器Lv'+build.weaponLevel+' ／ '+build.weaponPotential+'凸</small></div></div><div class="summaryGear">'+build.gear.map((g,i)=>'<span class="gearSlot'+cls(['gear-'+i])+'" title="'+esc(gearNames[i]+'：'+gName(g?.key)+(g?' +'+g.tier:''))+'">'+itemImage('gear',g?.key)+(g?'<small>+'+g.tier+'</small>':'')+'</span>').join('')+'</div><div class="summaryLine'+cls(['level','elite','potential'])+'">Lv'+build.level+' / '+roman[build.elite]+' / '+build.potential+'凸</div><div class="summaryLine"><span class="'+cls(['essence'])+'">基質 '+esc(build.essence.join(''))+'</span><span class="'+cls(SKILL_KEYS.map(k=>'skills-'+k))+'">技 '+esc(skills)+'</span></div>'+(diff?'<div class="inlineChanges">'+changes.slice(0,3).map(x=>'<span>'+esc(x.label+' '+x.before+' → '+x.after)+'</span>').join('')+(changes.length>3?'<span class="muted">ほか'+(changes.length-3)+'項目（下の比較結果へ）</span>':'')+'</div>':'')+'</button>';
-}
-function renderCards(){
- $('editCards').innerHTML=preset.team.map(op=>'<article class="compareActor"><div class="compareActorHead">'+photo(op)+'<div><h3>'+esc(jpOp(op))+'</h3><p>'+esc(ATTR_JP[bundle.operators[op].element]||'')+'　★'+bundle.operators[op].rarity+'</p></div></div><div class="comparePair">'+setupSummary(op,A[op],'A　現在','A')+setupSummary(op,B[op],'B　変更後','B',A[op])+'</div><div class="actorResult" id="actor-'+esc(op)+'">—</div></article>').join('');
-}
-function openEditor(op,side){
- editorSnapshot=snapshot();editingOp=op;active=side;editorTierMode='keep';renderEditor();if(!$('buildDialog').open)$('buildDialog').showModal();compute();
+ return '<button class="setupSummary '+(diff?'modified':'')+'" aria-label="'+esc(jpOp(op)+' '+label+'の設定を編集')+'" data-edit-op="'+esc(op)+'" data-side="'+side+'" type="button"><div class="setupTitle"><b>'+label+'</b><span>'+(side==='B'?(diff?changes.length+'項目変更':(baseline?'Aと同じ':'追加キャラ')):'編集')+'</span></div><div class="summaryWeapon'+cls(['weaponKey','weaponLevel','weaponPotential','weaponBreakthrough'])+'">'+itemImage('weapon',build.weaponKey)+'<div><strong>'+esc(wpName(build.weaponKey))+'</strong><small>武器Lv'+build.weaponLevel+' ／ '+build.weaponPotential+'凸</small></div></div><div class="summaryGear">'+build.gear.map((g,i)=>'<span class="gearSlot'+cls(['gear-'+i])+'" title="'+esc(gearNames[i]+'：'+gName(g?.key)+(g?' +'+g.tier:''))+'">'+itemImage('gear',g?.key)+(g?'<small>+'+g.tier+'</small>':'')+'</span>').join('')+'</div><div class="summaryLine'+cls(['level','elite','potential'])+'">Lv'+build.level+' / '+roman[build.elite]+' / '+build.potential+'凸</div><div class="summaryLine"><span class="'+cls(['essence'])+'">基質 '+esc(build.essence.join(''))+'</span><span class="'+cls(SKILL_KEYS.map(k=>'skills-'+k))+'">技 '+esc(skills)+'</span></div>'+(diff?'<div class="inlineChanges">'+changes.slice(0,3).map(x=>'<span>'+esc(x.label+' '+x.before+' → '+x.after)+'</span>').join('')+(changes.length>3?'<span class="muted">ほか'+(changes.length-3)+'項目（下の比較結果へ）</span>':'')+'</div>':'')+'</button>';
 }
 function templatePanel(op,b){
  const ts=templateList(gearTemplates,op);
@@ -97,11 +46,13 @@ function templatePanel(op,b){
 }
 function renderEditor(){
  if(!editingOp)return;const op=editingOp;
+ if(!state[active]?.builds[op])return;
+ $('tabA').disabled=!state.A.builds[op];$('tabB').disabled=!state.B?.builds[op];
  $('tabA').setAttribute('aria-pressed',String(active==='A'));$('tabB').setAttribute('aria-pressed',String(active==='B'));
  $('dialogIdentity').innerHTML=photo(op)+'<div><h2 id="dialogTitle">'+esc(jpOp(op))+'の育成・装備</h2><small>'+(active==='A'?'現在の設定':'変更後の設定')+'</small></div>';
- const b=current()[op],diffs=fieldDiff(A[op],B[op]),opts=weaponChoices(bundle,op),w=bundle.weapons[b.weaponKey],stats=getStats(bundle,b);
+ const b=current()[op],diffs=state.A.builds[op]&&state.B?.builds[op]?fieldDiff(state.A.builds[op],state.B.builds[op]):[],opts=weaponChoices(bundle,op),w=bundle.weapons[b.weaponKey],stats=getStats(bundle,b);
  const attrStats=stats?'<div class="statStrip">'+[['攻撃力',fmt(stats.attack)],['筋力',fmt(stats.attributes.STR)],['敏捷',fmt(stats.attributes.AGL)],['知性',fmt(stats.attributes.INT)],['意志',fmt(stats.attributes.WIL)],['会心率',(stats.critRate*100).toFixed(1)+'%'],['アーツ強度',fmt(stats.artsIntensity)],['必殺チャージ効率',(stats.ultGainEfficiency*100).toFixed(1)+'%']].map(([k,v])=>'<div><span>'+k+'</span><strong>'+v+'</strong></div>').join('')+'</div>':'';
- $('dialogContent').innerHTML='<div class="cardBody"><div class="editorStatus">'+(active==='A'?(diffs.length?'このキャラの変更後は独立しています。':'このキャラの未変更のBにも反映します。'):(diffs.length?esc(diffs.map(x=>x.label+' '+x.before+' → '+x.after).join(' ／ ')):'Aと同じ設定です。'))+(active==='B'&&diffs.length?'<button type="button" id="revertActor">このキャラのBをAに戻す</button>':'')+'</div>'+templatePanel(op,b)+'<p class="subhead">キャラクター</p><div class="fields">'+
+ $('dialogContent').innerHTML='<div class="cardBody"><div class="editorStatus">'+(active==='A'?'Aの変更はBに反映されません。':(diffs.length?esc(diffs.map(x=>x.label+' '+x.before+' → '+x.after).join(' ／ ')):'Aの変更とは独立しています。'))+(active==='B'&&state.A.builds[op]&&diffs.length?'<button type="button" id="revertActor">このキャラのBをAに戻す</button>':'')+'</div>'+templatePanel(op,b)+'<p class="subhead">キャラクター</p><div class="fields">'+
     field('キャラLv',select(op,'level',b.level,nopts(LEVEL_MIN[b.elite],LEVEL_CAP[b.elite],v=>'Lv'+v)))+
     field('昇進',select(op,'elite',b.elite,nopts(0,4,v=>roman[v])))+
     field('潜在',select(op,'potential',b.potential,nopts(0,5,v=>v+'凸')))+
@@ -127,140 +78,105 @@ function openPicker(button){
  function draw(){const found=[...sel.options].filter(o=>searchMatches(search.value,[o.textContent,o.value]));panel.querySelector('.pickerCount').textContent=found.length+' 件';list.innerHTML=found.map(o=>'<button type="button" class="pickOption" data-value="'+esc(o.value)+'" aria-pressed="'+(o.value===sel.value)+'">'+itemImage(type,o.value)+'<span>'+esc(o.textContent)+'</span></button>').join('')||'<p>一致する候補がありません。</p>';}
  panel.querySelector('.closePicker').onclick=()=>{panel.remove();button.focus()};search.oninput=draw;list.onclick=e=>{const choice=e.target.closest('.pickOption');if(!choice)return;sel.value=choice.dataset.value;sel.dispatchEvent(new Event('change',{bubbles:true}));};draw();search.focus();
 }
-function problemText(problem){const m=String(problem).match(/ultimate not charged: needs ([\d.]+), has ([\d.]+)/i);return m?'必殺チャージ不足（必要 '+m[1]+'／現在 '+m[2]+'）':'行動条件を満たしていません。';}
-function warnFor(result,label){
- if(!result.ok)return '<div class="warning"><b>'+label+'：算出不可</b><p>'+esc(result.reason)+'</p>'+(result.problems?.length?'<p>'+esc(result.problems.slice(0,3).map(x=>jpOp(x.op)+'：'+problemText(x.problem)).join(' / '))+'</p><details><summary>元の診断情報</summary><p>'+esc(result.problems.slice(0,3).map(x=>jpOp(x.op)+'：'+x.problem).join(' / '))+'</p></details>':'')+'</div>';
- let notes=[];
- if(result.fragile)notes.push('行動時間の仮定により '+result.fragile+' 件の判定が変化する可能性');
- if(result.optional)notes.push('任意行動 '+result.optional+' 件をスキップ');
- if(result.caveats.length)notes.push('未計上 '+result.caveats.length+' 項目');
- return notes.length?'<p class="small muted">'+label+'：'+esc(notes.join(' / '))+'</p>':'';
+function readStorage(k){try{return JSON.parse(localStorage.getItem(k)||'null')}catch{return null}}
+function save(){try{localStorage.setItem(STORAGE,JSON.stringify(state));$('storageStatus').textContent='端末に保存済み'}catch{$('storageStatus').textContent='保存できませんでした。画面を閉じると設定を失う可能性があります。'}}
+function snapshot(){return copy(state)}
+function remember(){history.push(snapshot());if(history.length>40)history.shift()}
+function current(){return state[active].builds}
+function updateAll(){renderCards();renderConditions();describeChanges();save();$('undo').disabled=!history.length;compute()}
+function renderCards(){
+ $('targetName').textContent=jpOp(state.target);
+ $('editCards').innerHTML=['A','B'].map(side=>{
+  const s=state[side];return '<section class="sidePanel"><div class="sideHeader"><h3>'+side+'　'+(side==='A'?'現在':'変更後')+'</h3>'+(s?'<button type="button" data-roster="'+side+'">編成変更</button>':'')+'</div>'+
+  (s?s.team.map((op,i)=>'<article class="compareActor"><div class="compareActorHead">'+photo(op)+'<div><h4>'+esc(jpOp(op))+'</h4><p>'+(i===0?'比較対象':'支援枠 '+i)+'　'+esc(ATTR_JP[bundle.operators[op].element]||'')+'</p></div></div>'+setupSummary(op,s.builds[op],side==='A'?'現在':'変更後',side,side==='B'?state.A.builds[op]:null)+'</article>').join(''):'<p class="emptyState">まずAの育成・装備を設定してからコピーしてください。</p><button type="button" class="primary" data-clone>比較を始める（AをBへコピー）</button>')+'</section>'
+ }).join('');
+ $('copyAB').textContent=state.B?'AをBへコピー':'比較を始める（AをBへコピー）';$('resetB').disabled=!state.B;$('transferB').disabled=!state.B;$('bulkTemplateSide').querySelector('option[value=B]').disabled=!state.B;if(!state.B&&$('bulkTemplateSide').value==='B')$('bulkTemplateSide').value='A';
 }
 function describeChanges(){
- const lines=preset.team.map(key=>({key,changes:fieldDiff(A[key],B[key])})).filter(x=>x.changes.length);
- $('changes').innerHTML=lines.length?lines.map(({key,changes})=>'<div class="changeItem"><b>'+esc(jpOp(key))+'</b><ul>'+changes.map(x=>'<li>'+esc(x.label+' '+x.before+' → '+x.after)+'</li>').join('')+'</ul></div>').join(''):'<p class="small muted">まだ設定の差はありません。</p>';
+ if(!state.B){$('changes').textContent='Bは未設定です。';return}
+ const a=state.A,b=state.B,lines=[];
+ const added=b.team.filter(k=>!a.team.includes(k)),removed=a.team.filter(k=>!b.team.includes(k));
+ if(added.length||removed.length)lines.push('<p><b>編成変更：</b>'+esc(removed.map(jpOp).join('、')||'なし')+' → '+esc(added.map(jpOp).join('、')||'なし')+'</p>');
+ for(const key of b.team.filter(k=>a.team.includes(k))){const changes=fieldDiff(a.builds[key],b.builds[key]);if(changes.length)lines.push('<div class="changeItem"><b>'+esc(jpOp(key))+'</b><ul>'+changes.map(x=>'<li>'+esc(x.label+' '+x.before+' → '+x.after)+'</li>').join('')+'</ul></div>')}
+ $('changes').innerHTML=lines.join('')||'<p class="small muted">A/Bに設定差はありません。</p>';
 }
-function clearCalc(label='計算中'){
- $('dpsA').textContent=$('dpsB').textContent=$('delta').textContent='—';$('deltaAbs').textContent=label;
- $('timeA').textContent=$('timeB').textContent='—';$('calcStatus').textContent=label;$('warnings').innerHTML='';$('individual').innerHTML='';$('caveats').innerHTML='';$('actionTrace').innerHTML='';
- $('dialogDelta').textContent=label;$('calcPerf').textContent='';document.querySelectorAll('.actorResult').forEach(x=>x.textContent='—');describeChanges();
+function openEditor(op,side){editorSnapshot=snapshot();editingOp=op;active=side;editorTierMode='keep';renderEditor();$('buildDialog').showModal()}
+function closeEditor(cancel=false){
+ const op=editingOp,side=active;if(cancel&&editorSnapshot)state=editorSnapshot;else if(editorSnapshot&&JSON.stringify(editorSnapshot)!==JSON.stringify(state))history.push(editorSnapshot);
+ editorSnapshot=null;editingOp=null;$('buildDialog').close();updateAll();[...$('editCards').querySelectorAll('[data-edit-op]')].find(x=>x.dataset.editOp===op&&x.dataset.side===side)?.focus({preventScroll:true});
 }
-function requestWorker(){
- if(busy||!pending)return;busy=true;const job=pending;pending=null;worker.postMessage(job);
+function showRoster(side){
+ teamSide=side;draftTeam=[...state[side].team];while(draftTeam.length<4)draftTeam.push(null);
+ draftIndex=side==='B'?1:0;$('teamDialogTitle').textContent=side+'の編成を選択';$('opSearch').value='';drawRoster();$('teamDialog').showModal();
 }
-function compute(immediate=false){
- if(!worker||!preset)return;
- const key=JSON.stringify([preset.id,A,B]);
- if(lastCalc?.key===key&&!immediate){++calcId;desiredKey=key;pending=null;clearTimeout(calcTimer);renderCalculation(lastCalc.ra,lastCalc.rb,lastCalc.elapsed);return;}
- if(desiredKey===key&&busy&&!immediate){clearCalc('計算中');return;}
- desiredKey=key;const id=++calcId;clearCalc('計算中');
- clearTimeout(calcTimer);
- pending=null;const job={type:'calculate',id,preset:copy(preset),A:copy(A),B:copy(B)};
- calcTimer=setTimeout(()=>{if(id===calcId){pending=job;requestWorker()}},immediate?0:180);
+function drawRoster(){
+ $('draftSlots').innerHTML=draftTeam.map((k,i)=>'<div class="slotUnit"><button type="button" data-slot="'+i+'" class="draftSlot" aria-pressed="'+(i===draftIndex)+'" '+(teamSide==='B'&&i===0?'disabled':'')+'>'+(k?photo(k):'<span class="actorPic noImage">＋</span>')+'<span>'+esc(k?jpOp(k):'空き')+'</span><small>'+(i===0?'比較対象':'支援枠 '+i)+'</small></button>'+(i>0&&k?'<button data-remove="'+i+'" type="button" class="removeSlot" aria-label="'+esc(jpOp(k))+'を外す">外す</button>':'')+'</div>').join('');
+ const keys=rosterKeys(bundle).filter(k=>searchMatches($('opSearch').value,[k,jpOp(k),ATTR_JP[bundle.operators[k].element]??'']));
+ $('operatorOptions').innerHTML=keys.map(k=>'<button type="button" class="operatorOption" data-key="'+esc(k)+'" aria-pressed="'+draftTeam.includes(k)+'" '+(teamSide==='B'&&k===state.target?'disabled':'')+'>'+photo(k)+'<b>'+esc(jpOp(k))+'</b><small>'+esc(ATTR_JP[bundle.operators[k].element]||'')+'</small></button>').join('');$('opSearchStatus').textContent=keys.length+' 人';$('applyRoster').disabled=!draftTeam[0];
 }
-function renderTrace(ra,rb){
- if(!preset.auto)return;
- const labels={BA:'通常',FS:'重攻撃',BS:'戦技',CS:'連携技',ULT:'必殺技',FIN:'処決',DIVE:'落下'};
- $('actionTrace').innerHTML=[['A 現在',ra],['B 変更後',rb]].map(([label,r])=>{
-   if(!r.ok)return '<p>'+label+'：算出不可</p>';
-   const rows=preset.team.map(k=>{const counts={};for(const a of r.actions??[])if(a.op===k)counts[a.kind]=(counts[a.kind]??0)+1;
-     return '<li>'+esc(jpOp(k))+'：'+esc(Object.entries(counts).map(([kind,n])=>(labels[kind]||kind)+' '+n+'回').join(' / ')||'実行なし')+'</li>'}).join('');
-   return '<div class="traceRow"><strong>'+label+'</strong><p>実行 '+(r.actions?.length??0)+' 行動・発動不可等の試行を除外 '+(r.skips?.length??0)+' 件</p><ul>'+rows+'</ul></div>'
- }).join('');
+function renderConditions(){
+ const c=state.conditions;$('effectMode').value=c.mode;$('modeDescription').textContent=({none:'常時効果のみ。事前発動した条件付きの効果は適用しません。',self:'対象本人の条件付き効果だけ選択できます。',team:'本人・味方の事前発動した効果を個別に選択できます。初期値はすべて無効です。',custom:'本人・味方の効果に加え、敵の状態・消費スタックなどの明示条件を確認できます。発動済みの効果だけを適用します。'})[c.mode];if(c.mode==='custom')$('individualConditions').open=true;$('defense').value=c.def;$('staggered').checked=c.staggered;
+ for(const e of ELEMENTS)$('res-'+e).value=Math.round((1-c.resistances[e])*1000)/10;
+ $('made').value=c.made??'';$('vulnerable').value=c.vulnerable??'';for(const e of document.querySelectorAll('[data-term]'))e.checked=(c.targetTerms??[]).includes(e.dataset.term);for(const e of document.querySelectorAll('[data-consumed]'))e.checked=(c.consumed??[]).includes(e.dataset.consumed);
 }
-function renderCalculation(ra,rb,elapsed){
- $('dpsA').textContent=ra.ok?fmt(ra.dps):'—';$('dpsB').textContent=rb.ok?fmt(rb.dps):'—';
- $('timeA').textContent=ra.ok?ra.seconds.toFixed(1)+'秒 / '+fmt(ra.damage)+'ダメージ':'行動不成立';$('timeB').textContent=rb.ok?rb.seconds.toFixed(1)+'秒 / '+fmt(rb.damage)+'ダメージ':'行動不成立';
- const both=ra.ok&&rb.ok&&ra.dps>0,delta=both?(rb.dps/ra.dps-1)*100:null;
- $('delta').textContent=both?pct(delta):'—';$('delta').className=delta>0?'positive':delta<0?'negative':'';
- $('deltaAbs').textContent=both?(rb.dps>=ra.dps?'+':'')+fmt(rb.dps-ra.dps)+' DPS':'比較不可';
- $('calcStatus').textContent=ra.ok&&rb.ok?'参考値':'比較不可';
- $('confidence').textContent=preset.auto?'標準行動の参考値。操作キャラ以外の通常攻撃・最適なスキル回しは未再現。':preset.archive?'旧版の参考行動表・実機未照合。':'公開版の行動表による試算。';
- if((ra.ok&&ra.caveats.length)||(rb.ok&&rb.caveats.length))$('confidence').textContent+=' 未反映の効果があります。';
- $('warnings').innerHTML=warnFor(ra,'A')+warnFor(rb,'B');
- const max=Math.max(1,...(ra.ok?ra.per.map(x=>x.dps):[]),...(rb.ok?rb.per.map(x=>x.dps):[]));
- $('individual').innerHTML=preset.team.map(key=>{
-  const a=ra.ok?ra.per.find(x=>x.key===key)?.dps??0:null,b=rb.ok?rb.per.find(x=>x.key===key)?.dps??0:null;
-  const dp=a!=null&&b!=null&&a>0?pct((b/a-1)*100):'—';
-  const tile=$('actor-'+key);if(tile)tile.innerHTML='<span>個人DPS</span><b>'+fmt(a)+' → '+fmt(b)+'</b><strong>'+dp+'</strong>';
-  return '<div class="row"><div class="rowName"><span>'+esc(jpOp(key))+'</span><span>'+dp+'</span></div>'+[['chartA',a],['chartB',b]].map(([c,v])=>'<div class="barLine"><div class="barTrack"><i class="'+c+'" style="width:'+((v??0)/max*100).toFixed(1)+'%"></i></div><span>'+fmt(v)+'</span></div>').join('')+'</div>';
- }).join('');
- $('caveats').innerHTML=[['A',ra],['B',rb]].map(([n,r])=>'<p><b>'+n+'</b>：'+(r.caveats?.length??0)+' 項目</p>'+(r.caveats?.length?'<ul>'+r.caveats.map(c=>'<li>'+esc(c.op?jpOp(c.op)+'：':'')+esc(c.text)+'</li>').join('')+'</ul>':'')).join('');
- describeChanges();renderTrace(ra,rb);$('calcPerf').textContent=Number.isFinite(elapsed)?'端末内の計算 '+(elapsed/1000).toFixed(2)+' 秒':'';
- $('dialogDelta').textContent=both?'参考DPS '+fmt(ra.dps)+' → '+fmt(rb.dps)+'（'+pct(delta)+'）':'現在の条件では比較できません';
+function displayValue(x){return Number.isFinite(x)?Math.round(x).toLocaleString('ja-JP'):'保留'}
+function formatParts(parts){if(!Array.isArray(parts)||!parts.length)return '詳細なし';return parts.map((p,i)=>'<li>'+esc(jpText(p.name??p.label??('ヒット '+(i+1))))+'：'+displayValue(p.value??p.damage??p.total??p.expected)+(p.count!=null?'（'+esc(p.count)+'ヒット）':'')+(Number.isFinite(p.unit)?' / 1ヒット '+fmt(p.unit):'')+(p.reason?' / '+esc(jpText(p.reason)):'')+'</li>').join('')}
+const termsJP={'Vulnerable':'クラッシュ','Vulnerability':'クラッシュ','Lifted':'浮遊','Arts Infliction':'アーツ付着','Cryo Infliction':'寒冷付着','Heat Infliction':'灼熱付着','Nature Infliction':'自然付着','Electric Infliction':'電磁付着','Arts Burst':'アーツバースト','Cryo Amp':'寒冷増幅','Heat Amp':'灼熱増幅','Electric Amp':'電磁増幅','Nature Amp':'自然増幅','Arts Amp':'アーツ増幅','Cryo Susceptibility':'寒冷脆弱','Nature Susceptibility':'自然脆弱','Dmg Bonus':'ダメージ補正','Battle Skill':'戦技','Combo Skill':'連携技','Ultimate':'必殺技','Final Strike':'重攻撃','ATK Boost':'攻撃力増加','skill_hit:':'攻撃命中：','cast:':'発動：','consumes:':'消費：','applies:':'付与：','self-hp-above-80':'自身のHP80%超','preactive':'発動済み','target_has:':'敵の状態：'};
+function jpText(v){
+ if(typeof v!=='string')return String(v??'');
+ if(skillJP?.[v])return skillJP[v];if(termsJP[v])return termsJP[v];
+ let x=v;const maps={...skillJP,...termsJP};for(const k of Object.keys(maps).sort((a,b)=>b.length-a.length)){if(k.length>=4&&x.includes(k))x=x.split(k).join(maps[k])}
+ return x;
 }
+function jpKind(k){return ({BA:'通常攻撃',FS:'重攻撃',BS:'戦技',CS:'連携技',ULT:'必殺技',FIN:'終撃',DIVE:'落下攻撃',basic:'通常攻撃',battle:'戦技',combo:'連携技',ultimate:'必殺技'})[k]||k||''}
+function jpStance(v){return String(v??'').replace('Array Arcana: INT','知性形態').replace('Array Arcana: WILL','意志形態')}
+function renderResult(result){
+ lastResult=result;
+ const sa=result.sideA?.stance,sb=result.sideB?.stance;$('resultStance').hidden=!(sa||sb);$('resultStance').textContent=sa||sb?'A：'+jpStance(sa)+(state.B?' ／ B：'+jpStance(sb):'')+(sa!==sb&&state.B?'（形態が異なる技は比較不可）':''):'';const allRows=result.rows||[];const rows=$('showParts').checked?allRows:allRows.filter(x=>!x.isPart);const realB=!!state.B;
+ if(!result.ok&&rows.length===0){$('hitRows').innerHTML='<tr><td colspan="4">'+esc(result.reason||'計算を確認できませんでした')+'</td></tr>';$('calcStatus').textContent='計算保留';$('diagnostics').textContent=result.reason||'';return}
+ $('calcStatus').textContent=rows.some(r=>Number.isFinite(r.a)&&(!realB||Number.isFinite(r.b)))?'条件付き試算':'計算保留';
+ $('hitRows').innerHTML=rows.map(r=>{
+  const hasA=result.sideA?.rows?.some(x=>x.id===r.id),hasB=result.sideB?.rows?.some(x=>x.id===r.id);const a=r.a,b=realB?r.b:null,comparable=realB&&Number.isFinite(a)&&Number.isFinite(b)&&Number.isFinite(r.percent);
+  const same=realB&&JSON.stringify(state.A)===JSON.stringify(state.B);const zeroReason=realB&&Number.isFinite(a)&&Number.isFinite(b)&&!r.reason?(a===b?(same?'AとBの設定が同一です。':state.conditions.mode==='none'&&JSON.stringify(state.A.builds[state.target])===JSON.stringify(state.B.builds[state.target])?'対象の設定が同じで、条件付き支援は選択していません。':'選択した条件の攻撃ダメージに差がないことを確認。発動条件・対象・運用差は別途確認してください。'):Number.isFinite(r.percent)&&Math.abs(r.percent)<0.005?'増減率は表示桁未満です。':''):'';
+  const reason=[r.reason,zeroReason,r.confidence==='inferred'?'推定を含む':''].filter(Boolean).join(' / ');
+  return '<tr><th scope="row"><strong>'+esc(jpKind(r.kind)||'攻撃')+'</strong><small>'+esc(jpText(r.name||r.detail||r.id))+'</small>'+(r.variant?'<small class="rowMeasure">'+esc(jpStance(r.variant))+'</small>':'')+(r.measure?'<small class="rowMeasure">'+esc(r.measure)+'</small>':'')+(r.detail&&r.name?'<small>'+esc(jpText(r.detail))+'</small>':'')+'</th><td>'+(hasA?displayValue(a):'対象外')+'</td><td>'+(realB?(hasB?displayValue(b):'対象外'):'—')+'</td><td class="'+(comparable?(r.percent>0?'positive':r.percent<0?'negative':''):'')+'">'+(comparable?pct(r.percent):'—')+(realB&&Number.isFinite(r.delta)?'<small>差 '+(r.delta>0?'+':'')+fmt(r.delta)+'</small>':'')+'</td></tr>'+
+   (reason||r.partsA?.length||r.partsB?.length?'<tr class="rowDetail"><td colspan="4">'+(reason?'<p>'+esc(reason)+'</p>':'')+(r.partsA?.length||r.partsB?.length?'<details><summary>ヒット内訳</summary><div class="partsGrid"><div><b>A</b><ul>'+formatParts(r.partsA)+'</ul></div>'+(realB?'<div><b>B</b><ul>'+formatParts(r.partsB)+'</ul></div>':'')+'</div></details>':'')+'</td></tr>':'')
+ }).join('')||'<tr><td colspan="4">該当する攻撃の確定データがありません。</td></tr>';
+ const sides=[['A',result.sideA],...(realB?[['B',result.sideB]]:[])];
+ $('diagnostics').innerHTML=sides.map(([label,x])=>'<section class="sideDiagnostics"><b>'+label+(x?.stance?'　形態：'+esc(x.stance.replace('Array Arcana: INT','知性形態').replace('Array Arcana: WILL','意志形態')):'')+'</b>'+(x?.issues?.length?'<ul>'+x.issues.map(y=>'<li>'+esc(jpText(typeof y==='string'?y:y.reason||y.label||JSON.stringify(y)))+'</li>').join('')+'</ul>':'<p>追加診断なし</p>')+(x?.active?.length?'<p><b>適用済みの効果</b></p><ul>'+x.active.map(y=>'<li>'+esc(jpOp(y.owner)+'：'+jpText(y.label)+(y.skillType?'（'+jpText(y.skillType)+'のみ）':'')+(y.element?' ['+String(ATTR_JP[y.element]??jpText(y.element))+']':'')+' '+(Number.isFinite(y.value)?(y.stat==='hit_link'?y.value+'段階':(['attr','atk_flat','stagger_flat','ult_energy','sp_return','cooldown_flat'].includes(y.stat))?y.value:(y.value*100).toFixed(2)+'%'):''))+'</li>').join('')+'</ul>':'<p>選択された条件付きの適用効果なし</p>')+'</section>').join('');
+ const availMap=new Map();for(const [,x] of sides)for(const y of x?.available||[]){const k=y.owner+'|'+y.id;if(!availMap.has(k)||availMap.get(k).disabled)availMap.set(k,y)}
+ $('effectOptions').innerHTML=[...availMap.values()].map(y=>{const v=state.conditions.assumed[y.owner]?.[y.id]??0;return '<label class="effectChoice"><span><b>'+esc(jpOp(y.owner)+'：'+jpText(y.label))+'</b><small>'+esc(jpText([y.condition,y.reason].filter(Boolean).join(' / ')||y.source||'条件付き'))+'</small></span><select data-owner="'+esc(y.owner)+'" data-effect="'+esc(y.id)+'" '+(state.conditions.mode==='none'||state.conditions.mode==='self'&&y.owner!==state.target||y.disabled?'disabled':'')+'>'+nopts(0,Math.max(1,Math.min(20,y.max??1)),n=>n===0?'無効':n+'段階').map(([n,l])=>'<option value="'+n+'" '+(n===v?'selected':'')+'>'+l+'</option>').join('')+'</select></label>'}).join('')||'<p class="small muted">選択できる検証済み条件付き効果はありません。</p>';
+ $('dialogDelta').textContent='技別ダメージは設定画面を閉じると更新されます。';
+}
+function compute(){
+ clearTimeout(calcTimer);$('calcStatus').textContent='更新中';$('hitRows').innerHTML='<tr><td colspan="4">計算中…</td></tr>';
+ $('diagnostics').textContent='';calcTimer=setTimeout(()=>{try{const r=compareHits(bundle,{target:state.target,A:state.A,B:state.B||state.A,conditions:state.conditions});renderResult(r)}catch(e){$('calcStatus').textContent='計算保留';$('hitRows').innerHTML='<tr><td colspan="4">'+esc(e.message)+'</td></tr>'}},100);
+}
+function copySide(){if(state.B&&!confirm('Bの編成・育成・装備をAの設定に戻しますか？'))return;remember();state=cloneA(state);updateAll()}
+function sendToDetail(side){try{save();localStorage.setItem(TRANSFER,JSON.stringify(makeTransfer(state,side)));location.href='../dps-lab/#track'}catch(e){$('transferStatus').textContent='設定を渡せませんでした：'+e.message}}
 async function init(){
  try{
-  [bundle,presets,names,window.weaponBreakthrough,icons,gearTemplates]=await Promise.all(['bundle.json','presets.json','jp-names.json','breakthrough.json','icons.json','gear-templates.json'].map(p=>fetch(p).then(r=>{if(!r.ok)throw Error(p+' の読込失敗');return r.json()})));assertBundle(bundle);bundle.weaponBreakthrough=window.weaponBreakthrough;
-  worker=new Worker(new URL('./compare-worker.mjs',import.meta.url),{type:'module'});
-  worker.onmessage=({data:m})=>{busy=false;if(m.id===calcId){if(m.error){clearCalc('計算エラー');$('warnings').textContent=m.error;}else {lastCalc={key:desiredKey,ra:m.ra,rb:m.rb,elapsed:m.elapsed};renderCalculation(m.ra,m.rb,m.elapsed);}}requestWorker()};
-  worker.onerror=()=>{busy=false;pending=null;clearCalc('計算処理エラー');$('warnings').textContent='ページの再読み込みをお試しください。'};
-  worker.postMessage({type:'init',bundle});
-  // No filter side effects: selecting a candidate is explicit.
-  let saved=null;try{saved=JSON.parse(localStorage.getItem(storage)||'null')}catch{}
-  choose(saved?.id,saved);
-  $('loading').hidden=true;$('workspace').hidden=false;
-  const teamDialog=$('teamDialog');
-  $('openTeam').onclick=()=>{draftTeam=[...preset.team].map(k=>k==='Endministrator (male)'?'Endministrator (female)':k);draftIndex=0;$('teamSearch').value='';$('opSearch').value='';setTeamMode('free');teamDialog.showModal();$('opSearch').focus()};
-  $('freeMode').onclick=()=>setTeamMode('free');$('presetMode').onclick=()=>setTeamMode('preset');
-  $('opSearch').oninput=renderFreeOptions;
-  $('draftSlots').onclick=e=>{const button=e.target.closest('[data-slot]');if(!button)return;draftIndex=Number(button.dataset.slot);renderDraft()};
-  $('operatorOptions').onclick=e=>{const button=e.target.closest('[data-key]');if(!button)return;const key=button.dataset.key;const old=draftTeam.indexOf(key);if(old!==draftIndex){if(old>=0)draftTeam[old]=draftTeam[draftIndex];draftTeam[draftIndex]=key}const empty=draftTeam.indexOf(null);draftIndex=empty>=0?empty:(draftIndex+1)%4;renderDraft()};
-  $('clearRoster').onclick=()=>{draftTeam=[null,null,null,null];draftIndex=0;renderDraft()};
-  $('applyRoster').onclick=()=>{if(!validTeam(bundle,draftTeam))return;const next=autoPreset(bundle,draftTeam);if(next.id!==preset.id){remember();choose(next.id,null,true)}teamDialog.close()};
-  $('recalculate').onclick=()=>compute(true);
-
-  $('closeTeam').onclick=()=>teamDialog.close();
-  $('teamSearch').addEventListener('input',renderTeamOptions);
-  $('teamOptions').onclick=e=>{const btn=e.target.closest('[data-preset]');if(!btn)return;if(btn.dataset.preset===preset.id){teamDialog.close();return;}if(!confirm('編成を変更しますか？ 現在と変更後は新しい編成の初期値になります。直前の操作を戻すこともできます。'))return;remember();choose(btn.dataset.preset);teamDialog.close();};
-  $('editCards').addEventListener('click',e=>{const btn=e.target.closest('[data-edit-op]');if(btn)openEditor(btn.dataset.editOp,btn.dataset.side)});
-  const close=(cancel=false)=>{const op=editingOp,side=active;if(cancel&&editorSnapshot)restore(editorSnapshot);
-   else if(editorSnapshot&&JSON.stringify([A,B])!==JSON.stringify([editorSnapshot.A,editorSnapshot.B])){history.push(editorSnapshot);if(history.length>40)history.shift();}
-   editorSnapshot=null;$('buildDialog').close();editingOp=null;renderCards();compute();syncUndo();store();[...$('editCards').querySelectorAll('[data-edit-op]')].find(x=>x.dataset.editOp===op&&x.dataset.side===side)?.focus({preventScroll:true})};
-  $('closeDialog').onclick=()=>close();$('doneDialog').onclick=()=>close();$('cancelDialog').onclick=()=>close(true);
-  $('buildDialog').addEventListener('cancel',e=>{e.preventDefault();close(true)});
-  $('tabA').onclick=()=>{active='A';renderEditor()};
-  $('tabB').onclick=()=>{active='B';renderEditor()};
-  $('undo').onclick=()=>{if(!history.length)return;restore(history.pop());store()};
-  $('clone').onclick=()=>{if(JSON.stringify(A)===JSON.stringify(B))return;if(!confirm('変更後だけを現在の設定に戻しますか？'))return;remember();B=copy(A);$('bulkTemplateStatus').textContent='';renderCards();compute();syncUndo();store()};
-  $('reset').onclick=()=>{if(!confirm('現在と変更後の両方を初期値に戻しますか？'))return;remember();$('bulkTemplateStatus').textContent='';A=defaultBuilds(bundle,preset);B=copy(A);renderCards();compute();syncUndo();store()};
-  $('bulkApplyTemplate').onclick=()=>{
-  const side=$('bulkTemplateSide').value,mode=$('bulkTemplateTier').value,builds=side==='A'?A:B;
-  const eligible=[],skipped=[];
-  for(const op of preset.team){
-   const ts=templateList(gearTemplates,op);
-   if(ts.length!==1||ts[0].provisional){skipped.push(jpOp(op)+'（個別選択）');continue;}
-   const n=applyGearTemplate(bundle,ts[0],builds[op],mode);
-   if(!n){skipped.push(jpOp(op)+'（装備条件未達）');continue;}
-   if(JSON.stringify(n)!==JSON.stringify(builds[op]))eligible.push([op,n]);
-  }
-  if(!eligible.length){$('bulkTemplateStatus').textContent='変更対象なし'+(skipped.length?'。未適用：'+skipped.join('、'):'');return;}
-  remember();
-  for(const [op,n] of eligible){const sync=side==='A'&&JSON.stringify(A[op])===JSON.stringify(B[op]);builds[op]=n;if(sync)B[op]=copy(n);}
-  $('bulkTemplateStatus').textContent=side+'に'+eligible.length+'人分適用'+(skipped.length?'。未適用：'+skipped.join('、'):'');
-  renderCards();compute();syncUndo();store();
- };
- $('dialogContent').addEventListener('click',e=>{
-   const temp=e.target.closest('[data-template]');if(temp&&editingOp){
-    const op=editingOp,t=templateList(gearTemplates,op).find(x=>x.id===temp.dataset.template);
-    const n=applyGearTemplate(bundle,t,current()[op],editorTierMode);if(!n)return;
-    const sync=active==='A'&&JSON.stringify(A[op])===JSON.stringify(B[op]);current()[op]=n;if(sync)B[op]=copy(n);
-    renderEditor();renderCards();compute();return;
-   }
-   const button=e.target.closest('.imagePick');if(button){openPicker(button);return;}if(e.target.id==='revertActor'&&editingOp){B[editingOp]=copy(A[editingOp]);renderEditor();renderCards();compute();}});
-  $('dialogContent').addEventListener('change',e=>{
-   const el=e.target;if(!(el instanceof HTMLSelectElement))return;
-   if(el.id==='templateTierMode'){editorTierMode=el.value;return;}
-   const {op,field,index}=el.dataset;if(!op||!field||!current()[op])return;
-   const synchronized=active==='A'&&JSON.stringify(A[op])===JSON.stringify(B[op]);
-   const detail=$('dialogContent').querySelector('details');const detailOpen=detail?.open;
-   const stringField=['weaponKey','gearKey','attributeNodes'].includes(field);
-   const value=stringField?el.value:Number(el.value);
-   updateBuild(current()[op],bundle,field,value,field==='skills'?index:Number(index));
-   if(synchronized)B[op]=copy(A[op]);
-   renderEditor();if(detailOpen){const d=$('dialogContent').querySelector('details');if(d)d.open=true;}
-   const updated=[...$('dialogContent').querySelectorAll('select[data-op]')].find(x=>x.dataset.op===op&&x.dataset.field===field&&x.dataset.index===index);updated?.focus({preventScroll:true});renderCards();compute()
-  });
- }catch(e){$('loading').textContent='計算データを読み込めませんでした。再読み込みしてください。 '+e.message;console.error(e);}
+ const loaded=await loadReleaseData();({bundle,names,skillJP}=loaded);gearTemplates=loaded.templates;window.weaponBreakthrough=bundle.weaponBreakthrough;[presets,icons]=await Promise.all(['presets.json','icons.json'].map(async p=>{const r=await fetch(p);if(!r.ok)throw Error(p+' の読込失敗');return r.json()}));
+ state=initialState(bundle,presets,readStorage(STORAGE),readStorage(OLD_STORAGE));$('loading').hidden=true;$('workspace').hidden=false;updateAll();
+ $('editCards').onclick=e=>{const a=e.target.closest('[data-edit-op]'),b=e.target.closest('[data-roster]');if(a)openEditor(a.dataset.editOp,a.dataset.side);else if(b)showRoster(b.dataset.roster);else if(e.target.closest('[data-clone]'))copySide()};
+ $('openA').onclick=()=>showRoster('A');$('copyAB').onclick=copySide;$('resetB').onclick=copySide;
+ $('undo').onclick=()=>{if(history.length){state=history.pop();updateAll()}};
+ $('transferA').onclick=()=>sendToDetail('A');$('transferB').onclick=()=>sendToDetail('B');
+ $('opSearch').oninput=drawRoster;
+ $('draftSlots').onclick=e=>{const b=e.target.closest('[data-slot]'),r=e.target.closest('[data-remove]');if(r){draftTeam[Number(r.dataset.remove)]=null;draftIndex=Number(r.dataset.remove)}else if(b&&!b.disabled)draftIndex=Number(b.dataset.slot);drawRoster()};
+ $('operatorOptions').onclick=e=>{const b=e.target.closest('[data-key]');if(!b||b.disabled)return;const k=b.dataset.key,old=draftTeam.indexOf(k);if(old!==draftIndex){if(old>=0)draftTeam[old]=draftTeam[draftIndex];draftTeam[draftIndex]=k}const empty=draftTeam.indexOf(null);draftIndex=empty>=1?empty:Math.max(1,(draftIndex+1)%4);drawRoster()};
+ $('applyRoster').onclick=()=>{const t=draftTeam.filter(Boolean);if(teamSide==='A'&&state.target!==t[0]&&state.B&&!confirm('比較対象を変更します。Bも同じ比較対象に変更しますか？'))return;remember();state=replaceTeam(bundle,state,teamSide,t);$('teamDialog').close();updateAll()};
+ $('closeTeam').onclick=()=>$('teamDialog').close();
+ $('clearRoster').onclick=()=>{draftTeam=[draftTeam[0],null,null,null];draftIndex=1;drawRoster()};
+ $('tabA').onclick=()=>{if(state.A.builds[editingOp]){active='A';renderEditor()}};
+ $('tabB').onclick=()=>{if(state.B?.builds[editingOp]){active='B';renderEditor()}};
+ $('closeDialog').onclick=$('doneDialog').onclick=()=>closeEditor();$('cancelDialog').onclick=()=>closeEditor(true);
+ $('buildDialog').addEventListener('cancel',e=>{e.preventDefault();closeEditor(true)});
+ $('dialogContent').onclick=e=>{const temp=e.target.closest('[data-template]');if(temp&&editingOp){const n=applyGearTemplate(bundle,templateList(gearTemplates,editingOp).find(x=>x.id===temp.dataset.template),current()[editingOp],editorTierMode);if(n){current()[editingOp]=n;renderEditor()}return}const b=e.target.closest('.imagePick');if(b){openPicker(b);return}if(e.target.id==='revertActor'&&editingOp&&state.A.builds[editingOp]){state.B.builds[editingOp]=copy(state.A.builds[editingOp]);renderEditor()}};
+ $('dialogContent').onchange=e=>{const el=e.target;if(!(el instanceof HTMLSelectElement))return;if(el.id==='templateTierMode'){editorTierMode=el.value;return}const {op,field,index}=el.dataset;if(!op||!field||!current()[op])return;const detailOpen=$('dialogContent').querySelector('details')?.open;updateBuild(current()[op],bundle,field,['weaponKey','gearKey','attributeNodes'].includes(field)?el.value:Number(el.value),field==='skills'?index:Number(index));renderEditor();if(detailOpen)$('dialogContent').querySelector('details').open=true;[...$('dialogContent').querySelectorAll('select[data-op]')].find(x=>x.dataset.op===op&&x.dataset.field===field&&x.dataset.index===index)?.focus({preventScroll:true})};
+ $('bulkApplyTemplate').onclick=()=>{const side=$('bulkTemplateSide').value,s=state[side];if(!s)return;let count=0,skip=[];remember();for(const op of s.team){const ts=templateList(gearTemplates,op);if(ts.length!==1||ts[0].provisional){skip.push(jpOp(op));continue}const n=applyGearTemplate(bundle,ts[0],s.builds[op],$('bulkTemplateTier').value);if(n){s.builds[op]=n;count++}else skip.push(jpOp(op))}$('bulkTemplateStatus').textContent=side+'に'+count+'人適用'+(skip.length?'。未適用：'+skip.join('、'):'');updateAll()};
+ $('showParts').onchange=()=>{if(lastResult)renderResult(lastResult)};
+ $('conditionsForm').onchange=e=>{const el=e.target,next=copy(state.conditions);if(el.id==='effectMode')next.mode=el.value;else if(el.id==='defense')next.def=Number(el.value);else if(el.id==='staggered')next.staggered=el.checked;else if(el.id.startsWith('res-'))next.resistances[el.id.slice(4)]=1-Number(el.value)/100;else if(el.id==='made'||el.id==='vulnerable')next[el.id]=el.value===''?null:Number(el.value);else if(el.dataset.term)next.targetTerms=[...document.querySelectorAll('[data-term]:checked')].map(x=>x.dataset.term);else if(el.dataset.consumed)next.consumed=[...document.querySelectorAll('[data-consumed]:checked')].map(x=>x.dataset.consumed);else if(el.dataset.effect){const a=next.assumed[el.dataset.owner]??={};a[el.dataset.effect]=Number(el.value)}else return;if(!validConditions(next)){renderConditions();return}remember();state.conditions=next;updateAll()};
+ }catch(e){$('loading').hidden=false;$('loading').textContent='計算データの読込に失敗しました：'+e.message;console.error(e)}
 }
 init();
