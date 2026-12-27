@@ -4,7 +4,7 @@
  * source bundle. Candidate selection and ranking are separate layers. */
 import {createHitSearchSession} from './hit-compare.mjs';
 import {compactComparison as compact} from './compact-comparison.mjs';
-import {performanceSnapshot} from './performance-snapshot.mjs';
+import {createPerformanceSnapshotSession} from './performance-snapshot.mjs';
 import {copy,gearTierCount,gearChoices,SLOT_TYPES,validateBuild} from './model.mjs';
 
 const slots=[0,1,2,3];
@@ -97,13 +97,15 @@ export function enumerateGearCandidates(bundle,{target,side,mode='single',slot=n
  * checks the public change descriptions again instead of trusting UI state. */
 export function applyGearCandidate(bundle,side,target,candidate){
  validateSide(bundle,target,side);
+ return reconstruct(bundle,side,target,candidate,(build,slot,after)=>candidateOptions(bundle,build,slot).options.some(g=>sameGear(g,after)));
+}
+function reconstruct(bundle,side,target,candidate,legal){
  if(!Array.isArray(candidate?.changes)||candidate.changes.length<1||candidate.changes.length>2||new Set(candidate.changes.map(x=>x.slot)).size!==candidate.changes.length)throw Error('装備変更候補が無効です');
  if(candidate.changes.length===2&&!candidate.changes.every(x=>x.slot===2||x.slot===3))throw Error('同時変更はアクセサリー2枠のみです');
  const next=copy(side),build=next.builds[target];
  for(const x of candidate.changes){
   if(!slots.includes(x.slot)||!x.before||!x.after||!sameGear(build.gear[x.slot],x.before)||sameGear(x.before,x.after))throw Error('比較元の装備が候補作成時と一致しません');
-  const legal=candidateOptions(bundle,build,x.slot).options;
-  if(!legal.some(g=>sameGear(g,x.after)))throw Error('同レア度・同精密加工の合法候補ではありません');
+  if(!legal(build,x.slot,x.after))throw Error('同レア度・同精密加工の合法候補ではありません');
   build.gear[x.slot]=plainGear(x.after);
  }
  if(!validateBuild(bundle,target,build))throw Error('変更後の育成設定が無効です');
@@ -128,6 +130,16 @@ export async function searchGear(bundle,{target,side,conditions={},mode='single'
  if(maxCandidates!==null&&(!Number.isInteger(maxCandidates)||maxCandidates<0)||!Number.isInteger(batchSize)||batchSize<1)return {...meta,ok:false,status:'invalid',reason:'検索上限または進捗間隔が無効です',candidates:[]};
  const snapshot=copy(side),shared=copy(conditions),candidates=[];
  const session=createHitSearchSession(bundle);bundle=session.bundle;
+ const performanceSnapshot=includePerformance?createPerformanceSnapshotSession(bundle):null;
+ // The enumeration and this immutable snapshot share the same fixed slot
+ // rarity/tier/elite inputs. Every reconstructed change still validates the
+ // original before/after slot and final build; the public API still validates
+ // fresh candidates using candidateOptions again.
+ const legalBySlot=new Map();
+ const legalForSearch=(_build,slot,after)=>{
+  if(!legalBySlot.has(slot))legalBySlot.set(slot,new Set(candidateOptions(bundle,snapshot.builds[target],slot).options.map(gearToken)));
+  return legalBySlot.get(slot).has(gearToken(after));
+ };
  const compare=session.fixedComparator({target,A:snapshot,conditions:shared});
  const baseline=compare(snapshot);
  if(!baseline.ok)return {...meta,ok:false,status:'invalid',reason:baseline.reason,baseline,candidates:[],counts};
@@ -138,7 +150,7 @@ export async function searchGear(bundle,{target,side,conditions={},mode='single'
  for(let i=0;i<limit;i++){
   if(signal?.aborted){status='aborted';break;}
   const proposal=proposals[i];let comparison,performance;
-  try{const B=applyGearCandidate(bundle,snapshot,target,proposal);const full=compare(B);if(includePerformance)performance=performanceSnapshot(full,{target,bundle,A:snapshot,B,conditions:shared,baselineA:baselinePerformance.A});comparison=compact(full);}
+  try{const B=reconstruct(bundle,snapshot,target,proposal,legalForSearch);const full=compare(B);if(includePerformance)performance=performanceSnapshot(full,{target,bundle,A:snapshot,B,conditions:shared,baselineA:baselinePerformance.A});comparison=compact(full);}
   catch(e){comparison={ok:false,rows:[],reason:e.message,issuesA:[],issuesB:[],issueDelta:{common:[],added:[],removed:[]},ratioConditions:[]};}
   candidates.push({...proposal,comparison,...(includePerformance?{performance:performance??performanceSnapshot(null,{target,bundle,A:snapshot,B:null,conditions:shared,baselineA:baselinePerformance.A})}:{})});counts.processed++;
   if(comparison.ok){counts.success++;const c=comparability(comparison);if(c.any)counts.comparable++;else counts.uncomparable++;if(c.main)counts.mainComparable++;else if(c.any)counts.partialOnly++;}else counts.failed++;

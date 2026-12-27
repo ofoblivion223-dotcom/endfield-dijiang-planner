@@ -81,7 +81,8 @@ export async function searchReverseGear(bundle,{gearKey,templates,conditions={},
  if(maxCandidates!==null&&(!Number.isInteger(maxCandidates)||maxCandidates<0)||!Number.isInteger(batchSize)||batchSize<1)return {...result,ok:false,status:'invalid',reason:'検索上限または進捗間隔が無効です'};
  const conditionsCopy=copy(conditions),maintenanceCopy=copy(maintenance),{counts,groups}=result;
  const session=createHitSearchSession(bundle);bundle=session.bundle;
- const {performanceSnapshot}=await import('./performance-snapshot.mjs');
+ const {createPerformanceSnapshotSession}=await import('./performance-snapshot.mjs');
+ const performanceSnapshot=createPerformanceSnapshotSession(bundle);
  const {classifyGearCandidate}=await import('./gear-purpose.mjs');
  const progress=()=>{if(typeof onProgress==='function')onProgress({done:counts.processed,total:counts.enumerated,groupsDone:counts.groupsDone,groupsTotal:counts.groups});};
  let status='complete';progress();

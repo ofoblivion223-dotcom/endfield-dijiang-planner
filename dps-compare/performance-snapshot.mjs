@@ -43,6 +43,17 @@ function explicitMetrics(text,op){
  for(const [key,name]of Object.entries(ATTR_NAME))if(new RegExp('\\b'+name+'\\s*\\+','i').test(text))out.push(key);
  return unique(out);
 }
+// A performance-search session owns a frozen bundle. Reuse only the raw
+// source text classifications and the unlock-dependent missing-source facts;
+// all gear, effective stats, active effect and condition checks still run for
+// each evaluated side. No module-global cache of mutable game data.
+function metricsForText(text,op,cache){
+ if(!cache||typeof text!=='string')return explicitMetrics(text,op);
+ let rows=cache.text.get(op);
+ if(!rows){rows=new Map();cache.text.set(op,rows);}
+ if(!rows.has(text))rows.set(text,explicitMetrics(text,op));
+ return rows.get(text);
+}
 function activeCondition(side,e,a,target){
  if(passive(a))return true;
  const actual=(side.active??[]).some(x=>x.owner===target&&x.stat===a.stat&&(x.id===e.group||x.id?.startsWith(e.group+'::'))&&(x.condition??null)===(a.trigger??null));
@@ -73,29 +84,32 @@ function activeGilbertaTalent(build,bundle){
  if(!(op.talents??[]).some(t=>t.name===name&&t.levels?.some(l=>/all allied guards, casters, and supporters gain Ultimate Gain Efficiency/i.test(l.text??''))))return false;
  try{return !build.talentNodes||talentGate(op,build.talentNodes)(name,1);}catch(_){return null;}
 }
-function missingMetricSources(op,build,maps,key){
+function missingMetricSources(op,build,maps,key,cache){
  const reasons=[];if(!op||!build)return reasons;
- const definitions=[...maps.values()].filter(e=>e.operator===op.key);
+ const memoKey=cache?JSON.stringify([op.key,build.elite,build.potential,build.talentNodes??null,key]):null;
+ if(cache?.missing.has(memoKey))return cache.missing.get(memoKey);
+ const definitions=cache?cache.byOperator.get(op.key)??[]:[...maps.values()].filter(e=>e.operator===op.key);
  const gate=build.talentNodes?talentGate(op,build.talentNodes):()=>true;
  for(const talent of op.talents??[])for(const level of talent.levels??[]){
   const n=Number(/Elite (\d+)/.exec(level.condition??'')?.[1]??0);
-  if(n>build.elite||!gate(talent.name,n)||!explicitMetrics(level.text,op).includes(key))continue;
+  if(n>build.elite||!gate(talent.name,n)||!metricsForText(level.text,op,cache).includes(key))continue;
   if(!definitions.some(e=>e.source?.kind==='talent'&&e.source.name===talent.name&&e.source.condition===level.condition&&(e.requires?.elite??0)===n))reasons.push('解放済みのステータス関連素質に定義がありません：'+talent.name+'（'+level.condition+'）');
  }
- for(const p of op.potentials??[]){if(p.rank>build.potential||!explicitMetrics(p.text,op).includes(key))continue;
+ for(const p of op.potentials??[]){if(p.rank>build.potential||!metricsForText(p.text,op,cache).includes(key))continue;
   if(!definitions.some(e=>e.source?.kind==='potential'&&e.source.name===p.title&&e.requires?.potential===p.rank))reasons.push('解放済みのステータス関連潜在に定義がありません：'+p.title+'（'+p.rank+'）');
  }
+ if(cache)cache.missing.set(memoKey,reasons);
  return reasons;
 }
-function uncertaintyFor(side,bundle,target,build,teamBuild,conditions,key,maps){
+function uncertaintyFor(side,bundle,target,build,teamBuild,conditions,key,maps,cache,counts){
  const reasons=[],known=[],op=bundle.operators?.[target],active=side?.ratioEvidence?.activeEffects;
  if(!Array.isArray(active)){return {reasons:['最終ステータスの有効効果一覧が取得できません'],sources:known};}
- reasons.push(...missingMetricSources(op,build,maps,key));
+ reasons.push(...missingMetricSources(op,build,maps,key,cache));
  // Stat-sheet warnings are typed; a missing weapon attack is not a missing
  // treatment/charge modifier, and absent gear is an explicit zero input.
  for(const w of side.stats?.warnings??[])if(w.code==='statsGearStatUnparsed'){
   const matching=ATTR.includes(key)?metricAttrKeys(w.stat,op).includes(key):w.stat===cfg[key].gear;
-  if(matching||!['statsNoGear','statsNoWeapon','statsNoWeaponAtk'].includes(w.code)&&!explicitMetrics(w.stat,op).length&&!Object.values(cfg).some(x=>x.gear===w.stat)&&!ATTR_KEY[w.stat]){
+  if(matching||!['statsNoGear','statsNoWeapon','statsNoWeaponAtk'].includes(w.code)&&!metricsForText(w.stat,op,cache).length&&!Object.values(cfg).some(x=>x.gear===w.stat)&&!ATTR_KEY[w.stat]){
    // Unknown gear-stat category is genuinely ambiguous; known unrelated
    // damage/HP/defense categories do not make efficiency unavailable.
    if(matching||! /DMG|Damage|Attack|HP|Intensity|Stagger|Critical|Cooldown|DEF|Resistance|Reduction/i.test(w.stat??''))reasons.push('装備ステータスを解釈できません：'+(w.stat??'不明'));
@@ -103,7 +117,7 @@ function uncertaintyFor(side,bundle,target,build,teamBuild,conditions,key,maps){
  }
  for(const e of active){
   const source=maps.get(e.id)??e,layout=source.apply??[],applies=(e.apply??[]).filter(a=>appliesMetric(a,key,op));
-  const sourceMetrics=explicitMetrics(source.text??e.text,op);
+  const sourceMetrics=metricsForText(source.text??e.text,op,cache);
   // Exact source exception: ambiguous MAIN vs all attributes must not be
   // represented by either one silently. The other HP effect is separate.
   if(e.id==='weapon.freedom-to-proselytize.medicant-redemption-of-faith'&&e.unmodeled&&ATTR.includes(key)){reasons.push('常時能力値のメイン／全属性区分が未検証：'+e.id);continue;}
@@ -141,17 +155,17 @@ function uncertaintyFor(side,bundle,target,build,teamBuild,conditions,key,maps){
  // every metric on an unrelated damage-only residual.
  const weapon=bundle.weapons?.[build?.weaponKey];
  if(weapon)for(const c of weapon.components??[]){
-  if(!explicitMetrics(c.textTemplate,op).includes(key))continue;
+  if(!metricsForText(c.textTemplate,op,cache).includes(key))continue;
   if(!active.some(e=>e.source?.kind==='weapon'&&e.item===weapon.key&&e.component===c.key))reasons.push('ステータス関連の武器効果定義がありません：'+c.key);
  }
- for(const [name,count]of gearCounts(bundle,build))if(count>=3){const info=bundle.gear?.sets?.[name];
-  if(info&&explicitMetrics(info.text,op).includes(key)&&!active.some(e=>e.source?.kind==='gear-set'&&e.item===name))reasons.push('ステータス関連のセット効果定義がありません：'+name);
+ for(const [name,count]of counts)if(count>=3){const info=bundle.gear?.sets?.[name];
+  if(info&&metricsForText(info.text,op,cache).includes(key)&&!active.some(e=>e.source?.kind==='gear-set'&&e.item===name))reasons.push('ステータス関連のセット効果定義がありません：'+name);
  }
  return {reasons:unique(reasons),sources:known};
 }
 function gearCounts(bundle,build){const map=new Map();for(const g of build?.gear??[]){const name=g&&bundle.gear?.pieces?.[g.key]?.set;if(name)map.set(name,(map.get(name)??0)+1);}return [...map].sort(([a],[b])=>sorted(a,b));}
-function setSnapshot(bundle,side,build){
- return gearCounts(bundle,build).map(([name,count])=>{
+function setSnapshot(bundle,side,build,counts){
+ return counts.map(([name,count])=>{
   const info=bundle.gear?.sets?.[name],noEffect=info?.text?.trim()==='No Set Effects',known=!!info&&info.effectKnown===true;
   const active=count>=3&&known&&!noEffect,effectiveStage=known?(active?3:0):null;
   const defs=(side?.ratioEvidence?.activeEffects??[]).filter(e=>e.source?.kind==='gear-set'&&e.item===name);
@@ -161,29 +175,52 @@ function setSnapshot(bundle,side,build){
    sources:defs.map(e=>({id:e.id,confidence:e.confidence??'unknown',unmodeled:e.unmodeled??null}))};
  });
 }
-function oneSide(resultSide,bundle,target,side,conditions,maps){
+function oneSide(resultSide,bundle,target,side,conditions,maps,cache){
  const stats=resultSide?.stats,build=side?.builds?.[target],op=bundle?.operators?.[target],metrics={};
+ const counts=bundle&&build?gearCounts(bundle,build):[];
  for(const key of PERFORMANCE_METRICS){
   const v=ATTR.includes(key)?stats?.attributes?.[key]:stats?.[cfg[key].field];
   const m={unit:cfg[key].unit,source:'compareHits.final-stat-sheet',observedValue:finite(v)?v:null};
   if(!resultSide?.ok||!bundle||!build||!op||!finite(v)){metrics[key]={...m,value:null,status:'unavailable',confidence:'unknown',reason:'最終ステータスまたは編成情報が取得できません',sources:[]};continue;}
-  const uncertain=uncertaintyFor(resultSide,bundle,target,build,side,conditions,key,maps),sources=[...gearSource(bundle,build,key,op),...uncertain.sources];
+  const uncertain=uncertaintyFor(resultSide,bundle,target,build,side,conditions,key,maps,cache,counts),sources=[...gearSource(bundle,build,key,op),...uncertain.sources];
   for(const q of sources)if(q.kind==='gear'&&q.value==null)uncertain.reasons.push('選択装備の該当ステータス段階データがありません：'+q.key);
   if(ATTR.includes(key))for(const row of stats.breakdown?.['attribute '+key]??[])sources.push({kind:'sheet-breakdown',name:row.source,value:row.value,confidence:'inferred'});
   metrics[key]={...m,value:uncertain.reasons.length?null:v,status:uncertain.reasons.length?'unavailable':'known',confidence:uncertain.reasons.length?'unknown':'inferred',reason:uncertain.reasons.join(' / ')||'最終ステータスシートの集計値（実機測定値ではありません）',sources};
  }
- return {metrics,sets:bundle&&build?setSnapshot(bundle,resultSide,build):[],issues:resultSide?.issues??[],scope:'fixed-stat-sheet-only'};
+ return {metrics,sets:bundle&&build?setSnapshot(bundle,resultSide,build,counts):[],issues:resultSide?.issues??[],scope:'fixed-stat-sheet-only'};
 }
 /** Reusable projection of A/B comparison output. Options carry the actual
  * immutable comparison inputs, including explicit condition choices. */
-export function performanceSnapshot(comparison,{target,bundle,A,B,conditions,baselineA=null}={}){
+export function performanceSnapshot(comparison,options={}){
+ return projectSnapshot(comparison,options);
+}
+function projectSnapshot(comparison,{target,bundle,A,B,conditions,baselineA=null}={},cache=null){
  const unavailable=reason=>({metrics:Object.fromEntries(PERFORMANCE_METRICS.map(key=>[key,{value:null,observedValue:null,status:'unavailable',confidence:'unknown',reason,unit:cfg[key].unit,sources:[]}])),sets:[],issues:[reason],scope:'fixed-stat-sheet-only'});
- let maps;try{maps=sourceRecords(bundle);}catch(e){maps=null;}
- const project=(result,side)=>{try{if(!maps)throw Error('効果定義一覧を取得できません');return oneSide(result,bundle,target,side,conditions,maps);}catch(e){return unavailable('最終ステータスの検証情報を取得できません：'+e.message);}};
+ let maps;try{maps=cache?cache.maps:sourceRecords(bundle);}catch(e){maps=null;}
+ const project=(result,side)=>{try{if(!maps)throw Error('効果定義一覧を取得できません');return oneSide(result,bundle,target,side,conditions,maps,cache);}catch(e){return unavailable('最終ステータスの検証情報を取得できません：'+e.message);}};
  const left=baselineA??project(comparison?.sideA,A),right=project(comparison?.sideB,B);
  const comparisons=Object.fromEntries(PERFORMANCE_METRICS.map(key=>{
   const a=left.metrics[key],b=right.metrics[key],known=a.status==='known'&&b.status==='known',x=a.value,y=b.value,delta=known?y-x:null;
   return [key,{a:x,b:y,delta,deltaPoints:known&&cfg[key].unit==='fraction-bonus'?delta*100:null,percent:known&&ATTR.includes(key)&&x!==0?delta/x*100:null,status:known?'known':'unavailable',confidence:known?'inferred':'unknown',unit:cfg[key].unit,reason:known?(cfg[key].unit==='fraction-bonus'?'加算ボーナス率の差（実際の回復量・必殺発動頻度ではない）':'最終能力値の差'):[a.status!=='known'?'A：'+a.reason:'',b.status!=='known'?'B：'+b.reason:''].filter(Boolean).join(' / ')}];
  }));
  return {A:left,B:right,comparisons,scope:'fixed-stat-sheet-only'};
+}
+
+
+/** Exact projection using a search-local source index. The engine session
+ * supplies a recursively frozen bundle; reject mutable source input rather
+ * than silently using stale source records. */
+export function createPerformanceSnapshotSession(bundle){
+ const visited=new Set(),stack=[bundle];
+ while(stack.length){const x=stack.pop();if(!x||typeof x!=='object'||visited.has(x))continue;visited.add(x);
+  if(!Object.isFrozen(x))throw Error('不変の検索データが必要です');
+  stack.push(...Object.values(x));
+ }
+ const maps=sourceRecords(bundle),byOperator=new Map();
+ for(const e of maps.values()){
+  if(!byOperator.has(e.operator))byOperator.set(e.operator,[]);
+  byOperator.get(e.operator).push(e);
+ }
+ const cache={maps,byOperator,text:new Map(),missing:new Map()};
+ return (comparison,options={})=>projectSnapshot(comparison,{...options,bundle},cache);
 }

@@ -160,3 +160,20 @@ input[type=checkbox]{min-height:0;accent-color:var(--accent)}
 #result-summary details summary{font-size:12px}
 #active-purpose{margin:6px 0 0;font-size:11px}
 @media(max-width:580px){.candidate{grid-template-columns:minmax(0,1fr) 104px}.candidate-rate{max-width:104px;line-height:1.35}.candidate .attack-gain{line-height:1.6}}
+/* Keep the current equipment and exchange controls together. */
+#baseline-panel {padding-bottom:16px}
+.loadout-tile {border-color:var(--control)}
+.loadout-tile .change-link {color:var(--text);font-size:12px;font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.loadout-hint {font-size:13px;color:var(--muted);margin:8px 0 12px}
+#baseline-panel .search-summary {padding-top:10px;border-top:1px solid var(--line)}
+#cancel-search:disabled,#reverse-cancel:disabled {display:none}
+#results:focus {outline:2px solid var(--control);outline-offset:2px}
+#empty-ranking {border-left:3px solid var(--accent-outline);padding:8px 12px;line-height:1.6}
+.next-search {display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.next-search button {min-height:44px;font-size:13px}
+.next-search button:first-child {border-color:var(--accent-outline);background:var(--accent-soft)}
+.rank-tabs button {min-height:44px}
+.rank-tabs button:disabled {opacity:.64}
+#baseline-panel summary,#baseline-controls summary {min-height:40px}
+@media(max-width:580px){.next-search button {flex:1 1 44%}.loadout-hint{font-size:12px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}*{transition:none!important;animation:none!important}}

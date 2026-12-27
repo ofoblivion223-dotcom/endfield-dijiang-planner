@@ -195,11 +195,16 @@ function issue(owner,message,scope={},blocks=true){return {owner,message,scope,b
 // against weapon type or element alone. Absence of a defined action excludes
 // it for that build; ambiguous application/consumption is only withheld
 // when the user actually requests the prior proc.
-function priorCapability(effect,apply,analysis,stance,target){
+function priorCapability(effect,apply,analysis,stance,target,memo=null){
  if(!['weapon','gear-set'].includes(effect.source.kind))return 'yes';
  const trigger=apply.trigger??'';
  const skills=chosenSkills(analysis,stance);
  const talentText=analysis.effects.active.filter(e=>['talent','potential'].includes(e.source.kind)).map(e=>e.text??'').join('\n');
+ // Capability depends on the pinned skill/active talent descriptions,
+ // stance, requested trigger and receiver. These inputs are constant for
+ // many gear candidates; no sheet values or condition selections are cached.
+ const memoKey=memo?JSON.stringify([analysis.operator.key,stance,target,trigger,talentText]):null;
+ if(memo?.has(memoKey))return memo.get(memoKey);
  const skillText=s=>(s.text??'').split('SKILL DESCRIPTION:').at(-1);
  const status=/\b(Arts Reaction|Arts Burst|Physical Status|Combustion|Combusted|Corrosion|Solidification|Electrification|Nature Burst|Cryo Burst|Heat Burst|Electric Burst)\b/i;
  const infliction=/\b(Heat|Cryo|Electric|Nature) Infliction\b/i;
@@ -264,7 +269,9 @@ function priorCapability(effect,apply,analysis,stance,target){
   // can be directly asserted by the user; no source-cast inference here.
   return 'yes';
  });
- return results.includes('yes')?'yes':results.includes('unknown')?'unknown':'no';
+ const capability=results.includes('yes')?'yes':results.includes('unknown')?'unknown':'no';
+ if(memo)memo.set(memoKey,capability);
+ return capability;
 }
 // Resolve only explicit reviewed source formulas. Never pass a coefficient
 // to assumeEffects as if it were a finished value (the shared evaluator's
@@ -293,7 +300,7 @@ function resolvePriorValue(apply,analysis,build){
  if(!Number.isFinite(value))return {error:'発動効果量を確定できません'};
  return {value,usesSourceAttribute};
 }
-function collectStanding(bundle,team,target,analyses,builds,c){
+function collectStanding(bundle,team,target,analyses,builds,c,capabilityMemo=null){
  const available=new Map(),active=[],standing=[],issues=[];
  for(const owner of team){
   const analysis=analyses[owner],stance=stanceOf(owner,analysis);
@@ -338,7 +345,7 @@ function collectStanding(bundle,team,target,analyses,builds,c){
     if(apply.trigger?.startsWith('target_has:')&&!isTargetHas(c,apply.trigger.slice('target_has:'.length))){disabled=true;reason='対象の状態条件を満たさない';}
     const resolved=resolvePriorValue(apply,analysis,builds[owner]);
     if(resolved.error){disabled=true;reason=resolved.error;}
-    const capability=priorCapability(effect,apply,analysis,stance,target);
+    const capability=priorCapability(effect,apply,analysis,stance,target,capabilityMemo);
     if(apply.hitRecipientDifferentElement){
      const a=analysis.operator.element,z=analyses[target].operator.element;
      if(!ELEMENTS.includes(a)||!ELEMENTS.includes(z)){disabled=true;reason='発動者または付与先の固有属性を確認できません';}
@@ -765,7 +772,7 @@ export function evaluateHits(bundle,target,side,conditions={}){
 }
 // The optional prepared tables contain ONLY bundle-wide definitions, never
 // target/gear/condition-dependent state. A new enemy is bound for every side.
-function evaluatePreparedHits(bundle,target,side,conditions={},prepare=null){
+function evaluatePreparedHits(bundle,target,side,conditions={},prepare=null,sideCache=null){
  try{
   const c=normalize(conditions);
   const prepared=prepare?.();
@@ -778,11 +785,20 @@ function evaluatePreparedHits(bundle,target,side,conditions={},prepare=null){
    refreshColumns(builds[k],bundle);
   }
   const env=enemyBundle(bundle,c);
-  const naked=Object.fromEntries(team.map(k=>[k,analyse(builds[k],env.bundle,env.dummy)]));
-  const standing=collectStanding(env.bundle,team,target,naked,builds,c);
+  // The initial analysis uses the normalized enemy and build only. It has
+  // no selected standing effects. A search-bound side can reuse that exact
+  // calculation between off/on states if (and only if) the entire enemy
+  // input is unchanged. The cache is private to this immutable side.
+  const initialKey=sideCache?JSON.stringify([env.bundle.enemies[env.dummy.enemyKey],env.dummy]):null;
+  let naked=sideCache?.key===initialKey?sideCache.naked:null;
+  if(!naked){
+   naked=Object.fromEntries(team.map(k=>[k,analyse(builds[k],prepared?{...prepared.forBuild(builds[k],false),enemies:env.bundle.enemies}:env.bundle,env.dummy)]));
+   if(sideCache){sideCache.key=initialKey;sideCache.naked=freezeTree(naked);}
+  }
+  const standing=collectStanding(env.bundle,team,target,naked,builds,c,prepared?.capabilityMemo);
   const baseStance=stanceOf(target,naked[target]);
   const terms=unique([...env.dummy.targetTerms,...standing.external.filter(r=>r.apply.stat==='susceptibility'&&r.apply.element&&r.apply.value>0).map(r=>r.apply.element+' Susceptibility')]);
-  const staticBundle=prepared?{...prepared.static,enemies:env.bundle.enemies}:staticDamageBundle(env.bundle),dummy={...env.dummy,targetTerms:terms};
+  const staticBundle=prepared?{...prepared.forBuild(builds[target],true),enemies:env.bundle.enemies}:staticDamageBundle(env.bundle),dummy={...env.dummy,targetTerms:terms};
   const common=standing.external.filter(r=>!r.apply.hitKinds);
   const ready=analyse(builds[target],staticBundle,dummy,common);
   const scopedAnalyses={};
@@ -950,12 +966,36 @@ export function createHitSearchSession(sourceBundle) {
  let prepared;
  const prepare=()=>{
   if(!prepared){
-   const effective=effectiveHitBundle(bundle);
-   prepared=freezeTree({effective,static:staticDamageBundle(effective)});
+   const effective=freezeTree(effectiveHitBundle(bundle)),staticBundle=freezeTree(staticDamageBundle(effective));
+   const projections=new Map();
+   // analyse() only resolves owned records (engine/effects.js: owns).
+   // Keep every set entry, the exact equipped weapon, and every operator
+   // entry of the requested owner, preserving original order and covered
+   // metadata. This is a lossless superset of activeEffects' own filter.
+   // Standing/unknown-effect audits below still receive the full registry.
+   function forBuild(build,staticOnly){
+    const key=JSON.stringify([build.operatorKey,build.weaponKey,staticOnly]);
+    if(!projections.has(key)){
+     const source=staticOnly?staticBundle:effective;
+     const entries=source.effects.entries.filter(e=>e.source.kind==='gear-set'||(e.source.kind==='weapon'?e.item===build.weaponKey:e.operator===build.operatorKey));
+     projections.set(key,freezeTree({...source,effects:{...source.effects,entries}}));
+    }
+    return projections.get(key);
+   }
+   prepared={effective,static:staticBundle,forBuild,capabilityMemo:new Map()};
   }
   return prepared;
  };
  const evaluate=(target,side,conditions)=>evaluatePreparedHits(bundle,target,side,conditions,prepare);
+ /** Exact repeated evaluations of one fixed candidate. The caller can't
+  * mutate or replace the snapshotted build and no result is shared with a
+  * second candidate. Only the initial, no-standing-effect analysis is cached.
+  * All selected assumptions, unknown-effect handling and final sheets/hits
+  * are rebuilt by the same evaluation code for each condition. */
+ function forSide(target,sourceSide){
+  const side=freezeTree(structuredClone(sourceSide)),cache={};
+  return conditions=>evaluatePreparedHits(bundle,target,side,conditions,prepare,cache);
+ }
  /** One evaluation of A for this target/build/condition tuple. B remains
   * freshly evaluated each time, including form changes or a changed effect.
   * The returned A evidence is read-only so it cannot poison the search.
@@ -966,5 +1006,5 @@ export function createHitSearchSession(sourceBundle) {
   const sideA=freezeTree(evaluate(target,a,c));
   return B=>compareEvaluatedHits(bundle,target,a,B,c,sideA,evaluate(target,B,c));
  }
- return {bundle,fixedComparator};
+ return {bundle,fixedComparator,evaluate,forSide};
 }

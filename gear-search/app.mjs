@@ -6,6 +6,7 @@ import {applyGearCandidate} from '../dps-compare/gear-search.mjs';
 import {createRankingContext} from '../dps-compare/gear-ranking.mjs';
 import {getPurposeOptions} from '../dps-compare/gear-purpose.mjs';
 import {loadReleaseData} from '../dps-compare/release-data.mjs';
+import {createSearchCache,searchKey,SEARCH_CACHE_VERSION} from './search-cache.mjs';
 
 const $=id=>document.getElementById(id);
 const STORE='endfield-tools.local-gear-search.v1',THEME='endfield_tools_theme_v1',LEGACY_THEME='endfield-tools.local-gear-search.theme';
@@ -25,7 +26,8 @@ const range=(min,max)=>Array.from({length:Math.max(0,max-min+1)},(_,i)=>[String(
 const clear=x=>x.replaceChildren();
 const safeRead=k=>{try{return JSON.parse(localStorage.getItem(k)||'null')}catch{return null}};
 const safeSet=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));return true}catch{return false}};
-let bundle,templates,names,skillJP,releaseId,releaseBlocked=false,icons=null,baselineOrigin='テンプレ装備',loadingExample=false;
+let bundle,templates,names,skillJP,releaseId,releaseBlocked=false,icons=null,baselineOrigin='テンプレ装備',loadingExample=false,planController;
+const reverseCache=createSearchCache({maxEntries:2,maxBytes:8*1024*1024});
 let target='Last Rite',side,conditions,baselineCmp,reference,selectedIds=null,worker=null,epoch=0,ranking=null,searchSnapshot=null,preview=null,tab='within',rankRevision=0,searchInFlight=false,rankPending=false,baselineConditionSnapshot=null;
 let stored=safeRead(STORE);if(stored?.version!==1||!stored.saved||typeof stored.saved!=='object')stored={version:1,lastTarget:'Last Rite',saved:{}};
 const validSaved=(k,s)=>s&&validSide(bundle,k,s.side)&&validConditions(s.conditions)&&validExtra(s.conditions);
@@ -56,20 +58,55 @@ function portraitPath(k){
 function visual(kind,key,fallback){
  const wrap=txt('span',fallback,'gear-visual');if(!integrated||!key)return wrap;
  const spec=kind==='operator'?'../dijiang/portraits/'+portraitPath(key)+'.webp':icons?.[kind]?.[key];
+ if(!spec&&kind==='gear'){
+  const slot=bundle.gear.pieces[key]?.type;
+  wrap.classList.add('slot-drawing');wrap.setAttribute('aria-hidden','true');
+  const path=/glove|hand|armguard/i.test(slot)?'M5 13V8h3v4V5h3v7V3h3v9V5h3v9l3-3 2 2-6 8H9Z':/body|armor|chest/i.test(slot)?'M3 6l6-3q3 6 6 0l6 3-2 5-3-1v11H8V10l-3 1Z':'M12 2l9 10-9 10-9-10Z M12 7l4 5-4 5-4-5Z';
+  wrap.innerHTML='<svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="1.6"><path d="'+path+'"/></svg>';
+  return wrap;
+ }
  if(!spec||kind!=='operator'&&!/^icons\/[a-zA-Z0-9-]+\.webp$/.test(spec))return wrap;
- const image=txt('img');image.alt='';image.loading='lazy';image.width=48;image.height=48;
+ const image=txt('img');image.alt='';image.loading=kind==='operator'?'eager':'lazy';image.width=48;image.height=48;
  image.addEventListener('error',()=>{wrap.textContent=fallback},{once:true});image.src=new URL(kind==='operator'?spec:'../dps-compare/'+spec,import.meta.url).href;wrap.replaceChildren(image);return wrap;
 }
 function humanReason(value){return String(value??'').replaceAll('保証された改善なし','計算上の改善なし').replaceAll('保証された改善','計算上の改善').replaceAll('保証改善','計算上の改善').replaceAll('固定評価で2攻撃種以上改善','複数の攻撃が上昇').replaceAll('全固定行が非低下し2攻撃種以上で改善','複数の攻撃が上昇し比較対象に低下なし').replaceAll('全固定行非低下','比較対象に低下なし').replaceAll('維持条件外：','性能低下あり：').replaceAll('非低下','低下なし').replaceAll('確実な改善','計算上の改善')}
 function gearJP(k){return names?.gear?.[k]??k??'なし'}function weaponJP(k){return names?.weapon?.[k]??k??'なし'}
+let displayAliases;
+function aliases(){
+ if(displayAliases)return displayAliases;
+ const table=new Map(Object.entries(skillJP??{}));
+ for(const [source,jp] of Object.entries(skillJP??{})){
+  for(const [en,ja] of [[' DMG Multiplier','ダメージ倍率'],[' DMG','ダメージ'],[' Stagger','ブレイク値']]){
+   if(source.endsWith(en)&&jp.endsWith(ja)){
+    const k=source.slice(0,-en.length),v=jp.slice(0,-ja.length);
+    if(k&&v&&!table.has(k))table.set(k,v);
+   }
+  }
+ }
+ displayAliases=table;return table;
+}
+function translateLabel(raw){
+ const value=String(raw??'');
+ if(!value||!skillJP)return value;
+ const table=aliases(),names=[...new Set(value.match(/[A-Za-z][A-Za-z0-9.'’ -]*/g)??[])];
+ let out=value;
+ // Longer, exact source chunks first. For technical sentences/IDs leave source
+ // text unchanged rather than invent a Japanese skill or overwrite an ID.
+ for(const chunk of names){
+  const key=chunk.trim();
+  if(table.has(key))out=out.replace(chunk,chunk.replace(key,table.get(key)));
+ }
+ return out;
+}
 function skillDisplay(row){
- const bits=(row?.id??row?.rowId??'').split('|'),skill=skillJP?.[bits[2]];
+ const bits=(row?.id??row?.rowId??'').split('|'),table=aliases(),skill=table.get(bits[2]);
  let name=row?.name??'';
  const tokens=[bits[4],bits[5]?.startsWith('part:')?bits[5].slice(5):null].filter(Boolean);
- for(const raw of tokens)if(name.includes(raw)){const translated=skillJP?.[raw];name=name.replace(raw,translated??(raw+'（原文）'))}
- // Older IDs may expose a raw multiplier after the Japanese row prefix.
- const at=name.lastIndexOf('：');if(at>=0){const part=name.slice(at+1);if(skillJP?.[part])name=name.slice(0,at+1)+skillJP[part];else if(/^[A-Za-z]/.test(part)&&!part.includes('（原文）'))name+='（原文）'}
- return skill&&skill!==name?name+' · '+skill:name;
+ for(const raw of tokens)if(name.includes(raw)){const translated=table.get(raw);name=name.replace(raw,translated??(raw+'（原文）'))}
+ const at=name.lastIndexOf('：');
+ if(at>=0){const part=name.slice(at+1);const jp=table.get(part);if(jp)name=name.slice(0,at+1)+jp;else if(/^[A-Za-z]/.test(part)&&!part.includes('（原文）'))name+='（原文）';}
+ name=translateLabel(name);
+ return skill&&skill!==name&&!name.includes(skill)?name+' · '+skill:name;
 }
 function setJP(name){return skillJP?.[name]??(name?(name+'（原文）'):'なし')}
 
@@ -78,11 +115,11 @@ function fresh(k){const s=makeSide(bundle,[k]);const t=templateList(templates,k)
 function loadTarget(k,{message=true}={}){
  if(loadingExample||releaseBlocked){$('operator').value=target;return;}
  invalidateReverseIfCopied();invalidate();target=k;const save=stored.saved[k],v=validSaved(k,save)?save:fresh(k);baselineOrigin=validSaved(k,save)?'保存済み装備':'テンプレ装備';side=clone(v.side);conditions=clone(v.conditions);baselineConditionSnapshot=clone(v.conditions);selectedIds=null;$('operator').value=k;
- renderAll();if(message)note(validSaved(k,save)?jpOp(k)+' の保存済みAを復元しました。':jpOp(k)+' のテンプレートを読み込みました（未保存）。');
+ renderAll();if(message)note(validSaved(k,save)?jpOp(k)+' の保存済み装備を読み込みました。':jpOp(k)+' のテンプレートを読み込みました（未保存）。');
 }
 function isSaved(){const v=stored.saved[target];return validSaved(target,v)&&JSON.stringify(v.side)===JSON.stringify(side)&&JSON.stringify(v.conditions)===JSON.stringify(conditions)}
 function stateStatus(){const v=stored.saved[target];const gearSaved=validSaved(target,v)&&JSON.stringify(v.side)===JSON.stringify(side);$('saved-status').textContent=isSaved()?'保存済み装備':gearSaved?'装備保存済み・条件未保存':baselineOrigin+'・未保存';$('restore-baseline').disabled=!validSaved(target,stored.saved[target])}
-function saveCurrent(message='現在のAを保存しました。'){
+function saveCurrent(message='現在の装備を保存しました。'){
  if(loadingExample||releaseBlocked||!bundle||!side)return false;
  const candidate={version:1,lastTarget:target,saved:{...stored.saved,[target]:{side:clone(side),conditions:clone(conditions)}}};
  if(!safeSet(STORE,candidate)){note('保存できませんでした。ブラウザの保存設定を確認してください。');return false;}
@@ -105,14 +142,14 @@ function setRankPending(pending){
  if(pending)$('commit-candidate').disabled=true;
 }
 function invalidate(message=''){
- epoch++;searchInFlight=false;if(worker){worker.terminate();worker=null}
+ epoch++;searchInFlight=false;nextRankTab=null;if(worker){worker.terminate();worker=null}
  ranking=null;preview=null;searchSnapshot=null;rankRevision++;setRankPending(false);
  $('results').hidden=true;$('preview-detail').hidden=true;$('progress-box').hidden=true;
  $('cancel-search').disabled=true;$('run-search').disabled=loadingExample||releaseBlocked||!bundle||!baselineCmp?.ok;
- $('criteria-status').textContent='装備を探索した後も目的・維持条件を切り替えて再集計できます。';
+ $('criteria-status').textContent='検索後も目的を切り替えられます。';
  if(message)note(message);
 }
-function edit(fn,message='Aを変更しました。必要なら保存し、再探索してください。'){
+function edit(fn,message='変更は未保存です。新しい条件で検索してください。'){
  if(loadingExample||releaseBlocked||!bundle||!side)return;
  const oldSide=clone(side),oldC=clone(conditions);try{fn();if(!validSide(bundle,target,side)||!validConditions(conditions)||!validExtra(conditions))throw Error('入力条件が範囲外です');}
  catch(e){side=oldSide;conditions=oldC;note(e.message);renderAll();return}
@@ -125,7 +162,7 @@ function renderCurrentLoadout(){
   const card=txt('button',null,'loadout-tile');card.type='button';
   const jp=kind==='weapon'?weaponJP(key):gearJP(key);
   card.setAttribute('aria-label',slot+' '+jp+' を編集');card.append(visual(kind,key,kind==='weapon'?'武器':slot.slice(0,2)));
-  const words=txt('span',null,'loadout-text');words.append(txt('small',slot),txt('strong',jp),txt('small',detail));card.append(words);
+  const words=txt('span',null,'loadout-text');words.append(txt('small',slot),txt('strong',jp),txt('small',detail),txt('span','変更','change-link'));card.append(words);
   card.onclick=()=>{if(loadingExample||releaseBlocked)return;$(section).open=true;$(focusId)?.focus();$(focusId)?.scrollIntoView({block:'nearest'})};
   root.append(card);
  }
@@ -215,7 +252,7 @@ const SKILL_PURPOSES=new Set(['basic','battle','combo','ultimate']);
 function purposeSettings(){return {purpose:$('purpose-select').value,maintenance:{set:$('maintain-set').checked,charge:$('maintain-charge').checked,recovery:$('maintain-recovery').checked},rowId:$('purpose-row').value||undefined,attribute:$('attribute-select').value||'STR'}}
 function renderSearchSummary(){
  const pair=$('search-mode').value==='accessories',slot=$('search-slot').value;
- $('search-config-summary').textContent=(purposeNames[$('purpose-select').value]??'おすすめ')+' ／ '+(pair?'装備品2枠同時':slot==='all'?'1部位・全4部位':'1部位・'+slots[Number(slot)]);
+ $('search-config-summary').textContent=(purposeNames[$('purpose-select').value]??'おすすめ')+' ／ '+(pair?'装備品2枠同時':slot==='all'?'全4部位から1か所':'交換する部位：'+slots[Number(slot)]);
  const enabled=Object.entries(purposeSettings().maintenance).filter(([,v])=>v).map(([k])=>({set:'セット',charge:'必殺チャージ',recovery:'回復'}[k]));
  $('search-criteria-summary').textContent=enabled.length?'維持：'+enabled.join('・'):'性能維持条件：なし';
 }
@@ -231,13 +268,13 @@ function failSearch(message){
  // Hide and remove any result for settings that are no longer selected.
  invalidate(message);
  clear($('candidate-list'));clear($('rank-tabs'));clear($('result-summary'));
- $('criteria-status').textContent='探索結果を破棄しました。再探索してください。';
+ $('criteria-status').textContent='検索できませんでした。装備を確認して、もう一度検索してください。';
 }
 function rerank(message='目的・維持条件を変更しました。'){
  renderSearchSummary();
  const revision=++rankRevision;preview=null;$('preview-detail').hidden=true;
  if(searchInFlight){$('criteria-status').textContent=message+' 探索完了後に再集計します。';return}
- if(worker&&searchSnapshot){setRankPending(true);$('criteria-status').textContent='保存済み候補を再集計しています（再探索なし）…';try{worker.postMessage({type:'rank',id:epoch,revision,settings:purposeSettings()});}catch(e){failSearch('再集計を開始できませんでした：'+e.message)}}
+ if(worker&&searchSnapshot){setRankPending(true);$('criteria-status').textContent='選んだ条件で並べ替えています…';try{worker.postMessage({type:'rank',id:epoch,revision,settings:purposeSettings(),cacheVersion:SEARCH_CACHE_VERSION});}catch(e){failSearch('再集計を開始できませんでした：'+e.message)}}
  else $('criteria-status').textContent=message+' 探索後も切り替え可能です。';
 }
 $('purpose-select').onchange=()=>{updatePurposeOptions();rerank()};
@@ -293,27 +330,37 @@ function renderSearchMode(){
  if(pair)$('search-slot').value='all';
  renderSearchSummary();
 }
-$('search-mode').onchange=()=>{renderSearchMode();invalidate(loadingExample?'検証例を読み込んでいます。探索方式の変更は完了後に反映します。':'探索方式を変更しました。')};
-$('search-slot').onchange=()=>{renderSearchSummary();invalidate(loadingExample?'検証例を読み込んでいます。探索部位の変更は完了後に反映します。':'探索部位を変更しました。')};
-$('cancel-search').onclick=()=>invalidate('探索を中止しました。Aは変更・保存されていません。');
+$('search-mode').onchange=()=>{renderSearchMode();invalidate(loadingExample?'検証例を読み込んでいます。探索方式の変更は完了後に反映します。':'交換する数を変更しました。もう一度検索してください。')};
+$('search-slot').onchange=()=>{renderSearchSummary();invalidate(loadingExample?'検証例を読み込んでいます。探索部位の変更は完了後に反映します。':'交換する部位を変更しました。もう一度検索してください。')};
+$('cancel-search').onclick=()=>invalidate('探索を中止しました。現装備は変わりません。');
 $('run-search').onclick=()=>{
- if(loadingExample||releaseBlocked||!side||!baselineCmp?.ok)return;invalidate();
- const id=++epoch,mode=$('search-mode').value,slot=mode==='accessories'||$('search-slot').value==='all'?undefined:Number($('search-slot').value);
+ if(loadingExample||releaseBlocked||!side||!baselineCmp?.ok||searchInFlight||rankPending)return;
+ const mode=$('search-mode').value,slot=mode==='accessories'||$('search-slot').value==='all'?undefined:Number($('search-slot').value);
+ const requested={target,side:clone(side),conditions:clone(conditions),mode,slot};
+ if(worker&&ranking&&searchSnapshot&&searchKey('forward',releaseId,searchSnapshot)===searchKey('forward',releaseId,requested)){
+  preview=null;$('preview-detail').hidden=true;tab='within';
+  if(searchKey('forward-rank',releaseId,ranking.settings)===searchKey('forward-rank',releaseId,purposeSettings())){
+   renderResults();$('results').focus({preventScroll:true});$('results').scrollIntoView({behavior:'instant',block:'start'});
+   note('前回と同じ条件です。検索済みの候補を表示しました。現装備は変わりません。');
+  }else{returnToResults=true;rerank('検索済みの候補を再集計します。');}
+  return;
+ }
+ invalidate();const id=++epoch;
  const revision=++rankRevision;
  searchSnapshot={target,side:clone(side),conditions:clone(conditions),mode,slot};
  searchInFlight=true;
  $('run-search').disabled=true;$('cancel-search').disabled=false;$('progress-box').hidden=false;
  $('criteria-status').textContent='探索中です。目的・維持条件は完了時に反映します。';
  $('progress').value=0;$('progress').max=1;$('progress-status').textContent='探索の準備中…';
- note('探索中です。育成・装備や敵条件を変更すると探索を中止します。目的・維持条件は再集計できます。');
- try{worker=new Worker(new URL('./worker.mjs',import.meta.url),{type:'module'});}catch(e){failSearch('探索Workerを起動できませんでした：'+e.message);return}
+ note('比較中です。装備や育成を変更すると検索を中止します。');
+ try{worker=new Worker(new URL('./worker.mjs',import.meta.url),{type:'module'});}catch(e){failSearch('検索を開始できません。ページを開き直して再度お試しください。'+e.message);return}
  const requestLatestRank=()=>{
   $('progress-status').textContent='探索完了・最新の目的と維持条件を集計中…';
-  try{worker?.postMessage({type:'rank',id,revision:rankRevision,settings:purposeSettings()});}catch(e){failSearch('再集計を開始できませんでした：'+e.message)}
+  try{worker?.postMessage({type:'rank',id,revision:rankRevision,settings:purposeSettings(),cacheVersion:SEARCH_CACHE_VERSION});}catch(e){failSearch('再集計を開始できませんでした：'+e.message)}
  };
  worker.onmessage=e=>{
   const m=e.data;if(id!==epoch||m.id!==id)return;
-  if(m.type==='progress'){$('progress').max=Math.max(1,m.total??1);$('progress').value=Math.min(m.done??0,$('progress').max);$('progress-status').textContent='探索 '+(m.done??0).toLocaleString('ja-JP')+' / '+(m.total??0).toLocaleString('ja-JP')+'　処理成功 '+(m.success??0)+'　失敗 '+(m.failed??0);return}
+  if(m.type==='progress'){$('progress').max=Math.max(1,m.total??1);$('progress').value=Math.min(m.done??0,$('progress').max);$('progress-status').textContent='探索 '+(m.done??0).toLocaleString('ja-JP')+' / '+(m.total??0).toLocaleString('ja-JP')+'件を比較中'+(m.failed?'（比較できなかった候補 '+m.failed+'件）':'');return}
   if(m.type==='error'){
    if(m.stage==='release'){blockRelease(m.message);return}
    // A stale ranking error is irrelevant once newer settings have been requested.
@@ -334,15 +381,15 @@ $('run-search').onclick=()=>{
   }
   const initial=searchInFlight;
   searchInFlight=false;setRankPending(false);$('run-search').disabled=false;$('cancel-search').disabled=true;
-  ranking=m.result;searchSnapshot=ranking.snapshot;tab='within';
-  $('criteria-status').textContent='探索済み '+(ranking.processed??0)+'件を再集計・探索実行 '+(ranking.searchCalls??1)+'回。目的/維持条件の変更は候補を再計算しません。';
-  $('progress-status').textContent='探索終了：'+(ranking.status??'complete');renderResults();
-  if(initial&&!$('forward-view').hidden)$('results').scrollIntoView({behavior:'instant',block:'start'});
-  note(initial?'探索が完了しました。候補を選ぶと交換前後の詳細を確認できます。現装備はまだ変更されていません。':'保存済み探索結果を再集計しました。Aは変更されていません。');
+  ranking=m.result;searchSnapshot=ranking.snapshot;tab=nextRankTab??'within';nextRankTab=null;
+  $('criteria-status').textContent='比較した '+(ranking.processed??0)+'件は、目的を変えてすぐに見直せます。';
+  $('progress-box').hidden=true;renderResults();
+  if((initial||returnToResults)&&!$('forward-view').hidden){$('results').focus({preventScroll:true});$('results').scrollIntoView({behavior:'instant',block:'start'})}returnToResults=false;
+  note((initial?'検索完了。':'条件を反映しました。')+' 条件に合う候補 '+(ranking.totals?.within??0)+'件。現装備は変わりません。');
  };
  worker.onerror=e=>{if(id!==epoch)return;failSearch('探索処理でエラー：'+(e.message??''))};
  worker.onmessageerror=()=>{if(id!==epoch)return;failSearch('探索結果を受信できませんでした。')};
- try{worker.postMessage({type:'search',id,revision,releaseId,settings:purposeSettings(),...searchSnapshot});}catch(e){failSearch('探索を開始できませんでした：'+e.message)}
+ try{worker.postMessage({type:'search',id,revision,releaseId,cacheVersion:SEARCH_CACHE_VERSION,settings:purposeSettings(),...searchSnapshot});}catch(e){failSearch('探索を開始できませんでした：'+e.message)}
 };
 function rankValue(e){if(!e)return '—';const lo=e.minLower??e.lower,hi=e.minUpper??e.upper;return n(lo)?(n(hi)&&hi!==lo?pct(lo)+'〜'+pct(hi):pct(lo)):'順位保留'}
 function exchangeLines(c){
@@ -422,6 +469,38 @@ function setComparison(c,all=false){
  const legacy=c?.setChanges??[];return legacy.length?legacy.map(x=>setJP(x.name)+' 装備数 '+x.before+'→'+x.after+'（効果段階未確認）').join('、'):'';
 }
 function inferredCandidate(c){return c?.purposeEvaluation?.confidence==='inferred'||c?.decision?.recommendation?.confidence==='inferred'||(c?.decision?.positivePurposes??[]).some(x=>x.confidence==='inferred')||Object.values(c?.performance?.comparisons??{}).some(q=>q.status==='known'&&q.confidence==='inferred')}
+let returnToResults=false,nextRankTab=null;
+function compactLosses(losses){
+ const top=losses.slice(0,3);
+ return '低下・解除：'+top.join(' ／ ')+(losses.length>3?'　ほか'+(losses.length-3)+'項目（詳細で確認）':'');
+}
+function guideNextStep(totals,container){
+ const noteBox=$('empty-ranking');
+ const actions=txt('div',null,'next-search');
+ const action=(label,fn)=>{const button=txt('button',label,'secondary');button.type='button';button.onclick=fn;actions.append(button)};
+ const canExpand=$('search-mode').value==='single'&&$('search-slot').value!=='all';
+ if(totals.outside){
+  noteBox.textContent='今の条件をすべて守る候補はありません。低下する性能も確認して選べます。';
+  action('条件を緩めた '+totals.outside+'件を見る',()=>{tab='outside';renderResults();$('results').focus()});
+ }else if(totals.blocked){
+  noteBox.textContent='比較できない効果があります。改善の有無を判断できない候補を確認できます。';
+  action('判定保留の理由を見る',()=>{tab='blocked';renderResults();$('results').focus()});
+ }else{
+  noteBox.textContent=ranking.settings?.purpose==='recommend'?'複数の攻撃が同時に伸びる候補は見つかりませんでした。重視する攻撃を選ぶと、ほかの性能が下がる候補も比較できます。':'この条件で今の装備を上回る候補はありません。ほかの目的でも比較できます。';
+ }
+ if(canExpand)action('全4部位から探す',()=>{$('search-slot').value='all';renderSearchMode();$('run-search').click();$('progress-box').scrollIntoView({block:'center'})});
+ if(ranking.alternatives?.length){
+  for(const x of ranking.alternatives.slice(0,8)){
+   action((x.whole?purposeNames[x.purpose]:skillDisplay(x))+'：'+x.within+'件'+(x.outside?'（条件を緩めると '+x.outside+'件）':''),()=>{
+     returnToResults=true;nextRankTab=x.within===0&&x.outside>0?'outside':'within';$('purpose-select').value=x.purpose;updatePurposeOptions();$('purpose-row').value=x.rowId;rerank();
+   });
+  }
+ }else for(const [key,label] of [['ultimate','必殺技'],['basic','通常攻撃'],['battle','戦技'],['combo','連携技']]){
+  if(ranking.settings?.purpose===key)continue;
+  action(label+'で比較',()=>{returnToResults=true;$('purpose-select').value=key;$('purpose-select').onchange()});
+ }
+ container.after(noteBox);noteBox.replaceChildren(txt('span',noteBox.textContent),actions);
+}
 function renderResults(){
  if(!ranking||rankPending||searchInFlight)return;
  const root=$('results');root.hidden=false;const counts=ranking.counts??{},totals=ranking.totals??{};
@@ -435,11 +514,12 @@ function renderResults(){
  $('result-summary').append(meta);
  const tabs=$('rank-tabs');clear(tabs);
  for(const [id,title] of [['within','維持条件内'],['outside','条件を緩めた場合'],['blocked','判定保留'],['nonImproving','改善なし・低下']]){
- const b=txt('button',title+' '+(totals[id]??0),'secondary');b.type='button';b.setAttribute('aria-pressed',String(tab===id));b.onclick=()=>{tab=id;renderResults()};tabs.append(b)
+ const b=txt('button',title+' '+(totals[id]??0),'secondary');b.type='button';b.disabled=!totals[id];b.setAttribute('aria-pressed',String(tab===id));b.onclick=()=>{tab=id;renderResults()};tabs.append(b)
  }
  const list=ranking.groups?.[tab]??[],container=$('candidate-list');clear(container);$('empty-ranking').hidden=!!list.length;
  $('empty-ranking').textContent=tab==='within'?'指定条件で改善候補なし。条件を緩めた場合、または判定保留を確認してください。':tab==='outside'?'維持条件を緩めて改善する候補は確認されていません。':'該当候補はありません。';
- const r=ranking.reference??{};container.append(txt('div','現装備（基準） / 変更なし：'+(n(r.a)?metricValue(r.a,r.unit==='percentage-points'?'fraction-bonus':r.unit):ranking.settings?.purpose==='recommend'?'0%（比較の起点）':'—（絶対基準値未確定）'),'change-row'));if(r.reason||ranking.reason)container.append(txt('p',humanReason(r.reason??ranking.reason),'subtle'));
+ if(!list.length&&tab==='within')guideNextStep(totals,container);
+ const r=ranking.reference??{};if(list.length&&n(r.a))container.append(txt('div','現装備（基準） / 変更なし：'+(n(r.a)?metricValue(r.a,r.unit==='percentage-points'?'fraction-bonus':r.unit):ranking.settings?.purpose==='recommend'?'0%（比較の起点）':'—（絶対基準値未確定）'),'change-row'));if(r.reason||ranking.reason)container.append(txt('p',humanReason(r.reason??ranking.reason),'subtle'));
  for(const c of list){
  const q=c.purposeEvaluation??{},btn=txt('button',null,'candidate');btn.type='button';btn.dataset.candidateId=c.id;btn.setAttribute('aria-current',String(preview?.candidate?.id===c.id));
  const a=txt('div');a.append(exchangeLines(c));
@@ -449,7 +529,7 @@ function renderResults(){
  else if(ranking.settings?.purpose==='recommend'){const sm=candidateSummary(c,null);if(sm)a.append(txt('small',sm,'attack-gain'))}
  else if(ranking.settings?.purpose==='attribute')a.append(txt('small',metricText(c,ranking.settings.attribute)));
  else if(ranking.settings?.purpose==='charge'||ranking.settings?.purpose==='recovery')a.append(txt('small',metricText(c,ranking.settings.purpose==='charge'?'ultimateGainEfficiency':'treatmentBonus')));
- const losses=cardLosses(c,skill);if(losses.length)a.append(txt('small','失う性能：'+losses.join(' ／ '),'bad'));
+ const losses=cardLosses(c,skill);if(losses.length)a.append(txt('small',compactLosses(losses),'bad'));
  const m=(c.purposeEvaluation?.maintenance??c.maintenance??[]).filter(x=>x.enabled!==false&&x.status==='unknown');if(m.length)a.append(txt('small','判定保留：'+m.map(x=>maintenanceNames[x.id]??x.label??x.id).join('・'),'muted'));
  if(!losses.length&&tab==='within')a.append(txt('small','維持条件：低下なし','muted'));
  if(tab==='blocked'||tab==='nonImproving')a.append(txt('small',humanReason(q.reason??'比較保留'),'muted'));
@@ -480,7 +560,7 @@ function renderPreview(){
  const ev=p.candidate.evaluation,score=$('preview-score');$('preview-numbers').open=false;clear(score);
  score.append(txt('p','選択した目的：'+purposeEvaluationText(p.candidate)+'。'+humanReason(p.candidate.purposeEvaluation?.reason??ev?.reason??'')));
  const gains=candidateSummary(p.candidate,null);if(gains)score.append(txt('p',gains,'subtle'));
- const losses=cardLosses(p.candidate,ranking?.settings?.rowId?{rowId:ranking.settings.rowId}:null);if(losses.length)score.append(txt('p','失う性能：'+losses.join(' ／ '),'bad'));
+ const losses=cardLosses(p.candidate,ranking?.settings?.rowId?{rowId:ranking.settings.rowId}:null);if(losses.length){const box=txt('details');box.append(txt('summary','低下・解除の内訳（'+losses.length+'項目）'));for(const loss of losses)box.append(txt('p',loss,'bad'));score.append(box)}
  score.append(txt('p',metricText(p.candidate,'ultimateGainEfficiency')+' ／ '+metricText(p.candidate,'treatmentBonus'),'subtle'),txt('p',maintenanceText(p.candidate)+'。実戦DPSではありません。','subtle'));
  renderPerformance($('preview-performance'),p.candidate.performance);
  const a=$('preview-attacks');clear(a);const h=txt('div',null,'comparison-row comparison-head');for(const v of ['攻撃名','現在 A','変更 B','増減率'])h.append(txt('div',v,'n'));a.append(h);
@@ -519,12 +599,19 @@ function renderImport(){
 let reverseWorker=null,reverseEpoch=0,reverseData=null,reverseTab='update';
 const reverseLabels={update:'更新候補','purpose-specific':'用途次第','attribute-only':'属性値のみ',maintain:'現状維持',undetermined:'判定保留',equipped:'装備済み',ineligible:'装備不可'};
 const reverseConditions=()=>$('reverse-use-current').checked&&conditions?clone(conditions):({...defaultConditions(),mode:'none',def:140,assumed:{}});
-function updateReverseConditionText(c=reverseConditions()){const copied=$('reverse-use-current').checked; $('reverse-conditions').textContent='基準：全キャラの登録テンプレ・最大精錬・既定育成、敵DEF '+c.def+'、効果モード '+c.mode+'、ブレイク '+(c.staggered?'あり':'なし')+'、消費段階 '+(c.made??'未指定')+'、クラッシュ '+(c.vulnerable??'未指定')+'、耐性倍率 '+ELEMENTS.map(k=>jpElement[k]+' '+c.resistances[k]).join(' / ')+'。'+(copied?'現在Aの条件を開始時にコピーします。オペレーター固有の先行効果IDは、該当するキャラ・有効条件の時だけ適用します。':'既定の条件付き効果なし。')+' 3維持条件ON。現在のAは変更しません。';}
+function updateReverseConditionText(c=reverseConditions()){const copied=$('reverse-use-current').checked; $('reverse-conditions').textContent='基準：全キャラの登録テンプレ・最大精錬・既定育成、敵DEF '+c.def+'、効果モード '+c.mode+'、ブレイク '+(c.staggered?'あり':'なし')+'、消費段階 '+(c.made??'未指定')+'、クラッシュ '+(c.vulnerable??'未指定')+'、耐性倍率 '+ELEMENTS.map(k=>jpElement[k]+' '+c.resistances[k]).join(' / ')+'。'+(copied?'現在Aの条件を開始時にコピーします。オペレーター固有の先行効果IDは、該当するキャラ・有効条件の時だけ適用します。':'既定の条件付き効果なし。')+' 3維持条件ON。現装備は変わりません。';}
 function reverseOperator(k){return k==='Endministrator (male)'?'管理人（男性）':k==='Endministrator (female)'?'管理人（女性）':jpOp(k)}
 function renderReverseOptions(){
  const sel=$('reverse-gear-select'),previous=sel.value,q=$('reverse-filter').value.trim().toLocaleLowerCase('ja');clear(sel);
  const rs=Object.values(bundle.gear.pieces).filter(g=>!q||gearJP(g.key).toLocaleLowerCase('ja').includes(q)||g.key.toLowerCase().includes(q)).sort((a,b)=>gearJP(a.key).localeCompare(gearJP(b.key),'ja'));
  for(const g of rs)sel.append(option(g.key,gearJP(g.key)+' ★'+g.rarity));if(rs.some(g=>g.key===previous))sel.value=previous;
+ let empty=$('reverse-empty');
+ if(!empty){
+  empty=txt('p','','calculation-warning');empty.id='reverse-empty';empty.setAttribute('role','status');
+  $('reverse-filter').closest('label').after(empty);
+ }
+ empty.hidden=!!rs.length;empty.textContent=rs.length?'':'該当する装備がありません。装備名の一部を入力するか、検索欄を空にしてください。';
+ sel.disabled=!rs.length||releaseBlocked;
  $('reverse-run').disabled=releaseBlocked||!rs.length||!!reverseWorker;
  updateReverseConditionText();
 }
@@ -535,7 +622,7 @@ function resetReverse(message=''){
  if(bundle)$('reverse-run').disabled=releaseBlocked||!$('reverse-gear-select').value;if(message)$('reverse-conditions').textContent=message;
 }
 function blockRelease(message){
- releaseBlocked=true;
+ releaseBlocked=true;reverseCache.clear();planController?.invalidateRelease('データの検証に失敗しました。ページを再読み込みしてください。');
  invalidate();
  resetReverse();
  clear($('candidate-list'));clear($('rank-tabs'));clear($('result-summary'));clear($('reverse-list'));clear($('reverse-tabs'));clear($('reverse-attribute-list'));$('reverse-attributes').hidden=true;
@@ -546,10 +633,22 @@ function blockRelease(message){
 }
 $('reverse-filter').oninput=()=>{resetReverse();renderReverseOptions()};
 $('reverse-gear-select').onchange=()=>{resetReverse();renderReverseOptions()};$('reverse-use-current').onchange=()=>{resetReverse();updateReverseConditionText()};
-$('reverse-cancel').onclick=()=>resetReverse('逆引きを中止しました。現在のA、保存済みAは変更されません。');
+$('reverse-cancel').onclick=()=>resetReverse('逆引きを中止しました。現装備は変わりません。');
 $('reverse-run').onclick=()=>{
  const gearKey=$('reverse-gear-select').value;if(releaseBlocked||!bundle||!gearKey||!bundle.gear.pieces[gearKey])return;
+ if(worker)invalidate('別の探索を始めるため、現装備検索の結果を解放しました。');
  resetReverse();const id=++reverseEpoch,c=reverseConditions();updateReverseConditionText(c);
+ const maintenance={set:true,charge:true,recovery:true};
+ const key=searchKey('reverse',releaseId,{gearKey,conditions:c,maintenance,purpose:'recommend'});
+ function showReverse(result,cached=false){
+  reverseData=result;const entries=reverseEntries();$('reverse-attributes').open=false;
+  reverseTab=['update','purpose-specific','undetermined','maintain','equipped','ineligible'].find(k=>entries.some(e=>e.status===k))??'update';
+  $('reverse-progress-box').hidden=false;$('reverse-progress').max=1;$('reverse-progress').value=1;
+  $('reverse-progress-status').textContent=cached?'前回と同じ条件です。検索済みの候補を表示しました。':'逆引き完了（閲覧専用）';
+  renderReverseResults();if(!$('reverse-panel').hidden)$('reverse-results').scrollIntoView({behavior:'instant',block:'start'});
+ }
+ const cached=reverseCache.get(key);
+ if(cached){try{showReverse(cached,true);return}catch{reverseCache.clear();reverseData=null;$('reverse-results').hidden=true;}}
  $('reverse-run').disabled=true;$('reverse-cancel').disabled=false;$('reverse-progress-box').hidden=false;$('reverse-progress').max=1;$('reverse-progress').value=0;$('reverse-progress-status').textContent='全テンプレートを比較中…';
  const failReverse=message=>{
   resetReverse(message);
@@ -559,11 +658,11 @@ $('reverse-run').onclick=()=>{
  reverseWorker.onmessage=e=>{const m=e.data;if(m.id!==id||id!==reverseEpoch)return;if(m.type==='progress'){$('reverse-progress').max=Math.max(m.total??1,1);$('reverse-progress').value=Math.min(m.done??0,$('reverse-progress').max);$('reverse-progress-status').textContent=(m.done??0)+' / '+(m.total??0)+'候補、'+(m.groupsDone??0)+' / '+(m.groupsTotal??0)+'テンプレ';return}
  reverseWorker?.terminate();reverseWorker=null;$('reverse-run').disabled=false;$('reverse-cancel').disabled=true;
  if(m.type==='error'){if(m.stage==='release'){blockRelease(m.message);return}$('reverse-progress-status').textContent='逆引きエラー：'+m.message;return}
- reverseData=m.result;const entries=reverseEntries();$('reverse-attributes').open=false;reverseTab=['update','purpose-specific','undetermined','maintain','equipped','ineligible'].find(k=>entries.some(e=>e.status===k))??'update';$('reverse-progress-status').textContent='逆引き完了（閲覧専用）';renderReverseResults();if(!$('reverse-panel').hidden)$('reverse-results').scrollIntoView({behavior:'instant',block:'start'});
+ try{showReverse(m.result);reverseCache.set(key,m.result)}catch(err){failReverse('逆引き結果を表示できませんでした。もう一度お試しください。')}
  };
  reverseWorker.onerror=e=>{if(id!==reverseEpoch)return;failReverse('逆引きエラー：'+e.message)};
  reverseWorker.onmessageerror=()=>{if(id!==reverseEpoch)return;failReverse('逆引き結果を受信できませんでした。')};
- try{reverseWorker.postMessage({id,gearKey,releaseId,conditions:c,maintenance:{set:true,charge:true,recovery:true}});}catch(e){failReverse('逆引きを開始できませんでした：'+e.message)}
+ try{reverseWorker.postMessage({id,gearKey,releaseId,conditions:c,maintenance,cacheVersion:SEARCH_CACHE_VERSION});}catch(e){failReverse('逆引きを開始できませんでした：'+e.message)}
 };
 function reverseEntries(){
  const out=[];for(const g of reverseData?.groups??[]){
@@ -573,10 +672,10 @@ function reverseEntries(){
  return out;
 }
 function reversePurposeText(x){const name=x.purpose==='attribute'?(metricNames[x.attribute]??x.name):x.rowId?skillDisplay(x):x.name??purposeNames[x.purpose];let amount=x.unit==='percent'?rateBounds(x):n(x.delta)?(x.delta>0?'+':'')+fmt(x.delta)+(x.unit==='damage'?'':'ポイント'):'保留';return name+(x.scope==='partial'?'（部分・単位）':'')+' '+amount}
-function reverseSummary(c){
+function reverseSummary(c,brief=false){
  const d=c?.decision;if(!d)return '';const pos=d.positivePurposes??[];
- const positive=pos.map(reversePurposeText).join('、');
- const negative=(d.purposes??[]).filter(q=>n(q.lower)&&q.lower<0||n(q.delta)&&q.delta<0).map(reversePurposeText).join('、');
+ const positive=(brief?pos.slice(0,2):pos).map(reversePurposeText).join('、')+(brief&&pos.length>2?' ほか'+(pos.length-2)+'項目':'');
+ const downs=(d.purposes??[]).filter(q=>n(q.lower)&&q.lower<0||n(q.delta)&&q.delta<0);const negative=(brief?downs.slice(0,2):downs).map(reversePurposeText).join('、')+(brief&&downs.length>2?' ほか'+(downs.length-2)+'項目':'');
  const held=(d.blockedPurposes??[]).length;
  return (positive?'改善：'+positive+'。':'')+(negative?'低下：'+negative+'。':'')+(held?'保留 '+held+'項目。':'');
 }
@@ -585,9 +684,9 @@ function renderReverseResults(){
  const counts=reverseData.counts??{},entries=reverseEntries();
  $('reverse-summary').textContent='登録 '+(counts.distinctOperators??0)+'人・'+(counts.groups??reverseData.groups?.length??0)+'構成 ／ 比較 '+(counts.distinctComparedOperators??'—')+'人・'+(counts.comparedGroups??'—')+'構成 ／ 交換 '+(counts.processed??0)+' / '+(counts.enumerated??0)+'候補。分類は交換候補の件数です。1部位のみの評価で、セット全体の最適化ではありません。';
  const tabs=$('reverse-tabs');clear(tabs);
- for(const k of Object.keys(reverseLabels).filter(x=>x!=='attribute-only')){const total=entries.filter(x=>x.status===k).length;const b=txt('button',reverseLabels[k]+' '+total,'secondary');b.type='button';b.setAttribute('aria-pressed',String(reverseTab===k));b.onclick=()=>{reverseTab=k;renderReverseResults()};tabs.append(b)}
+ for(const k of Object.keys(reverseLabels).filter(x=>x!=='attribute-only')){const total=entries.filter(x=>x.status===k).length;const b=txt('button',reverseLabels[k]+' '+total,'secondary');b.type='button';b.disabled=!total;b.setAttribute('aria-pressed',String(reverseTab===k));b.onclick=()=>{reverseTab=k;renderReverseResults()};tabs.append(b)}
  const list=$('reverse-list');clear(list);const chosen=entries.filter(x=>x.status===reverseTab);
- if(!chosen.length)list.append(txt('p','該当ありません。','subtle'));
+ if(!chosen.length)list.append(txt('p',entries.some(x=>x.status==='purpose-specific')?'維持条件を満たす更新候補はありません。「用途次第」で、特定の性能が伸びる交換を確認できます。':'この分類に候補はありません。別の装備を選んで比較してください。','subtle'));
  for(const x of chosen)list.append(reverseCard(x));
  const attrs=entries.filter(x=>x.status==='attribute-only'),attributeList=$('reverse-attribute-list');clear(attributeList);
  $('reverse-attributes').hidden=!attrs.length;$('reverse-attribute-title').textContent='属性値のみ '+attrs.length+'件';
@@ -599,8 +698,8 @@ function reverseCard({g,c,status}){
  if(c?.changes?.length)btn.append(exchangeLines(c));
  else btn.append(txt('small',status==='equipped'?'同じ装備・変更なし':g.reason??'この装備を適用できない'));
  if(c?.decision){
-  const desc=reverseSummary(c);if(desc)btn.append(txt('small',desc,'attack-gain'));
-  const losses=cardLosses(c);if(losses.length)btn.append(txt('small','失う性能：'+losses.join(' ／ '),'bad'));
+  const desc=reverseSummary(c,true);if(desc)btn.append(txt('small',desc,'attack-gain'));
+  const losses=cardLosses(c);if(losses.length)btn.append(txt('small',compactLosses(losses),'bad'));
   if(status==='undetermined'||status==='maintain')btn.append(txt('small',humanReason(c.decision.reason??'')));
   if(inferredCandidate(c))btn.append(txt('small','推定を含む・実機未照合','muted'));
  }
@@ -608,7 +707,7 @@ function reverseCard({g,c,status}){
 }
 function renderReversePreview(g,c,status){
  const e=$('reverse-preview');e.hidden=false;const body=$('reverse-preview-body');clear(body);
- body.append(txt('h3',reverseOperator(g.target)+' / '+reverseLabels[status]),txt('p','この画面は閲覧専用です。現在のAと両方の保存データは変更されません。','subtle'));
+ body.append(txt('h3',reverseOperator(g.target)+' / '+reverseLabels[status]),txt('p','この画面は閲覧専用です。現装備と保存データは変わりません。','subtle'));
  if(c?.changes?.length)body.append(txt('p',changesLabel(c),'change-row'));
  if(c?.decision)body.append(txt('p',humanReason(c.decision.reason??'')),txt('p',reverseSummary(c)),txt('p',maintenanceText({maintenance:c.decision.maintenance}),'subtle'));
  const sets=setComparison(c,true);if(sets)body.append(txt('p','セット：'+sets));if(inferredCandidate(c))body.append(txt('p','推定を含む・実機未照合','subtle'));
@@ -628,6 +727,39 @@ $('reverse-close').onclick=()=>{$('reverse-preview').hidden=true};
  for(const k of ops())$('operator').append(option(k,jpOp(k)));
  loadTarget(ops().includes(stored.lastTarget)?stored.lastTarget:'Last Rite');renderImport();renderReverseOptions();renderSearchMode();
  for(const id of ['operator','template-select','load-example','save-baseline','reverse-filter','reverse-gear-select','reverse-use-current'])$(id).disabled=false;
+ try{const {install}=await import('./propose.mjs?v=92');
+ planController=install({bundle,releaseId,ops,visual,gearJP,weaponJP,setJP,skillDisplay,translateLabel,onReleaseError:blockRelease,
+  onTabChange(which){
+   if(which!=='forward'&&searchSnapshot?.mode==='accessories'&&worker)invalidate('2枠探索のメモリを解放しました。必要なときに再検索してください。');
+  },
+  onSearchStart(){if(worker)invalidate('別の探索を始めるため、現装備検索の結果を解放しました。');if(reverseWorker)resetReverse('別の探索を始めるため逆引きを中止しました。');},
+  getBaseline(k){
+   if(k===target)return {side:clone(side),conditions:clone(conditions),origin:isSaved()?'保存済み装備':baselineOrigin};
+   const save=stored.saved[k],valid=validSaved(k,save),source=valid?save:fresh(k);
+   return {side:clone(source.side),conditions:clone(source.conditions),origin:valid?'保存済み装備':'テンプレ装備'};
+  },
+  saveGear(k,source,gear){
+   if(loadingExample||releaseBlocked)return {ok:false,message:'データ読み込み中です。再試行してください。'};
+   const saved=stored.saved[k],current=k===target?{side,conditions}:validSaved(k,saved)?saved:fresh(k);
+   if(JSON.stringify(current.side)!==JSON.stringify(source.side)||JSON.stringify(current.conditions)!==JSON.stringify(source.conditions))return {ok:false,message:'現装備が変更されました。候補との比較を開き直してください。'};
+   const nextSide=clone(source.side);nextSide.builds[k].gear=clone(gear);
+   if(!validSide(bundle,k,nextSide))return {ok:false,message:'現在の育成段階ではこの装備を保存できません。'};
+   const next={version:1,lastTarget:k,saved:{...stored.saved,[k]:{side:nextSide,conditions:clone(source.conditions)}}};
+   if(!safeSet(STORE,next))return {ok:false,message:'保存できませんでした。ブラウザの保存設定を確認してください。'};
+   stored=next;
+   if(k===target){invalidate();side=clone(nextSide);baselineOrigin='保存済み装備';baselineConditionSnapshot=clone(conditions);renderAll();}
+   return {ok:true,message:'候補Bの4部位を保存しました。武器・育成・計算条件は元の設定を維持しています。'};
+  },
+  onForward(k){
+   if(loadingExample||releaseBlocked)return false;
+   if(k!==target){
+    const saved=stored.saved[target],base=validSaved(target,saved)?saved:fresh(target);
+    if((JSON.stringify(side)!==JSON.stringify(base.side)||JSON.stringify(conditions)!==JSON.stringify(base.conditions))&&!confirm('別キャラクターの現装備へ移動しますか？ 今の未保存編集は破棄されます。保存済みデータは変更されません。'))return false;
+    loadTarget(k);
+   }
+   return true;
+  }
+ });}catch(e){console.error(e);note('おすすめ装備の読み込みに失敗しました。再読み込みしてください。現装備の更新と逆引きは使えます。')}
 }catch(e){
  note('データ検証・初期化に失敗しました。計算は停止しています。'+e.message);
  bundle=null;invalidate();resetReverse();
@@ -635,3 +767,4 @@ $('reverse-close').onclick=()=>{$('reverse-preview').hidden=true};
  for(const id of ['run-search','reverse-run','operator','template-select','load-example','apply-template','save-baseline','restore-baseline','reverse-filter','reverse-gear-select','reverse-use-current'])$(id).disabled=true;
  console.error(e);
 }})();
+
