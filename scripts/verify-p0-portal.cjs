@@ -22,12 +22,12 @@ for(const width of [1280,390])for(const dark of [false,true]){
  await p.waitForFunction(()=>{const r=document.getElementById('root');return r&&r.innerText.length>100&&!r.innerText.includes('読み込み中…')},{timeout:30000});assert.equal(await p.locator('#root').isVisible(),true);
  pass(name+' TOP→詳細DPSを1クリックで開きアプリ表示');
  await p.goto(base+'dijiang/');
- await p.evaluate(()=>{const id=ROSTER[0].id;localStorage.setItem(storageKey,JSON.stringify({selected:{[id]:2},defaultStage:3,origin:20}))});await p.reload();
+ await p.evaluate(()=>{const id=DEPLOYABLE_ROSTER[0].id;localStorage.setItem(storageKey,JSON.stringify({selected:{[id]:2},defaultStage:3,origin:20}))});await p.reload();
  const before=await p.evaluate(()=>({saved:localStorage.getItem(storageKey),count:document.getElementById('ownedSummary').innerText,origin:document.getElementById('origin').value}));assert.equal(before.count,'1人');
  await p.click('#runExample');await p.waitForSelector('#resultTitle',{timeout:90000});
  assert.equal(await p.locator('#resultTitle').innerText(),'使用例：おすすめシフト');assert.equal(await p.locator('.shiftTrack').count(),5);
  const after=await p.evaluate(()=>({saved:localStorage.getItem(storageKey),count:document.getElementById('ownedSummary').innerText,origin:document.getElementById('origin').value}));
- assert.deepEqual(after,before);assert.equal(await p.evaluate(()=>lastParams.origin),18);assert.equal(await p.evaluate(()=>lastParams.operators.every(o=>o.stage===4)),true);assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth),width);
+ assert.deepEqual(after,before);assert.equal(await p.evaluate(()=>lastParams.origin),18);assert.equal(await p.evaluate(()=>lastParams.operators.every(o=>o.stage===4)),true);assert.equal(await p.evaluate(()=>lastParams.operators.length),35);assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth),width);
  await p.locator('#resultTitle').scrollIntoViewIfNeeded();await p.screenshot({path:out+'/p0-dijiang-'+name+'.png'});pass(name+' シフト使用例・実計算・保存入力非変更',{rooms:5});
  assert.equal(errs.length,0,errs.join('\n'));assert.equal(fail.length,0,fail.join('\n'));await ctx.close();
 }

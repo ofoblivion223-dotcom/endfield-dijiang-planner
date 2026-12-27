@@ -1,6 +1,14 @@
 // Global heuristic roster search; duration enumeration is exact for a fixed assignment under this model.
 (function(global){
 const HOUR_USE=3600/50000, HOUR_REST=3600/30000;
+// The Endministrator cannot be assigned to the Dijiang. Keep the existing game
+// data intact, but exclude this operator even from direct solver requests and
+// custom records using the official Japanese/English name.
+function isAssignable(op){
+ const normalized=text=>String(text??'').normalize('NFKC').trim().toLowerCase();
+ const name=normalized(typeof op==='string'?op:op?.name);
+ return normalized(op?.id)!=='endministrator'&&!/^(管理人|endministrator)(?:\s*\((?:男|女|男性|女性|male|female|m|f)\))?$/.test(name);
+}
 function buffs(op){let o={};for(let [k,p1,v1,p2,v2] of op.skills){o[k]=op.stage>=p2?v2:op.stage>=p1?v1:0}return o}
 function mul(n,bonus){return n?(1+.4*n)*(1+bonus/100):0}
 const GROWTH_TYPES=['mineral','fungus','plant'];
@@ -64,11 +72,19 @@ function evaluatePrepared(assignment,rooms,ops,buffer,split,profiles){
  return best||{score:-1e9,rooms:[],coverage:0}
 }
 function evaluate(assignment,rooms,ops,buffer=.02,split='auto',allowInactive=true){
+ // Preserve the meaning of direct assignment indices while excluding the
+ // ineligible record from the staffing threshold and every bonus calculation.
+ const eligible=[],remap=ops.map(o=>isAssignable(o)?eligible.push(o)-1:-1);
+ assignment=assignment.map(team=>team.map(i=>i<0?i:remap[i]));
+ ops=eligible;
  const profiles=mixProfiles(rooms,ops),out=evaluatePrepared(assignment,rooms,ops,buffer,split,profiles);
  if(profiles.some(Boolean))out.rooms=out.rooms.map((r,i)=>addMixDetails(r,rooms[i+1],profiles[i+1],assignment[2*i+2],assignment[2*i+3],ops));
  return out;
 }
 function optimize(params,progress){
+ const operators=params.operators.filter(isAssignable);
+ if(!operators.length)throw new Error('配置可能なオペレーターがいません。');
+ params={...params,operators};
  if(params.practical)return optimizePractical(params,progress);
  const ops=params.operators.map(o=>({...o,buff:buffs(o)})),rooms=params.rooms,buffer=params.buffer??.02,split=params.split||'auto';
  const profiles=mixProfiles(rooms,ops);
@@ -390,5 +406,5 @@ function optimizePractical(params,progress){
  return out;
 }
 
-const api={optimize,evaluate,buffs,mul,HOUR_USE,HOUR_REST,practicalGrowth,practicalQueue,practicalShift};if(typeof module!=='undefined')module.exports=api;else global.DijiangSolver=api;
+const api={optimize,evaluate,isAssignable,buffs,mul,HOUR_USE,HOUR_REST,practicalGrowth,practicalQueue,practicalShift};if(typeof module!=='undefined')module.exports=api;else global.DijiangSolver=api;
 })(typeof self==='undefined'?globalThis:self);

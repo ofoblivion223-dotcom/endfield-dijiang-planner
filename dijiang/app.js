@@ -28,7 +28,8 @@ function setRecipe(r,preferred){
  const recipe=recipesAvailable(r).find(x=>x.name===preferred)??recipesAvailable(r)[0];
  r.recipe={name:recipe.name,seconds:recipe.seconds,load:recipe.load};
 }
-let state={selected:Object.fromEntries(ROSTER.map(o=>[o.id,4])),rosterAssumed:true,rooms:specs.map(x=>({...x})),origin:21,buffer:0,split:'auto',depth:'normal',defaultStage:4,practical:{login:1,allowStop:true,clues:[]}};
+const DEPLOYABLE_ROSTER=ROSTER.filter(DijiangSolver.isAssignable);
+let state={selected:Object.fromEntries(DEPLOYABLE_ROSTER.map(o=>[o.id,4])),rosterAssumed:true,rooms:specs.map(x=>({...x})),origin:21,buffer:0,split:'auto',depth:'normal',defaultStage:4,practical:{login:1,allowStop:true,clues:[]}};
 try{let saved=JSON.parse(localStorage.getItem(storageKey));if(saved&&typeof saved==='object'&&!Array.isArray(saved))state={...state,...saved,rosterAssumed:saved.rosterAssumed===true,rooms:specs.map(x=>({...x,...saved.rooms?.find(r=>r.id===x.id)}))}}catch{}
 state.split='auto';
 if(!Number.isInteger(state.origin)||state.origin<0||state.origin>23)state.origin=21;
@@ -42,15 +43,17 @@ for(const r of state.rooms){
  }
 }
 const restoredCustom=DijiangCustom.restore(state.customOperators,ROSTER);
-state.customOperators=restoredCustom.custom;
+const excludedCustom=restoredCustom.custom.filter(o=>!DijiangSolver.isAssignable(o));
+state.customOperators=restoredCustom.custom.filter(DijiangSolver.isAssignable);
 if(!state.selected||typeof state.selected!=='object'||Array.isArray(state.selected))state.selected={};
 for(const {custom,official} of restoredCustom.duplicates){
  if(Object.hasOwn(state.selected,custom)&&!Object.hasOwn(state.selected,official))state.selected[official]=state.selected[custom];
  delete state.selected[custom];
 }
-function allOperators(){return [...ROSTER,...state.customOperators]}
+function allOperators(){return [...DEPLOYABLE_ROSTER,...state.customOperators]}
 let rosterSource='owned';
 const knownIds=new Set(allOperators().map(o=>o.id));
+const removedManager=Object.hasOwn(state.selected,'Endministrator')||excludedCustom.length>0;
 state.selected=Object.fromEntries(Object.entries(state.selected).filter(([id,stage])=>knownIds.has(id)&&DijiangCustom.validStage(stage)));
 const growth=state.rooms.find(r=>r.id==='growth');
 if(!growth.mix||typeof growth.mix!=='object')growth.mix={...DEFAULT_MIX};
@@ -168,13 +171,13 @@ function buildRoster(){
  }
  filter();updateCount();
 }
-function activeOperators(){return rosterSource==='all'?ROSTER.map(o=>({...o,stage:4})):allOperators().filter(o=>Object.hasOwn(state.selected,o.id)).map(o=>({...o,stage:state.selected[o.id]}));}
+function activeOperators(){return rosterSource==='all'?DEPLOYABLE_ROSTER.map(o=>({...o,stage:4})):allOperators().filter(o=>Object.hasOwn(state.selected,o.id)).map(o=>({...o,stage:state.selected[o.id]}));}
 function refreshSource(){
  const owned=Object.keys(state.selected).length;
- $('ownedSummary').textContent=owned+'人';$('ownedLabel').textContent=state.rosterAssumed?'全キャラ（初期値）':'自分の手持ち';
+ $('ownedSummary').textContent=owned+'人';$('ownedLabel').textContent=state.rosterAssumed?'全員（初期値）':'自分の手持ち';
  $('sourceOwned').setAttribute('aria-pressed',String(rosterSource==='owned'));
  $('sourceAll').setAttribute('aria-pressed',String(rosterSource==='all'));
- $('sourceHelp').textContent=rosterSource==='all'?'全標準キャラを昇進Ⅳと仮定。手持ちの登録は変更しません。':owned?(state.rosterAssumed?'初期設定：全キャラ・昇進Ⅳ。未所持や昇進が異なるキャラだけ編集してください。':'登録済みの手持ちを使用します。'):'所持キャラを登録するか、全キャラで試してください。';
+ $('sourceHelp').textContent=rosterSource==='all'?'配置可能な全標準キャラを昇進Ⅳと仮定。手持ちの登録は変更しません。':owned?(state.rosterAssumed?'初期設定：配置可能な全キャラ・昇進Ⅳ。未所持や昇進が異なるキャラだけ編集してください。':'登録済みの手持ちを使用します。'):'所持キャラを登録するか、全キャラで試してください。';
 }
 function switchSource(mode){
  if(rosterSource===mode)return;
@@ -189,7 +192,7 @@ $('closeRoster').onclick=()=>{$('rosterPanel').open=false;$('rosterPanel').query
 function refreshRun(){
  refreshSource();
  const n=activeOperators().length, enabled=state.rooms.filter(r=>r.slots>0),rooms=enabled.length,min=rooms*2,max=enabled.reduce((sum,r)=>sum+r.slots*2,0);
- $('runCount').textContent=(rosterSource==='all'?'全キャラ（仮定） ':'手持ち ')+n+'人 / '+rooms+'船室 / '+loginLabel(state.practical.login);
+ $('runCount').textContent=(rosterSource==='all'?'全員（仮定） ':'手持ち ')+n+'人 / '+rooms+'船室 / '+loginLabel(state.practical.login);
  $('rosterRequirement').textContent=n>0&&n<min?'全船室の自動交替には最低'+min+'人（全枠'+max+'人）':'';
  $('rosterRequirement').classList.toggle('warning',n<min);
  $('applyBulk').disabled=!Object.keys(state.selected).length;
@@ -388,7 +391,7 @@ $('runExample').onclick=()=>{
  if(worker)return;
  const rooms=specs.map(r=>({...r,...(r.id==='growth'?{mix:{...r.mix},growthSeconds:{...r.growthSeconds}}:{})}));
  for(const r of rooms)if(isManufacturing(r))setRecipe(r);
- const params={operators:ROSTER.map(o=>({...o,stage:4})),rooms,buffer:0,split:'auto',practical:{login:1,allowStop:true,clues:[]},origin:18,starts:10,iterations:5500};
+ const params={operators:DEPLOYABLE_ROSTER.map(o=>({...o,stage:4})),rooms,buffer:0,split:'auto',practical:{login:1,allowStop:true,clues:[]},origin:18,starts:10,iterations:5500};
  launchCalculation(params,{rosterSource:'example',rosterAssumed:true,example:true});
 };
 function launchCalculation(params,meta){
@@ -397,7 +400,14 @@ function launchCalculation(params,meta){
  const requestParams={...params,...meta};$('run').disabled=true;$('runExample').disabled=true;if(meta.example){$('runExample').textContent='例を計算中…';$('runExample').setAttribute('aria-busy','true');}$('cancel').hidden=false;$('status').textContent='配属と勤務時間を探索中…';$('progress').hidden=false;$('progress').setAttribute('aria-valuenow','0');$('progress').querySelector('i').style.width='0%';
  const active=new Worker('worker.js');worker=active;
  active.onmessage=e=>{if(worker!==active)return;if(e.data.progress!==undefined){$('progress').querySelector('i').style.width=(e.data.progress*100)+'%';$('progress').setAttribute('aria-valuenow',Math.round(e.data.progress*100));return}if(e.data.error){finish();$('status').textContent='計算エラー: '+e.data.error;return}if(e.data.result){
-  lastParams=requestParams;lastResult=e.data.result;stale=false;render(lastResult,lastParams);finish();$('status').textContent='計算完了';
+  // Refuse an obsolete worker response containing an ineligible operator:
+  // deleting only the name would leave inaccurate staffing/efficiency numbers.
+  const result=e.data.result;
+  const people=[...result.rooms.flatMap(r=>[...r.teamA,...r.teamB]),...result.unused];
+  if(people.some(o=>!DijiangSolver.isAssignable(o)||(o.freeCandidates??[]).some(c=>!DijiangSolver.isAssignable(c)))){
+   markStale();finish();$('status').textContent='配置できないキャラを含む結果を受け取ったため表示を中止しました。ページを再読み込みして再計算してください。';return;
+  }
+  lastParams=requestParams;lastResult=result;stale=false;render(lastResult,lastParams);finish();$('status').textContent='計算完了';
   $('resultTitle').focus({preventScroll:true});
   $('result').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});
  }};
@@ -412,7 +422,7 @@ function cycleText(hours){return Number.isFinite(hours)&&hours>0?amount(hours)+'
 function stopHours(r,which){const n=r['stop'+which];return Number.isFinite(n)?Math.max(0,Math.min(n,which==='A'?r.t:24-r.t)):0}
 function stopText(hours){return hours>0?formatDuration(hours*3600):'なし'}
 function freeName(o){return o.freeSlot?'自由枠（1人必要・例：'+o.name+'）':o.name}
-function freeCandidates(o){return (Array.isArray(o.freeCandidates)?o.freeCandidates:[]).map(x=>typeof x==='string'?x:x?.name).filter(Boolean)}
+function freeCandidates(o){return (Array.isArray(o.freeCandidates)?o.freeCandidates:[]).filter(DijiangSolver.isAssignable).map(x=>typeof x==='string'?x:x?.name).filter(Boolean)}
 function exportName(o){const c=freeCandidates(o);return freeName(o)+' '+promotion[o.stage]+(o.freeSlot&&c.length?'（未配置の代替候補：'+c.join('、')+'）':'')}
 function receiveSummary(r,k,divisor=1){return (Array.isArray(r.weekly)?r.weekly:[]).map(x=>x.label+' '+amountWithUnit(Number.isFinite(x[k])?x[k]/divisor:NaN,r)).join(' / ')}
 function makeWeekly(z,p){
@@ -441,14 +451,12 @@ function makeClueCoverage(r,p,shifts){
  section.append(el('p','出現は確率依存です。効果のある番号のみ表示し、各番号の獲得個数は保証しません。','fieldHelp'));
  return section;
 }
-function personSkills(o,r){let b=DijiangSolver.buffs(o),arr=[];if(r.id==='control'){if(b.recovery)arr.push('回復 +'+b.recovery+'%')}else {if(mixEnabled(r)){for(const k of MIX_TYPES)if(r.mix[k]>0&&b[k])arr.push(LABEL[k]+'速度 +'+b[k]+'%');}else if(b[r.key])arr.push('速度 +'+b[r.key]+'%');if(b[r.loss])arr.push('消耗 −'+b[r.loss]+'%');if(r.id==='reception')for(let k=1;k<=7;k++)if(b['clue'+k])arr.push('手がかり'+k+'↑')}return arr.join(' / ')||'対象スキルなし'}
 const shiftTiming=DijiangShiftView.timing;
 function makeTeam(room,shift){
- const {source:which,label,team,v,hours:h,gameStart,start}=shift,drain=room['drain'+which],rest=room['rest'+which];
+ const {source:which,label,team,hours:h}=shift;
  const capacity=Number.isInteger(room.slots)?room.slots:Math.max(3,team.length);
  const free=team.filter(o=>o.freeSlot).length,div=el('div',undefined,'team shiftTeam');
- const head=el('h4',undefined,'shiftTeamHead');head.append(el('span',label+'班','shiftLetter '+label.toLowerCase()),el('strong',h+'時間','shiftHours'),el('span',shiftTiming(gameStart,h),'shiftTime'),el('span','日本 '+shiftTiming(start,h),'shiftLocalTime'));div.append(head);
- const count=el('div',team.length+' / '+capacity+'人を配置'+(free?'（自由枠 '+free+'人）':''),'shiftStaffCount');div.append(count);
+ const head=el('h4',undefined,'shiftTeamHead');head.append(el('span',label+'班','shiftLetter '+label.toLowerCase()));div.append(head);
  const slots=el('div',undefined,'shiftSlots');
  for(let i=0;i<capacity;i++){
   const o=team[i],slot=el('div',undefined,'shiftSlot '+(!o?'slotEmpty':o.freeSlot?'slotFree':'slotAssigned'));
@@ -460,6 +468,7 @@ function makeTeam(room,shift){
   slots.append(slot);
  }
  div.append(slots);
+ const meta=el('div',undefined,'shiftTeamMeta');meta.append(el('span',h+'時間','shiftHours'),el('span',team.length+' / '+capacity+'人'+(free?'（自由枠 '+free+'人）':''),'shiftStaffCount'));div.append(meta);
  for(const o of team.filter(o=>o.freeSlot)){
   const candidates=freeCandidates(o);
   if(candidates.length){
@@ -468,15 +477,7 @@ function makeTeam(room,shift){
    div.append(choices);
   }
  }
- if(team.length){
-  const stop=stopHours(room,which);if(stop)div.append(el('p','体力による停止：'+stopText(stop),'stopNote'));
-  const detail=el('details',undefined,'shiftDetails');
-  detail.append(el('summary','配属スキル・体力の詳細'));
-  for(const o of team)detail.append(el('p',o.name+'：'+personSkills(o,room),'personSkill'));
-  detail.append(el('div',room.id==='control'?'回復速度 '+(100+v.r)+'%':(mixEnabled(room)?'稼働中の培養速度（枠数加重） ':'稼働中の生産速度 ')+percent(v.speed),'mood'),el('div','勤務後体力 '+percent(Math.max(0,1-drain))+' / 休憩回復 '+percent(Math.min(1,rest)),'moodDetails'));
-
-  div.append(detail);
- }
+ if(team.length){const stop=stopHours(room,which);if(stop)div.append(el('p','体力による停止：'+stopText(stop),'stopNote'));}
  return div;
 }
 function makeMixResults(r,shifts){
@@ -496,25 +497,27 @@ function makeMixResults(r,shifts){
 }
 function makeShiftBar(shifts){
  const section=el('div',undefined,'shiftBar');
- const scale=el('div',undefined,'shiftScale');
- for(const h of [0,6,12,18,24]){const tick=el('span',String(h).padStart(2,'0')+':00');tick.style.left=(100*h/24)+'%';scale.append(tick);}
+ const markers=DijiangShiftView.boundaryMarkers(shifts);
+ const lane=el('div',undefined,'shiftBoundaryLane'+(markers.some(m=>m.secondRow)?' staggered':''));lane.setAttribute('aria-hidden','true');
+ lane.setAttribute('data-gap',String(markers[1].hour-markers[0].hour));lane.setAttribute('data-inner',String(markers.every(m=>m.anchor==='center')));
+ for(const m of markers){
+  const marker=el('div',undefined,'shiftBoundary '+m.anchor+(m.secondRow?' secondRow':''));
+  marker.style.left=(100*m.hour/24)+'%';marker.append(el('span',m.text,'shiftBoundaryTime'));lane.append(marker);
+ }
  const track=el('div',undefined,'shiftTrack');track.setAttribute('role','img');
- track.setAttribute('aria-label',shifts.map(s=>s.label+'班 '+shiftTiming(s.gameStart,s.hours)+' '+s.hours+'時間').join('、')+' ゲーム内時刻 UTC+8');
+ track.setAttribute('aria-label',shifts.map(s=>s.label+'班 '+shiftTiming(s.gameStart,s.hours)+' '+s.hours+'時間').join('、'));
  for(const seg of DijiangShiftView.segments(shifts)){
   const b=el('span',seg.end-seg.start>=3?seg.label:'','shiftSegment '+seg.label.toLowerCase());b.style.flexBasis=((seg.end-seg.start)/24*100)+'%';b.setAttribute('aria-hidden','true');track.append(b);
  }
- section.append(el('span','ゲーム内時刻（UTC+8）','tiny muted'),scale,track);
+ const scale=el('div',undefined,'shiftScale');scale.setAttribute('aria-hidden','true');
+ for(const h of [0,6,12,18,24]){const tick=el('span',String(h).padStart(2,'0')+':00');tick.style.left=(100*h/24)+'%';scale.append(tick);}
+ section.append(scale,track,lane);
  return section;
-}
-function makeGameGuide(){
- const d=el('details',undefined,'gameGuide');
- const list=el('ol');for(const text of ['ゲーム内の各船室で自動交替の設定を開く。','A班・B班に表示されたキャラを配置。自由枠は1枠につき1人、空席はそのまま。','シフト調整のバーで開始・終了時刻を合わせる。日付をまたぐ場合も0〜24時の表示を参照。','A/Bの色や区間が逆なら「シフト時間入替」で一致させ、決定する。'])list.append(el('li',text));
- d.append(el('summary','ゲーム内での設定方法'),list,el('p','ゲーム内の時刻は日本時間より1時間前です。自由枠の代替候補を使う場合も重複配置はできません。','tiny muted'));return d;
 }
 function render(z,p){
  let host=$('result');host.innerHTML='';host.hidden=false;
  let title=el('div',undefined,'heading'),left=el('div');let h=el('h2',p.example?'使用例：おすすめシフト':'おすすめシフト');h.id='resultTitle';h.tabIndex=-1;
- left.append(h,el('p',(p.rosterSource==='all'||p.rosterAssumed?'全キャラ所持・昇進Ⅳの仮定':'登録済みの手持ち')+' ／ '+loginLabel(p.practical.login)+' ／ 基準 '+fmtH(p.origin)+'（日本時間）'));title.append(left);
+ left.append(h);title.append(left);
  let controls=el('div',undefined,'resultTools'),copy=el('button','編成をコピー'),csv=el('button','CSVを保存');
  copy.id='copyResult';csv.id='saveResult';copy.disabled=csv.disabled=stale;
  copy.onclick=async()=>{if(stale||worker)return;let t=copyShiftText(z,p);try{await navigator.clipboard.writeText(t);copy.textContent='コピー済み'}catch{if(stale||worker)return;let a=el('textarea');a.value=t;host.append(a);a.select();if(document.execCommand('copy'))copy.textContent='コピー済み';else copy.textContent='コピーできませんでした';a.remove()}};
@@ -523,13 +526,8 @@ function render(z,p){
  const edit=el('a','条件を変更 ↑','editConditions');edit.href='#queryTitle';title.append(edit);host.append(title);
  const staleNotice=el('p','入力条件が変更されています。最新の設定で再計算してください。','warning');staleNotice.id='staleNotice';staleNotice.hidden=!stale;host.append(staleNotice);
  if(!valid){host.append(el('p','条件を満たす配置を発見できませんでした。所持オペレーターの人数、使用する船室や安全余裕を見直してください。','warning'));return}
- if(p.example)host.append(el('p','例：1日1回・18時回収。普段の入力・所持キャラ登録は変更していません。A/B班とゲーム内時刻のバーを見ながら設定します。','fieldHelp'));
  const incomplete=z.rooms.some(r=>!r.teamA.length||!r.teamB.length);
- const freeCount=z.rooms.flatMap(r=>[...r.teamA,...r.teamB]).filter(o=>o.freeSlot).length;
  if(incomplete)host.append(el('p','一部の班が無人です。自動交替は成立しません。船室の使用有無や所持人数を見直してください。','warning'));
- const guide=el('div',undefined,'shiftGuide');
- guide.append(el('p','バーに合わせてA/B班を設定。空席は配置不要。'+(freeCount?' 自由枠は1枠につき1人必要。':'')));
- host.append(guide,makeGameGuide());
  const roomsGrid=el('div',undefined,'roomsGrid shiftBoard');
  for(const r of z.rooms){
   const room=el('article',undefined,'room');room.id='room-'+r.id;
@@ -556,12 +554,12 @@ function render(z,p){
  host.append(el('p','回収量・停止時間は計算上の目安です（実機未照合）。','resultNote tiny muted'));
 }
 function copyShiftText(z,p){
- const lines=['帝江号 推奨シフト（ゲーム内 UTC+8／日本時間）'];
+ const lines=['帝江号 推奨シフト'];
  for(const r of z.rooms){
   lines.push(r.label+(r.id==='control'?'':' / '+productionLabel(r)));
   for(const sh of DijiangShiftView.shifts(r,p.origin)){
-   const {label,team,hours:h,start,gameStart}=sh;
-   lines.push(label+'班 '+h+'時間 '+shiftTiming(gameStart,h)+'（日本 '+shiftTiming(start,h)+'）：'+(team.length?team.map(freeName).join('、'):'未配置（自動交替不可）')+' / '+team.length+'人配置・空席'+Math.max(0,r.slots-team.length)+'枠');
+   const {label,team,hours:h,gameStart}=sh;
+   lines.push(label+'班 '+h+'時間 '+shiftTiming(gameStart,h)+'：'+(team.length?team.map(freeName).join('、'):'未配置（自動交替不可）')+' / '+team.length+'人配置・空席'+Math.max(0,r.slots-team.length)+'枠');
   }
  }
  return lines.join('\n');
@@ -652,7 +650,9 @@ $('customSave').onclick=()=>{
  try{
   if(!customEditing&&state.customOperators.length>=100)throw Error('登録上限は100人です。');
   const id=customEditing||'custom-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,12);
-  const op=DijiangCustom.validate({id,name:$('customName').value,rarity:Number($('customRarity').value),skills:readCustomRows()},allOperators());
+  const raw={id,name:$('customName').value,rarity:Number($('customRarity').value),skills:readCustomRows()};
+  if(!DijiangSolver.isAssignable(raw))throw Error('管理人はシフトに配置できないため登録できません。');
+  const op=DijiangCustom.validate(raw,allOperators());
   if(customEditing)state.customOperators=state.customOperators.map(x=>x.id===id?op:x);
   else {state.customOperators.push(op);state.selected[id]=state.defaultStage;}
   commitCustom(op.name+'を'+(customEditing?'更新':'登録')+'しました。');
@@ -665,8 +665,8 @@ $('customDelete').onclick=()=>{
  commitCustom('カスタムキャラクターを削除しました。');
 };
 renderCustomList();
-if(restoredCustom.duplicates.length||restoredCustom.invalid.length){
- $('customStatus').textContent='標準データに追加済みのキャラや無効な登録データを整理しました。';
+if(restoredCustom.duplicates.length||restoredCustom.invalid.length||removedManager){
+ $('customStatus').textContent=removedManager?'旧設定の配置できないキャラを計算対象から除外しました。':'標準データに追加済みのキャラや無効な登録データを整理しました。';
  try{localStorage.setItem(storageKey,JSON.stringify(state))}catch{}
 }
 buildRoster();buildFacilities();

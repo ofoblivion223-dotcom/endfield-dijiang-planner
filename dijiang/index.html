@@ -54,13 +54,14 @@
     <section class="queryGroup" id="rosterGroup" aria-labelledby="rosterSourceTitle">
       <h3 id="rosterSourceTitle">計算するオペレーター</h3>
       <div class="rosterSource" role="group" aria-label="所持キャラまたは全員で試す">
-        <button type="button" id="sourceOwned" aria-pressed="true"><span id="ownedLabel">全キャラ（初期値）</span> <strong id="ownedSummary">36人</strong></button>
+        <button type="button" id="sourceOwned" aria-pressed="true"><span id="ownedLabel">全員（初期値）</span> <strong id="ownedSummary">35人</strong></button>
         <button type="button" id="sourceAll" aria-pressed="false">全キャラで試す <small>昇進Ⅳ・未所持も含む</small></button>
       </div>
       <p class="fieldHelp" id="sourceHelp"></p>
+      <p class="fieldHelp">管理人は配属できないため対象外です。</p>
       <p class="rosterRequirement" id="rosterRequirement" aria-live="polite"></p>
 <details class="rosterPanel" id="rosterPanel" data-nsd-interaction="operator-selection">
-  <summary><strong id="rosterTitle">所持キャラを登録・編集</strong><span id="count">0 / 36</span></summary>
+  <summary><strong id="rosterTitle">所持キャラを登録・編集</strong><span id="count">0 / 35</span></summary>
   <p class="compactGuide">画像を押して所持を切り替えます。昇進は一括設定できます。</p>
   <div class="rosterTools">
     <div class="selectionTools"><button type="button" id="all">全員選択</button><button type="button" id="lower">★4・5のみ</button><button type="button" id="clear" class="neutral">すべて解除</button></div>
@@ -95,7 +96,7 @@
     </section>
     <p id="customStatus" class="tiny muted" role="status"></p>
   </details>
-  <div class="filterSummary"><span id="filterCount" role="status">36人を表示</span><div class="filterActions"><label class="ownedFilter" for="ownedOnly"><input id="ownedOnly" type="checkbox">所持のみ</label><label class="skillToggle" for="showSkills"><input id="showSkills" type="checkbox">配属スキルを表示</label><button type="button" id="resetFilters" class="textButton" hidden>絞り込みを解除</button></div></div>
+  <div class="filterSummary"><span id="filterCount" role="status">35人を表示</span><div class="filterActions"><label class="ownedFilter" for="ownedOnly"><input id="ownedOnly" type="checkbox">所持のみ</label><label class="skillToggle" for="showSkills"><input id="showSkills" type="checkbox">配属スキルを表示</label><button type="button" id="resetFilters" class="textButton" hidden>絞り込みを解除</button></div></div>
   <p class="rosterLegend" id="rosterLegend">チェックあり＝所持</p>
   <div id="roster" class="rosterGrid" aria-describedby="rosterLegend"></div>
   <div id="filterEmpty" class="emptyState" hidden><strong>条件に一致するキャラがいません</strong><p>名前やレア度、所持フィルターを変更してください。</p><button type="button" id="emptyReset">絞り込みを解除</button></div>

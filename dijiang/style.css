@@ -308,16 +308,14 @@ body{padding-bottom:calc(var(--actual-run-height,var(--run-height)) + var(--s4))
 .freeCandidates{font-size:var(--t-xs);color:var(--muted)}.freeCandidates summary{cursor:pointer;text-decoration:underline}.freeCandidates p{overflow-wrap:anywhere}
 
 /* Compact, copyable A/B assignment sheet. Each available position is explicit. */
-.shiftGuide{display:grid;gap:var(--s1);font-size:var(--t-sm);color:var(--muted);margin-bottom:var(--s3)}
 .shiftBoard{margin-bottom:var(--s4)}
 .shiftBoard .roomHead{padding-bottom:var(--s2);border-bottom:var(--border) solid var(--line);margin-bottom:var(--s2)}
 .shiftBoard .roomHead p{font-size:var(--t-sm)}
 .shiftTeam{padding:var(--s2)}
 .shiftTeam .shiftTeamHead{display:flex;align-items:center;gap:var(--s1);flex-wrap:wrap;margin:0 0 var(--s1)}
 .shiftTeam .shiftLetter{width:auto;height:auto;padding:2px var(--s2);white-space:nowrap;font-size:var(--t-xs)}
-.shiftHours{font-size:var(--t-md);font-variant-numeric:tabular-nums;font-weight:800;white-space:nowrap}
-.shiftTeam .shiftTime{font-size:var(--t-xs);flex:1 0 100%;color:var(--muted);line-height:1.5}
-.shiftStaffCount{font-size:var(--t-xs);font-weight:700;margin-bottom:var(--s2)}
+.shiftTeamMeta{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:2px var(--s1);margin-top:var(--s2);color:var(--muted);font-size:var(--t-xs);line-height:1.5}
+.shiftHours,.shiftStaffCount{font-size:inherit;font-weight:500;font-variant-numeric:tabular-nums;white-space:normal}
 .shiftSlots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s1)}
 .shiftSlot{min-width:0;border:var(--border) solid var(--line);padding:var(--s1);display:flex;flex-direction:column;align-items:center;gap:3px;text-align:center;background:var(--surface)}
 .shiftSlot .portrait{width:min(100%,4.1rem);height:4.7rem}
@@ -338,8 +336,8 @@ body{padding-bottom:calc(var(--actual-run-height,var(--run-height)) + var(--s4))
 .weeklyTable{min-width:0;margin-top:var(--s2);table-layout:fixed}
 .weeklyTable th:first-child{width:50%;min-width:0;overflow-wrap:anywhere}
 .weeklyTable td{overflow-wrap:anywhere}
-@media(max-width:700px){.shiftBoard .teams{grid-template-columns:1fr}.shiftTeam .shiftTime{flex:0 1 auto;margin-left:auto}.shiftSlots{gap:var(--s2)}.shiftSlot .portrait,.slotPlaceholder{height:4.7rem}.shiftSlot{padding:var(--s2)}}
-@media(max-width:380px){.shiftTeam .shiftTime{flex:1 0 100%;margin-left:0}.weeklyTable th,.weeklyTable td{font-size:var(--t-xs);padding:var(--s1)}}
+@media(max-width:700px){.shiftBoard .teams{grid-template-columns:1fr}.shiftSlots{gap:var(--s2)}.shiftSlot .portrait,.slotPlaceholder{height:4.7rem}.shiftSlot{padding:var(--s2)}}
+@media(max-width:380px){.weeklyTable th,.weeklyTable td{font-size:var(--t-xs);padding:var(--s1)}}
 
 /* Material icons make production targets identifiable at a glance. */
 .materialChoices{min-width:0;margin:0;padding:0;border:0}
@@ -430,19 +428,33 @@ html{scroll-padding-bottom:0}
 .progress{max-width:none;width:100%;height:6px}
 .practicalOptions{margin:var(--s3) 0 0}
 .result .heading{margin-bottom:var(--s2)}
-.gameGuide,.weeklyDisclosure,.exportDisclosure{border:1px solid var(--line);padding:var(--s2);margin:0 0 var(--s3);font-size:var(--t-sm)}
-.gameGuide>summary,.weeklyDisclosure>summary,.exportDisclosure>summary{cursor:pointer;font-weight:700;min-height:32px;line-height:32px}
-.gameGuide ol{padding-left:var(--s6);margin:var(--s2) 0}
-.gameGuide li+li{margin-top:var(--s1)}
+.weeklyDisclosure,.exportDisclosure{border:1px solid var(--line);padding:var(--s2);margin:0 0 var(--s3);font-size:var(--t-sm)}
+.weeklyDisclosure>summary,.exportDisclosure>summary{cursor:pointer;font-weight:700;min-height:32px;line-height:32px}
 .resultTools{margin-top:var(--s2)}
-.shiftBar{padding:var(--s2) 0;margin-bottom:var(--s2)}
-.shiftScale{display:flex;justify-content:space-between;font-family:var(--numeric-font);font-size:var(--t-xs);color:var(--muted);margin:2px 0}
+.shiftBar{padding:0;margin-bottom:var(--s2);container-type:inline-size}
+.shiftBoundaryLane{height:26px;position:relative;box-sizing:border-box;margin:0 1px}
+.shiftBoundaryLane.staggered{height:46px}
+.shiftBoundary{position:absolute;top:0;height:100%;width:0;pointer-events:none;--mark-line:7px}
+.shiftBoundary.secondRow{--mark-line:27px}
+.shiftBoundary::after{content:'';position:absolute;left:0;top:0;height:var(--mark-line);border-left:2px solid var(--text);transform:translateX(-1px)}
+.shiftBoundaryTime{position:absolute;top:var(--mark-line);left:0;transform:translateX(-50%);font-family:var(--numeric-font);font-weight:750;font-size:var(--t-sm);font-variant-numeric:tabular-nums;color:var(--text);line-height:19px;white-space:nowrap;background:var(--panel);padding:0 2px}
+.shiftBoundary.left .shiftBoundaryTime{transform:none;padding-left:0}
+.shiftBoundary.right .shiftBoundaryTime{transform:translateX(-100%);padding-right:0}
+/* Wide cards have room to keep both labels on the same line. On narrow
+   cards, preserve staggered labels where their times would collide. */
+@container (min-width:310px){
+ .shiftBoundaryLane.staggered[data-gap="6"]{height:26px}
+ .shiftBoundaryLane.staggered[data-gap="6"] .shiftBoundary.secondRow{--mark-line:7px}
+}
+@container (min-width:430px){
+ .shiftBoundaryLane.staggered:is([data-gap="4"],[data-gap="5"],[data-gap="6"],[data-inner="true"]){height:26px}
+ .shiftBoundaryLane.staggered:is([data-gap="4"],[data-gap="5"],[data-gap="6"],[data-inner="true"]) .shiftBoundary.secondRow{--mark-line:7px}
+}
+.shiftScale{display:flex;justify-content:space-between;font-family:var(--numeric-font);font-size:var(--t-xs);color:var(--muted);margin:0 0 2px}
 .shiftTrack{height:26px;display:flex;width:100%;border:1px solid var(--control-line);background:var(--surface);overflow:hidden}
 .shiftSegment{flex-grow:0;flex-shrink:0;display:grid;place-items:center;font-weight:800;font-size:var(--t-xs);overflow:hidden}
 .shiftSegment.a,.shiftLetter.a{background:var(--puzzle-green);color:#fff}
 .shiftSegment.b,.shiftLetter.b{background:var(--shift-b);color:var(--text)}
-.shiftTeam .shiftTime{font-weight:750;font-family:var(--numeric-font);color:var(--text);flex:1 0 100%;margin:0}
-.shiftLocalTime{font-size:var(--t-xs);color:var(--muted);flex:1 0 100%;font-variant-numeric:tabular-nums}
 .shiftSlot .slotStatus:empty{display:none}
 .noStop{font-size:var(--t-xs);color:var(--muted);margin-top:var(--s2)}
 .weeklyDisclosure .weeklySection{margin-top:var(--s2);border:0;padding:0}
@@ -457,9 +469,6 @@ html{scroll-padding-bottom:0}
  .facilitySummary{min-height:84px}
  .rosterSource button{flex-direction:column;gap:2px;font-size:var(--t-sm);padding:var(--s2)}
  .rosterPanel .rosterGrid{grid-template-columns:repeat(3,minmax(0,1fr))}
- .shiftTeam .shiftTime,.shiftLocalTime{flex:0 1 auto;font-size:var(--t-xs)}
- .shiftTeam .shiftTime{margin-left:auto}
- .shiftLocalTime{flex:1 0 100%;text-align:right}
 }
 @media(max-width:380px){
  .facilityGrid{grid-template-columns:repeat(2,minmax(0,1fr))}

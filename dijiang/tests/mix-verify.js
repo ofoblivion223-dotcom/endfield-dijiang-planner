@@ -7,15 +7,17 @@ const rooms=key=>[
  {id:'growth',key,loss:'lossGrowth',slots:3,weight:1.2},
  {id:'reception',key:'clue',loss:'lossReception',slots:2,weight:.6}
 ];
+// Generated with the unchanged pre-fix solver (main 0da467c), manually excluding Endministrator.
+const eligible=ROSTER.filter(S.isAssignable);
 const baseline={
- 'mineral/12':'b992ce682f524d907965f20f2e551788762d5743f87069f7c2cf388d27279bbb',
- 'mineral/auto':'ad1713a078eebde6a2ec0290146199d44d43dea31f2f3f0910674d318799f6c1',
- 'fungus/12':'21f1f8efe7912ad7aeed54230a2734f9a1403155094bd0b994357a3752f2a865',
- 'fungus/auto':'ca371422d888156fc19123483f614ca0ec705df59e9460a4395eb1f565f6ee81',
- 'plant/12':'bfb1510064282a76858c94c9fe0fbb36644687ec356697b2ecade803332ab46a',
- 'plant/auto':'2f31b804762303dd3ad79dd96ff8c49935fb2255e5782894965d565b41078e52'
+ 'mineral/12':'596f36394117a6d27955745bcca351af7a0fa6015d117668953df2ece92800d3',
+ 'mineral/auto':'e2fd55013422323c7e7f236db7161e843dd3b54b5bceedc2d45d76f37095f892',
+ 'fungus/12':'347f23e09944b083f4411549a19f8b5b4e3e7e49d78a7ef2b24651b6160e7533',
+ 'fungus/auto':'1d5020d55b7f9142387e7885805aac4d6cec7eef956b1ecc4f16b09eb63cf476',
+ 'plant/12':'ddc498643c3215598e346678b4f5bde9eb63a31adf3166bd4d96c4d30ac53df1',
+ 'plant/auto':'103a7613b7d906c76427ef3dff2d3ea95cd92282ee9122a130ffb83a891027f2'
 };
-const options=(rooms,operators=ROSTER.map(o=>({...o,stage:4})),split='auto')=>({operators,rooms,buffer:.02,split,starts:2,iterations:800});
+const options=(rooms,operators=eligible.map(o=>({...o,stage:4})),split='auto')=>({operators,rooms,buffer:.02,split,starts:2,iterations:800});
 const mixRooms=mix=>rooms('mix').map(r=>r.id==='growth'?{...r,mix}:r);
 function checkResult(r){
  const used=r.rooms.flatMap(room=>[...room.teamA,...room.teamB]).map(op=>op.id);
@@ -36,7 +38,7 @@ function checkResult(r){
  close(g.average,TYPES.reduce((s,k)=>s+g.typeAverages[k]*g.mix[k],0)/total);
  close(g.average,(g.t*g.a.speed+(24-g.t)*g.b.speed)/24);
 }
-// Entire original result is byte-identical for all six pre-change baseline cases, including assignment and score.
+// Entire result is byte-identical for the six eligible-roster pre-fix baseline cases, including assignment and score.
 for(const k of TYPES)for(const split of ['12','auto']){
  const o=options(rooms(k),undefined,split),single=S.optimize(o);
  assert.equal(crypto.createHash('sha256').update(JSON.stringify(single)).digest('hex'),baseline[k+'/'+split]);
@@ -70,8 +72,8 @@ for(const counts of [{mineral:1,fungus:1,plant:1},{mineral:7,fungus:1,plant:1},{
  const total=TYPES.reduce((s,k)=>s+counts[k],0);
  close(a.average,TYPES.reduce((s,k)=>s+fixed.typeAverages[k]*counts[k],0)/total);
 }
-for(const count of [1,5,10,16,36])for(const split of ['12','auto']){
- const input=options(mixRooms({mineral:4,fungus:3,plant:2}),ROSTER.slice(0,count).map(o=>({...o,stage:3})),split);
+for(const count of [1,5,10,16,35])for(const split of ['12','auto']){
+ const input=options(mixRooms({mineral:4,fungus:3,plant:2}),eligible.slice(0,count).map(o=>({...o,stage:3})),split);
  const before=JSON.stringify(input),r=S.optimize(input);checkResult(r);assert.equal(JSON.stringify(input),before);
  if(split==='12')for(const room of r.rooms)assert.equal(room.t,12);
 }
@@ -80,4 +82,4 @@ for(const bad of [null,{},[],{mineral:0,fungus:0,plant:0},{mineral:9,fungus:1,pl
  assert.throws(()=>S.evaluate(assignment,fixedRooms(bad),fixedOps),/培養室/);
 }
 const misplaced=rooms('mineral');misplaced[1].key='mix';misplaced[1].mix=mix;assert.throws(()=>S.optimize(options(misplaced)),/培養室/);
-console.log('PASS: exact six pre-change outputs; 12 pure mix equivalence cases; weighted category speeds and time, empty shifts, 10 integrated scenarios, invalid mix rejection.');
+console.log('PASS: exact six pre-fix outputs with eligible roster; 12 pure mix equivalence cases; weighted category speeds and time, empty shifts, 10 integrated scenarios, invalid mix rejection.');
