@@ -70,3 +70,18 @@
 
 /* Gear search is the primary combat/gear entry; no change to the shared tokens. */
 .portalToolFeatured{border-inline-start:4px solid var(--accent,#f7cd29)}
+
+/* Compact release information shared by TOP and update history. */
+.portalRelease{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:var(--s2) var(--s4);padding-top:var(--s3);margin-top:var(--s3);border-top:1px solid var(--line);font-size:var(--t-sm)}
+.portalRelease dl{display:flex;flex-wrap:wrap;gap:var(--s2) var(--s5);margin:0}
+.portalRelease dl>div{display:grid;gap:var(--s1)}
+.portalRelease dt{font-size:var(--t-xs);color:var(--muted)}
+.portalRelease dd{margin:0;font-family:var(--numeric-font);font-weight:750}
+.portalRelease a{min-height:44px;display:inline-flex;align-items:center;font-weight:700}
+.portalRecommendation{display:inline-block;margin-left:var(--s1);background:var(--accent);color:var(--accent-ink);font-weight:750;padding:1px var(--s2)}
+.portalToolAction{font-size:var(--t-sm);font-weight:700;margin-top:auto;padding-top:var(--s1);text-decoration:underline;text-underline-offset:2px}
+.portalToolFeatured .portalToolAction{color:var(--text)}
+.updateArticle{margin-top:var(--s4)}
+.updateArticle .portalRelease{margin:0 0 var(--s3);padding:0 0 var(--s3);border-top:0;border-bottom:1px solid var(--line)}
+.updateArticle .updateNote{font-size:var(--t-sm);color:var(--muted)}
+@media(max-width:440px){.portalRelease dl{gap:var(--s2) var(--s3)}.portalRelease dd{font-size:var(--t-sm)}.portalRelease a{min-height:44px}}

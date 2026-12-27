@@ -25,4 +25,4 @@ for(const p of ['index.html','dijiang/index.html','balloon/index.html','circuit/
  assert.match(s,/tokens\.css/);
 }
 console.log('PASS shared fonts and tokens linked on all pages');
-for(const test of ['dijiang/tests/verify.js','dijiang/tests/interaction.js','dijiang/tests/mix-verify.js','balloon/tests/verify.js','balloon/tests/ui-regression.js','circuit/tests/verify.js','circuit/tests/ui-input.js'])execFileSync(process.execPath,[resolve(root,test)],{stdio:'inherit'});
+for(const test of ['dijiang/tests/verify.js','dijiang/tests/interaction.js','dijiang/tests/mix-verify.js','dijiang/tests/schedule-view.js','balloon/tests/verify.js','balloon/tests/ui-regression.js','circuit/tests/verify.js','circuit/tests/ui-input.js'])execFileSync(process.execPath,[resolve(root,test)],{stdio:'inherit'});

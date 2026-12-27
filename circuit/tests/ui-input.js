@@ -48,3 +48,14 @@ e.pieceList.querySelector('[data-remove="0"]').click();assert.equal(f.active(),e
 e.reset.click();assert.equal(f.state().rows,5);assert.equal(f.state().board.every(x=>x===0),true);
 const empty=boot(null);empty.elements.example.click();assert.equal(empty.confirmations.length,0);assert.equal(empty.state().pieces.length,2);
 console.log("PASS: cancel replace/reset/shrink, confirm shrink, unchanged localStorage key, example, near-input validation, solver handoff/coordinates, deletion focus, reset and empty example.");
+
+// One click runs the existing fixture through the solver without persisting demo edits.
+const demo=boot(seed),de=demo.elements;demo.preset('l3');de.pieceQty.value='2';de.rotatePiece.checked=false;
+de.tryExample.click();assert.equal(demo.confirmations.length,0);assert.equal(de.answer.hidden,false);assert.match(de.answerStatus.textContent,/^表示例：/);
+assert.deepEqual(demo.state(),seed);
+de.board.querySelector('[data-i="1"]').click();assert.deepEqual(demo.state(),seed);assert.equal(de.answer.hidden,true);
+de.restoreExample.click();assert.deepEqual(demo.state(),seed);assert.equal(Number(de.rows.value),5);
+assert.equal(de.pieceQty.value,'2');assert.equal(de.rotatePiece.checked,false);
+assert.equal(de.pieceDesigner.querySelectorAll('[data-i]').filter(e=>e.attrs['aria-pressed']==='true').length,3);
+de.tryExample.click();de.restoreExampleResult.click();assert.equal(de.answer.hidden,true);assert.deepEqual(demo.state(),seed);
+console.log('PASS: one-click temporary demo with real result, uncommitted editor and saved inputs preserved.');
