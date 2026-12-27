@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://endfield-dijiang-planner.ofoblivion223.workers.dev/sitemap.xml

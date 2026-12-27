@@ -441,7 +441,7 @@ index c5d5e91..f2db9c1 100644
          {/* Inline, so the app's colours paint it whatever the system theme is. */}
          <span className="site__logo" aria-hidden="true" dangerouslySetInnerHTML={{ __html: LOGO }} />
 -        <span className="site__name">Andre&rsquo;s Bench</span>
-+        <span className="site__name">詳細DPS計算機</span>
++        <h1 className="site__name">詳細DPS計算機</h1>
          <span className="site__alpha" title={t.site.alphaTitle}>
            {t.site.alpha}
          </span>
