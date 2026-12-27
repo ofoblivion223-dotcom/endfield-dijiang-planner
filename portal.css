@@ -85,3 +85,23 @@
 .updateArticle .portalRelease{margin:0 0 var(--s3);padding:0 0 var(--s3);border-top:0;border-bottom:1px solid var(--line)}
 .updateArticle .updateNote{font-size:var(--t-sm);color:var(--muted)}
 @media(max-width:440px){.portalRelease dl{gap:var(--s2) var(--s3)}.portalRelease dd{font-size:var(--t-sm)}.portalRelease a{min-height:44px}}
+
+/* P1 onboarding: one compact entry on TOP rather than another tool card. */
+.portalStartLink{display:inline-flex;align-items:center;min-height:44px;margin-top:var(--s2);font-size:var(--t-sm);font-weight:750;text-underline-offset:3px}
+.beginnerArticle{margin-top:var(--s4)}
+.beginnerSteps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s3)}
+.beginnerSteps>div{min-width:0;border:1px solid var(--line);padding:var(--s3)}
+.beginnerSteps h3{font-size:var(--t-base);line-height:1.5}
+.beginnerSteps p{font-size:var(--t-sm);margin-top:var(--s1);line-height:1.7}
+.beginnerArticle .beginnerNote{font-size:var(--t-sm);color:var(--muted);margin-top:var(--s3)}
+.beginnerVideo{display:inline-flex;align-items:center;min-height:44px;font-weight:700;font-size:var(--t-sm)}
+.beginnerChoices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s2)}
+.beginnerChoices>a{display:grid;gap:var(--s1);align-content:start;background:var(--panel);border:1px solid var(--line);padding:var(--s3);min-width:0;color:var(--text);text-decoration:none}
+.beginnerChoices>a:hover{background:var(--surface);border-color:var(--control-line)}
+.beginnerChoices>a:hover strong{text-decoration:underline}
+.beginnerChoices strong{font-size:var(--t-base);line-height:1.5}
+.beginnerChoices small{font-size:var(--t-sm);font-weight:700;color:var(--muted)}
+.beginnerChoices span{font-size:var(--t-sm);text-decoration:underline;text-underline-offset:3px}
+.beginnerMovieLinks{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:var(--s2)}
+.beginnerMovieLinks a{display:inline-flex;align-items:center;min-height:44px;font-size:var(--t-sm);font-weight:650}
+@media(max-width:600px){.beginnerSteps,.beginnerChoices{grid-template-columns:minmax(0,1fr)}.beginnerSteps{gap:var(--s2)}}

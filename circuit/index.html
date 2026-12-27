@@ -5,6 +5,7 @@
 <title>源石回路の修理 解答ツール | エンドフィールド攻略ツール</title>
 <meta name="description" content="源石回路の盤面、ピース、行列の色数を入力して解答を計算します。">
 <script src="../theme.js"></script><link rel="stylesheet" href="../assets/fonts/noto-sans-jp/font.css"><link rel="stylesheet" href="../assets/fonts/ibm-plex-mono/font.css"><link rel="stylesheet" href="../tokens.css"><link rel="stylesheet" href="../shell.css"><link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="../tool-guide.css">
 </head>
 <body>
 <header class="siteHeader"><div class="shellHeader portalHeader">
@@ -48,7 +49,9 @@
 </section></div>
 <section class="circuitPanel solvePanel" id="checkPanel"><div class="panelHeading"><div><h2>4. 解答を計算</h2><p>色ごとに行合計・列合計・固定＋ピースの数が一致していることを確認し、画面下の「答えを計算する」を押します。</p></div></div><div class="tableWrap"><table id="summaryTable" aria-label="色ごとの数の検算"></table></div></section>
 <section class="circuitPanel answerPanel" id="answer" aria-labelledby="answerHeading" hidden><div class="panelHeading"><div><h2 id="answerHeading" tabindex="-1">解答</h2><p id="answerStatus" role="status"></p></div><div class="smallActions answerActions"><button type="button" id="restoreExampleResult" hidden>元の入力に戻る</button><button type="button" id="copy">配置をコピー</button></div></div><div class="answerBody"><div class="gridScroll"><div id="answerBoard" class="circuitBoard" aria-hidden="true"></div></div><div><h3>ピースの配置</h3><p class="help">P1、P2…は登録したピースの番号です。盤面の色・形・位置を一覧と照合し、表示された向きのまま配置してください。回転角は入力した形から時計回りです。</p><div id="placementList" class="pieceList"></div><details class="coordinateDetails"><summary>座標ごとの解答（テキスト）</summary><ul id="answerCoordinates"></ul></details><p id="copyStatus" class="help" role="status"></p></div></div></section>
-<section class="circuitPanel rules" id="methods"><h2>計算の根拠・注意点</h2><p>すべてのピースを障害物・固定ブロックに重ならないよう配置し、各行・列の色の合計を一致させます。ピースの回転は可、反転は含めません。探索の制限は12秒。未発見と解なしは区別します。</p><p>参考：<a href="https://github.com/SihenZhang/ak-endfield-puzzle" target="_blank" rel="noopener">ak-endfield-puzzle（MIT）</a>、<a href="https://github.com/SihenZhang/ak-endfield-puzzle-api" target="_blank" rel="noopener">公開APIのデータモデル</a>、<a href="https://gamewith.jp/akendfield/545862" target="_blank" rel="noopener">Deltaロボットの修理ルール</a>。本ページは独立したブラウザ内求解器です。スクショ自動認識は未対応、実機未照合。</p></section>
+<section class="circuitPanel rules" id="methods"><h2>計算の根拠・注意点</h2>
+<details id="tool-guide" class="toolGuide"><summary>解説・結果の読み方</summary><dl><div><dt>何を計算する？</dt><dd>入力された回路ピースを、盤面の障害物や固定ブロックを避けながら行・列の色数に合うよう並べます。</dd></div><div><dt>前提</dt><dd>ピースの回転は可能ですが反転は含めません。行列に必要な色数と、固定分を含む全ピースの数を使います。</dd></div><div><dt>結果の読み方</dt><dd>検算で色数を確認し、解答のピース番号・位置・向きをゲーム画面と照らし合わせます。</dd></div><div><dt>注意点</dt><dd>12秒の探索制限があり、未発見と解なしは別です。スクリーンショットの自動認識は未対応で、実機未照合です。</dd></div></dl><nav class="guideLinks" aria-label="解説の関連リンク"><a href="../videos/">攻略動画一覧を見る</a><a href="#methods">計算の根拠・参照資料</a></nav></details>
+<p>すべてのピースを障害物・固定ブロックに重ならないよう配置し、各行・列の色の合計を一致させます。ピースの回転は可、反転は含めません。探索の制限は12秒。未発見と解なしは区別します。</p><p>参考：<a href="https://github.com/SihenZhang/ak-endfield-puzzle" target="_blank" rel="noopener">ak-endfield-puzzle（MIT）</a>、<a href="https://github.com/SihenZhang/ak-endfield-puzzle-api" target="_blank" rel="noopener">公開APIのデータモデル</a>、<a href="https://gamewith.jp/akendfield/545862" target="_blank" rel="noopener">Deltaロボットの修理ルール</a>。本ページは独立したブラウザ内求解器です。スクショ自動認識は未対応、実機未照合。</p></section>
 </main><footer class="siteFooter portalFooter">
 <div class="footerBrand"><a class="siteHomeLink" href="../"><strong>エンドフィールド攻略ツール</strong></a><p>アークナイツ：エンドフィールドの非公式ファンサイトです。</p><p>ゲーム素材の権利は各権利者に帰属します。</p></div>
 <div><h2>コンテンツ</h2><nav aria-label="フッター コンテンツ"><a href="../">ツール一覧</a><a href="../videos/">攻略・検証動画</a></nav></div>

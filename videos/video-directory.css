@@ -33,3 +33,12 @@
 @media(max-width:1050px){.videoGrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:720px){.videoGrid,.homeVideoPreview{grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s2)}.videoChannel{align-self:flex-start}.videoTitle{align-items:flex-start;flex-direction:column;gap:var(--s2)}.videoFilters{padding:var(--s3)}.videoCardCopy{padding:var(--s2)}.videoCardTitle{font-size:var(--t-sm)}}
 @media(max-width:390px){.videoCategories button{padding:var(--s1) var(--s2);font-size:var(--t-xs)}.videoGrid,.homeVideoPreview{grid-template-columns:1fr}.videoCard{display:grid;grid-template-columns:42% minmax(0,1fr);align-items:start}.videoThumb{width:100%}.videoCardCopy{align-self:stretch;gap:var(--s1)}.videoDuration{bottom:4px;right:4px}.hub .siteHeaderActions,.videoPage .siteHeaderActions{gap:6px}.hub .siteIdentity strong,.videoPage .siteIdentity strong{font-size:12px}}
+
+/* A small optional area for tool links; video content itself stays unchanged. */
+.videoToolLinks{margin-top:var(--s3);border:1px solid var(--line);background:var(--panel);padding:0 var(--s3)}
+.videoToolLinks summary{min-height:44px;padding:10px 0;font-weight:700;font-size:var(--t-sm);cursor:pointer}
+.videoToolLinks p{font-size:var(--t-sm);color:var(--muted)}
+.videoToolLinks ul{list-style:none;padding:0;margin:var(--s1) 0 var(--s3);display:grid;gap:var(--s2)}
+.videoToolLinks li{display:grid;gap:2px;border-top:1px solid var(--line);padding-top:var(--s2)}
+.videoToolLinks li a{min-height:44px;display:flex;align-items:center;font-weight:700;font-size:var(--t-sm)}
+.videoToolLinks li span{font-family:var(--numeric-font);font-size:var(--t-xs);color:var(--muted);overflow-wrap:anywhere;user-select:all}
