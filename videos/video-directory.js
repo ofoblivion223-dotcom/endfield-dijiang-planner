@@ -7,7 +7,8 @@
   return videos.filter(v=>(category==='all'||v.categories.includes(category))&&words.every(word=>norm([v.title,...v.categories.map(c=>TYPES[c]),v.version?'Ver'+v.version:''].join(' ')).includes(word)));
  }
  function count(videos,category){return category==='all'?videos.length:videos.filter(v=>v.categories.includes(category)).length}
- if(typeof module!=='undefined')module.exports={TYPES,search,count};
+ function initialCategory(queryString){const key=new URLSearchParams(queryString).get('category');return Object.prototype.hasOwnProperty.call(TYPES,key)?key:'all'}
+ if(typeof module!=='undefined')module.exports={TYPES,search,count,initialCategory};
  if(typeof document==='undefined')return;
  function el(name,text,cls){const x=document.createElement(name);if(text!==undefined)x.textContent=text;if(cls)x.className=cls;return x}
  function card(v,prefix=''){
@@ -28,7 +29,8 @@
  const grid=document.getElementById('videoGrid');if(!grid)return;
  const input=document.getElementById('videoSearch'),categories=document.getElementById('videoCategories'),label=document.getElementById('videoCount'),empty=document.getElementById('videoEmpty'),updated=document.getElementById('videoUpdated');
  if(!items.length){label.textContent='動画一覧を読み込めませんでした。';updated.append(el('span','YouTubeチャンネルから動画をご確認ください。'));return}
- let category='all';
+ const requested=initialCategory(global.location?.search||'');
+ let category=count(items,requested)?requested:'all';
  const buttons=[];
  for(const [key,name] of Object.entries(TYPES)){
   const n=count(items,key);if(!n&&key!=='all')continue;
