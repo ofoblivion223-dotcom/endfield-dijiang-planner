@@ -530,7 +530,10 @@ function render(z,p){
  const incomplete=z.rooms.some(r=>!r.teamA.length||!r.teamB.length);
  if(incomplete)host.append(el('p','一部の班が無人です。自動交替は成立しません。船室の使用有無や所持人数を見直してください。','warning'));
  const roomsGrid=el('div',undefined,'roomsGrid shiftBoard');
- for(const r of z.rooms){
+ // Order only the visible result cards; keep the solver, saved settings and exports in their original order.
+ const resultOrder=new Map(['control','reception','mfg1','mfg2','growth'].map((id,i)=>[id,i]));
+ const displayedRooms=z.rooms.slice().sort((a,b)=>(resultOrder.get(a.id)??resultOrder.size)-(resultOrder.get(b.id)??resultOrder.size));
+ for(const r of displayedRooms){
   const room=el('article',undefined,'room');room.id='room-'+r.id;
   const head=el('div',undefined,'roomHead'),roomLabel=el('div');
   roomLabel.append(el('h3',r.label));if(r.id!=='control'){
