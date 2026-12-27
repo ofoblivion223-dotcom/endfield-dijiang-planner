@@ -323,7 +323,7 @@ function buildFacilities(){
  }
 }
 // Presets apply the selected production targets, not merely hidden weights.
-const goals=[['balance','バランス',[]],['exp','キャラ経験値',CATEGORY_MATERIALS.exp],['weapon','武器経験値',CATEGORY_MATERIALS.weapon],['fungus','菌類',CATEGORY_MATERIALS.fungus],['plant','晶植',CATEGORY_MATERIALS.plant],['mineral','鉱物',CATEGORY_MATERIALS.mineral],['reception','手がかり',[]]];
+const goals=[['balance','バランス',[]],['exp','キャラ経験値',CATEGORY_MATERIALS.exp],['weapon','武器経験値',CATEGORY_MATERIALS.weapon],['fungus','菌類',CATEGORY_MATERIALS.fungus],['plant','晶植',CATEGORY_MATERIALS.plant],['mineral','鉱物',CATEGORY_MATERIALS.mineral]];
 function facilitySummary(r){
  const summary=$('facility-summary-'+r.id);if(!summary)return;
  const label=el('span',undefined,'facilitySummaryLabel');
@@ -340,12 +340,13 @@ function refreshFacilitySummaries(){
 }
 function refreshGoalButtons(){
  if(state.goalMode==='custom')$('goalPresetStatus').textContent='個別に設定した生産目標を使用します。';
+ else if(state.goalMode==='reception')$('goalPresetStatus').textContent='保存済みの応接室優先設定を使用しています。船室カードから変更できます。';
  for(const b of $('goalChoices').querySelectorAll('button'))b.setAttribute('aria-pressed',String(b.dataset.goal===state.goalMode));
 }
-if(![...goals.map(g=>g[0]),'growth','custom'].includes(state.goalMode))state.goalMode=state.rooms.filter(r=>r.id!=='control').every(r=>r.weight===1)&&state.rooms.filter(isManufacturing).every(r=>r.key===(r.id==='mfg1'?'exp':'weapon'))?'balance':'custom';
+if(![...goals.map(g=>g[0]),'growth','custom','reception'].includes(state.goalMode))state.goalMode=state.rooms.filter(r=>r.id!=='control').every(r=>r.weight===1)&&state.rooms.filter(isManufacturing).every(r=>r.key===(r.id==='mfg1'?'exp':'weapon'))?'balance':'custom';
 for(const [key,label,names] of goals){
  const b=el('button',undefined,'goalChoice');b.type='button';b.dataset.goal=key;
- if(names.length)b.append(materialIcons(names));else b.append(el('span',key==='balance'?'＝':'手','goalSymbol'));
+ if(names.length)b.append(materialIcons(names));else b.append(el('span','＝','goalSymbol'));
  b.append(el('span',label));b.onclick=()=>applyGoal(key);$('goalChoices').append(b);
 }
 function applyGoal(mode){

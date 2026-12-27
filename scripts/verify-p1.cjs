@@ -1,4 +1,4 @@
-/* Browser acceptance checks for P1 #7–9. Run against local static preview only. */
+/* Browser acceptance checks for P1 #7–9, revised by #12 (TOP-only video navigation). Run against local static preview only. */
 const fs=require('node:fs'), path=require('node:path'), assert=require('node:assert/strict');
 const {chromium}=require('playwright');
 const base=(process.env.BASE_URL||'http://127.0.0.1:8077/').replace(/\/?$/,'/');
@@ -81,12 +81,21 @@ async function example(p,key,tag){
   await layout(p,width,'beginner');assert.equal(await p.locator('.beginnerChoices>a').count(),6);
   for(const name of tools)assert.equal(await p.locator('.beginnerChoices>a[href="../'+name+'/"]').count(),1);
   await screenshot(p,'beginner-'+tag);await scan(p,'guide '+tag);await gather(p);
-  await p.locator('.beginnerVideo').click();assert.equal(p.url(),base+'videos/?category=growth');
+  assert.equal(await p.locator('a[href*="../videos/"]').count(),0);
+  await p.locator('.infoBreadcrumb a').click();assert.equal(p.url(),base);
+  await p.locator('.railCreator .railVideoLink').click();assert.equal(p.url(),base+'videos/');
+  assert.equal(await p.locator('#videoGrid .videoCard').count(),catalog.videos.length);
+  await p.locator('#videoCategories button').filter({hasText:'育成・装備'}).click();
+  assert.equal(await p.locator('#videoGrid .videoCard').count(),catalog.videos.filter(v=>v.categories.includes('growth')).length);
+  assert((await p.locator('#videoCategories button[aria-pressed=true]').innerText()).includes('育成・装備'));
+  const shown=await p.locator('#videoGrid .videoCard').evaluateAll(a=>a.map(e=>new URL(e.href).searchParams.get('v')));
+  assert(shown.every(id=>catalog.videos.some(v=>v.id===id&&v.categories.includes('growth'))));
+  await p.goto(base+'videos/?category=growth');
   assert.equal(await p.locator('#videoGrid .videoCard').count(),catalog.videos.filter(v=>v.categories.includes('growth')).length);
   assert((await p.locator('#videoCategories button[aria-pressed=true]').innerText()).includes('育成・装備'));
   await p.locator('.videoToolLinks summary').click();assert.equal(await p.locator('.videoToolLinks li').count(),6);
   await layout(p,width,'videos');await screenshot(p,'video-links-'+tag);await scan(p,'videos '+tag);await gather(p);
-  record(tag+' TOP→初心者・復帰ガイド→育成動画／公開URL表示');
+  record(tag+' TOP→初心者・復帰ガイド／TOP左下→動画一覧→育成動画／公開URL表示');
   for(const key of tools){
    await p.goto(base+key+'/');await ready(p,key);await layout(p,width,key);assert.equal(await p.evaluate(()=>document.documentElement.dataset.theme),mode);
    const g=p.locator('#tool-guide');assert.equal(await g.count(),1);assert.equal(await g.evaluate(el=>el.open),false);
@@ -95,14 +104,13 @@ async function example(p,key,tag){
    await layout(p,width,key+' explanation');
    await g.locator('summary').scrollIntoViewIfNeeded();await screenshot(p,key+'-guide-'+tag);
    await scan(p,key+' explanation '+tag);await gather(p);
+   assert.equal(await g.locator('a[href*="videos/"]').count(),0);
    const target=await g.locator('.guideLinks a').first().getAttribute('href');
+   assert(target&&target!=='../videos/','根拠リンクを維持');
    await g.locator('.guideLinks a').first().click();assert.equal(p.url(),new URL(target,base+key+'/').href);
-   const cat=new URL(p.url()).searchParams.get('category');assert.equal(await p.locator('#videoGrid .videoCard').count(),catalog.videos.filter(v=>!cat||v.categories.includes(cat)).length);
-   const shown=await p.locator('#videoGrid .videoCard').evaluateAll(a=>a.map(e=>new URL(e.href).searchParams.get('v')));
-   assert(shown.every(id=>catalog.videos.some(v=>v.id===id&&(!cat||v.categories.includes(cat)))));
    await p.goto(base+key+'/');await ready(p,key);
    const msg=await example(p,key,tag);await layout(p,width,key+' example');
-   record(tag+' '+key,{guide:true,videoCategory:cat||'all',example:msg});
+   record(tag+' '+key,{guide:true,sourceLink:target,noVideoLink:true,example:msg});
   }
   assert.deepEqual(errors,[]);assert.deepEqual(http,[]);await ctx.close();
  }

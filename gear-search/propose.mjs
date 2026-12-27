@@ -4,6 +4,7 @@ import {compareHits,evaluateHits} from '../dps-compare/hit-compare.mjs';
 import {reviewedScenario} from '../dps-compare/evaluate-builds.mjs';
 import {performanceSnapshot} from '../dps-compare/performance-snapshot.mjs';
 import {createSearchCache,searchKey,SEARCH_CACHE_VERSION} from './search-cache.mjs';
+import {gearLoadout,gearComparison} from './loadout-view.mjs';
 
 const $=id=>document.getElementById(id);
 const node=(tag,text,cls)=>{const n=document.createElement(tag);if(text!=null)n.textContent=text;if(cls)n.className=cls;return n};
@@ -33,14 +34,14 @@ export function install({bundle,releaseId,ops,visual,gearJP,weaponJP,setJP,skill
  const nav=$('show-forward').parentNode;
  const start=button('おすすめ装備',()=>tab('plan'));
  start.id='show-plan';start.setAttribute('aria-controls','plan');nav.prepend(start);
- const section=node('section');section.id='plan';$('forward-view').before(section);
- section.innerHTML=`<div class="panel p-query" id="p-query"><h2>キャラに合うおすすめ装備</h2>
+ const section=node('section');section.id='plan';section.className='workflow-workspace';$('forward-view').before(section);
+ section.innerHTML=`<div class="panel p-query workflow-input" id="p-query"><h2>キャラに合うおすすめ装備</h2>
  <div class="p-input"><div id="face" aria-hidden="true"></div><label>キャラクターを変更<select id="pick-op"></select></label><label>武器を変更<select id="pick-w"></select></label></div>
  <p id="p-hint" class="subtle"></p>
  <div class="action-row"><button class="primary" id="p-go">おすすめ装備を探す</button><button type="button" class="secondary" id="p-example" aria-label="例を試す（ミンホ）">例を試す</button><button class="secondary" id="p-stop" hidden>中止</button></div>
  <progress hidden id="p-progress" aria-label="装備探索の進捗"></progress><div role="status" id="p-status" aria-live="polite"></div>
  <details><summary>育成・敵の条件を見る</summary><p>単体・Lv90・昇進Ⅳ・スキル最大・能力ノード全開放。武器Lv90・突破4・基質663、双方潜在0。金装備・最大精錬、所持数不問。敵防御140・耐性倍率1・ブレイクなし。</p></details></div>
- <div id="p-result"></div><section class="panel" id="p-comparison" hidden tabindex="-1" aria-labelledby="p-compare-title"></section>`;
+ <div class="workflow-output" id="p-results-area"><div class="panel workflow-placeholder" id="plan-placeholder"><h2>おすすめ装備</h2><p>キャラと武器を選んで「おすすめ装備を探す」を押すと、使い方に合う装備候補を比較できます。</p></div><div id="p-result"></div></div><section class="panel" id="p-comparison" hidden tabindex="-1" aria-labelledby="p-compare-title"></section>`;
  const op=$('pick-op'),weapon=$('pick-w'),go=$('p-go'),example=$('p-example'),stop=$('p-stop'),msg=$('p-status'),bar=$('p-progress'),out=$('p-result'),comparison=$('p-comparison'),query=$('p-query');
  let worker=null,activeRequest=null,requestSeq=0,slowTimer=null,delayed=false,releaseInvalid=false,activeTab='plan',state=null,viewIndex=0,order='balance',comparisonOpen=false,returnFocus=null,refreshCards=false,exampleMode=false;
  const opened=new Map();
@@ -58,7 +59,7 @@ export function install({bundle,releaseId,ops,visual,gearJP,weaponJP,setJP,skill
   op.disabled=true;weapon.disabled=true;
  }
  function closeComparison(restore=true){
-  comparisonOpen=false;comparison.hidden=true;comparison.replaceChildren();out.hidden=false;query.hidden=false;
+  comparisonOpen=false;comparison.hidden=true;comparison.replaceChildren();out.hidden=false;query.hidden=false;$('p-results-area').hidden=false;
   if(restore&&refreshCards&&state){const id=returnFocus?.dataset.gear;const parent=returnFocus?.closest('.p-set')?.dataset.set;drawView();const root=parent?[...out.querySelectorAll('.p-set')].find(x=>x.dataset.set===parent):out.querySelector('.p-picks');returnFocus=[...(root?.querySelectorAll('.p-use')??[])].find(x=>x.dataset.gear===id);refreshCards=false;}
   if(restore&&returnFocus?.isConnected){returnFocus.focus({preventScroll:true});returnFocus.scrollIntoView({block:'center'})}
   returnFocus=null;
@@ -87,6 +88,8 @@ export function install({bundle,releaseId,ops,visual,gearJP,weaponJP,setJP,skill
   $('forward-view').hidden=which!=='forward';$('reverse-panel').hidden=which!=='reverse';
   const imports=$('import-options');if(imports)imports.hidden=which!=='forward';
   for(const id of ['forward','reverse'])$('show-'+id).setAttribute('aria-pressed',String(which===id));
+  $('workflow-help-title').textContent=({plan:'おすすめ装備の探し方',forward:'装備の更新方法',reverse:'新装備を調べる方法'})[which];
+  $('workflow-help').textContent=({plan:'キャラと武器を選んで検索。火力・チャージ・支援など用途別の構成と、現装備との差を見られます。',forward:'キャラと今の武器・装備を確認し、更新候補を検索。どの部位を替えると何が伸び、何が下がるかが分かります。',reverse:'新しい装備をひとつ選んで検索。各キャラの登録済みテンプレ装備との比較で、交換候補を見つけられます。'})[which];
   document.querySelector('.tool-intro .intro').textContent=({plan:'キャラを選んで、使い方に合う4部位を見つけましょう。',forward:'今の装備を入れ替えたときに伸びる技と、失う効果を比べます。',reverse:'装備を1つ選ぶと、交換候補をキャラ別に確認できます。'})[which];
   if(!show&&activeRequest)finish('画面を切り替えたため探索を中止しました。',true);
   else if(!show&&worker){worker.terminate();worker=null;} // keep only bounded result cache
@@ -122,15 +125,7 @@ export function install({bundle,releaseId,ops,visual,gearJP,weaponJP,setJP,skill
   return element+'ダメージ '+bonus(c.amount).replace('.00%','%')+(a.duration?'（'+a.duration+'秒）':'');
  }
  const setTitle=e=>e.set?setJP(e.set):'セット未成立';
- function loadout(e){
-  const clothes=node('div',null,'p-clothes');
-  for(const i of [1,0,2,3]){
-   const g=e.gear[i],key=g?.key,row=node('div'),t=node('span');
-   t.append(node('small',slotNames[i]),node('strong',key?gearJP(key):'未装備'),node('small',g?'精錬 +'+g.tier:''));
-   row.append(visual('gear',key,'装備'),t);clothes.append(row);
-  }
-  return clothes;
- }
+ function loadout(e){return gearLoadout({visual,gearJP,gear:e.gear})}
  function rowRate(r){
   if(r.comparisonKind==='total')return pct(r.percent);
   if(r.comparisonKind==='ratio-only')return pct(r.ratioProof?.percent)+'（率のみ）';
@@ -244,17 +239,11 @@ export function install({bundle,releaseId,ops,visual,gearJP,weaponJP,setJP,skill
     warning.append(button('発動前の結果へ戻る',()=>{closeComparison(false);const i=state.views.findIndex(v=>v.phase==='off'&&v.stance===e.stance);if(i>=0){viewIndex=i;drawView();out.scrollIntoView({block:'start'})}}));
     comparison.append(warning);
    }
-   const unchanged=node('div',null,'p-diff');
-   const changed=node('div',null,'p-diff');
-   for(const i of [1,0,2,3]){
-    const a=A.builds[k].gear[i],b=B.builds[k].gear[i],same=JSON.stringify(a)===JSON.stringify(b);
-    const row=node('div',null,'p-change-row');row.append(node('small',slotNames[i]+(same?'（変更なし）':'')));
-    const gearPair=node('div',null,'p-gear-pair');
-    const col=(g,cls)=>{const c=node('div',null,cls);c.append(visual('gear',g?.key,'装備'),node('strong',g?gearJP(g.key)+' +'+g.tier:'未装備'));return c};
-    gearPair.append(col(a,'p-left'),node('span','→','p-arrow'),col(b,'p-right'));row.append(gearPair);(same?unchanged:changed).append(row);
-   }
-   const count=changed.childElementCount;
-   comparison.append(node('h3',count?'交換する装備　'+count+'部位':'4部位とも同じ装備です'),changed);
+   const AGear=A.builds[k].gear,BGear=B.builds[k].gear;
+   const changedSlots=[0,1,2,3].filter(i=>JSON.stringify(AGear[i])!==JSON.stringify(BGear[i]));
+   comparison.append(node('h3',changedSlots.length?'交換する装備　'+changedSlots.length+'部位':'4部位とも同じ装備です'));
+   if(changedSlots.length)comparison.append(node('p',changedSlots.map(i=>slotNames[i]+'：'+(BGear[i]?gearJP(BGear[i].key):'未装備')).join(' ／ '),'preview-exchange-summary'));
+   const gearCards=gearComparison({visual,gearJP,A:AGear,B:BGear,left:'現在 A',right:'おすすめ候補 B',changedSlots});
    const sa=perf.A.sets.filter(x=>x.active),sb=perf.B.sets.filter(x=>x.active);
    const before=sa.map(x=>setJP(x.name)).join('・')||'未成立',after=sb.map(x=>setJP(x.name)).join('・')||'未成立';
    const setInfo=node('p',before===after?(before==='未成立'?'どちらもセット未成立':before+'のセットを維持'):'セット変更　'+before+' → '+after,'p-kept');
@@ -273,10 +262,7 @@ export function install({bundle,releaseId,ops,visual,gearJP,weaponJP,setJP,skill
     if(known&&q.delta===0&&label==='回復効率')assumptions.append(node('p',label+'加算 '+bonus(q.a)+' → '+bonus(q.b)));
     else addLine(label+'加算　'+(aActivationHeld?'保留':bonus(q?.a))+' → '+bonus(q?.b),known?points(q.b-q.a):'保留',known?q.delta>0?'good':q.delta<0?'bad':'':'');
    }
-   comparison.append(node('h3','性能の変化'),impact,setInfo);
-   if(unchanged.childElementCount){
-    const more=node('details');more.append(node('summary','変更しない装備を見る（'+unchanged.childElementCount+'部位）'),unchanged);comparison.append(more)
-   }
+   comparison.append(node('h3','性能の変化'),impact,gearCards,setInfo);
    comparison.append(assumptions);
    if(charges?.status!=='known'||heals?.status!=='known'){const detail=node('details');detail.append(node('summary','効率の保留理由'));for(const q of [charges,heals])if(q?.status!=='known')detail.append(node('p',q?.reason??'根拠がありません'));comparison.append(detail)}
    const numbers=node('details');numbers.append(node('summary','技別ダメージの詳細と保留理由（実機未照合）'));comparison.append(numbers);
@@ -307,7 +293,7 @@ export function install({bundle,releaseId,ops,visual,gearJP,weaponJP,setJP,skill
    const originalWithGear=structuredClone(actual);originalWithGear.gear=structuredClone(B.builds[k].gear);
    if(!validateBuild(bundle,k,originalWithGear)){save.disabled=true;saveStatus.textContent='現装備の育成段階では候補Bを装備できません。'}
    action.append(save,button('現装備の更新へ',()=>{$('show-forward').click();if(activeTab!=='forward')return;nav.scrollIntoView({block:'start'})}));comparison.append(action,saveStatus,node('small','保存ボタンを押すまでは候補を選んでも現装備を変更しません。'));
-   returnFocus=triggerButton;comparisonOpen=true;out.hidden=true;query.hidden=true;comparison.hidden=false;
+   returnFocus=triggerButton;comparisonOpen=true;out.hidden=true;query.hidden=true;$("p-results-area").hidden=true;comparison.hidden=false;
    comparison.focus({preventScroll:true});comparison.scrollIntoView({block:'start'});
   }catch(err){triggerButton.parentElement.querySelector('.p-error')?.remove();const status=node('p','比較できませんでした。'+err.message,'bad p-error');status.setAttribute('role','alert');triggerButton.after(status);}
  }
