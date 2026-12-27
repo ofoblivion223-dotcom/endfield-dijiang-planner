@@ -26,6 +26,14 @@
   }
   return out.sort((a,b)=>a.start-b.start);
  }
- const api={norm,clock,timing,shifts,segments};
+ // Start markers are the two actual in-game boundary positions, not a new schedule.
+ // Close marks use separate label rows so the time remains legible on narrow cards.
+ function boundaryMarkers(ordered){
+  const starts=ordered.map(s=>({hour:norm(s.gameStart),label:s.label})).sort((a,b)=>a.hour-b.hour);
+  const gap=starts[1].hour-starts[0].hour,nearEdge=starts[0].hour<=2||starts[1].hour>=22;
+  const stagger=gap<=4||(nearEdge&&gap<=6);
+  return starts.map((s,i)=>({...s,text:clock(s.hour),secondRow:stagger&&i===1,anchor:s.hour<=2?'left':s.hour>=22?'right':'center'}));
+ }
+ const api={norm,clock,timing,shifts,segments,boundaryMarkers};
  if(typeof module!=='undefined')module.exports=api;else global.DijiangShiftView=api;
 })(typeof self==='undefined'?globalThis:self);

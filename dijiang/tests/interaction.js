@@ -23,7 +23,12 @@ const get=id=>ids.get(id);
 get('rarityFilter').value='all';get('bulk').value='3';
 get('progress').append(new Node('i'));
 const dataKey='azuki_dijiang_v17_1';
-const seed={selected:{[ROSTER[0].id]:2,[ROSTER[1].id]:4},defaultStage:3};
+const high=ROSTER.find(o=>o.id==='Ember'),low=ROSTER.find(o=>o.id==='Perlica'),another=ROSTER.find(o=>o.id==='Chen Qianyu');
+const expectedSelected={[high.id]:2,[low.id]:4};
+const seed={selected:{...expectedSelected,Endministrator:4,'custom-manager-en':3,'custom-manager-jp':2},customOperators:[
+ {id:'custom-manager-en',name:'Endministrator',rarity:6,skills:[]},
+ {id:'custom-manager-jp',name:'管理人',rarity:6,skills:[]}
+],defaultStage:3};
 const storage=new Map([[dataKey,JSON.stringify(seed)]]);
 const workers=[];
 class Worker {
@@ -37,21 +42,27 @@ vm.runInContext(fs.readFileSync(path.join(__dirname,'../../dijiang/app.js'),'utf
 const state=()=>JSON.parse(storage.get(dataKey)),select=(id,val)=>{get(id).value=String(val);get(id).onchange()};
 const op=id=>get('op-'+id.replaceAll(' ','_'));
 assert.equal(get('defaultStage').value,3);
+assert.equal(get('ownedSummary').textContent,'2人');
+assert.equal(get('count').textContent,'2 / 35');
+assert.equal(op('Endministrator'),undefined);
+assert.deepEqual(state().selected,expectedSelected);
+assert.deepEqual(state().customOperators,[]);
 assert.match(get('rosterRequirement').textContent,/10人.*30人/);
 select('defaultStage',4);
-assert.deepEqual(state().selected,seed.selected);
+assert.deepEqual(state().selected,expectedSelected);
 assert.equal(state().defaultStage,4);
-op(ROSTER[2].id).click();
-assert.equal(state().selected[ROSTER[2].id],4);
+op(another.id).click();
+assert.equal(state().selected[another.id],4);
 const moderate={...state().selected};
 get('all').click();
-assert.equal(Object.keys(state().selected).length,36);
-assert.equal(state().selected[ROSTER[0].id],2);
+assert.equal(Object.keys(state().selected).length,35);
+assert.ok(!Object.hasOwn(state().selected,'Endministrator'));
+assert.equal(state().selected[high.id],2);
 get('undoRoster').click();
 assert.deepEqual(state().selected,moderate);
 get('lower').click();
-assert.ok(!Object.hasOwn(state().selected,ROSTER[0].id));
-assert.equal(state().selected[ROSTER[1].id],4);
+assert.ok(!Object.hasOwn(state().selected,high.id));
+assert.equal(state().selected[low.id],4);
 get('undoRoster').click();
 assert.deepEqual(state().selected,moderate);
 get('bulk').value='1';get('applyBulk').click();
@@ -112,10 +123,11 @@ const screenText=node=>node.textContent+' '+node.children.map(screenText).join('
 assert.match(screenText(get('result')),/素材別の培養効率/);
 assert.match(screenText(get('result')),/鉱物5枠 \/ 菌類2枠 \/ 晶植1枠/);
 assert.match(screenText(get('result')),/枠数による加重平均/);
-const mixedSkills=vm.runInContext("personSkills({...ROSTER.find(o=>o.id==='Arcane'),stage:4},{id:'growth',key:'mix',mix:{mineral:1,fungus:0,plant:1},loss:'lossGrowth'})",context);
-assert.match(mixedSkills,/鉱物速度 \+30%/);assert.match(mixedSkills,/晶植速度 \+30%/);
-const onlyMineral=vm.runInContext("personSkills({...ROSTER.find(o=>o.id==='Arcane'),stage:4},{id:'growth',key:'mix',mix:{mineral:1,fungus:0,plant:0},loss:'lossGrowth'})",context);
-assert.doesNotMatch(onlyMineral,/晶植/);
+// The skill listing is intentionally removed from the result UI. Keep the
+// underlying mixed-category effects and weighted results covered instead.
+const arcaneBuff=vm.runInContext("DijiangSolver.buffs({...ROSTER.find(o=>o.id==='Arcane'),stage:4})",context);
+assert.equal(arcaneBuff.mineral,30);assert.equal(arcaneBuff.plant,30);
+assert.doesNotMatch(screenText(get('result')),/配属スキル・体力の詳細/);
 const exportRows=vm.runInContext('toRows(lastResult,lastParams)',context);
 assert.equal(exportRows[0].length,23);
 assert.deepEqual(Array.from(exportRows[0].slice(-2)),['開始(UTC+8)','終了(UTC+8)']);
@@ -145,12 +157,35 @@ console.log('PASS: mixed cultivation defaults, legacy selection, error validatio
 const savedBeforeExample=storage.get(dataKey);
 get('runExample').click();
 const example=workers.at(-1);
-assert.equal(example.params.operators.length,36);
+assert.equal(example.params.operators.length,35);
+assert.ok(example.params.operators.every(DijiangSolver.isAssignable));
 assert.ok(example.params.operators.every(o=>o.stage===4));
 assert.equal(example.params.origin,18);
 assert.equal(example.params.practical.login,1);
 example.resolve(DijiangSolver.optimize({...example.params,starts:1,iterations:100}));
 assert.equal(storage.get(dataKey),savedBeforeExample);
 assert.match(screenText(get('result')),/使用例：おすすめシフト/);
-assert.match(screenText(get('result')),/普段の入力・所持キャラ登録は変更していません/);
+assert.doesNotMatch(screenText(get('result')),/普段の入力・所持キャラ登録は変更していません|ゲーム内での設定方法|ゲーム内時刻（UTC\+8）|日本時間/);
 console.log('PASS: example runs a real fixture and leaves personal input unchanged.');
+
+// Actual example payload, display and export data must not contain the unassignable operator.
+const exampleRows=vm.runInContext('toRows(lastResult,lastParams)',context);
+const exampleCopy=vm.runInContext('copyShiftText(lastResult,lastParams)',context);
+assert.doesNotMatch(JSON.stringify(exampleRows),/管理人|Endministrator/);
+assert.doesNotMatch(exampleCopy,/管理人|Endministrator|UTC\+8|日本時間/);
+assert.doesNotMatch(screenText(get('result')),/管理人|Endministrator/);
+get('sourceAll').click();
+select('growthProduct','mineral');
+get('run').click();
+assert.equal(workers.at(-1).params.operators.length,35);
+assert.ok(workers.at(-1).params.operators.every(DijiangSolver.isAssignable));
+get('cancel').click();
+console.log('PASS: manager excluded from saved roster, example, all-source, display/copy/CSV.');
+// An obsolete cached worker must not display inaccurate staffing or re-enable export.
+get('runExample').click();const obsolete=workers.at(-1);
+const badResult=DijiangSolver.optimize({...obsolete.params,starts:1,iterations:100});
+badResult.unused.push({...ROSTER.find(o=>o.id==='Endministrator'),stage:4});
+obsolete.resolve(badResult);
+assert.match(get('status').textContent,/配置できないキャラ/);
+assert.ok(get('copyResult').disabled&&get('saveResult').disabled);
+console.log('PASS: obsolete worker response is rejected before render or export.');
