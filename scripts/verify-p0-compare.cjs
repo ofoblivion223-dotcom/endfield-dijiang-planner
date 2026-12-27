@@ -1,0 +1,52 @@
+const {chromium}=require('playwright');
+const assert=require('node:assert/strict');
+const fs=require('fs');
+const output=require('path').resolve(process.env.QA_OUTPUT||'qa-output');fs.mkdirSync(output,{recursive:true});
+const exe=process.env.CHROMIUM_EXECUTABLE;
+const base=(process.env.BASE_URL||'http://127.0.0.1:8000').replace(/\/$/,'');
+const snapshots=async page=>page.evaluate(()=>JSON.stringify(Object.keys(localStorage).sort().map(k=>[k,localStorage.getItem(k)])));
+async function noOverflow(page,tag){const dims=await page.evaluate(()=>({body:document.documentElement.scrollWidth,viewport:document.documentElement.clientWidth}));assert(dims.body<=dims.viewport+1,tag+' overflow: '+JSON.stringify(dims));}
+(async()=>{
+ const browser=await chromium.launch({headless:true,...(exe?{executablePath:exe}:{}),args:['--no-sandbox']});
+ const result=[];
+ for(const width of [1280,390]) for(const theme of ['light','dark']){
+  const context=await browser.newContext({viewport:{width,height:900}});
+  await context.addInitScript(theme=>{localStorage.setItem('endfield_tools_theme_v1',theme)},theme);
+  const page=await context.newPage();const errors=[];page.on('pageerror',e=>errors.push(e.message));
+  await page.goto(base+'/dps-compare/');
+  await page.locator('#workspace').waitFor({state:'visible',timeout:30000});
+  await page.locator('#defense').fill('137');await page.locator('#defense').blur();
+  await page.locator('#copyAB').click();await page.waitForFunction(()=>!['計算中','更新中'].includes(document.getElementById('calcStatus').textContent));
+  const before=await snapshots(page),prior=await page.locator('#targetName').textContent();
+  await page.waitForTimeout(100);await noOverflow(page,'dps before');
+  await page.locator('#tryExample').click();
+  await page.waitForFunction(()=>document.querySelector('#hitRows').innerText.includes('+5.44%'),{timeout:15000});
+  assert.equal(await page.locator('#targetName').textContent(),'ミンホ');
+  assert.equal(await snapshots(page),before);
+  assert.equal(await page.locator('#transferA').isDisabled(),true);
+  assert.equal(await page.locator('#transferB').isDisabled(),true);
+  const dpsRow=await page.locator('#hitRows tr').first().innerText();console.log('dps',width,theme,dpsRow);
+  await page.waitForFunction(()=>{const r=document.getElementById('resultPanel').getBoundingClientRect();return r.top>=-1&&r.top<120});await page.waitForTimeout(250);await noOverflow(page,'dps sample');
+  await page.screenshot({path:output+'/dps-'+width+'-'+theme+'.png'});
+  await page.locator('#defense').fill('130');await page.locator('#defense').blur();assert.equal(await snapshots(page),before);
+  await page.locator('#exitExample').click();assert.equal(await page.locator('#defense').inputValue(),'137');assert.equal(await page.locator('#targetName').textContent(),prior);assert.equal(await snapshots(page),before);
+  assert.deepEqual(errors,[]);
+  result.push({tool:'dps-compare',width,theme,row:dpsRow,storageUnchanged:true,restored:true});
+  await page.goto(base+'/gear-search/');
+  await page.locator('#p-example').waitFor({state:'visible',timeout:30000});
+  await page.locator('#show-forward').click();
+  await page.locator('#save-settings summary').click();await page.locator('#save-baseline').click();
+  await page.locator('#show-plan').click();
+  const gearBefore=await snapshots(page);const start=Date.now();
+  await page.locator('#p-example').click();
+  await page.locator('#p-result .p-card').first().waitFor({state:'visible',timeout:90000});
+  const elapsed=Date.now()-start;const resultText=await page.locator('#p-result .p-result-heading').innerText();assert(resultText.includes('ミンホ'));assert(resultText.includes('問月'));
+  assert.equal(await snapshots(page),gearBefore);await noOverflow(page,'gear sample');
+  await page.screenshot({path:output+'/gear-'+width+'-'+theme+'.png'});
+  assert.deepEqual(errors,[]);
+  result.push({tool:'gear-search',width,theme,heading:resultText,elapsedMs:elapsed,storageUnchanged:true});console.log('gear',width,theme,elapsed,resultText);
+  fs.writeFileSync(output+'/results.json',JSON.stringify(result,null,2));
+  await context.close();
+ }
+ await browser.close();console.log(JSON.stringify(result,null,2));
+})().catch(e=>{console.error(e);process.exit(1)});

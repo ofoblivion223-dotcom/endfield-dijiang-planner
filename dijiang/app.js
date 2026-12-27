@@ -28,8 +28,8 @@ function setRecipe(r,preferred){
  const recipe=recipesAvailable(r).find(x=>x.name===preferred)??recipesAvailable(r)[0];
  r.recipe={name:recipe.name,seconds:recipe.seconds,load:recipe.load};
 }
-let state={selected:{},rooms:specs.map(x=>({...x})),origin:21,buffer:0,split:'auto',depth:'normal',defaultStage:3,practical:{login:1,allowStop:true,clues:[]}};
-try{let saved=JSON.parse(localStorage.getItem(storageKey));if(saved)state={...state,...saved,rooms:specs.map(x=>({...x,...saved.rooms?.find(r=>r.id===x.id)}))}}catch{}
+let state={selected:Object.fromEntries(ROSTER.map(o=>[o.id,4])),rosterAssumed:true,rooms:specs.map(x=>({...x})),origin:21,buffer:0,split:'auto',depth:'normal',defaultStage:4,practical:{login:1,allowStop:true,clues:[]}};
+try{let saved=JSON.parse(localStorage.getItem(storageKey));if(saved&&typeof saved==='object'&&!Array.isArray(saved))state={...state,...saved,rosterAssumed:saved.rosterAssumed===true,rooms:specs.map(x=>({...x,...saved.rooms?.find(r=>r.id===x.id)}))}}catch{}
 state.split='auto';
 if(!Number.isInteger(state.origin)||state.origin<0||state.origin>23)state.origin=21;
 if(![0,.02,.05,.1].includes(state.buffer))state.buffer=0;
@@ -49,6 +49,7 @@ for(const {custom,official} of restoredCustom.duplicates){
  delete state.selected[custom];
 }
 function allOperators(){return [...ROSTER,...state.customOperators]}
+let rosterSource='owned';
 const knownIds=new Set(allOperators().map(o=>o.id));
 state.selected=Object.fromEntries(Object.entries(state.selected).filter(([id,stage])=>knownIds.has(id)&&DijiangCustom.validStage(stage)));
 const growth=state.rooms.find(r=>r.id==='growth');
@@ -92,8 +93,9 @@ function updateMixUI(r){
  status.classList.toggle('warning',Boolean(error));
  status.textContent=!mixedActive?'':error||'合計 '+mixTotal(r)+' / '+cap+'枠（開放済みの枠数に合わせてください）';
 }
-if(!Number.isInteger(state.defaultStage)||state.defaultStage<0||state.defaultStage>4)state.defaultStage=3;
+if(!Number.isInteger(state.defaultStage)||state.defaultStage<0||state.defaultStage>4)state.defaultStage=4;
 function save(calculationChanged=true){
+ refreshFacilitySummaries();refreshGoalButtons();
  try{localStorage.setItem(storageKey,JSON.stringify(state))}catch{}
  if(calculationChanged){
   if(lastResult||worker)markStale();
@@ -154,28 +156,47 @@ function buildRoster(){
   let sel=el('select');sel.setAttribute('aria-label',op.name+'の昇進段階');promotion.forEach((s,i)=>sel.append(new Option(s,i)));sel.value=stage;sel.disabled=!owned;
   let meta=el('div',undefined,'opMeta');meta.append(el('span','★'+op.rarity,'rarity'),sel);if(op.custom)meta.append(el('span','カスタム','customBadge'));
   box.onchange=()=>{
-   clearRosterUndo();
+   clearRosterUndo();state.rosterAssumed=false;
    if(box.checked){state.selected[op.id]=state.defaultStage;sel.value=state.defaultStage;}else{delete state.selected[op.id];sel.value=state.defaultStage;}
    renderSkill(text,op,Number(sel.value));sel.disabled=!box.checked;row.classList.toggle('on',box.checked);
    save();updateCount();filter();
    if(row.hidden)$('ownedOnly').focus();
   };
-  sel.onchange=()=>{clearRosterUndo();state.selected[op.id]=Number(sel.value);renderSkill(text,op,Number(sel.value));save()};
+  sel.onchange=()=>{clearRosterUndo();state.rosterAssumed=false;state.selected[op.id]=Number(sel.value);renderSkill(text,op,Number(sel.value));save()};
   const pic=portrait(op);pic.onclick=()=>{box.click()};pic.style.cursor='pointer';
   content.append(top,meta,text);row.append(pic,content);grid.append(row);
  }
  filter();updateCount();
 }
+function activeOperators(){return rosterSource==='all'?ROSTER.map(o=>({...o,stage:4})):allOperators().filter(o=>Object.hasOwn(state.selected,o.id)).map(o=>({...o,stage:state.selected[o.id]}));}
+function refreshSource(){
+ const owned=Object.keys(state.selected).length;
+ $('ownedSummary').textContent=owned+'人';$('ownedLabel').textContent=state.rosterAssumed?'全キャラ（初期値）':'自分の手持ち';
+ $('sourceOwned').setAttribute('aria-pressed',String(rosterSource==='owned'));
+ $('sourceAll').setAttribute('aria-pressed',String(rosterSource==='all'));
+ $('sourceHelp').textContent=rosterSource==='all'?'全標準キャラを昇進Ⅳと仮定。手持ちの登録は変更しません。':owned?(state.rosterAssumed?'初期設定：全キャラ・昇進Ⅳ。未所持や昇進が異なるキャラだけ編集してください。':'登録済みの手持ちを使用します。'):'所持キャラを登録するか、全キャラで試してください。';
+}
+function switchSource(mode){
+ if(rosterSource===mode)return;
+ rosterSource=mode;if(mode==='all')$('rosterPanel').open=false;
+ if(worker||lastResult)markStale();
+ const wasRunning=Boolean(worker);if(worker)finish();
+ refreshRun();if(wasRunning)$('status').textContent='条件変更のため中止しました。再計算してください。';
+}
+$('sourceOwned').onclick=()=>{switchSource('owned');if(!Object.keys(state.selected).length)$('rosterPanel').open=true};
+$('sourceAll').onclick=()=>switchSource('all');
+$('closeRoster').onclick=()=>{$('rosterPanel').open=false;$('rosterPanel').querySelector('summary').focus();};
 function refreshRun(){
- const n=Object.keys(state.selected).length, enabled=state.rooms.filter(r=>r.slots>0),rooms=enabled.length,min=rooms*2,max=enabled.reduce((sum,r)=>sum+r.slots*2,0);
- $('runCount').textContent=n+'人選択中 / '+rooms+'船室 / '+loginLabel(state.practical.login);
- $('rosterRequirement').textContent='自動交替の最低人数：'+min+'人（各船室 A・B班に1人ずつ）／ 全枠配置：'+max+'人。人数を満たしても、体力などの条件次第で成立しない場合があります。';
+ refreshSource();
+ const n=activeOperators().length, enabled=state.rooms.filter(r=>r.slots>0),rooms=enabled.length,min=rooms*2,max=enabled.reduce((sum,r)=>sum+r.slots*2,0);
+ $('runCount').textContent=(rosterSource==='all'?'全キャラ（仮定） ':'手持ち ')+n+'人 / '+rooms+'船室 / '+loginLabel(state.practical.login);
+ $('rosterRequirement').textContent=n>0&&n<min?'全船室の自動交替には最低'+min+'人（全枠'+max+'人）':'';
  $('rosterRequirement').classList.toggle('warning',n<min);
- $('applyBulk').disabled=!n;
+ $('applyBulk').disabled=!Object.keys(state.selected).length;
  if(worker)return;
  const mixProblem=mixValidation();
  $('run').disabled=!n||rooms<2||Boolean(mixProblem);
- $('status').textContent=mixProblem?'培養室の混合培養設定を確認してください':!n?'所持オペレーターを選択してください':rooms<2?'生産船室を1つ以上使用してください':stale?'条件が変更されました。再計算してください':n<min?'全船室の自動交替にはあと'+(min-n)+'人必要（部分編成は計算可）':'自動交替の最低人数を満たしています';
+ $('status').textContent=mixProblem?'培養室の混合培養設定を確認してください':!n?'':rooms<2?'生産船室を1つ以上使用してください':stale?'条件が変更されました。再計算してください':n<min?'全船室の自動交替にはあと'+(min-n)+'人必要（部分編成は計算可）':'';
 }
 function updateCount(){$('count').textContent=Object.keys(state.selected).length+' / '+allOperators().length;refreshRun()}
 function filter(){
@@ -193,7 +214,7 @@ function clearRosterUndo(){rosterUndo=null;$('undoRoster').hidden=true;$('roster
 function replaceRoster(next,message){
  const keys=Object.keys(state.selected);
  if(keys.length===Object.keys(next).length&&keys.every(k=>state.selected[k]===next[k])){$('rosterStatus').textContent='変更はありません。';return;}
- rosterUndo={...state.selected};state.selected=next;
+ rosterUndo={selected:{...state.selected},assumed:state.rosterAssumed};state.selected=next;state.rosterAssumed=false;
  $('undoRoster').hidden=false;$('rosterStatus').textContent=message+' 元に戻すことができます。';
  save();buildRoster();
 }
@@ -206,7 +227,7 @@ $('defaultStage').onchange=()=>{state.defaultStage=Number($('defaultStage').valu
 $('applyBulk').onclick=()=>replaceRoster(Object.fromEntries(Object.keys(state.selected).map(k=>[k,Number($('bulk').value)])),'所持キャラの昇進を一括変更しました。');
 $('undoRoster').onclick=()=>{
  if(!rosterUndo)return;
- state.selected=rosterUndo;clearRosterUndo();$('rosterStatus').textContent='直前の一括操作を元に戻しました。';
+ state.selected=rosterUndo.selected;state.rosterAssumed=rosterUndo.assumed;clearRosterUndo();$('rosterStatus').textContent='直前の一括操作を元に戻しました。';
  save();buildRoster();$('all').focus();
 };
 function formatDuration(seconds){
@@ -216,8 +237,8 @@ function formatDuration(seconds){
 function loginLabel(login){return login===1?'1日1回':login===2?'1日2回':'随時回収'}
 function updateLoginUI(){
  for(const n of [0,1,2])$('login'+n).checked=state.practical.login===n;
- $('originLabel').textContent=(state.practical.login===0?'シフトの基準時刻':'回収時刻')+'（日本時間）';
- $('loginHelp').textContent=state.practical.login===1?'毎日 '+fmtH(state.origin)+' にまとめて回収する想定です。実際にログインする時刻を確認してください。':state.practical.login===2?'毎日 '+fmtH(state.origin)+' と '+fmtH(state.origin+12)+' に回収する想定です。シフトの交替は別途計算します。':'必要なときにすぐ回収できる想定です。この時刻はシフト表の表示基準です。';
+ $('originLabel').textContent=(state.practical.login===0?'シフト基準時刻':'回収・シフト基準時刻')+'（日本時間）';
+ $('loginHelp').textContent=state.practical.login===1?'毎日 '+fmtH(state.origin)+'（ゲーム内 '+fmtH(state.origin-1)+'）に回収':state.practical.login===2?fmtH(state.origin)+'・'+fmtH(state.origin+12)+' に回収（日本時間）':'随時回収。指定時刻はシフト表の基準です。';
 }
 function updateRecipeUI(r){
  const select=$('recipe-'+r.id),note=$('recipeNote-'+r.id);if(!select)return;
@@ -230,12 +251,14 @@ function updateRecipeUI(r){
 function buildFacilities(){
  $('facilities').innerHTML='';
  for(let r of state.rooms){
-  let card=el('div',undefined,'facility');card.append(el('strong',r.label));
+  let wrapper=el('details',undefined,'facility');wrapper.id='facility-'+r.id;
+  const summary=el('summary',undefined,'facilitySummary');summary.id='facility-summary-'+r.id;wrapper.append(summary);
+  const card=el('div',undefined,'facilityEditor');wrapper.append(card);
   let slot=el('select');slot.id='roomSlots-'+r.id;let opts=r.id==='control'?[1,2,3]:[0,1,2,3];
   opts.forEach(x=>slot.append(new Option(x===0?'使用しない':r.id==='control'&&x===3?'Lv3以上（3人 / 各班）':'Lv'+x+'（'+x+'人 / 各班）',x)));
   slot.value=r.slots;let label=el('label','船室Lv・配属枠');label.append(slot);card.append(label);
   let dependent=[],productChoices=[];
-  const syncRoom=()=>{card.classList.toggle('disabled',r.slots===0);for(const input of dependent)input.disabled=r.slots===0;for(const [k,b] of productChoices)b.setAttribute('aria-pressed',String(r.key===k));if(isManufacturing(r))updateRecipeUI(r);if(r.id==='growth')updateMixUI(r)};
+  const syncRoom=()=>{wrapper.classList.toggle('disabled',r.slots===0);for(const input of dependent)input.disabled=r.slots===0;for(const [k,b] of productChoices)b.setAttribute('aria-pressed',String(r.key===k));if(isManufacturing(r))updateRecipeUI(r);if(r.id==='growth')updateMixUI(r)};
   slot.onchange=()=>{r.slots=Number(slot.value);syncRoom();save()};
   if(isManufacturing(r)||r.id==='growth'){
    let sel=el('select');sel.id=r.id==='growth'?'growthProduct':r.id+'Product';dependent.push(sel);
@@ -253,6 +276,7 @@ function buildFacilities(){
     recipe.onchange=()=>{setRecipe(r,recipe.value);updateRecipeUI(r);save()};
    }
    if(r.id==='growth'){
+    const prefer=el('button','現在の培養素材を優先');prefer.type='button';prefer.onclick=()=>applyGoal('growth');dependent.push(prefer);card.append(prefer);
     const single=el('div',undefined,'singleGrowthFields');single.id='singleGrowthFields';
     const slots=el('select');slots.id='growthSlots';slots.onchange=()=>{r.growthSlots=Number(slots.value);save()};
     const count=el('label','開放済みの培養枠数');count.append(slots);single.append(count);
@@ -278,10 +302,10 @@ function buildFacilities(){
     }
     timeFields.append(el('p','1枠の収穫量：鉱物・菌類1個／晶植3個。','facilityNote'));card.append(timeFields);
    }
-   sel.onchange=()=>{r.key=sel.value;if(isManufacturing(r))setRecipe(r);syncRoom();save()};
+   sel.onchange=()=>{r.key=sel.value;state.goalMode='custom';if(isManufacturing(r))setRecipe(r);syncRoom();save()};
   }else card.append(el('div',r.id==='control'?'全員の体力回復':'手がかり収集','facilityNote'));
   if(r.id!=='control'){
-   let w=el('select');w.id='weight-'+r.id;dependent.push(w);[[.25,'低 (0.25)'],[.5,'やや低 (0.5)'],[1,'標準 (1)'],[2,'高 (2)'],[4,'最優先 (4)']].forEach(([v,t])=>w.append(new Option(t,v)));w.value=r.weight;let wl=el('label','優先度');wl.append(w);card.append(wl);w.onchange=()=>{r.weight=Number(w.value);save()};
+   let w=el('select');w.id='weight-'+r.id;dependent.push(w);[[.25,'低'],[.5,'やや低'],[1,'標準'],[2,'高'],[4,'最優先']].forEach(([v,t])=>w.append(new Option(t,v)));w.value=r.weight;let wl=el('label','優先度');wl.append(w);card.append(wl);w.onchange=()=>{r.weight=Number(w.value);state.goalMode='custom';save()};
   }
   if(r.id==='reception'){
    const group=el('fieldset',undefined,'clueChoices');group.append(el('legend','優先して集めたい手がかり（任意・複数可）'));
@@ -292,19 +316,51 @@ function buildFacilities(){
    }
    card.append(group,el('p','未選択なら手がかり全般を集めます。選択した番号は配属候補に反映しますが、出現は確率に左右されます。','facilityNote'));
   }
-  $('facilities').append(card);syncRoom();
+  $('facilities').append(wrapper);syncRoom();
  }
 }
-$('applyGoalPreset').onclick=()=>{
- const mode=$('goalPreset').value,targets=state.rooms.filter(r=>r.id!=='control'&&r.slots>0&&(r.id===mode||isManufacturing(r)&&r.key===mode));
- if(mode!=='balance'&&!targets.length){$('goalPresetStatus').textContent='対象となる船室が使用されていません。生産対象や船室Lvを設定してください。';return}
- for(const r of state.rooms.filter(r=>r.id!=='control')){
-  r.weight=mode!=='balance'&&targets.includes(r)?4:1;
-  $('weight-'+r.id).value=r.weight;
+// Presets apply the selected production targets, not merely hidden weights.
+const goals=[['balance','バランス',[]],['exp','キャラ経験値',CATEGORY_MATERIALS.exp],['weapon','武器経験値',CATEGORY_MATERIALS.weapon],['fungus','菌類',CATEGORY_MATERIALS.fungus],['plant','晶植',CATEGORY_MATERIALS.plant],['mineral','鉱物',CATEGORY_MATERIALS.mineral],['reception','手がかり',[]]];
+function facilitySummary(r){
+ const summary=$('facility-summary-'+r.id);if(!summary)return;
+ const label=el('span',undefined,'facilitySummaryLabel');
+ label.append(el('strong',r.label),el('small',r.slots?'Lv'+r.slots+(r.id==='control'&&r.slots===3?'以上（3人枠）':''):'使用しない'));
+ const names=r.slots?resultMaterials(r):[];
+ const product=el('span',undefined,'facilityProduct');
+ product.append(materialIcons(names),el('span',r.slots?(r.id==='control'?'体力回復':productionLabel(r)):'停止中'));
+ summary.replaceChildren(label,product,el('span','変更 ›','facilityEdit'));
+}
+function refreshFacilitySummaries(){
+ for(const r of state.rooms)facilitySummary(r);
+ const active=state.rooms.filter(r=>r.slots>0),labels=active.filter(r=>r.id!=='control'&&r.id!=='reception').map(r=>isManufacturing(r)?(r.key==='exp'?'キャラ経験':'武器経験'):LABEL[r.key]);
+ $('facilityQuick').textContent=active.length+'船室 / '+labels.join('・');
+}
+function refreshGoalButtons(){
+ if(state.goalMode==='custom')$('goalPresetStatus').textContent='個別に設定した生産目標を使用します。';
+ for(const b of $('goalChoices').querySelectorAll('button'))b.setAttribute('aria-pressed',String(b.dataset.goal===state.goalMode));
+}
+if(![...goals.map(g=>g[0]),'growth','custom'].includes(state.goalMode))state.goalMode=state.rooms.filter(r=>r.id!=='control').every(r=>r.weight===1)&&state.rooms.filter(isManufacturing).every(r=>r.key===(r.id==='mfg1'?'exp':'weapon'))?'balance':'custom';
+for(const [key,label,names] of goals){
+ const b=el('button',undefined,'goalChoice');b.type='button';b.dataset.goal=key;
+ if(names.length)b.append(materialIcons(names));else b.append(el('span',key==='balance'?'＝':'手','goalSymbol'));
+ b.append(el('span',label));b.onclick=()=>applyGoal(key);$('goalChoices').append(b);
+}
+function applyGoal(mode){
+ const mfg=state.rooms.filter(r=>isManufacturing(r)&&r.slots>0),g=state.rooms.find(r=>r.id==='growth'),rec=state.rooms.find(r=>r.id==='reception');
+ const targets=mode==='exp'||mode==='weapon'?mfg:mode==='reception'?(rec.slots?[rec]:[]):MIX_TYPES.includes(mode)||mode==='growth'?(g.slots?[g]:[]):[];
+ if(mode!=='balance'&&!targets.length){$('goalPresetStatus').textContent='対象船室が使用されていません。船室設定を確認してください。';return;}
+ if(mode==='balance'){for(const r of mfg){const key=r.id==='mfg1'?'exp':'weapon';if(r.key!==key){r.key=key;setRecipe(r);}}}
+ for(const r of targets){
+  if(isManufacturing(r)&&r.key!==mode){r.key=mode;setRecipe(r);}
+  if(r===g&&MIX_TYPES.includes(mode))r.key=mode;
  }
- $('goalPresetStatus').textContent=mode==='balance'?'全ての生産船室の優先度を「標準」に設定しました。':targets.map(r=>r.label).join('・')+'を「最優先」、その他を「標準」に設定しました。';
- save();
-};
+ for(const r of state.rooms.filter(r=>r.id!=='control'))r.weight=mode!=='balance'&&targets.includes(r)?4:1;
+ state.goalMode=mode;
+ buildFacilities();save();
+ $('goalPresetStatus').textContent=mode==='balance'?'製造室1はキャラ経験値、2は武器経験値。全船室の優先度を標準に戻しました。':targets.map(r=>r.label).join('・')+'を優先します。素材は船室カードで変更できます。';
+}
+$('resetWeights').onclick=()=>{for(const r of state.rooms.filter(r=>r.id!=='control'))r.weight=1;state.goalMode='custom';buildFacilities();save();$('goalPresetStatus').textContent='素材はそのまま、全船室の優先度を標準に戻しました。';};
+refreshGoalButtons();
 for(let i=0;i<24;i++)$('origin').append(new Option(fmtH(i)+(i===1?' (サーバー00:00)':''),i));
 for(let k of ['origin','buffer','depth']){$(k).value=state[k];$(k).onchange=()=>{state[k]=['origin','buffer'].includes(k)?Number($(k).value):$(k).value;if(k==='origin')updateLoginUI();save()}}
 for(const n of [0,1,2])$('login'+n).onchange=()=>{if(!$('login'+n).checked)return;state.practical.login=n;updateLoginUI();save()};
@@ -321,23 +377,34 @@ function markStale(){
 $('cancel').onclick=()=>{finish();$('status').textContent='計算を中止しました';};
 
 $('run').onclick=()=>{
- let ops=allOperators().filter(o=>Object.hasOwn(state.selected,o.id)).map(o=>({...o,stage:state.selected[o.id]}));
+ let ops=activeOperators();
  if(!ops.length){$('status').textContent='1人以上の所持オペレーターを選択してください';return}
  if(mixValidation()){$('status').textContent='培養室の混合培養設定を確認してください';return;}
  let rooms=state.rooms.filter(r=>r.slots>0).map(r=>({...r,...(r.id==='growth'?{mix:{...r.mix},growthSeconds:{...r.growthSeconds}}:{}),...(isManufacturing(r)?{recipe:{...r.recipe}}:{})}));if(rooms.length<2){$('status').textContent='生産する船室を1つ以上選択してください';return}
  let params={operators:ops,rooms,buffer:state.buffer,split:'auto',practical:{...state.practical,clues:[...state.practical.clues]},origin:state.origin,starts:state.depth==='deep'?22:10,iterations:state.depth==='deep'?11000:5500};
+ launchCalculation(params,{rosterSource,rosterAssumed:rosterSource==='owned'&&state.rosterAssumed===true});
+};
+$('runExample').onclick=()=>{
+ if(worker)return;
+ const rooms=specs.map(r=>({...r,...(r.id==='growth'?{mix:{...r.mix},growthSeconds:{...r.growthSeconds}}:{})}));
+ for(const r of rooms)if(isManufacturing(r))setRecipe(r);
+ const params={operators:ROSTER.map(o=>({...o,stage:4})),rooms,buffer:0,split:'auto',practical:{login:1,allowStop:true,clues:[]},origin:18,starts:10,iterations:5500};
+ launchCalculation(params,{rosterSource:'example',rosterAssumed:true,example:true});
+};
+function launchCalculation(params,meta){
+ if(worker)return;
  setResultExports(true);
- lastParams={...params,origin:state.origin};$('run').disabled=true;$('cancel').hidden=false;$('status').textContent='配属と勤務時間を探索中…';$('progress').hidden=false;$('progress').setAttribute('aria-valuenow','0');$('progress').querySelector('i').style.width='0%';
+ const requestParams={...params,...meta};$('run').disabled=true;$('runExample').disabled=true;if(meta.example){$('runExample').textContent='例を計算中…';$('runExample').setAttribute('aria-busy','true');}$('cancel').hidden=false;$('status').textContent='配属と勤務時間を探索中…';$('progress').hidden=false;$('progress').setAttribute('aria-valuenow','0');$('progress').querySelector('i').style.width='0%';
  const active=new Worker('worker.js');worker=active;
  active.onmessage=e=>{if(worker!==active)return;if(e.data.progress!==undefined){$('progress').querySelector('i').style.width=(e.data.progress*100)+'%';$('progress').setAttribute('aria-valuenow',Math.round(e.data.progress*100));return}if(e.data.error){finish();$('status').textContent='計算エラー: '+e.data.error;return}if(e.data.result){
-  lastResult=e.data.result;stale=false;render(lastResult,lastParams);finish();$('status').textContent='計算完了';
+  lastParams=requestParams;lastResult=e.data.result;stale=false;render(lastResult,lastParams);finish();$('status').textContent='計算完了';
   $('resultTitle').focus({preventScroll:true});
   $('result').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});
  }};
  active.onerror=()=>{if(worker!==active)return;finish();$('status').textContent='計算に失敗しました。再試行してください。'};
  active.postMessage(params);
 };
-function finish(){$('progress').hidden=true;$('cancel').hidden=true;if(worker){worker.terminate();worker=null}setResultExports(stale);refreshRun()}
+function finish(){$('runExample').disabled=false;$('runExample').textContent='例を試す';$('runExample').removeAttribute('aria-busy');$('progress').hidden=true;$('cancel').hidden=true;if(worker){worker.terminate();worker=null}setResultExports(stale);refreshRun()}
 function percent(x){return Math.round((x||0)*100)+'%'}
 function amount(x){return Number.isFinite(x)?x.toLocaleString('ja-JP',{maximumFractionDigits:2}):'—'}
 function amountWithUnit(x,r){return Number.isFinite(x)?amount(x)+(r.id==='reception'?'枚':'個'):'—'}
@@ -363,26 +430,24 @@ function makeWeekly(z,p){
  table.append(body);section.append(table);
  return section;
 }
-function makeClueCoverage(r,p){
+function makeClueCoverage(r,p,shifts){
  if(r.id!=='reception'||!(p.practical?.clues?.length))return null;
  const section=el('div',undefined,'clueResult');section.append(el('h4','優先手がかりの対応'));
  const selected=p.practical.clues.map(x=>'手がかり'+x).join('、');
  section.append(el('p','指定：'+selected,'fieldHelp'));
- for(const which of ['A','B']){
-  const covered=r.clueCoverage?.[which];section.append(el('p',which+'班：'+(Array.isArray(covered)?covered.length?covered.map(x=>'手がかり'+x).join('、')+'の効果あり':'指定した番号の効果なし':'未集計'),'fieldHelp'));
+ for(const {source:which,label} of shifts){
+  const covered=r.clueCoverage?.[which];section.append(el('p',label+'班：'+(Array.isArray(covered)?covered.length?covered.map(x=>'手がかり'+x).join('、')+'の効果あり':'指定した番号の効果なし':'未集計'),'fieldHelp'));
  }
  section.append(el('p','出現は確率依存です。効果のある番号のみ表示し、各番号の獲得個数は保証しません。','fieldHelp'));
  return section;
 }
 function personSkills(o,r){let b=DijiangSolver.buffs(o),arr=[];if(r.id==='control'){if(b.recovery)arr.push('回復 +'+b.recovery+'%')}else {if(mixEnabled(r)){for(const k of MIX_TYPES)if(r.mix[k]>0&&b[k])arr.push(LABEL[k]+'速度 +'+b[k]+'%');}else if(b[r.key])arr.push('速度 +'+b[r.key]+'%');if(b[r.loss])arr.push('消耗 −'+b[r.loss]+'%');if(r.id==='reception')for(let k=1;k<=7;k++)if(b['clue'+k])arr.push('手がかり'+k+'↑')}return arr.join(' / ')||'対象スキルなし'}
-function shiftTiming(start,h){
- return fmtH(start)+'～'+(start%24+h>=24?'翌':'')+fmtH(start+h);
-}
-function makeTeam(room,which,timing){
- const team=which==='A'?room.teamA:room.teamB,v=which==='A'?room.a:room.b,drain=which==='A'?room.drainA:room.drainB,rest=which==='A'?room.restA:room.restB,h=which==='A'?room.t:24-room.t;
+const shiftTiming=DijiangShiftView.timing;
+function makeTeam(room,shift){
+ const {source:which,label,team,v,hours:h,gameStart,start}=shift,drain=room['drain'+which],rest=room['rest'+which];
  const capacity=Number.isInteger(room.slots)?room.slots:Math.max(3,team.length);
  const free=team.filter(o=>o.freeSlot).length,div=el('div',undefined,'team shiftTeam');
- const head=el('h4',undefined,'shiftTeamHead');head.append(el('span',which+'班','shiftLetter '+which.toLowerCase()),el('strong',h+'時間','shiftHours'),el('span',timing,'shiftTime'));div.append(head);
+ const head=el('h4',undefined,'shiftTeamHead');head.append(el('span',label+'班','shiftLetter '+label.toLowerCase()),el('strong',h+'時間','shiftHours'),el('span',shiftTiming(gameStart,h),'shiftTime'),el('span','日本 '+shiftTiming(start,h),'shiftLocalTime'));div.append(head);
  const count=el('div',team.length+' / '+capacity+'人を配置'+(free?'（自由枠 '+free+'人）':''),'shiftStaffCount');div.append(count);
  const slots=el('div',undefined,'shiftSlots');
  for(let i=0;i<capacity;i++){
@@ -390,7 +455,7 @@ function makeTeam(room,which,timing){
   if(!o){
    slot.append(el('span','—','slotPlaceholder'),el('strong',team.length?'空席':'未配置'),el('span',team.length?'配置不要':'自動交替不可','slotStatus'));
   }else{
-   slot.append(portrait(o),el('span',o.freeSlot?'自由枠・1人必要':'指定キャラ','slotStatus'),el('strong',(o.freeSlot?'例：':'')+o.name,'slotName'),el('span',promotion[o.stage],'personStage'));
+   slot.append(portrait(o),el('span',o.freeSlot?'自由枠・1人必要':'','slotStatus'),el('strong',(o.freeSlot?'例：':'')+o.name,'slotName'),el('span',promotion[o.stage],'personStage'));
   }
   slots.append(slot);
  }
@@ -409,12 +474,12 @@ function makeTeam(room,which,timing){
   detail.append(el('summary','配属スキル・体力の詳細'));
   for(const o of team)detail.append(el('p',o.name+'：'+personSkills(o,room),'personSkill'));
   detail.append(el('div',room.id==='control'?'回復速度 '+(100+v.r)+'%':(mixEnabled(room)?'稼働中の培養速度（枠数加重） ':'稼働中の生産速度 ')+percent(v.speed),'mood'),el('div','勤務後体力 '+percent(Math.max(0,1-drain))+' / 休憩回復 '+percent(Math.min(1,rest)),'moodDetails'));
-  if(!stop)detail.append(el('div','体力による停止：なし','moodDetails'));
+
   div.append(detail);
  }
  return div;
 }
-function makeMixResults(r){
+function makeMixResults(r,shifts){
  const section=el('section',undefined,'mixResult');
  section.append(el('h4','素材別の培養効率'));
  const table=el('table'),head=el('thead'),header=el('tr'),body=el('tbody');
@@ -423,31 +488,48 @@ function makeMixResults(r){
  head.append(header);
  for(const k of MIX_TYPES.filter(k=>r.mix[k]>0)){
   const row=el('tr'),th=el('th',LABEL[k]);th.scope='row';
-  row.append(th,el('td',String(r.mix[k])),el('td',percent(r.a.typeSpeeds?.[k])),el('td',percent(r.b.typeSpeeds?.[k])),el('td',percent(r.typeAverages?.[k])));
+  row.append(th,el('td',String(r.mix[k])),el('td',percent(shifts[0].v.typeSpeeds?.[k])),el('td',percent(shifts[1].v.typeSpeeds?.[k])),el('td',percent(r.typeAverages?.[k])));
   body.append(row);
  }
  table.append(head,body);section.append(table,el('p','枠数による加重平均：'+percent(r.average)+'（体力停止を含む24時間平均速度。収穫後の回収待ちは受取量の目安に反映）','tiny muted'));
  return section;
 }
+function makeShiftBar(shifts){
+ const section=el('div',undefined,'shiftBar');
+ const scale=el('div',undefined,'shiftScale');
+ for(const h of [0,6,12,18,24]){const tick=el('span',String(h).padStart(2,'0')+':00');tick.style.left=(100*h/24)+'%';scale.append(tick);}
+ const track=el('div',undefined,'shiftTrack');track.setAttribute('role','img');
+ track.setAttribute('aria-label',shifts.map(s=>s.label+'班 '+shiftTiming(s.gameStart,s.hours)+' '+s.hours+'時間').join('、')+' ゲーム内時刻 UTC+8');
+ for(const seg of DijiangShiftView.segments(shifts)){
+  const b=el('span',seg.end-seg.start>=3?seg.label:'','shiftSegment '+seg.label.toLowerCase());b.style.flexBasis=((seg.end-seg.start)/24*100)+'%';b.setAttribute('aria-hidden','true');track.append(b);
+ }
+ section.append(el('span','ゲーム内時刻（UTC+8）','tiny muted'),scale,track);
+ return section;
+}
+function makeGameGuide(){
+ const d=el('details',undefined,'gameGuide');
+ const list=el('ol');for(const text of ['ゲーム内の各船室で自動交替の設定を開く。','A班・B班に表示されたキャラを配置。自由枠は1枠につき1人、空席はそのまま。','シフト調整のバーで開始・終了時刻を合わせる。日付をまたぐ場合も0〜24時の表示を参照。','A/Bの色や区間が逆なら「シフト時間入替」で一致させ、決定する。'])list.append(el('li',text));
+ d.append(el('summary','ゲーム内での設定方法'),list,el('p','ゲーム内の時刻は日本時間より1時間前です。自由枠の代替候補を使う場合も重複配置はできません。','tiny muted'));return d;
+}
 function render(z,p){
- let host=$('result');host.innerHTML='';host.hidden=false;$('resultNav').hidden=false;
- let title=el('div',undefined,'heading'),left=el('div');let h=el('h2','4. 推奨シフト編成');h.id='resultTitle';h.tabIndex=-1;
- left.append(h,el('p','下の配置票を見ながら、ゲーム内のA班・B班に設定してください。'));title.append(left);
+ let host=$('result');host.innerHTML='';host.hidden=false;
+ let title=el('div',undefined,'heading'),left=el('div');let h=el('h2',p.example?'使用例：おすすめシフト':'おすすめシフト');h.id='resultTitle';h.tabIndex=-1;
+ left.append(h,el('p',(p.rosterSource==='all'||p.rosterAssumed?'全キャラ所持・昇進Ⅳの仮定':'登録済みの手持ち')+' ／ '+loginLabel(p.practical.login)+' ／ 基準 '+fmtH(p.origin)+'（日本時間）'));title.append(left);
  let controls=el('div',undefined,'resultTools'),copy=el('button','編成をコピー'),csv=el('button','CSVを保存');
  copy.id='copyResult';csv.id='saveResult';copy.disabled=csv.disabled=stale;
  copy.onclick=async()=>{if(stale||worker)return;let t=copyShiftText(z,p);try{await navigator.clipboard.writeText(t);copy.textContent='コピー済み'}catch{if(stale||worker)return;let a=el('textarea');a.value=t;host.append(a);a.select();if(document.execCommand('copy'))copy.textContent='コピー済み';else copy.textContent='コピーできませんでした';a.remove()}};
  csv.onclick=()=>{if(!stale&&!worker)download(z,p)};controls.append(copy,csv);
  const valid=z.score>-1e8&&z.rooms?.length;
- if(valid)title.append(controls);host.append(title);
+ const edit=el('a','条件を変更 ↑','editConditions');edit.href='#queryTitle';title.append(edit);host.append(title);
  const staleNotice=el('p','入力条件が変更されています。最新の設定で再計算してください。','warning');staleNotice.id='staleNotice';staleNotice.hidden=!stale;host.append(staleNotice);
  if(!valid){host.append(el('p','条件を満たす配置を発見できませんでした。所持オペレーターの人数、使用する船室や安全余裕を見直してください。','warning'));return}
+ if(p.example)host.append(el('p','例：1日1回・18時回収。普段の入力・所持キャラ登録は変更していません。A/B班とゲーム内時刻のバーを見ながら設定します。','fieldHelp'));
  const incomplete=z.rooms.some(r=>!r.teamA.length||!r.teamB.length);
  const freeCount=z.rooms.flatMap(r=>[...r.teamA,...r.teamB]).filter(o=>o.freeSlot).length;
  if(incomplete)host.append(el('p','一部の班が無人です。自動交替は成立しません。船室の使用有無や所持人数を見直してください。','warning'));
  const guide=el('div',undefined,'shiftGuide');
- guide.append(el('p','時刻は日本時間。各班に表示された人数だけ配置してください。空席は埋める必要がありません。'));
- if(freeCount)guide.append(el('p','自由枠は1枠につき1人必要です。配置例のキャラまたは表示された代替候補を選んでください。代替候補を複数使う場合も重複配属はできません。'));
- host.append(guide);
+ guide.append(el('p','バーに合わせてA/B班を設定。空席は配置不要。'+(freeCount?' 自由枠は1枠につき1人必要。':'')));
+ host.append(guide,makeGameGuide());
  const roomsGrid=el('div',undefined,'roomsGrid shiftBoard');
  for(const r of z.rooms){
   const room=el('article',undefined,'room');room.id='room-'+r.id;
@@ -457,25 +539,29 @@ function render(z,p){
    if(items.length)materialLine.append(materialIcons(items));
    materialLine.append(el('p',productionLabel(r)));roomLabel.append(materialLine);if(r.id==='growth'&&items.length)roomLabel.append(el('p',items.join('・'),'selectedMaterialNote'));
   }
-  head.append(roomLabel);room.append(head);
-  const origin=Number(p.origin),teams=el('div',undefined,'teams');
-  teams.append(makeTeam(r,'A',shiftTiming(origin,r.t)),makeTeam(r,'B',shiftTiming((origin+r.t)%24,24-r.t)));room.append(teams);
-  if(mixEnabled(r)){const d=el('details',undefined,'shiftDetails roomDetails');d.append(el('summary','素材別の培養効率'),makeMixResults(r));room.append(d)}
-  const clues=makeClueCoverage(r,p);if(clues){const d=el('details',undefined,'shiftDetails roomDetails');d.append(el('summary','優先手がかりの対応'),clues);room.append(d)}
+  const metrics=el('div',undefined,'roomMetrics');if(!stopHours(r,'A')&&!stopHours(r,'B')&&r.teamA.length&&r.teamB.length)metrics.append(el('span','体力停止なし','roomStatus'));
+  if(r.weekly?.length===1&&Number.isFinite(r.weekly[0].perWeek))metrics.append(el('span','日平均 '+amountWithUnit(r.weekly[0].perWeek/7,r)+'（試算）','roomDaily'));
+  head.append(roomLabel,metrics);room.append(head);
+  const shifts=DijiangShiftView.shifts(r,Number(p.origin)),teams=el('div',undefined,'teams');
+  teams.append(...shifts.map(shift=>makeTeam(r,shift)));room.append(makeShiftBar(shifts),teams);
+  if(mixEnabled(r)){const d=el('details',undefined,'shiftDetails roomDetails');d.append(el('summary','素材別の培養効率'),makeMixResults(r,shifts));room.append(d)}
+  const clues=makeClueCoverage(r,p,shifts);if(clues){const d=el('details',undefined,'shiftDetails roomDetails');d.append(el('summary','優先手がかりの対応'),clues);room.append(d)}
   if(!r.teamA.length||!r.teamB.length)room.append(el('p','自動交替不可：片方の班が未配置','warning'));
   roomsGrid.append(room);
  }
  host.append(roomsGrid);
  if(z.unused.length){const u=el('details',undefined,'shiftDetails unusedDetails');u.append(el('summary','未配置・予備 '+z.unused.length+'人'),el('p',z.unused.map(o=>o.name).join('、'),'muted'));host.append(u);}
- const weekly=makeWeekly(z,p);if(weekly)host.append(weekly);
- host.append(el('p','探索評価 '+z.examined.toLocaleString()+' 回。時刻は日本時間。ゲーム内の表示がサーバー時間の場合は1時間引いて入力してください。保証はモデル条件内に限ります。','resultNote tiny muted'));
+ const weekly=makeWeekly(z,p);if(weekly){const d=el('details',undefined,'weeklyDisclosure');d.append(el('summary','日・週平均の受取量（試算）'),weekly);host.append(d);}
+ const exportDetails=el('details',undefined,'exportDisclosure');exportDetails.append(el('summary','編成コピー・CSV保存'),controls);host.append(exportDetails);
+ host.append(el('p','回収量・停止時間は計算上の目安です（実機未照合）。','resultNote tiny muted'));
 }
 function copyShiftText(z,p){
- const lines=['帝江号 推奨シフト（日本時間）'];
+ const lines=['帝江号 推奨シフト（ゲーム内 UTC+8／日本時間）'];
  for(const r of z.rooms){
   lines.push(r.label+(r.id==='control'?'':' / '+productionLabel(r)));
-  for(const [which,team,h,start] of [['A',r.teamA,r.t,Number(p.origin)],['B',r.teamB,24-r.t,(Number(p.origin)+r.t)%24]]){
-   lines.push(which+'班 '+h+'時間 '+shiftTiming(start,h)+'：'+(team.length?team.map(freeName).join('、'):'未配置（自動交替不可）')+' / '+team.length+'人配置・空席'+Math.max(0,r.slots-team.length)+'枠');
+  for(const sh of DijiangShiftView.shifts(r,p.origin)){
+   const {label,team,hours:h,start,gameStart}=sh;
+   lines.push(label+'班 '+h+'時間 '+shiftTiming(gameStart,h)+'（日本 '+shiftTiming(start,h)+'）：'+(team.length?team.map(freeName).join('、'):'未配置（自動交替不可）')+' / '+team.length+'人配置・空席'+Math.max(0,r.slots-team.length)+'枠');
   }
  }
  return lines.join('\n');
@@ -484,17 +570,17 @@ function toRows(z,p){
  const mixed=z.rooms.some(mixEnabled);
  let header=['船室','生産対象','班','開始(JST)','終了(JST)','時間','オペレーター','効率','勤務後体力','日平均効率'];
  if(mixed)header.push('素材別培養枠数','素材別班効率（相対）','素材別日平均（相対）');
- header.push('回収頻度','体力停止（分）','船室の推奨日平均受取量','船室の推奨週平均受取量','培養素材の平均回収周期','優先手がかりの効果','配置人数','空席数');
+ header.push('回収頻度','体力停止（分）','船室の推奨日平均受取量','船室の推奨週平均受取量','培養素材の平均回収周期','優先手がかりの効果','配置人数','空席数','開始(UTC+8)','終了(UTC+8)');
  let rows=[header];
  for(const r of z.rooms){
-  const a=fmtH(p.origin),b=fmtH(p.origin+r.t);
-  for(const [which,team,v,drain,start,end,h] of [['A',r.teamA,r.a,r.drainA,a,b,r.t],['B',r.teamB,r.b,r.drainB,b,a,24-r.t]]){
-   const row=[r.label,productionLabel(r),which,start,end,h,team.map(exportName).join(' / '),r.id==='control'?100+v.r:percent(v.speed),percent(1-drain),r.id==='control'?'':percent(r.average)];
+  for(const sh of DijiangShiftView.shifts(r,p.origin)){
+   const {source:which,label,team,v,start,hours:h,gameStart}=sh,drain=r['drain'+which];
+   const row=[r.label,productionLabel(r),label,fmtH(start),fmtH(start+h),h,team.map(exportName).join(' / '),r.id==='control'?100+v.r:percent(v.speed),percent(1-drain),r.id==='control'?'':percent(r.average)];
    if(mixed){
     const cats=MIX_TYPES.filter(k=>mixEnabled(r)&&r.mix[k]>0);
     row.push(mixEnabled(r)?mixSummary(r):'',cats.map(k=>LABEL[k]+' '+percent(v.typeSpeeds?.[k])).join(' / '),cats.map(k=>LABEL[k]+' '+percent(r.typeAverages?.[k])).join(' / '));
    }
-   const hours=stopHours(r,which);row.push(loginLabel(p.practical?.login??0),Math.round(hours*60*100)/100,receiveSummary(r,'perWeek',7),receiveSummary(r,'perWeek'),r.id==='growth'?(r.weekly??[]).filter(x=>cycleText(x.cycleHours)).map(x=>x.label+'（'+growthNames(r,x.key)+'） '+cycleText(x.cycleHours)).join(' / '):'',(r.clueCoverage?.[which]??[]).join('、'),team.length,Math.max(0,r.slots-team.length));
+   const hours=stopHours(r,which);row.push(loginLabel(p.practical?.login??0),Math.round(hours*60*100)/100,receiveSummary(r,'perWeek',7),receiveSummary(r,'perWeek'),r.id==='growth'?(r.weekly??[]).filter(x=>cycleText(x.cycleHours)).map(x=>x.label+'（'+growthNames(r,x.key)+'） '+cycleText(x.cycleHours)).join(' / '):'',(r.clueCoverage?.[which]??[]).join('、'),team.length,Math.max(0,r.slots-team.length),fmtH(gameStart),fmtH(gameStart+h));
    rows.push(row);
   }
  }
@@ -557,7 +643,7 @@ function closeCustom(){
  customEditing=null;customDeletePending=false;$('customEditor').hidden=true;customError();
 }
 function commitCustom(message){
- clearRosterUndo();closeCustom();renderCustomList();save();resetFilters();buildRoster();$('customStatus').textContent=message;
+ state.rosterAssumed=false;clearRosterUndo();closeCustom();renderCustomList();save();resetFilters();buildRoster();$('customStatus').textContent=message;
 }
 $('customNew').onclick=()=>openCustom();
 $('customCancel').onclick=()=>{closeCustom();$('customNew').focus();};
@@ -584,8 +670,5 @@ if(restoredCustom.duplicates.length||restoredCustom.invalid.length){
  try{localStorage.setItem(storageKey,JSON.stringify(state))}catch{}
 }
 buildRoster();buildFacilities();
-const runBar=document.querySelector('.runBar');
-if(runBar&&typeof ResizeObserver!=='undefined'){
- const syncBar=()=>document.documentElement.style.setProperty('--actual-run-height',runBar.offsetHeight+'px');
- new ResizeObserver(syncBar).observe(runBar);syncBar();
-}
+refreshFacilitySummaries();refreshGoalButtons();refreshRun();
+if(matchMedia('(max-width:780px)').matches)$('facilityPanel').open=false;

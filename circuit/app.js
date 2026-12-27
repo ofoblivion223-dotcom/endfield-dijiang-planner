@@ -3,12 +3,12 @@
 const $=id=>document.getElementById(id),key="endfield_circuit_v1",names=["緑","黄","青","赤"],letters="ABCDEFGHIJKL";
 const zero=(n,k)=>Array.from({length:n},()=>Array(k).fill(0));
 const initial=(rows=5,cols=5,colors=2)=>({rows,cols,colors,board:Array(rows*cols).fill(0),rowReq:zero(rows,colors),colReq:zero(cols,colors),pieces:[]});
-let state=initial(),mode="obstacle",shape=new Set(),editing=-1,worker=null,result=null,shotUrl=null;
+let state=initial(),mode="obstacle",shape=new Set(),editing=-1,worker=null,result=null,shotUrl=null,demoOriginal=null;
 try{const s=JSON.parse(localStorage.getItem(key));if(s&&s.rows>=2&&s.rows<=12&&s.cols>=2&&s.cols<=12&&s.colors>=1&&s.colors<=4&&s.board?.length===s.rows*s.cols&&s.rowReq?.length===s.rows&&s.colReq?.length===s.cols&&Array.isArray(s.pieces))state=s;}catch(_){}
 function el(tag,text,cls){const x=document.createElement(tag);if(text!==undefined)x.textContent=text;if(cls)x.className=cls;return x;}
 const hasInput=()=>state.board.some(Boolean)||state.rowReq.some(r=>r.some(Boolean))||state.colReq.some(r=>r.some(Boolean))||state.pieces.length>0||shape.size>0||editing>=0;
 function confirmReplace(action){return !hasInput()||window.confirm(action+"すると、現在の盤面・必要数・ピースの入力が置き換わります。続けますか？");}
-function save(){try{localStorage.setItem(key,JSON.stringify(state))}catch(_){}}
+function save(){if(demoOriginal)return;try{localStorage.setItem(key,JSON.stringify(state))}catch(_){}}
 function stop(){if(worker){worker.terminate();worker=null;} $("solve").disabled=false;$("cancel").hidden=true;}
 function report(t,error=false){$("status").textContent=t;$("status").classList.toggle("error",error);}
 function invalidate(t="入力内容が変更されました。"){stop();result=null;$("answer").hidden=true;report(t);save();}
@@ -118,15 +118,39 @@ $("addPiece").onclick=()=>{
 };
 function renderAll(){controls();modeUI();drawBoard($("board"));buildReq("rowTable",state.rowReq,true);buildReq("colTable",state.colReq,false);drawPieces();drawShape();summary();}
 $("reset").onclick=()=>{if(!confirmReplace("初期化"))return;state=initial();mode="obstacle";resetEditor();invalidate("初期化しました。");renderAll();};
-$("example").onclick=()=>{if(!confirmReplace("入力例を表示"))return;state=initial(4,4,2);state.board[0]=-1;state.board[3]=1;state.rowReq=[[1,0],[1,0],[2,2],[0,0]];state.colReq=[[2,0],[1,0],[0,1],[1,1]];state.pieces=[{color:1,quantity:1,shape:presets.l3,rotate:true},{color:2,quantity:1,shape:presets.two,rotate:true}];mode="obstacle";resetEditor();invalidate("入力例を読み込みました。答えを計算してください。");renderAll();};
+function exampleInputs(){const next=initial(4,4,2);next.board[0]=-1;next.board[3]=1;next.rowReq=[[1,0],[1,0],[2,2],[0,0]];next.colReq=[[2,0],[1,0],[0,1],[1,1]];next.pieces=[{color:1,quantity:1,shape:presets.l3,rotate:true},{color:2,quantity:1,shape:presets.two,rotate:true}];return next;}
+function loadExample(){state=exampleInputs();mode="obstacle";resetEditor();invalidate("入力例を読み込みました。答えを計算してください。");renderAll();}
+$("example").onclick=()=>{if(confirmReplace("入力例を表示"))loadExample();};
+function demoUI(){
+ $("restoreExample").hidden=$("restoreExampleResult").hidden=!demoOriginal;
+ $("exampleState").textContent=demoOriginal?"例を試しています（入力は保存しません）。":"2色・4×4の回路を修理する例です。";
+}
+$("tryExample").onclick=()=>{
+ if(!demoOriginal)demoOriginal={state:JSON.parse(JSON.stringify(state)),mode,shape:[...shape],editing,
+  fixedColor:$("fixedColor").value,pieceColor:$("pieceColor").value,pieceQty:$("pieceQty").value,rotate:$("rotatePiece").checked,
+  pieceStatus:$("pieceStatus").textContent,pieceError:$("pieceStatus").classList.contains("error")};
+ loadExample();demoUI();$("solve").click();
+};
+function restoreExample(){
+ if(!demoOriginal)return;
+ const previous=demoOriginal;
+ stop();state=previous.state;mode=previous.mode;editing=previous.editing;shape=new Set(previous.shape);
+ result=null;$("answer").hidden=true;renderAll();
+ $("fixedColor").value=previous.fixedColor;$("pieceColor").value=previous.pieceColor;$("pieceQty").value=previous.pieceQty;
+ $("rotatePiece").checked=previous.rotate;
+ $("addPiece").textContent=editing>=0?"ピースを更新":"ピースを追加";$("cancelEdit").hidden=editing<0;
+ $("pieceStatus").textContent=previous.pieceStatus;$("pieceStatus").classList.toggle("error",previous.pieceError);drawShape();
+ demoOriginal=null;report("元の入力に戻しました。答えを再計算できます。");demoUI();$("tryExample").focus();
+}
+$("restoreExample").onclick=$("restoreExampleResult").onclick=restoreExample;
 function showResult(r){
- result=r;$("answer").hidden=false;drawBoard($("answerBoard"),r.grid);$("answerStatus").textContent="行・列の必要数とすべてのピースが一致しました。探索 "+(r.elapsed/1000).toFixed(2)+"秒";
+ result=r;$("answer").hidden=false;drawBoard($("answerBoard"),r.grid);$("answerStatus").textContent=(demoOriginal?"表示例：":"")+"行・列の必要数とすべてのピースが一致しました。探索 "+(r.elapsed/1000).toFixed(2)+"秒";
  const coordinates=$("answerCoordinates");coordinates.replaceChildren();
  for(let i=0;i<r.grid.length;i++){const v=r.grid[i],description=v.kind==="blocked"?"障害物":v.kind==="fixed"?"固定 "+colorName(v.color):v.kind==="piece"?v.label+" "+colorName(v.color):"空きマス";coordinates.append(el("li",coord(i)+"： "+description));}
  const host=$("placementList");host.replaceChildren();for(const p of r.placements){const card=el("div",undefined,"pieceCard"),info=el("div",undefined,"pieceInfo");info.append(el("strong",p.label+"・"+colorName(p.color)),el("span","開始 "+letters[p.col]+(p.row+1)+" / 時計回り "+p.angle+"°"));card.append(miniShape(p.shape,p.color),info);host.append(card);}if(!r.placements.length)host.append(el("p","固定ブロックだけで条件を満たしています。","help"));
- $("copyStatus").textContent="";$("answer").scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"start"});
+ $("copyStatus").textContent="";$("answer").scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"start"});if(demoOriginal)$("answerHeading").focus({preventScroll:true});
 }
-$("solve").onclick=()=>{invalidate("探索中（最大12秒）…");let config=JSON.parse(JSON.stringify(state));if(summary().length){report("盤面と必要数の赤枠・メッセージを確認してください。",true);const invalid=document.querySelector(".reqInvalid");invalid?.focus();return;}try{CircuitSolver.prepare(config)}catch(e){report(e.message,true);return;}$("solve").disabled=true;$("cancel").hidden=false;worker=new Worker("worker.js");worker.onmessage=({data:r})=>{stop();if(r.status==="found"){report("条件を満たす解が見つかりました。");showResult(r);}else if(r.status==="timeout")report("時間内に解が見つかりませんでした。解なしとは断定できません。",true);else if(r.status==="invalid")report("入力条件を確認してください。 "+(r.message||""),true);else if(r.status==="none")report((r.message||"指定した条件では解がありません。")+" 行・列の数字、障害物（×）、固定色、ピースの形と個数を確認してください。",true);else report("計算結果を取得できませんでした。再試行してください。",true);};worker.onerror=()=>{stop();report("計算に失敗しました。",true);};worker.postMessage({config,ms:12000});};
+$("solve").onclick=()=>{invalidate("探索中（最大12秒）…");let config=JSON.parse(JSON.stringify(state));if(summary().length){report("盤面と必要数の赤枠・メッセージを確認してください。",true);const invalid=document.querySelector(".reqInvalid");invalid?.focus();return;}try{CircuitSolver.prepare(config)}catch(e){report(e.message,true);return;}$("solve").disabled=true;$("cancel").hidden=false;worker=new Worker("worker.js");const activeWorker=worker;worker.onmessage=({data:r})=>{if(worker!==activeWorker)return;stop();if(r.status==="found"){report("条件を満たす解が見つかりました。");showResult(r);}else if(r.status==="timeout")report("時間内に解が見つかりませんでした。解なしとは断定できません。",true);else if(r.status==="invalid")report("入力条件を確認してください。 "+(r.message||""),true);else if(r.status==="none")report((r.message||"指定した条件では解がありません。")+" 行・列の数字、障害物（×）、固定色、ピースの形と個数を確認してください。",true);else report("計算結果を取得できませんでした。再試行してください。",true);};worker.onerror=()=>{if(worker!==activeWorker)return;stop();report("計算に失敗しました。",true);};worker.postMessage({config,ms:12000});};
 $("cancel").onclick=()=>{stop();report("計算を中止しました。");};
 $("copy").onclick=async()=>{if(!result)return;const text=result.placements.map(p=>p.label+" "+colorName(p.color)+" "+letters[p.col]+(p.row+1)+" 時計回り"+p.angle+"°").join("\n");try{await navigator.clipboard.writeText(text);$("copyStatus").textContent="コピーしました。";}catch(e){const t=el("textarea");t.value=text;document.body.append(t);t.select();$("copyStatus").textContent=document.execCommand("copy")?"コピーしました。":"コピーできませんでした。";t.remove();}};
 function showShot(file){if(!file||!file.type.startsWith("image/"))return;if(shotUrl)URL.revokeObjectURL(shotUrl);shotUrl=URL.createObjectURL(file);$("shotPreview").src=shotUrl;$("shotPreview").hidden=false;$("removeShot").hidden=false;$("shotPreview").closest("details").open=true;}

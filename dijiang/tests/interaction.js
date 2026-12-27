@@ -1,7 +1,7 @@
 /* Dependency-free DOM/event smoke test. Uses isolated in-memory storage and worker stub. */
 const assert=require('node:assert/strict');
 const vm=require('node:vm'),fs=require('node:fs'),path=require('node:path');
-const {ROSTER,LABEL}=require('../../dijiang/data.js'),DijiangSolver=require('../../dijiang/solver.js');
+const {ROSTER,LABEL}=require('../../dijiang/data.js'),DijiangSolver=require('../../dijiang/solver.js'),DijiangCustom=require('../../dijiang/custom.js'),DijiangShiftView=require('../../dijiang/schedule-view.js');
 const html=fs.readFileSync(path.join(__dirname,'../../dijiang/index.html'),'utf8');
 const ids=new Map();
 let focused=null,scrolled=null;
@@ -13,6 +13,8 @@ class Node {
  replaceChildren(...els){this.innerHTML='';this.children=els;}
  setAttribute(k,v){this.attributes[k]=String(v)}
  querySelector(sel){return this.children.find(c=>c.tag===sel)}
+ querySelectorAll(sel){return this.children.filter(c=>c.tag===sel)}
+ removeAttribute(k){delete this.attributes[k]}
  click(){if(this.disabled)return;if(this.type==='checkbox'){this.checked=!this.checked;this.onchange?.();}else this.onclick?.();}
  focus(){focused=this.id}scrollIntoView(opts){scrolled=opts}
 }
@@ -21,7 +23,7 @@ const get=id=>ids.get(id);
 get('rarityFilter').value='all';get('bulk').value='3';
 get('progress').append(new Node('i'));
 const dataKey='azuki_dijiang_v17_1';
-const seed={selected:{[ROSTER[0].id]:2,[ROSTER[1].id]:4}};
+const seed={selected:{[ROSTER[0].id]:2,[ROSTER[1].id]:4},defaultStage:3};
 const storage=new Map([[dataKey,JSON.stringify(seed)]]);
 const workers=[];
 class Worker {
@@ -30,7 +32,7 @@ class Worker {
  terminate(){this.dead=true}
  resolve(result){this.onmessage({data:{result}})}
 }
-const context=vm.createContext({document:{getElementById:get,createElement:tag=>new Node(tag),querySelector:()=>null},localStorage:{getItem:k=>storage.get(k),setItem:(k,v)=>storage.set(k,v)},ROSTER,LABEL,DijiangSolver,Worker,Option:class{constructor(text,value){this.textContent=text;this.value=value}},matchMedia:()=>({matches:true}),console});
+const context=vm.createContext({document:{getElementById:get,createElement:tag=>new Node(tag),querySelector:()=>null},localStorage:{getItem:k=>storage.get(k),setItem:(k,v)=>storage.set(k,v)},ROSTER,LABEL,DijiangSolver,DijiangCustom,DijiangShiftView,Worker,Option:class{constructor(text,value){this.textContent=text;this.value=value}},matchMedia:()=>({matches:true}),console});
 vm.runInContext(fs.readFileSync(path.join(__dirname,'../../dijiang/app.js'),'utf8'),context);
 const state=()=>JSON.parse(storage.get(dataKey)),select=(id,val)=>{get(id).value=String(val);get(id).onchange()};
 const op=id=>get('op-'+id.replaceAll(' ','_'));
@@ -115,25 +117,40 @@ assert.match(mixedSkills,/鉱物速度 \+30%/);assert.match(mixedSkills,/晶植�
 const onlyMineral=vm.runInContext("personSkills({...ROSTER.find(o=>o.id==='Arcane'),stage:4},{id:'growth',key:'mix',mix:{mineral:1,fungus:0,plant:0},loss:'lossGrowth'})",context);
 assert.doesNotMatch(onlyMineral,/晶植/);
 const exportRows=vm.runInContext('toRows(lastResult,lastParams)',context);
-assert.equal(exportRows[0].length,13);
+assert.equal(exportRows[0].length,23);
+assert.deepEqual(Array.from(exportRows[0].slice(-2)),['開始(UTC+8)','終了(UTC+8)']);
 assert.match(exportRows[0][10],/培養枠数/);
 const mixedExport=exportRows.find(row=>row[0]==='培養室');
 assert.match(mixedExport[10],/鉱物5枠/);
 assert.match(mixedExport[11],/鉱物 \d+%/);
 assert.match(mixedExport[12],/晶植 \d+%/);
 const pureExport=vm.runInContext('toRows({rooms:lastResult.rooms.filter(r=>r.key!==\'mix\')},lastParams)',context);
-assert.equal(pureExport[0].length,10);
+assert.equal(pureExport[0].length,20);
 select('growthProduct','fungus');assert.equal(get('mixFields').hidden,true);
 assert.deepEqual(grow().mix,{mineral:5,fungus:2,plant:1});
 select('growthProduct','mix');assert.deepEqual(grow().mix,{mineral:5,fungus:2,plant:1});
 // Invalid mixed input no longer affects the calculation when the cultivation room is disabled.
 inputMix('mineral',10);
 assert.equal(get('run').disabled,true);
-const growthCard=get('facilities').children[3];
-const slotSelect=growthCard.children[1].children[0];
+const slotSelect=get('roomSlots-growth');
 slotSelect.value='0';slotSelect.onchange();
 assert.equal(get('run').disabled,false);
 assert.equal(get('mix-mineral').disabled,true);
 slotSelect.value='3';slotSelect.onchange();
 assert.equal(get('run').disabled,true);
 console.log('PASS: mixed cultivation defaults, legacy selection, error validation, inactive facility, worker request, result table and CSV compatibility.');
+
+// The one-click demonstration runs isolated fixture parameters; the user's
+// existing settings and persisted roster are not overwritten.
+const savedBeforeExample=storage.get(dataKey);
+get('runExample').click();
+const example=workers.at(-1);
+assert.equal(example.params.operators.length,36);
+assert.ok(example.params.operators.every(o=>o.stage===4));
+assert.equal(example.params.origin,18);
+assert.equal(example.params.practical.login,1);
+example.resolve(DijiangSolver.optimize({...example.params,starts:1,iterations:100}));
+assert.equal(storage.get(dataKey),savedBeforeExample);
+assert.match(screenText(get('result')),/使用例：おすすめシフト/);
+assert.match(screenText(get('result')),/普段の入力・所持キャラ登録は変更していません/);
+console.log('PASS: example runs a real fixture and leaves personal input unchanged.');

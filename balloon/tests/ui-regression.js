@@ -42,3 +42,14 @@ x=boot();get=x.get;assert.equal(get('undo').disabled,false);get('undo').click();
 get('reset').click();assert(saved().board.every(v=>v===-1));assert(saved().stock.every(v=>v===0));get('undo').click();assert.deepEqual(saved(),original);
 x.buttons[2].click();get('inputBoard').querySelector('[data-cell="1"]').click();assert.match(get('boardStatus').textContent,/手動配置は配置可能マス/);assert.equal(get('boardStatus').error,true);
 console.log('PASS: legacy storage key, reloadable undo, bulk confirm/cancel, fixed/manual preservation, stale answer/worker, coordinate labels, board status.');
+
+// The quick example is a nonpersistent demonstration, distinct from the legacy input-only example.
+const y=boot(),prior=y.get('inputBoard').children.map(c=>c.attrs['aria-label']),storedBefore=storage.get(key),undoBefore=storage.get(key+'_undo');
+y.get('tryExample').click();const demoWorker=y.pending.at(-1);demoWorker.complete();
+assert.equal(y.get('answer').hidden,false);assert.match(y.get('answerStatus').textContent,/^表示例：/);
+assert.equal(y.get('mx').textContent,0);assert.equal(y.get('my').textContent,0);assert.equal(storage.get(key),storedBefore);assert.equal(storage.get(key+'_undo'),undoBefore);
+y.get('inputBoard').querySelector('[data-cell="1"]').click();assert.equal(storage.get(key),storedBefore);
+y.get('restoreExample').click();assert.deepEqual(y.get('inputBoard').children.map(c=>c.attrs['aria-label']),prior);assert.equal(y.get('answer').hidden,true);
+assert.equal(storage.get(key),storedBefore);assert.equal(storage.get(key+'_undo'),undoBefore);
+y.get('tryExample').click();const abandoned=y.pending.at(-1);y.get('restoreExample').click();assert(abandoned.terminated);abandoned.complete();assert.equal(y.get('answer').hidden,true);
+console.log('PASS: one-click temporary demo with real result, unchanged board/undo storage, restore and stale-worker protection.');

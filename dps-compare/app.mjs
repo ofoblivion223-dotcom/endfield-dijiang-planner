@@ -3,8 +3,8 @@ import {assertBundle,jpOp,ATTR_JP,copy,weaponChoices,gearChoices,gearTierCount,S
 import {rosterKeys} from './auto.mjs';
 import {templateList,templateReason,applyGearTemplate} from './templates.mjs';
 import {compareHits} from './hit-compare.mjs';
-import {STORAGE,OLD_STORAGE,TRANSFER,ELEMENTS,initialState,cloneA,replaceTeam,makeTransfer,validConditions} from './compare-state.mjs';
-let bundle,presets,names,icons,gearTemplates,skillJP,state,active='A',editingOp=null,editorTierMode='keep',editorSnapshot=null,history=[],draftTeam=[],draftIndex=0,teamSide='A',calcTimer,lastResult=null;
+import {STORAGE,OLD_STORAGE,TRANSFER,ELEMENTS,initialState,cloneA,replaceTeam,makeTransfer,validConditions,makeSide,defaultConditions} from './compare-state.mjs';
+let bundle,presets,names,icons,gearTemplates,skillJP,state,active='A',editingOp=null,editorTierMode='keep',editorSnapshot=null,history=[],draftTeam=[],draftIndex=0,teamSide='A',calcTimer,lastResult=null,exampleRestore=null,exampleJumpPending=false;
 const $=id=>document.getElementById(id), fmt=v=>Number.isFinite(v)?Math.round(v).toLocaleString('ja-JP'):'—', pct=v=>Number.isFinite(v)?(v>0?'+':'')+v.toFixed(2)+'%':'—';
 const esc=v=>String(v??'').replace(/[&<>"']/g,s=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[s]));
 const skillLabels={basic:'通常攻撃',battle:'戦技',combo:'連携技',ultimate:'必殺技'};
@@ -79,18 +79,18 @@ function openPicker(button){
  panel.querySelector('.closePicker').onclick=()=>{panel.remove();button.focus()};search.oninput=draw;list.onclick=e=>{const choice=e.target.closest('.pickOption');if(!choice)return;sel.value=choice.dataset.value;sel.dispatchEvent(new Event('change',{bubbles:true}));};draw();search.focus();
 }
 function readStorage(k){try{return JSON.parse(localStorage.getItem(k)||'null')}catch{return null}}
-function save(){try{localStorage.setItem(STORAGE,JSON.stringify(state));$('storageStatus').textContent='端末に保存済み'}catch{$('storageStatus').textContent='保存できませんでした。画面を閉じると設定を失う可能性があります。'}}
+function save(){if(exampleRestore){$('storageStatus').textContent='使用例・保存しません';return}try{localStorage.setItem(STORAGE,JSON.stringify(state));$('storageStatus').textContent='端末に保存済み'}catch{$('storageStatus').textContent='保存できませんでした。画面を閉じると設定を失う可能性があります。'}}
 function snapshot(){return copy(state)}
 function remember(){history.push(snapshot());if(history.length>40)history.shift()}
 function current(){return state[active].builds}
-function updateAll(){renderCards();renderConditions();describeChanges();save();$('undo').disabled=!history.length;compute()}
+function updateAll(persist=true){renderCards();renderConditions();describeChanges();if(persist)save();$('undo').disabled=!history.length;compute()}
 function renderCards(){
  $('targetName').textContent=jpOp(state.target);
  $('editCards').innerHTML=['A','B'].map(side=>{
   const s=state[side];return '<section class="sidePanel"><div class="sideHeader"><h3>'+side+'　'+(side==='A'?'現在':'変更後')+'</h3>'+(s?'<button type="button" data-roster="'+side+'">編成変更</button>':'')+'</div>'+
   (s?s.team.map((op,i)=>'<article class="compareActor"><div class="compareActorHead">'+photo(op)+'<div><h4>'+esc(jpOp(op))+'</h4><p>'+(i===0?'比較対象':'支援枠 '+i)+'　'+esc(ATTR_JP[bundle.operators[op].element]||'')+'</p></div></div>'+setupSummary(op,s.builds[op],side==='A'?'現在':'変更後',side,side==='B'?state.A.builds[op]:null)+'</article>').join(''):'<p class="emptyState">まずAの育成・装備を設定してからコピーしてください。</p><button type="button" class="primary" data-clone>比較を始める（AをBへコピー）</button>')+'</section>'
  }).join('');
- $('copyAB').textContent=state.B?'AをBへコピー':'比較を始める（AをBへコピー）';$('resetB').disabled=!state.B;$('transferB').disabled=!state.B;$('bulkTemplateSide').querySelector('option[value=B]').disabled=!state.B;if(!state.B&&$('bulkTemplateSide').value==='B')$('bulkTemplateSide').value='A';
+ $('copyAB').textContent=state.B?'AをBへコピー':'比較を始める（AをBへコピー）';$('resetB').disabled=!state.B;$('transferA').disabled=!!exampleRestore;$('transferB').disabled=!state.B||!!exampleRestore;$('bulkTemplateSide').querySelector('option[value=B]').disabled=!state.B;if(!state.B&&$('bulkTemplateSide').value==='B')$('bulkTemplateSide').value='A';
 }
 function describeChanges(){
  if(!state.B){$('changes').textContent='Bは未設定です。';return}
@@ -149,17 +149,38 @@ function renderResult(result){
  $('dialogDelta').textContent='技別ダメージは設定画面を閉じると更新されます。';
 }
 function compute(){
- clearTimeout(calcTimer);$('calcStatus').textContent='更新中';$('hitRows').innerHTML='<tr><td colspan="4">計算中…</td></tr>';
- $('diagnostics').textContent='';calcTimer=setTimeout(()=>{try{const r=compareHits(bundle,{target:state.target,A:state.A,B:state.B||state.A,conditions:state.conditions});renderResult(r)}catch(e){$('calcStatus').textContent='計算保留';$('hitRows').innerHTML='<tr><td colspan="4">'+esc(e.message)+'</td></tr>'}},100);
+ clearTimeout(calcTimer);lastResult=null;$('calcStatus').textContent='更新中';$('hitRows').innerHTML='<tr><td colspan="4">計算中…</td></tr>';
+ $('diagnostics').textContent='';calcTimer=setTimeout(()=>{try{const r=compareHits(bundle,{target:state.target,A:state.A,B:state.B||state.A,conditions:state.conditions});renderResult(r)}catch(e){$('calcStatus').textContent='計算保留';$('hitRows').innerHTML='<tr><td colspan="4">'+esc(e.message)+'</td></tr>'}finally{if(exampleJumpPending){exampleJumpPending=false;requestAnimationFrame(()=>{if(exampleRestore){$('resultPanel').focus({preventScroll:true});$('resultPanel').scrollIntoView({block:'start'});}})}}},100);
 }
 function copySide(){if(state.B&&!confirm('Bの編成・育成・装備をAの設定に戻しますか？'))return;remember();state=cloneA(state);updateAll()}
-function sendToDetail(side){try{save();localStorage.setItem(TRANSFER,JSON.stringify(makeTransfer(state,side)));location.href='../dps-lab/#track'}catch(e){$('transferStatus').textContent='設定を渡せませんでした：'+e.message}}
+function enterExample(){
+ if(exampleRestore){leaveExample();return}
+ const target='Argent Flow',A=makeSide(bundle,[target]);
+ updateBuild(A.builds[target],bundle,'weaponLevel',80);
+ const B=copy(A);updateBuild(B.builds[target],bundle,'weaponLevel',90);
+ if(!validateBuild(bundle,target,A.builds[target])||!validateBuild(bundle,target,B.builds[target]))return;
+ exampleRestore={state,history,showParts:$('showParts').checked,individualOpen:$('individualConditions').open,bulkSide:$('bulkTemplateSide').value,bulkStatus:$('bulkTemplateStatus').textContent,storageStatus:$('storageStatus').textContent};
+ state={target,A,B,conditions:defaultConditions()};history=[];
+ $('showParts').checked=false;$('individualConditions').open=false;$('bulkTemplateStatus').textContent='';
+ $('tryExample').textContent='例を終了';$('exampleResult').hidden=false;
+ exampleJumpPending=true;updateAll();
+}
+function leaveExample(){
+ if(!exampleRestore)return;
+ const restore=exampleRestore;exampleRestore=null;exampleJumpPending=false;
+ state=restore.state;history=restore.history;
+ $('showParts').checked=restore.showParts;$('individualConditions').open=restore.individualOpen;
+ $('bulkTemplateSide').value=restore.bulkSide;$('bulkTemplateStatus').textContent=restore.bulkStatus;
+ $('tryExample').textContent='例を試す';$('exampleResult').hidden=true;
+ updateAll(false);$('storageStatus').textContent=restore.storageStatus;$('tryExample').focus();$('teamPanel').scrollIntoView({block:'start'});
+}
+function sendToDetail(side){if(exampleRestore)return;try{save();localStorage.setItem(TRANSFER,JSON.stringify(makeTransfer(state,side)));location.href='../dps-lab/#track'}catch(e){$('transferStatus').textContent='設定を渡せませんでした：'+e.message}}
 async function init(){
  try{
  const loaded=await loadReleaseData();({bundle,names,skillJP}=loaded);gearTemplates=loaded.templates;window.weaponBreakthrough=bundle.weaponBreakthrough;[presets,icons]=await Promise.all(['presets.json','icons.json'].map(async p=>{const r=await fetch(p);if(!r.ok)throw Error(p+' の読込失敗');return r.json()}));
  state=initialState(bundle,presets,readStorage(STORAGE),readStorage(OLD_STORAGE));$('loading').hidden=true;$('workspace').hidden=false;updateAll();
  $('editCards').onclick=e=>{const a=e.target.closest('[data-edit-op]'),b=e.target.closest('[data-roster]');if(a)openEditor(a.dataset.editOp,a.dataset.side);else if(b)showRoster(b.dataset.roster);else if(e.target.closest('[data-clone]'))copySide()};
- $('openA').onclick=()=>showRoster('A');$('copyAB').onclick=copySide;$('resetB').onclick=copySide;
+ $('tryExample').onclick=enterExample;$('exitExample').onclick=leaveExample;$('openA').onclick=()=>showRoster('A');$('copyAB').onclick=copySide;$('resetB').onclick=copySide;
  $('undo').onclick=()=>{if(history.length){state=history.pop();updateAll()}};
  $('transferA').onclick=()=>sendToDetail('A');$('transferB').onclick=()=>sendToDetail('B');
  $('opSearch').oninput=drawRoster;

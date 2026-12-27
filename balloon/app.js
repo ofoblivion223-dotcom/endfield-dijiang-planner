@@ -3,7 +3,7 @@
 const $=id=>document.getElementById(id);
 const key="endfield_balloon_v1",undoKey=key+"_undo";
 const initial=()=>({board:Array(25).fill(-1),manual:Array(25).fill(0),stock:Array(6).fill(0),includesFixed:false,minLift:"",solveMode:"1"});
-let state=initial(),mode="toggle",worker=null,answer=null,answerIndex=0,history=[];
+let state=initial(),mode="toggle",worker=null,answer=null,answerIndex=0,history=[],demoOriginal=null;
 function decode(x){
  if(!x||!Array.isArray(x.board)||x.board.length!==25||!x.board.every(v=>Number.isInteger(v)&&v>=-1&&v<=6)||!Array.isArray(x.stock)||x.stock.length!==6||!x.stock.every(Number.isFinite))return null;
  return {...initial(),...x,manual:Array.isArray(x.manual)&&x.manual.length===25?x.manual.map(v=>Number.isInteger(v)&&v>=0&&v<=6?v:0):Array(25).fill(0),solveMode:["1","2","30"].includes(String(x.solveMode))?String(x.solveMode):"1"};
@@ -15,7 +15,7 @@ function record(){history.push(snapshot());if(history.length>20)history.shift();
 function updateUndo(){$("undo").disabled=!history.length;}
 function confirmReplace(message){return window.confirm(message+"（「元に戻す」で復元できます）");}
 function config(){return {board:state.board.slice(),stock:state.stock.slice(),includesFixed:state.includesFixed,minLift:state.minLift};}
-function save(){try{localStorage.setItem(key,JSON.stringify(state));localStorage.setItem(undoKey,JSON.stringify(history));}catch(_){}}
+function save(){if(demoOriginal)return;try{localStorage.setItem(key,JSON.stringify(state));localStorage.setItem(undoKey,JSON.stringify(history));}catch(_){}}
 function el(tag,text,cls){const x=document.createElement(tag);if(text!==undefined)x.textContent=text;if(cls)x.className=cls;return x;}
 function coordinate(i){return "ABCDE"[i%5]+(Math.floor(i/5)+1);}
 function setStatus(text,error=false){for(const id of ["status","boardStatus"]){const s=$(id);s.textContent=text;s.classList.toggle("error",error);}}
@@ -102,8 +102,24 @@ function replaceInputs(next,message,prompt){
  }
  state=next;mode="toggle";$("paintValue").value="1";syncInputs();clearAnswer(message);save();
 }
-$("example").onclick=()=>{const next=initial();for(const i of [2,10,12,14,22])next.board[i]=0;next.stock[1]=2;
- replaceInputs(next,"入力例です。浮力2の風船2個で、左右または上下を釣り合わせます。","現在の盤面・風船の個数・設定を入力例に置き換えます。よろしいですか？");};
+function exampleInputs(){const next=initial();for(const i of [2,10,12,14,22])next.board[i]=0;next.stock[1]=2;return next;}
+$("example").onclick=()=>replaceInputs(exampleInputs(),"入力例です。浮力2の風船2個で、左右または上下を釣り合わせます。","現在の盤面・風船の個数・設定を入力例に置き換えます。よろしいですか？");
+function demoUI(){
+ $("restoreExample").hidden=$("restoreExampleResult").hidden=!demoOriginal;
+ $("exampleState").textContent=demoOriginal?"例を試しています（入力は保存しません）。":"浮力2の風船を2個置く例です。";
+}
+$("tryExample").onclick=()=>{
+ if(!demoOriginal)demoOriginal={...snapshot(),history};
+ history=[];state=exampleInputs();mode="toggle";$("paintValue").value="1";
+ syncInputs();updateUndo();demoUI();$("solve").click();
+};
+function restoreExample(){
+ if(!demoOriginal)return;
+ const previous=demoOriginal;demoOriginal=null;
+ state=previous.state;history=previous.history;mode=previous.mode;$("paintValue").value=previous.paintValue;
+ syncInputs();clearAnswer("元の入力に戻しました。答えを再計算できます。");updateUndo();demoUI();$("tryExample").focus();
+}
+$("restoreExample").onclick=$("restoreExampleResult").onclick=restoreExample;
 $("reset").onclick=()=>replaceInputs(initial(),"すべての入力を初期化しました。","現在の盤面・風船の個数・設定をすべて初期化します。よろしいですか？");
 $("undo").onclick=()=>{
  if(!history.length)return;const previous=history.pop();state=previous.state;mode=previous.mode;$("paintValue").value=previous.paintValue;
@@ -128,7 +144,7 @@ function showAnswer(){
  if(!answer||!answer.solutions.length)return;
  const layout=answer.solutions[answerIndex],check=BalloonSolver.validate(config(),layout);
  $("answer").hidden=false;
- $("answerStatus").textContent=resultMessage(answer)+" 探索："+(answer.elapsed/1000).toFixed(2)+"秒";
+ $("answerStatus").textContent=(demoOriginal?"表示例：":"")+resultMessage(answer)+" 探索："+(answer.elapsed/1000).toFixed(2)+"秒";
  $("answerNumber").textContent=(answerIndex+1)+" / "+answer.solutions.length;
  $("prev").disabled=answerIndex===0;$("next").disabled=answerIndex===answer.solutions.length-1;
  $("mx").textContent=check.x;$("my").textContent=check.y;$("answerLift").textContent=check.total;
@@ -145,7 +161,7 @@ $("solve").onclick=()=>{
  worker=new Worker("worker.js");const activeWorker=worker;
  worker.onmessage=({data:r})=>{
    if(worker!==activeWorker)return;stop();answer=r;answerIndex=0;setStatus(resultMessage(r),!r.solutions.length);
-   if(r.solutions.length){showAnswer();$("answer").scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"start"});}
+   if(r.solutions.length){showAnswer();$("answer").scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"start"});if(demoOriginal)$("answerHeading").focus({preventScroll:true});}
  };
  worker.onerror=()=>{if(worker!==activeWorker)return;stop();setStatus("計算に失敗しました。ページを再読み込みして再試行してください。",true);};
  worker.postMessage({config:cfg,limit:Number(state.solveMode),ms:8000});

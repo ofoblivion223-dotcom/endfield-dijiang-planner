@@ -37,12 +37,12 @@ export function install({bundle,releaseId,ops,visual,gearJP,weaponJP,setJP,skill
  section.innerHTML=`<div class="panel p-query" id="p-query"><h2>キャラに合うおすすめ装備</h2>
  <div class="p-input"><div id="face" aria-hidden="true"></div><label>キャラクターを変更<select id="pick-op"></select></label><label>武器を変更<select id="pick-w"></select></label></div>
  <p id="p-hint" class="subtle"></p>
- <div class="action-row"><button class="primary" id="p-go">おすすめ装備を探す</button><button class="secondary" id="p-stop" hidden>中止</button></div>
+ <div class="action-row"><button class="primary" id="p-go">おすすめ装備を探す</button><button type="button" class="secondary" id="p-example" aria-label="例を試す（ミンホ）">例を試す</button><button class="secondary" id="p-stop" hidden>中止</button></div>
  <progress hidden id="p-progress" aria-label="装備探索の進捗"></progress><div role="status" id="p-status" aria-live="polite"></div>
  <details><summary>育成・敵の条件を見る</summary><p>単体・Lv90・昇進Ⅳ・スキル最大・能力ノード全開放。武器Lv90・突破4・基質663、双方潜在0。金装備・最大精錬、所持数不問。敵防御140・耐性倍率1・ブレイクなし。</p></details></div>
  <div id="p-result"></div><section class="panel" id="p-comparison" hidden tabindex="-1" aria-labelledby="p-compare-title"></section>`;
- const op=$('pick-op'),weapon=$('pick-w'),go=$('p-go'),stop=$('p-stop'),msg=$('p-status'),bar=$('p-progress'),out=$('p-result'),comparison=$('p-comparison'),query=$('p-query');
- let worker=null,activeRequest=null,requestSeq=0,slowTimer=null,delayed=false,releaseInvalid=false,activeTab='plan',state=null,viewIndex=0,order='balance',comparisonOpen=false,returnFocus=null,refreshCards=false;
+ const op=$('pick-op'),weapon=$('pick-w'),go=$('p-go'),example=$('p-example'),stop=$('p-stop'),msg=$('p-status'),bar=$('p-progress'),out=$('p-result'),comparison=$('p-comparison'),query=$('p-query');
+ let worker=null,activeRequest=null,requestSeq=0,slowTimer=null,delayed=false,releaseInvalid=false,activeTab='plan',state=null,viewIndex=0,order='balance',comparisonOpen=false,returnFocus=null,refreshCards=false,exampleMode=false;
  const opened=new Map();
  const resultsCache=createSearchCache({maxEntries:3,maxBytes:8*1024*1024});
  const cardCache=createSearchCache({maxEntries:24,maxBytes:512*1024});
@@ -51,7 +51,7 @@ export function install({bundle,releaseId,ops,visual,gearJP,weaponJP,setJP,skill
  function finish(text='',terminate=false){
   if(terminate){worker?.terminate();worker=null;}
   ++requestSeq;activeRequest=null;clearTimeout(slowTimer);slowTimer=null;delayed=false;
-  stop.hidden=true;bar.hidden=true;go.disabled=releaseInvalid;go.textContent='おすすめ装備を探す';go.removeAttribute('aria-busy');msg.textContent=text;
+  stop.hidden=true;bar.hidden=true;go.disabled=releaseInvalid;example.disabled=releaseInvalid;go.textContent='おすすめ装備を探す';go.removeAttribute('aria-busy');msg.textContent=text;
  }
  function invalidateRelease(text){
   releaseInvalid=true;resultsCache.clear();cardCache.clear();finish(text,true);closeComparison(false);state=null;out.replaceChildren();
@@ -69,7 +69,7 @@ export function install({bundle,releaseId,ops,visual,gearJP,weaponJP,setJP,skill
   closeComparison(false);out.replaceChildren();state=null;opened.clear();refreshCards=false;viewIndex=0;order='balance';
  }
  function choose(){
-  clear();const k=op.value;
+  exampleMode=false;clear();const k=op.value;
   $('face').replaceChildren(visual('operator',k,'キャラ'));
   weapon.replaceChildren();for(const w of weaponChoices(bundle,k))weapon.add(new Option(weaponJP(w.key)+' ★'+w.rarity,w.key));
   // The two user-confirmed defaults from Phase 8; all other defaults are explicitly provisional.
@@ -100,9 +100,16 @@ export function install({bundle,releaseId,ops,visual,gearJP,weaponJP,setJP,skill
   }
  },true);
  for(const k of ['forward','reverse'])$('show-'+k).addEventListener('click',()=>tab(k));
- op.onchange=choose;weapon.onchange=()=>{clear();$('p-hint').textContent='選択した武器を固定して比較します。'};
+ op.onchange=choose;weapon.onchange=()=>{exampleMode=false;clear();$('p-hint').textContent='選択した武器を固定して比較します。'};
  choose();tab(location.hash==='#reverse-panel'?'reverse':location.hash==='#forward-view'?'forward':'plan');
  stop.onclick=()=>finish('探索を中止しました。もう一度探せます。',true);
+ example.onclick=()=>{
+  if(releaseInvalid||activeRequest)return;
+  // A known signature weapon is already resolved by choose(). The sample
+  // touches only the recommendation selectors, not the user's A baseline.
+  op.value='Argent Flow';choose();exampleMode=true;go.click();
+ };
+
  // Describe only the effect selected by the existing scenario, never a sibling trigger.
  function effectCaption(e){
   const c=e?.condition;
@@ -356,6 +363,7 @@ export function install({bundle,releaseId,ops,visual,gearJP,weaponJP,setJP,skill
   heading.append(node('h2',jpOp(state.k)+'のおすすめ装備'),node('p','固定武器：'+weaponJP(state.side.builds[state.k].weaponKey)+' ／ '+((v.stanceLabel?v.stanceLabel+'・':'')+phaseLabel(v.phase)),'subtle'));
   const jump=button('セット別の候補へ ↓',()=>{const t=out.querySelector('.p-set-panel h2');t.setAttribute('tabindex','-1');t.focus({preventScroll:true});t.scrollIntoView({block:'start'})});jump.classList.add('p-jump');heading.append(jump);
   const statePanel=node('section',null,'panel p-result-panel');statePanel.append(heading);
+  if(exampleMode)statePanel.append(node('p','使用例：おすすめ構成を開くと、技別のダメージ差を確認できます。','subtle'));
   if(state.views.length>1){tabs(phaseBar,state.views.map((x,i)=>({value:i,label:(x.stanceLabel?x.stanceLabel+'・':'')+phaseLabel(x.phase)})),viewIndex,i=>{viewIndex=i;drawView();out.querySelector('.p-result-panel .p-tabs [aria-pressed=true]')?.focus({preventScroll:true})});phaseBar.setAttribute('aria-label','形態・発動条件');statePanel.append(phaseBar);}
   if(v.phase==='on')statePanel.append(node('p','各セットがそれぞれ発動した場合を比べます。発動条件を確認できないセットは「発動前」でご覧ください。','calculation-warning'));
   const picks=node('div',null,'p-picks'),seen=new Map();
@@ -452,7 +460,7 @@ export function install({bundle,releaseId,ops,visual,gearJP,weaponJP,setJP,skill
   }
   if(!worker)try{worker=new Worker(new URL('./propose-worker.mjs',import.meta.url),{type:'module'})}catch(err){finish('探索を開始できませんでした。再試行してください。',true);return}
   const id=++requestSeq;
-  activeRequest={id,key};go.disabled=true;go.setAttribute('aria-busy','true');go.textContent='探索中…';stop.hidden=false;bar.hidden=false;bar.removeAttribute('value');msg.textContent='探索中：組み合わせを選んでいます…';
+  activeRequest={id,key};go.disabled=true;example.disabled=true;go.setAttribute('aria-busy','true');go.textContent='探索中…';stop.hidden=false;bar.hidden=false;bar.removeAttribute('value');msg.textContent='探索中：組み合わせを選んでいます…';
   slowTimer=setTimeout(()=>{if(activeRequest?.id===id){delayed=true;msg.textContent+='　処理が続いています。中止できます。'}},5000);
   const current=worker;
   const currentRequest=()=>worker===current&&activeRequest?.id===id;
