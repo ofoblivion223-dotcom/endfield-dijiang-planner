@@ -7,6 +7,7 @@ import {createRankingContext} from '../dps-compare/gear-ranking.mjs';
 import {getPurposeOptions} from '../dps-compare/gear-purpose.mjs';
 import {loadReleaseData} from '../dps-compare/release-data.mjs';
 import {createSearchCache,searchKey,SEARCH_CACHE_VERSION} from './search-cache.mjs';
+import {gearPiece,gearLoadout,gearComparison} from './loadout-view.mjs';
 
 const $=id=>document.getElementById(id);
 const STORE='endfield-tools.local-gear-search.v1',THEME='endfield_tools_theme_v1',LEGACY_THEME='endfield-tools.local-gear-search.theme';
@@ -158,16 +159,9 @@ function edit(fn,message='変更は未保存です。新しい条件で検索し
 function renderCurrentLoadout(){
  const b=build(),root=$('current-loadout');clear(root);$('character-visual').replaceChildren(visual('operator',target,'キャラ'));
  $('character-summary').textContent='Lv '+b.level+'　昇進 '+b.elite+'　潜在 '+b.potential;
- function tile(kind,key,slot,detail,section,focusId){
-  const card=txt('button',null,'loadout-tile');card.type='button';
-  const jp=kind==='weapon'?weaponJP(key):gearJP(key);
-  card.setAttribute('aria-label',slot+' '+jp+' を編集');card.append(visual(kind,key,kind==='weapon'?'武器':slot.slice(0,2)));
-  const words=txt('span',null,'loadout-text');words.append(txt('small',slot),txt('strong',jp),txt('small',detail),txt('span','変更','change-link'));card.append(words);
-  card.onclick=()=>{if(loadingExample||releaseBlocked)return;$(section).open=true;$(focusId)?.focus();$(focusId)?.scrollIntoView({block:'nearest'})};
-  root.append(card);
- }
- tile('weapon',b.weaponKey,'武器','Lv '+b.weaponLevel+' ／ 潜在 '+b.weaponPotential,'build-settings','weapon');
- for(const [i,g] of b.gear.entries())tile('gear',g?.key,slots[i],g?'精錬 +'+g.tier:'未装備','equipment-settings','gear-'+i);
+ const editFocus=(section,id)=>()=>{if(loadingExample||releaseBlocked)return;$(section).open=true;$(id)?.focus();$(id)?.scrollIntoView({block:'nearest'})};
+ root.append(gearPiece({visual,kind:'weapon',key:b.weaponKey,name:weaponJP(b.weaponKey),slot:'武器',detail:'Lv '+b.weaponLevel+' ／ 潜在 '+b.weaponPotential,edit:editFocus('build-settings','weapon')}));
+ root.append(gearLoadout({visual,gearJP,gear:b.gear,editSlot:i=>editFocus('equipment-settings','gear-'+i)()}));
 }
 function renderTemplate(){
  const s=$('template-select');clear(s);const ts=templateList(templates,target);
@@ -394,8 +388,10 @@ $('run-search').onclick=()=>{
 function rankValue(e){if(!e)return '—';const lo=e.minLower??e.lower,hi=e.minUpper??e.upper;return n(lo)?(n(hi)&&hi!==lo?pct(lo)+'〜'+pct(hi):pct(lo)):'順位保留'}
 function exchangeLines(c){
  const d=txt('div',null,'exchange-lines');for(const ch of c.changes??[]){
-  const row=txt('div',null,'exchange-line');row.append(txt('small',slots[ch.slot],'slot-label'));
-  const item=txt('div',null,'replacement');item.append(visual('gear',ch.after?.key,'装備'));const names=txt('span');names.append(txt('small',gearJP(ch.before?.key)+' +'+(ch.before?.tier??0)+' →','before-item'),txt('strong',gearJP(ch.after?.key)+' +'+(ch.after?.tier??0)));item.append(names);row.append(item);d.append(row);
+  const row=txt('div',null,'exchange-line');
+  row.append(gearPiece({visual,key:ch.after?.key,name:gearJP(ch.after?.key),slot:slots[ch.slot]+'　交換後',detail:'精錬 +'+(ch.after?.tier??0)}));
+  row.append(txt('small','交換元：'+gearJP(ch.before?.key)+' +'+(ch.before?.tier??0),'before-item'));
+  d.append(row);
  }return d;
 }
 function cardLosses(c,skill){
@@ -553,15 +549,18 @@ function previewCandidate(c){
 }
 function renderPreview(){
  const p=preview;if(!p)return;$('preview-detail').hidden=false;$('preview-name').textContent=p.candidate.rank?'候補 #'+p.candidate.rank:'候補 B';
+ const ex=$('preview-exchanges');clear(ex);ex.append(txt('p',changesLabel(p.candidate),'preview-exchange-summary'));
  const ch=$('preview-changes');clear(ch);
- for(const c of p.candidate.changes){ch.append(txt('div',slots[c.slot]+'　'+gearJP(c.before?.key)+' +'+(c.before?.tier??0)+' → '+gearJP(c.after?.key)+' +'+(c.after?.tier??0),'change-row'))}
+ ch.append(gearComparison({visual,gearJP,A:side.builds[target].gear,B:p.B.builds[target].gear,changedSlots:p.candidate.changes.map(c=>c.slot)}));
  const set=$('preview-sets');clear(set);
  const sets=setComparison(p.candidate,true);if(sets)set.append(txt('p','セット効果： '+sets,'subtle'));if(inferredCandidate(p.candidate))set.append(txt('p','推定を含む・実機未照合','subtle'));
  const ev=p.candidate.evaluation,score=$('preview-score');$('preview-numbers').open=false;clear(score);
- score.append(txt('p','選択した目的：'+purposeEvaluationText(p.candidate)+'。'+humanReason(p.candidate.purposeEvaluation?.reason??ev?.reason??'')));
+ score.append(txt('p','選択した目的：'+purposeEvaluationText(p.candidate)+'。'+humanReason(p.candidate.purposeEvaluation?.reason??ev?.reason??''),'preview-decision'));
  const gains=candidateSummary(p.candidate,null);if(gains)score.append(txt('p',gains,'subtle'));
  const losses=cardLosses(p.candidate,ranking?.settings?.rowId?{rowId:ranking.settings.rowId}:null);if(losses.length){const box=txt('details');box.append(txt('summary','低下・解除の内訳（'+losses.length+'項目）'));for(const loss of losses)box.append(txt('p',loss,'bad'));score.append(box)}
- score.append(txt('p',metricText(p.candidate,'ultimateGainEfficiency')+' ／ '+metricText(p.candidate,'treatmentBonus'),'subtle'),txt('p',maintenanceText(p.candidate)+'。実戦DPSではありません。','subtle'));
+ score.append(txt('p',metricText(p.candidate,'ultimateGainEfficiency')+' ／ '+metricText(p.candidate,'treatmentBonus'),'subtle'));
+ const maintenanceDetail=txt('details');
+ maintenanceDetail.append(txt('summary','維持条件の判定根拠'),txt('p',maintenanceText(p.candidate)+'。実戦DPSではありません。','subtle'));set.append(maintenanceDetail);
  renderPerformance($('preview-performance'),p.candidate.performance);
  const a=$('preview-attacks');clear(a);const h=txt('div',null,'comparison-row comparison-head');for(const v of ['攻撃名','現在 A','変更 B','増減率'])h.append(txt('div',v,'n'));a.append(h);
  for(const r of p.comp.rows){
@@ -613,6 +612,8 @@ function renderReverseOptions(){
  empty.hidden=!!rs.length;empty.textContent=rs.length?'':'該当する装備がありません。装備名の一部を入力するか、検索欄を空にしてください。';
  sel.disabled=!rs.length||releaseBlocked;
  $('reverse-run').disabled=releaseBlocked||!rs.length||!!reverseWorker;
+ const display=$('reverse-gear-visual'),g=bundle.gear.pieces[sel.value];display.hidden=!g;clear(display);
+ if(g)display.append(txt('h3','選択中の新装備','gear-build-title'),gearPiece({visual,key:g.key,name:gearJP(g.key),slot:'登録済み装備',detail:'★'+g.rarity+' ／ 最大精錬で比較'}));
  updateReverseConditionText();
 }
 function invalidateReverseIfCopied(){if($('reverse-use-current')?.checked&&(reverseWorker||reverseData))resetReverse('現在Aの比較条件・対象が変わったため、逆引き結果をクリアしました。再実行してください。');}
@@ -708,8 +709,13 @@ function reverseCard({g,c,status}){
 function renderReversePreview(g,c,status){
  const e=$('reverse-preview');e.hidden=false;const body=$('reverse-preview-body');clear(body);
  body.append(txt('h3',reverseOperator(g.target)+' / '+reverseLabels[status]),txt('p','この画面は閲覧専用です。現装備と保存データは変わりません。','subtle'));
- if(c?.changes?.length)body.append(txt('p',changesLabel(c),'change-row'));
- if(c?.decision)body.append(txt('p',humanReason(c.decision.reason??'')),txt('p',reverseSummary(c)),txt('p',maintenanceText({maintenance:c.decision.maintenance}),'subtle'));
+ if(c?.changes?.length)body.append(txt('p',changesLabel(c),'preview-exchange-summary'));
+ if(c?.decision)body.append(txt('p',humanReason(c.decision.reason??''),'preview-decision'),txt('p',reverseSummary(c)));
+ if(g.side?.builds?.[g.target]&&(c?.changes?.length||c?.noChange)){
+  const A=g.side.builds[g.target].gear,B=A.map(x=>x);for(const change of c.changes??[])B[change.slot]=change.after;
+  body.append(gearComparison({visual,gearJP,A,B,left:'テンプレ A',right:'変更後 B',changedSlots:(c.changes??[]).map(x=>x.slot)}));
+ }
+ if(c?.decision)body.append(txt('p',maintenanceText({maintenance:c.decision.maintenance}),'subtle'));
  const sets=setComparison(c,true);if(sets)body.append(txt('p','セット：'+sets));if(inferredCandidate(c))body.append(txt('p','推定を含む・実機未照合','subtle'));
  const numbers=txt('details');numbers.append(txt('summary','技別ダメージ・ステータスの詳細'));body.append(numbers);
  if(c?.performance){const perf=txt('div',null,'performance-grid');renderPerformance(perf,c.performance);numbers.append(perf)}
@@ -727,7 +733,7 @@ $('reverse-close').onclick=()=>{$('reverse-preview').hidden=true};
  for(const k of ops())$('operator').append(option(k,jpOp(k)));
  loadTarget(ops().includes(stored.lastTarget)?stored.lastTarget:'Last Rite');renderImport();renderReverseOptions();renderSearchMode();
  for(const id of ['operator','template-select','load-example','save-baseline','reverse-filter','reverse-gear-select','reverse-use-current'])$(id).disabled=false;
- try{const {install}=await import('./propose.mjs?v=92');
+ try{const {install}=await import('./propose.mjs?v=93');
  planController=install({bundle,releaseId,ops,visual,gearJP,weaponJP,setJP,skillDisplay,translateLabel,onReleaseError:blockRelease,
   onTabChange(which){
    if(which!=='forward'&&searchSnapshot?.mode==='accessories'&&worker)invalidate('2枠探索のメモリを解放しました。必要なときに再検索してください。');

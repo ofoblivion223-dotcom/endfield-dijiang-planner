@@ -541,3 +541,89 @@ html{scroll-padding-bottom:0}
 .queryHeaderActions{display:flex;align-items:center;justify-content:flex-end;flex-wrap:wrap;gap:var(--s2)}
 .queryHeaderActions button{font-size:var(--t-sm);min-height:44px}
 @media(max-width:480px){.queryPanel>.heading{align-items:flex-start;flex-wrap:wrap}.queryHeaderActions{justify-content:flex-start}}
+
+/* #13: short trade-offs on the actual frequency choices and consistent
+   disclosures. The controls and the calculation model retain their values. */
+.loginChoices label{justify-content:flex-start;align-items:flex-start;text-align:left;padding:var(--s2)}
+.loginChoices label input[type=radio]{margin-top:2px}
+.loginChoices label span{display:block;min-width:0}
+.loginChoices label small{margin-top:3px;overflow-wrap:anywhere}
+.goalChoices{grid-template-columns:repeat(3,minmax(0,1fr))}
+#methods>details{margin:var(--s2) 0 0;padding:0;border:1px solid var(--line);background:var(--panel);font-size:var(--t-sm);color:var(--text)}
+#methods>details>summary{display:list-item;min-height:44px;padding:10px 12px;line-height:1.6;font-size:var(--t-sm);font-weight:700;cursor:pointer}
+#methods>details>summary:hover{background:var(--surface)}
+#methods>details>summary:focus-visible{outline:2px solid var(--link);outline-offset:2px}
+#methods>details>dl,#methods>details>summary+p,#methods>details>summary+ul{border-top:1px solid var(--line);margin-top:0}
+#methods>details>p{margin:0;padding:var(--s2) var(--s3);font-size:var(--t-sm);line-height:1.75;overflow-wrap:anywhere}
+#methods>details>ul{margin:0;padding:var(--s2) var(--s3) var(--s2) calc(var(--s3) + 1.25rem)}
+#methods>details>ul li{overflow-wrap:anywhere}
+
+/* #15: desktop places inputs alongside actual schedule results, not a
+   stretched mobile form. Results remain below the form on smaller widths.
+   Container queries retain a readable two-team comparison as space permits. */
+.plannerWorkspace{display:block}
+.resultPlaceholder{display:none}
+.result{min-width:0}
+.result .shiftBoard .room{container-type:inline-size}
+.result .shiftBoard .teams{grid-template-columns:minmax(0,1fr)}
+@container (min-width:400px){
+ .result .shiftBoard .teams{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+.queryPanel .facilitySummary,.practicalOptions>summary,.queryHeaderActions a,.result .editConditions{min-height:var(--touch-h)}
+.queryHeaderActions a,.result .editConditions{display:inline-flex;align-items:center}
+.practicalOptions>summary{display:list-item;padding:var(--s2) 0}
+.result .shiftDetails summary,.result .freeCandidates summary{min-height:var(--touch-h);padding-block:var(--s1)}
+.result .weeklyDisclosure>summary,.result .exportDisclosure>summary{min-height:var(--touch-h);line-height:1.6;padding-block:var(--s2)}
+@media(max-width:599px){
+ .loginChoices{grid-template-columns:minmax(0,1fr);gap:var(--s1)}
+ .loginChoices label{min-height:var(--touch-h);padding:var(--s2)}
+ .goalChoices{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .facilitySummary{min-height:44px}
+ .queryPanel .queryHeaderActions a{text-decoration:underline}
+}
+@media(min-width:600px) and (max-width:1024px){
+ .queryPanel{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:var(--s4);padding:var(--s4)}
+ .queryPanel>.heading,#facilityPanel,#rosterGroup,.queryPanel>.runBar,.queryPanel>.practicalOptions{grid-column:1/-1}
+ .queryPanel #loginPanel,.queryPanel #goalPanel{padding:var(--s2) 0;min-width:0}
+ .queryPanel #goalPanel{padding-left:var(--s3);border-left:1px solid var(--line)}
+ .loginChoices{grid-template-columns:minmax(0,1fr)}
+ .goalChoice{flex-direction:column;justify-content:center;text-align:center;min-height:62px}
+ .facilityGrid{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .facility[open]{grid-column:1/-1}
+}
+@media(min-width:1025px){
+ .toolMain{max-width:90rem}
+ .plannerWorkspace{display:grid;grid-template-columns:minmax(340px,.55fr) minmax(0,1fr);align-items:start;gap:var(--s4)}
+ .queryPanel{display:block;padding:var(--s3)}
+ .queryPanel #goalPanel{padding-left:0;border-left:0}
+ .queryPanel>.heading{flex-wrap:wrap;align-items:flex-start}
+ .queryHeaderActions{justify-content:flex-start}
+ .loginChoices{grid-template-columns:minmax(0,1fr);gap:var(--s1)}
+ .loginTiming{grid-template-columns:minmax(0,1fr) minmax(6rem,8rem)}
+ .loginTiming p{grid-column:1/-1}
+ .goalChoice{min-height:58px;justify-content:center;flex-direction:column;text-align:center}
+ .facilityGrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .facility[open]{grid-column:1/-1}
+ .facilitySummary{min-height:84px}
+ .facilityProduct{max-width:100%;flex-wrap:wrap}
+ .facilityProduct .materialIcons{max-width:100%}
+ .rosterPanel .rosterGrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .rosterSource button{min-height:44px}
+ .result .shiftBoard{grid-template-columns:minmax(0,1fr)}
+ .resultPlaceholder{display:block;min-height:14rem;border-style:dashed;color:var(--muted)}
+ .resultPlaceholder h2{color:var(--text);margin-bottom:var(--s3)}
+ .resultPlaceholder p{max-width:30rem;font-size:var(--t-sm);line-height:1.75}
+ .plannerWorkspace:has(.result:not([hidden])) .resultPlaceholder{display:none}
+ .result{grid-column:2;grid-row:1}
+}
+@media(max-width:380px){
+ .queryHeaderActions{gap:var(--s1)}
+ .queryHeaderActions a{font-size:var(--t-xs)}
+}
+/* Keep the one-click action in view while editing a long roster. It
+   stays in the input panel, so it never obstructs the schedule results. */
+.queryPanel>.runBar{position:sticky;bottom:0;z-index:3;margin-inline:calc(-1 * var(--s3));padding-inline:var(--s3);padding-bottom:var(--s2);background:var(--panel);border-top:1px solid var(--line)}
+.queryPanel :is(button,select,input,summary,a){scroll-margin-bottom:90px}
+@media(min-width:600px) and (max-width:1024px){
+ .queryPanel>.runBar{margin-inline:calc(-1 * var(--s4));padding-inline:var(--s4)}
+}

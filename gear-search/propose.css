@@ -134,3 +134,139 @@
 #plan .p-set>summary::before{justify-self:end}
 #plan .p-set>summary strong{grid-column:1;overflow-wrap:anywhere}
 @media(max-width:359px){#plan .p-open-label{grid-column:1/-1;grid-row:auto}}
+
+/* Common equipment rows across all three workflows — C2 tokens only. */
+.gear-piece-list.p-clothes {display:grid;grid-template-columns:1fr;gap:0;margin:0}
+.gear-piece-list.p-clothes>.gear-piece,.gear-piece {
+  display:flex;align-items:center;gap:10px;min-width:0;text-align:left;
+  background:var(--surface);border:0;border-top:1px solid var(--line);
+  border-radius:0;padding:8px;overflow-wrap:anywhere;
+}
+.gear-piece-list.p-clothes>.gear-piece:first-child{border-top:0}
+.gear-piece .gear-visual,#plan .gear-piece .gear-visual{width:42px;height:42px}
+.gear-piece-text{min-width:0;display:flex;flex-direction:column;gap:2px}
+.gear-piece .gear-piece-text strong,#plan .gear-piece .gear-piece-text strong{font-size:14px;line-height:1.4;font-weight:700}
+.gear-piece small,#plan .gear-piece small{font-size:12px;line-height:1.4;color:var(--muted)}
+.gear-piece.loadout-tile,.gear-piece-list.p-clothes>.gear-piece.loadout-tile{width:100%;min-height:64px;border:1px solid var(--control);margin-top:4px;background:var(--surface)}
+.gear-piece.loadout-tile:hover:not(:disabled){background:var(--surface-alt)}
+.gear-piece .change-link{font-size:12px}
+.gear-piece-changed,.gear-piece-list.p-clothes>.gear-piece-changed{box-shadow:inset 3px 0 var(--accent);background:var(--surface-alt)}
+.gear-piece .gear-piece-change,#plan .gear-piece .gear-piece-change{color:var(--text);font-weight:700}
+.current-loadout{display:grid;grid-template-columns:1fr;gap:5px;margin-bottom:12px}
+.current-loadout>.gear-piece-list{margin:0;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}
+.gear-build-card{padding:10px;border:1px solid var(--line);min-width:0;container-type:inline-size;background:var(--surface)}
+.gear-build-title,#plan .gear-build-title{font-weight:750;font-size:14px;margin:0 0 6px;padding:7px 10px;border-left:4px solid var(--control);background:var(--surface-alt);color:var(--text)}
+.gear-build-new .gear-build-title,#plan .gear-build-new .gear-build-title{border-left-color:var(--accent)}
+.gear-comparison{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;align-items:start;margin:12px 0}
+.gear-comparison .gear-piece{min-height:86px}
+#reverse-gear-visual{margin:12px 0}
+.exchange-line {padding:0 0 0 8px}
+.exchange-line .gear-piece{padding:3px 0;border:0;background:transparent}
+.exchange-line .before-item{display:block;padding-left:52px}
+.candidate .exchange-line .gear-piece small,.reverse-card .exchange-line .gear-piece small{font-size:12px}
+#reverse-panel .workflow-input>label{margin:10px 0}
+.workflow-workspace,.workflow-input,.workflow-output{min-width:0}
+.workflow-placeholder{display:none}
+.workflow-placeholder p{font-size:14px;color:var(--muted);margin:10px 0 0}
+.tool-intro .tool-help{max-width:380px;min-width:0;font-size:13px;flex:1}
+.tool-help p{margin:4px 0 6px;line-height:1.55;color:var(--text)}
+.tool-help small{font-size:12px;color:var(--muted)}
+#plan .p-result-panel,#plan .p-set-panel{container-type:inline-size}
+#plan .p-card{container-type:inline-size}
+#plan .p-card .p-clothes{margin:4px 0 8px}
+#plan .p-picks,#plan .p-set-cards{grid-template-columns:repeat(3,minmax(0,1fr))}
+.candidate,.reverse-card{min-height:44px}
+.workflow-input summary,.workflow-output summary,#p-comparison summary{min-height:44px;align-content:center}
+#gear-search .check-row{min-height:44px}
+.maintenance-box .check-row{min-height:44px}
+#theme-toggle,.character-main select,.workflow-nav button,#apply-template{min-height:44px}
+@container(min-width:550px){#plan .p-clothes{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:1025px){
+ main.shell{max-width:1440px}
+ .workflow-workspace{display:grid;grid-template-columns:minmax(320px,35%) minmax(0,1fr);gap:16px;align-items:start}
+ #plan{grid-template-columns:minmax(280px,27%) minmax(0,1fr)}
+ #plan:has(#p-comparison:not([hidden])){grid-template-columns:minmax(0,1fr)}
+ #p-query .p-input{display:grid;grid-template-columns:64px minmax(0,1fr);gap:8px}
+ #p-query .p-input label:last-child{grid-column:1/-1}
+ #p-query .action-row button{min-width:0;flex:1}
+ #p-query .action-row .primary{flex-basis:100%}
+ .workflow-input{position:relative}
+ #forward-placeholder,.workflow-placeholder{min-height:190px}
+ .workflow-output:has(#results[hidden]) #forward-placeholder,.workflow-output:has(#reverse-results[hidden]) #reverse-placeholder,.workflow-output:has(#p-result:empty) #plan-placeholder{display:block}
+ .workflow-output:has(#preview-detail:not([hidden])){display:flex;flex-direction:column}
+ .workflow-output:has(#preview-detail:not([hidden])) #preview-detail{order:-1}
+ #reverse-panel .workflow-output:has(#reverse-preview:not([hidden])){display:flex;flex-direction:column}
+ #reverse-preview{order:-1;margin-top:0}
+ .workflow-input .search-grid,.workflow-input .gear-grid,.workflow-input .purpose-grid{grid-template-columns:1fr}
+ .workflow-input .form-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .workflow-input .primary{min-width:0}
+ .tool-intro>div:first-child{flex:1}
+ #plan .p-card .p-clothes{grid-template-columns:1fr}
+}
+@media(min-width:600px) and (max-width:1024px){
+ main.shell{max-width:1024px}
+ #plan .p-picks,#plan .p-set-cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .current-loadout>.gear-piece-list{grid-template-columns:repeat(4,minmax(0,1fr))}
+ #reverse-list,#reverse-attribute-list,#candidate-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ #candidate-list>.change-row,#candidate-list>.subtle,#reverse-list>.subtle{grid-column:1/-1}
+ .comparison-row{font-size:14px}
+}
+@media(max-width:599px){
+ main.shell{padding-inline:12px}
+ .tool-intro .tool-help{max-width:none;min-width:0;font-size:12px;margin:8px 0}
+ .tool-help p{margin:4px 0}
+ .tool-help small{font-size:11px}
+ .gear-comparison{grid-template-columns:1fr;gap:6px}
+ .gear-comparison .gear-piece{min-height:68px}
+ .gear-comparison .gear-piece-list{grid-template-columns:repeat(2,minmax(0,1fr));gap:4px}
+ .gear-comparison .gear-piece-list>.gear-piece{border:1px solid var(--line)}
+ .gear-build-card{padding:8px}
+ #plan .p-picks,#plan .p-set-cards{grid-template-columns:1fr}
+ #plan .p-card .p-clothes{grid-template-columns:repeat(2,minmax(0,1fr));gap:4px}
+ #plan .p-card .gear-piece{border:1px solid var(--line)}
+ .gear-piece-list.p-clothes>.gear-piece,.gear-piece{padding:6px;gap:6px}
+ .gear-piece .gear-visual,#plan .gear-piece .gear-visual{width:32px;height:32px}
+ .gear-piece .gear-piece-text strong,#plan .gear-piece .gear-piece-text strong{font-size:13px}
+ .gear-piece small,#plan .gear-piece small{font-size:11px}
+ .exchange-line .before-item{padding-left:38px}
+ .workflow-nav button{min-height:44px}
+ .site-links{flex-wrap:wrap}
+ .site-links a{display:flex;align-items:center;min-height:44px}
+ .comparison-row{grid-template-columns:minmax(0,1fr) repeat(3,minmax(0,.8fr));gap:4px}
+}
+@container(max-width:280px){
+ .gear-build-card .gear-piece,.gear-piece-list.p-clothes>.gear-piece{gap:6px}
+ .gear-piece .gear-visual{width:34px;height:34px}
+}
+@media(max-width:359px){
+ .current-loadout>.gear-piece-list,.gear-comparison .gear-piece-list,#plan .p-card .p-clothes{grid-template-columns:1fr}
+ .candidate{grid-template-columns:minmax(0,1fr) 88px;gap:5px}
+ .candidate-rate{max-width:88px}
+}
+/* Compact the editable gear rows without reducing touch areas. */
+.gear-piece.loadout-tile .gear-piece-text {
+ display:grid;grid-template-columns:minmax(0,1fr) auto;gap:1px 4px;align-items:center;width:100%
+}
+.gear-piece.loadout-tile .gear-piece-slot {grid-column:1;grid-row:1}
+.gear-piece.loadout-tile .change-link {grid-column:2;grid-row:1;white-space:nowrap;font-size:11px}
+.gear-piece.loadout-tile strong,.gear-piece.loadout-tile .gear-piece-meta{grid-column:1/-1}
+.gear-piece.loadout-tile,.gear-piece-list.p-clothes>.gear-piece.loadout-tile {margin-top:0;min-height:62px;padding:5px 7px;gap:7px}
+.current-loadout>.gear-piece-list{gap:5px}
+#baseline-panel .loadout-hint{margin:8px 0;font-size:12px}
+#baseline-panel .search-summary{padding-top:6px}
+#baseline-panel .primary-row{margin-top:7px}
+.preview-exchange-summary{font-weight:700;margin:5px 0 10px;overflow-wrap:anywhere}
+.preview-decision{font-size:16px;font-weight:750;color:var(--text);margin:6px 0}
+@media(min-width:1025px){
+ #baseline-panel{padding:12px}
+ #baseline-panel .character-selector{grid-template-columns:48px minmax(0,1fr);gap:8px;margin-bottom:8px}
+ #baseline-panel .character-visual>.gear-visual{width:48px;height:48px}
+ #baseline-panel .section-title{padding-bottom:6px;margin-bottom:7px}
+ #baseline-panel .current-loadout{margin-bottom:6px}
+ #baseline-panel .gear-piece.loadout-tile .gear-visual{width:34px;height:34px}
+ #baseline-panel .gear-piece .gear-piece-text strong{font-size:13px}
+ #baseline-panel .gear-piece .gear-piece-meta{font-size:11px}
+ #baseline-panel .gear-piece .gear-piece-slot{font-size:11px}
+}
+/* The first nested gear row is armour, not the single full-width weapon. */
+@media(max-width:580px){.current-loadout>.gear-piece-list>.loadout-tile:first-child{grid-column:auto}}

@@ -19,7 +19,6 @@
 <nav class="globalNav" aria-label="メインメニュー">
 <a href="../" >TOP</a>
 <details class="navMenu"><summary class="navCurrent">ツール</summary><div class="navMenuPanel"><a href="../dijiang/" aria-current="page">帝江号シフト最適化</a><a href="../gear-search/">装備更新シミュレーター</a><a href="../dps-compare/">技別ダメージ比較（手動）</a><a href="../balloon/">空中回収 解答ツール</a><a href="../circuit/">源石回路の修理 解答ツール</a></div></details>
-<a href="../videos/" >攻略動画</a>
 <details class="navMenu siteInfoMenu"><summary >サイト案内</summary><div class="navMenuPanel"><a href="../about/">サイトについて</a><a href="../editorial-policy/">編集・検証方針</a><a href="../contact/">お問い合わせ</a><a href="../privacy/">プライバシーポリシー</a><a href="../terms/">利用規約・免責事項</a></div></details>
 </nav><div class="siteHeaderActions"><button type="button" class="themeToggle" id="themeToggle" aria-label="ダークモードに切り替え" title="ダークモードに切り替え"><svg viewBox="0 0 24 24" class="themeMoon" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 14.4A9 9 0 0 1 9.6 3.2a9 9 0 1 0 11.2 11.2Z"/></svg><svg viewBox="0 0 24 24" class="themeSun" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"/></svg><span id="themeLabel">ダーク</span></button></div></div></header>
 <main class="toolMain">
@@ -27,15 +26,16 @@
     <div><p class="toolCategory">帝江号 / 配属管理</p><h1>帝江号シフト最適化</h1><p class="toolDescription">回収頻度と手持ちから、受取量を考慮したシフトを提案します。</p></div>
     <div class="versionTag"><span>標準キャラデータ</span><strong>1.7</strong></div>
   </div>
+  <div class="plannerWorkspace">
   <section class="panel queryPanel" aria-labelledby="queryTitle">
     <div class="heading"><h2 id="queryTitle">シフトを設定する</h2><div class="queryHeaderActions"><button type="button" id="runExample">例を試す</button><a href="#methods" class="tiny">計算の根拠・注意点</a></div></div>
     <section class="queryGroup" id="loginPanel" aria-labelledby="loginTitle">
       <h3 id="loginTitle">回収頻度</h3>
   <fieldset class="loginChoices">
     <legend class="srOnly">1日の回収頻度</legend>
-    <label><input type="radio" name="login" id="login1" value="1"><span><strong>1日1回</strong></span></label>
-    <label><input type="radio" name="login" id="login2" value="2"><span><strong>1日2回</strong></span></label>
-    <label><input type="radio" name="login" id="login0" value="0"><span><strong>随時回収</strong></span></label>
+    <label><input type="radio" name="login" id="login1" value="1"><span><strong>1日1回</strong><small>手間が少ない。満杯・培養完了後の待ち時間が長くなりやすい。</small></span></label>
+    <label><input type="radio" name="login" id="login2" value="2"><span><strong>1日2回</strong><small>待ち時間を減らしやすい。12時間おきに回収する手間が必要。</small></span></label>
+    <label><input type="radio" name="login" id="login0" value="0"><span><strong>随時回収</strong><small>回収待ちなしの試算。こまめな回収・次の培養開始が必要。</small></span></label>
   </fieldset>
   <div class="loginTiming">
     <label for="origin" id="originLabel">回収時刻（日本時間）</label><select id="origin" aria-describedby="loginHelp"></select>
@@ -119,15 +119,17 @@
   </details>
 
 </section>
+<section class="panel resultPlaceholder" aria-labelledby="resultPlaceholderTitle"><h2 id="resultPlaceholderTitle">おすすめシフト</h2><p>計算後、各船室の配置画像とゲーム内で設定する交替時刻が表示されます。</p></section>
 <section id="result" class="panel result" hidden aria-labelledby="resultTitle" data-nsd-anchor="schedule"></section>
+  </div>
 <section class="panel info" id="methods"><h2>計算の根拠・注意点</h2>
-<details id="tool-guide" class="toolGuide"><summary>解説・結果の読み方</summary><dl><div><dt>何を計算する？</dt><dd>手持ち、目標、回収頻度に合わせ、各船室のA/B班と勤務時間、長期平均の受取量を提案します。</dd></div><div><dt>前提</dt><dd>24時間周期で、開始時の体力は十分に回復済み、重複配属・手動交替・フレンド助力なしを前提とします。</dd></div><div><dt>結果の読み方</dt><dd>班名・勤務時間をゲーム内シフトに合わせ、受取量の目安と体力停止の警告を確認します。平均効率と受取量は同じ指標ではありません。</dd></div><div><dt>注意点</dt><dd>全配置の数学的な最適解を証明するものではありません。種の不足・端数処理などは別途考慮し、実機未照合の受取量よりゲーム表示を優先してください。</dd></div></dl><nav class="guideLinks" aria-label="解説の関連リンク"><a href="../videos/">攻略動画一覧を見る</a><a href="#methods">基本モデル・探索方法・出典</a></nav></details>
+<details id="tool-guide" class="toolGuide"><summary>解説・結果の読み方</summary><dl><div><dt>何を計算する？</dt><dd>手持ち、目標、回収頻度に合わせ、各船室のA/B班と勤務時間、長期平均の受取量を提案します。</dd></div><div><dt>前提</dt><dd>24時間周期で、開始時の体力は十分に回復済み、重複配属・手動交替・フレンド助力なしを前提とします。</dd></div><div><dt>結果の読み方</dt><dd>班名・勤務時間をゲーム内シフトに合わせ、受取量の目安と体力停止の警告を確認します。平均効率と受取量は同じ指標ではありません。</dd></div><div><dt>注意点</dt><dd>全配置の数学的な最適解を証明するものではありません。種の不足・端数処理などは別途考慮し、実機未照合の受取量よりゲーム表示を優先してください。</dd></div></dl><nav class="guideLinks" aria-label="解説の関連リンク"><a href="#methods">基本モデル・探索方法・出典</a></nav></details>
 <details><summary>基本モデル</summary><p>基礎勤務可能時間50,000秒（13時間53分20秒）、基礎回復時間30,000秒（8時間20分）。体力消耗軽減と指揮中枢の回復速度上昇はそれぞれ加算。指揮中枢のシフト時間に応じて、休憩区間を分割して回復量を算出します。安全余裕は体力の残量の目標です。実用モードでは回復可能量と消耗量を見ながら、短時間の停止も含めた稼働時間を計算します。</p><p>製造・培養・応接室の速度は人員数 n（1人以上）に対し <code>(1 + 0.4 × n) × (1 + 対象スキル合計/100)</code>。1日の平均効率はA/Bそれぞれの稼働時間で加重平均します。混合培養では菌類・鉱物・晶植の相対効率を各培養枠数で加重平均します。A/B班は培養枠割合を共有します。表示する受取量は、各素材の基礎培養時間と生産個数・製造室容量・回収頻度を考慮した長期平均の試算値です。平均速度は体力による停止のみ反映し、在庫満タンや素材の完成後の回収待ちは受取量で反映します。無人の時間は生産なしとして扱います。</p></details><details><summary>探索方法と未確認仕様</summary><p>各編成について整数時間の交替時刻（3〜21時間、指揮中枢11〜13時間）を全探索し、複数の初期編成からオペレーターの交代を反復して全船室合計の高効率な候補を探索します。全配置の数学的な最適解を証明するものではありません。シフトは24時間周期、全船室で共通の基準時刻、重複配属禁止を前提としています。表示上のA/B班名は主力班を優先して付け直し、実際の勤務区間は変えません。全船室の両班に人員を配置できる人数がいる場合は、全班に最低1人を配置する案を優先します。開始時の体力は十分に回復済みとし、フレンド助力・手動交替なしです。カスタムキャラクターは入力した配属スキルを同じ計算式に反映します。将来の新しい効果や仕様変更には自動対応しません。</p><p>手がかりの優先番号は候補選択に使いますが、出現確率や取得数の保証ではありません。自然収集の基礎時間は88,000秒、保管上限20枚とし、ログイン時に十分に整理・回収する想定です。製造枠・培養素材が満タンになった時点からの停止は回収条件により変わります。種の不足、ゲーム内の端数処理は別途考慮が必要です。受取量・回収待ちモデルと実機結果の照合は未実施です。片方が無人の船室は自動交替未成立として警告します。</p></details><details><summary>出典（2026年12月26日確認）</summary><ul><li><a href="https://endfield.gryphline.com/ja-jp/news/9560" target="_blank" rel="noopener">公式アップデート告知「丹青渡」船室シフトの追加・停止条件</a></li><li><a href="https://yuanaruru.com/endfield-wiki/systems/dijiang/" target="_blank" rel="noopener">Endfield Wiki（1.7、12月16日データ）船室・配属スキル一覧</a></li><li><a href="https://endfield.wiki.gg/wiki/Dijiang" target="_blank" rel="noopener">Endfield Talos Wiki：培養スキルの素材種別・培養枠</a></li><li><a href="https://arknights-endfield.wikiru.jp/?%E5%B8%9D%E6%B1%9F%E5%8F%B7=" target="_blank" rel="noopener">日本語攻略Wiki：素材種別の培養効率と計算式</a></li><li><a href="https://github.com/rmxlinux/EndfieldData" target="_blank" rel="noopener">EndfieldData（ゲームデータ公開バックアップ）</a></li><li><a href="https://note.com/tkmed4/n/n00c3a01cf2ad" target="_blank" rel="noopener">Homura氏のシフト研究・稼働時間測定</a></li><li><a href="https://www.reddit.com/r/Endfield/comments/1xbxgv0/optimal_dijang_shift_rotation_guide_aka_how_to_be/" target="_blank" rel="noopener">実測に基づく消耗・回復・生産式の検証（英語）</a></li></ul><p>非公式の試算ツールです。ゲーム内の表示と一致しない場合は実際の稼働可能時間を優先してください。</p></details></section>
 
 </main>
 <footer class="siteFooter portalFooter">
 <div class="footerBrand"><a class="siteHomeLink" href="../"><strong>エンドフィールド攻略ツール</strong></a><p>アークナイツ：エンドフィールドの非公式ファンサイトです。</p><p>ゲーム素材の権利は各権利者に帰属します。</p></div>
-<div><h2>コンテンツ</h2><nav aria-label="フッター コンテンツ"><a href="../">ツール一覧</a><a href="../videos/">攻略・検証動画</a></nav></div>
+<div><h2>コンテンツ</h2><nav aria-label="フッター コンテンツ"><a href="../">ツール一覧</a></nav></div>
 <div><h2>サイト情報</h2><nav aria-label="フッター サイト情報"><a href="../about/">サイトについて</a><a href="../editorial-policy/">編集・検証方針</a><a href="../contact/">お問い合わせ</a><a href="../privacy/">プライバシーポリシー</a><a href="../terms/">利用規約・免責事項</a></nav></div></footer>
 <noscript><p class="warning">シフトを計算するにはJavaScriptを有効にしてください。</p></noscript>
 <script src="data.js"></script>
