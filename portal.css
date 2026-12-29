@@ -105,3 +105,13 @@
 .beginnerMovieLinks{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:var(--s2)}
 .beginnerMovieLinks a{display:inline-flex;align-items:center;min-height:44px;font-size:var(--t-sm);font-weight:650}
 @media(max-width:600px){.beginnerSteps,.beginnerChoices{grid-template-columns:minmax(0,1fr)}.beginnerSteps{gap:var(--s2)}}
+
+/* Issue #21: the odd final card uses the full row; preserve order and featured entry. */
+.portalHome .portalTool:last-child:nth-child(even){grid-column:1/-1}
+.portalHome :is(.portalToolCategory,.portalRelease dt,.portalRail h2,.railChannel small){
+ color:color-mix(in srgb,var(--muted) 70%,var(--text));
+}
+.portalHome .portalRail nav a,.portalHome .railVideoLink{min-height:var(--touch-h)}
+.portalHome .portalSiteNote a{display:inline-flex;align-items:center;min-height:var(--touch-h)}
+.portalHome .portalToolDescription{ text-wrap:pretty }
+.portalHome .siteHeader :is(.siteIdentity,.navMenuPanel a){min-height:var(--touch-h)}
