@@ -627,3 +627,19 @@ html{scroll-padding-bottom:0}
 @media(min-width:600px) and (max-width:1024px){
  .queryPanel>.runBar{margin-inline:calc(-1 * var(--s4));padding-inline:var(--s4)}
 }
+
+/* Issue #21: captions are more legible without competing with result headings. */
+.queryPanel :is(.tiny,small,.facilitySummaryLabel small,.facilityEdit),
+.result :is(.tiny,.slotStatus,.shiftScale,.shiftDetails,.freeCandidates),
+.toolTitle .versionTag span{
+ color:color-mix(in srgb,var(--muted) 70%,var(--text));
+}
+.queryPanel .queryHeaderActions a{
+ min-height:var(--touch-h);padding:0 var(--s1);
+ text-underline-offset:3px;
+}
+.queryPanel .practicalOptions>summary,.result .weeklyDisclosure>summary,.result .exportDisclosure>summary{
+ min-height:var(--touch-h);align-content:center;
+}
+.queryPanel .loginChoices small{ text-wrap:pretty }
+.siteHeader :is(.siteIdentity,.navMenuPanel a){min-height:var(--touch-h)}

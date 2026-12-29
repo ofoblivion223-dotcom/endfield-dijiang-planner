@@ -270,3 +270,50 @@
 }
 /* The first nested gear row is armour, not the single full-width weapon. */
 @media(max-width:580px){.current-loadout>.gear-piece-list>.loadout-tile:first-child{grid-column:auto}}
+
+/* Issue #21: C2 consistency, scoped to the gear tool (including standalone mode). */
+.phase7-header{border-top:5px solid var(--accent)}
+.phase7-header .shell{justify-content:flex-start;gap:20px}
+.phase7-header .site-mark{width:26px;height:26px;background:var(--accent);color:var(--accent-text);font-size:18px}
+.phase7-header .site-identity{font-size:14px;gap:8px;min-width:0}
+.phase7-header .site-links{margin-left:0;gap:4px}
+.phase7-header .site-links a{display:flex;align-items:center;min-height:44px;padding:6px 10px;font-size:14px;font-weight:700;text-decoration:none;text-underline-offset:3px}
+.phase7-header .site-links a:hover{background:var(--surface-alt);text-decoration:underline}
+.phase7-header #theme-toggle{margin-left:auto;min-height:44px}
+.phase7-header :is(a,button):focus-visible{outline:2px solid var(--accent-outline);outline-offset:2px}
+main.shell :is(.subtle,.tag,.kicker,.step,.slot-label,.before-item,.card-action,.gear-piece-meta,.gear-piece-slot,.comparison-head,.comparison-row .reason,.effect-row small,.tool-help small,#plan small,.p-open-label){
+ color:color-mix(in srgb,var(--muted) 70%,var(--text));font-size:12px;
+}
+main.shell :is(.intro,.subtle,.tool-help p,.tool-help small,.calculation-warning,.p-line,.p-set-effect){text-wrap:pretty}
+.tool-help small a{display:inline-flex;align-items:center;min-height:44px;white-space:nowrap}
+main.shell :is(.workflow-input,.workflow-output,#plan,#p-comparison,#credits)>details,
+main.shell :is(.workflow-input,.workflow-output,#plan,#p-comparison) .panel>details{
+ border:1px solid var(--line);padding:0;margin-top:8px;
+}
+main.shell :is(.workflow-input,.workflow-output,#plan,#p-comparison,#credits)>details>summary,
+main.shell :is(.workflow-input,.workflow-output,#plan,#p-comparison) .panel>details>summary{
+ padding:8px 10px;min-height:44px;align-content:center;
+}
+main.shell :is(.workflow-input,.workflow-output,#plan,#p-comparison,#credits)>details[open]>:not(summary),
+main.shell :is(.workflow-input,.workflow-output,#plan,#p-comparison) .panel>details[open]>:not(summary){
+ margin-inline:10px;
+}
+.rank-tabs button,.action-row button{min-height:44px}
+@media(max-width:850px){
+ .phase7-header .shell{gap:4px 10px}
+ .phase7-header .site-links{order:3;width:100%;padding-top:0;gap:4px}
+ .phase7-header .site-links a{padding:6px 7px;font-size:13px}
+}
+@media(max-width:599px){
+ .phase7-header .shell{padding:8px 12px 0}
+ .phase7-header .site-identity{font-size:13px}
+ .phase7-header .site-mark{width:22px;height:22px;font-size:16px}
+ .tool-help small a{min-height:44px}
+}
+/* Pass 2: preserve the caption's readable size; balance two Japanese lines rather
+   than leaving a final 「す。」. Keep the clickable brand and examples 44px. */
+.phase7-header .site-identity{min-height:44px}
+main.shell #plan #p-hint{font-size:13px;text-wrap:balance}
+main.shell .p-input label{color:color-mix(in srgb,var(--muted) 70%,var(--text))}
+#p-status{text-wrap:pretty}
+#p-query .action-row button{min-height:44px}
